@@ -36,6 +36,21 @@ class Module {
 
         // Init helper classes.
         $this->register_services();
+        add_filter( 'catalogx_webhooks_topics', array( $this, 'catalogx_register_enquiry_webhook_topics' ) );
+    }
+
+    /**
+     * Register enquiry webhook topics.
+     *
+     * @param array $topics Existing webhook topics.
+     * @return array
+     */
+    public function catalogx_register_enquiry_webhook_topics( $topics ) {
+        $topics['enquiry.submitted'] = array(
+            'label' => __( 'Enquiry Submitted', 'woocommerce-catalog-enquiry' ),
+        );
+
+        return $topics;
     }
 
     /**

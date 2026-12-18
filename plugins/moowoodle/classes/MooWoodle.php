@@ -63,8 +63,15 @@ final class MooWoodle {
         $this->services['is_dev']             = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['plugin_base']        = plugin_basename( $file );
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
-        $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
-
+        $this->services['log_cleanup']        = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+        $this->services['webhooks']           = new \VuloLabs\Webhooks\Webhooks(
+            array(
+                'table_name'     => Util::TABLES['webhooks'],
+                'rest_namespace' => $this->services['rest_namespace'],
+                'plugin_slug'    => 'moowoodle',
+                'logger'         => $this->services['logger'],
+            )
+        );
         // "Advanced" log level: off by default, toggled in Settings > Logs.
         $this->services['logger']->set_advanced_resolver(
             function () {
@@ -164,8 +171,9 @@ final class MooWoodle {
         $this->services['block']            = new Block();
         $this->services['frontendscripts']  = new FrontendScripts();
         $this->services['endpoint']         = new Endpoint();
-        $this->services['engagement_provider'] = new EngagementProvider();
+        $this->services['engagementProvider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
+        $this->services['webhooksIntegration'] = new Webhooks();
         $this->services['cron']             = new Cron();
     }
 
