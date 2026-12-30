@@ -1,0 +1,4 @@
+// This plugin's Sass theme: zyra's variables (@multivendorx/zyra/scss/variables) with the few values it changes.
+// A variable zyra has is overridden in the `with (...)` list; one it doesn't have is defined below it. Add a
+// variable zyra's other plugins would use to zyra's theme first, not here.
+@forward '@multivendorx/zyra/scss/variables';

@@ -17,7 +17,7 @@ import ScoreBreakdown from '../../components/ScoreBreakdown/ScoreBreakdown';
 import ScoreTrendArea, { TrendHead } from '../../components/ScoreTrendArea/ScoreTrendArea';
 import { formatWpDate } from '../../services/formatWpDate';
 
-const PIE_COLORS = ['#7C3AED', '#2563EB', '#0D9488', '#EA580C', '#DB2777', '#65A30D'];
+const PIE_COLORS = ['var(--color-primary)', 'var(--color-info)', 'var(--color-teal)', 'var(--color-orange)', 'var(--color-pink)', 'var(--color-success)'];
 
 /** Same 3-tier 0-100 band this codebase's other real score rings. */
 const getRating = (score: number): string => {

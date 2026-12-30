@@ -1,5 +1,6 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { IconTile, Pill, Skeleton } from '../../components/ui';
+import { SkeletonComponent, ButtonInput, IconComponent, BadgeComponent } from '@zyra/components';
+
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_CHECKS } from './accessibilityChecks';
 
@@ -60,7 +61,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 			{isLoading ? (
 				<div className="vp-a11y-checks-loading">
 					{CHECKS.map((check) => (
-						<Skeleton key={check.key} />
+						<SkeletonComponent key={check.key} variant="rectangular" height={3} />
 					))}
 				</div>
 			) : (
@@ -69,7 +70,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						const { total, data } = results[index];
 						const body = (
 							<>
-								<IconTile icon={check.tileIcon ?? 'check'} tone={check.tone} />
+								<IconComponent variant="tile" name={check.tileIcon ?? 'check'} tone={check.tone} />
 								<span className="vp-a11y-check-text">
 									<strong>{check.title}</strong>
 									<span>
@@ -83,15 +84,15 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 									</span>
 								</span>
 								{total > 0 ? (
-									<Pill status="warn">
+									<BadgeComponent variant="pill" color="warn">
 										{sprintf(
 											/* translators: %d: number of open issues. */
 											_n('%d issue', '%d issues', total, 'vulopilot'),
 											total
 										)}
-									</Pill>
+									</BadgeComponent>
 								) : (
-									<Pill status="good">{__('Clear', 'vulopilot')}</Pill>
+									<BadgeComponent variant="pill" color="good">{__('Clear', 'vulopilot')}</BadgeComponent>
 								)}
 							</>
 						);
@@ -99,10 +100,10 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						return (
 							<li key={check.key}>
 								{total > 0 ? (
-									<button type="button" className="vp-a11y-check is-open" onClick={() => onReview(check.key)}>
+									<ButtonInput unstyled type="button" className="vp-a11y-check is-open" onClick={() => onReview(check.key)}>
 										{body}
 										<i className="adminfont-pagination-right-arrow vp-a11y-check-go" aria-hidden="true" />
-									</button>
+									</ButtonInput>
 								) : (
 									<div className="vp-a11y-check">{body}</div>
 								)}

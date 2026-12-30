@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import type { EntitiesResponse } from './KnowledgeGraphSection';
 import { ENTITY_SETTINGS_URL } from './KnowledgeGraphSection';
@@ -10,7 +10,6 @@ import BusinessNameDetailsPanel from './BusinessNameDetailsPanel';
 import ProductDetailsPanel from './ProductDetailsPanel';
 import { useFilterSlot } from '../../../services/useFilterSlot';
 import { KnowledgeGraphDiagram } from './KnowledgeGraphDiagramCard';
-import ShowProPopup from '../../../components/Popup/Popup';
 import { ScoreRing } from '../../../components/ScoreBreakdown/ScoreBreakdown';
 
 const isBrandModuleActive = () =>
@@ -292,12 +291,14 @@ const BusinessProfileCard = () => {
 					isLoading={isLoading || undefined}
 					action={
 						<ButtonInput
-							buttons={{
-								text: __('Add custom schema', 'vulopilot'),
-								icon: 'plus',
-								color: 'purple',
-								onClick: () => setIsCustomSchemaProPopupOpen(true),
-							}}
+							buttons={[
+								{
+									text: __('Add custom schema', 'vulopilot'),
+									icon: 'plus',
+									color: 'secondary',
+									onClick: () => setIsCustomSchemaProPopupOpen(true),
+								},
+							]}
 						/>
 					}
 				>
@@ -393,9 +394,9 @@ const BusinessProfileCard = () => {
 												{'na' === state && __('N/A', 'vulopilot')}
 											</span>
 											{action && (
-												<button type="button" className="vp-profile-check-action" onClick={action.onClick}>
+												<ButtonInput type="button" color="link" className="vp-profile-check-action" onClick={action.onClick}>
 													{action.label}
-												</button>
+												</ButtonInput>
 											)}
 										</li>
 									);
@@ -456,13 +457,15 @@ const BusinessProfileCard = () => {
 											<>
 												{editUrl && (
 													<ButtonInput
-														buttons={{
-															text: __('Edit', 'vulopilot'),
-															rightIcon: 'edit',
-															color: 'text-purple',
-															onClick: () =>
-																window.open(editUrl, '_self'),
-														}}
+														buttons={[
+															{
+																text: __('Edit', 'vulopilot'),
+																rightIcon: 'edit',
+																color: 'text-primary',
+																onClick: () =>
+																	window.open(editUrl, '_self'),
+															},
+														]}
 													/>
 												)}
 											</>
@@ -508,12 +511,14 @@ const BusinessProfileCard = () => {
 											<>
 												{editUrl && (
 													<ButtonInput
-														buttons={{
-															text: __('Edit', 'vulopilot'),
-															rightIcon: 'edit',
-															color: 'text-purple',
-															onClick: () => window.open(editUrl, '_self'),
-														}}
+														buttons={[
+															{
+																text: __('Edit', 'vulopilot'),
+																rightIcon: 'edit',
+																color: 'text-primary',
+																onClick: () => window.open(editUrl, '_self'),
+															},
+														]}
 													/>
 												)}
 											</>
@@ -539,7 +544,7 @@ const BusinessProfileCard = () => {
 					height="auto"
 					position="lightbox"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			</ColumnComponent>
 		</>

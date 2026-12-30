@@ -226,7 +226,7 @@ const StructuredDataSection = ({ coverage }: StructuredDataSectionProps) => {
 													color: (row: SchemaCoverageRow) =>
 														row.type === selectedRow?.type
 															? 'text-green'
-															: 'text-purple',
+															: 'text-primary',
 													icon: (row: SchemaCoverageRow) =>
 														row.type === selectedRow?.type
 															? 'eye'

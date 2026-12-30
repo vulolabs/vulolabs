@@ -80,11 +80,11 @@ export function OrderDownloads( { orderId }: { orderId: number } ) {
 									.join( ' · ' ) }
 							</small>
 						</div>
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: busy === `reset-${ grant.id }` ? __( 'Resetting…', 'vulocart' ) : __( 'Reset', 'vulocart' ), color: 'purple', onClick: () => reset( grant ), disabled: null !== busy } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: busy === `reset-${ grant.id }` ? __( 'Resetting…', 'vulocart' ) : __( 'Reset', 'vulocart' ), color: 'secondary', onClick: () => reset( grant ), disabled: null !== busy } ] } />
 					</li>
 				) ) }
 			</ul>
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: 'resend' === busy ? __( 'Sending…', 'vulocart' ) : __( 'Email links to customer', 'vulocart' ), color: 'purple', onClick: resend, disabled: null !== busy } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: 'resend' === busy ? __( 'Sending…', 'vulocart' ) : __( 'Email links to customer', 'vulocart' ), color: 'secondary', onClick: resend, disabled: null !== busy } ] } />
 		</CardComponent>
 	);
 }

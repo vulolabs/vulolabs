@@ -6,6 +6,7 @@ import { getApiLink } from '@zyra/core';
 
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
@@ -75,7 +76,12 @@ const CustomerQuestions: React.FC = () => {
 				setSaving(false);
 			})
 			.catch(() => {
-				alert('Failed to save answer');
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to save answer',
+					type: 'error',
+					position: 'float',
+				});
 				setSaving(false);
 			});
 	};
@@ -306,7 +312,7 @@ const CustomerQuestions: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedQueries(null),
 								},
 								{

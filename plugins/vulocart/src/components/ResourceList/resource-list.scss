@@ -2,25 +2,21 @@
 // (Supplier has six fields, two of them textareas) never pushes the Save footer off the screen.
 .vulocart-resource-form {
 	padding: 1.25rem 1.5rem;
-
 	.form-group-wrapper,
 	.form-group {
 		min-width: 0;
 	}
-
 	input:not([type='checkbox']):not([type='radio']),
 	textarea,
 	select {
 		width: 100%;
 		box-sizing: border-box;
 	}
-
 	textarea {
 		min-height: 5rem;
 		resize: vertical;
 	}
 }
-
 // A list shown inside a Settings tab (`inlineAdd`): the list's own note on the left, its Add button on the right.
 .vulocart-resource-toolbar {
 	display: flex;
@@ -32,11 +28,9 @@
 	gap: 1rem;
 	margin-bottom: 1rem;
 }
-
 .vulocart-resource-toolbar-info {
 	min-width: 0;
 }
-
 // A list's header controls (Export, a page's own switch, Add) in one row, spaced like zyra's own button row.
 .vulocart-header-actions {
 	display: flex;

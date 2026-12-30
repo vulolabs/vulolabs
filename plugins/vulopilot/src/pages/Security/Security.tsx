@@ -84,7 +84,7 @@ const Security = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-security">
+					<div className="zyra-page vp-security">
 						<SecurityHero score={score} groups={groups} isLoading={isLoading} onReview={review} />
 
 						<IssuesList
@@ -101,7 +101,7 @@ const Security = () => {
 							}}
 						/>
 
-						<div className="vp-row is-wide-left">
+						<div className="zyra-row is-wide-left">
 							<SecurityTrendCard key={`trend-${refetchSignal}`} />
 							<RecentActivityCard key={`activity-${refetchSignal}`} />
 						</div>

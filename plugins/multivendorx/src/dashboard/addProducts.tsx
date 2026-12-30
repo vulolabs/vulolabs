@@ -275,7 +275,7 @@ const AddProduct = () => {
 					{
 						label: __('View', 'dc-woocommerce-multi-vendor'),
 						icon: 'eye',
-						color: 'border-purple',
+						color: 'border-primary',
 						onClick: () =>
 							window.open(product?.permalink, '_blank'),
 					},
@@ -324,7 +324,6 @@ const AddProduct = () => {
 									{completedCount}/{totalCount}
 								</div>
 							}
-							className="recommended-card"
 						>
 							<div className="checklist-wrapper">
 								<ul>
@@ -627,7 +626,7 @@ const AddProduct = () => {
 									{
 										icon: 'close',
 										text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-										color: 'red',
+										color: 'danger',
 										onClick: () => setAppeal(false),
 									},
 									{
@@ -798,7 +797,7 @@ const AddProduct = () => {
 													</strong>
 												</div>
 
-												<button
+												<ButtonInput unstyled type="button"
 													className="admin-btn btn-small btn-secondary"
 													onClick={() =>
 														handleTranslationClick(
@@ -807,7 +806,7 @@ const AddProduct = () => {
 													}
 												>
 													<i className="adminfont-edit" />
-												</button>
+												</ButtonInput>
 											</div>
 										))}
 								</div>

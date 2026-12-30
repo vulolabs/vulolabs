@@ -103,8 +103,9 @@ const CrawlUrlsTab = ({ initialSection = 'overview' }: CrawlUrlsTabProps) => {
 	return (
 		<NavigatorComponent
 			className="settings-sub-tabs"
-			// zyra styles `[data-template=tabs]`; its types only list "tab".
-			variant={'tabs' as 'tab'}
+			variant="tab"
+			// A sub-tab strip inside the GEO page: the page already has its title and breadcrumb.
+			hideHeader
 			settingContent={settingContent}
 			currentSetting={activeSection}
 			getForm={getForm}

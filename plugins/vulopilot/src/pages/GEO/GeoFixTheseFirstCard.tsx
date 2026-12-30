@@ -62,12 +62,14 @@ const GeoFixTheseFirstCard = ({
 			badges={[{ text: String(total), color: 'red' }]}
 			action={
 				<ButtonInput
-					buttons={{
-						text: `${__('View all', 'vulopilot')} ›`,
-						icon: 'eye',
-						color: 'text-purple',
-						onClick: onViewAll,
-					}}
+					buttons={[
+						{
+							text: `${__('View all', 'vulopilot')} ›`,
+							icon: 'eye',
+							color: 'text-primary',
+							onClick: onViewAll,
+						},
+					]}
 				/>
 			}
 		>
@@ -96,12 +98,14 @@ const GeoFixTheseFirstCard = ({
 						),
 						tags: (
 							<ButtonInput
-								buttons={{
-									text: __('View', 'vulopilot'),
-									icon: 'eye',
-									color: 'text-purple',
-									onClick: () => onSelectScanner(group.scanner_id),
-								}}
+								buttons={[
+									{
+										text: __('View', 'vulopilot'),
+										icon: 'eye',
+										color: 'text-primary',
+										onClick: () => onSelectScanner(group.scanner_id),
+									},
+								]}
 							/>
 						),
 					}))}

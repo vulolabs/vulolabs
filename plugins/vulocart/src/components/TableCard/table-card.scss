@@ -1,28 +1,16 @@
+@use '../../styles/config' as *;
 // components/TableCard: every list as one card, in the dashboard's look. Status chips sit above the card; inside it,
 // a toolbar (search, filter pills, the Columns menu), the rows, and the pager. zyra draws all of it except the filter
 // pills (FilterRow) and the bulk bar (BulkBar); the layout below rearranges zyra's markup with flex order.
-
-$ink: #16151d;
-$muted: #75747f;
-$faint: #8e8d98;
-$line: #ebebef;
-$hair: #f0f0f3;
-$accent: #5007aa;
-$accent-dark: #440691;
-$quiet: #f1f1f4;
-$lavender: #f0ebfe;
-
 // The extra wrapper is only there to find zyra's table from React; it takes no part in layout.
 .vc-table-card {
 	display: contents;
 }
-
 // zyra's own filter slot is empty (it only holds its bulk bar, which BulkBar replaces); no stray margins.
 .admin-main-wrapper .admin-table-wrapper > .filter-wrapper:empty,
 .admin-main-wrapper .vc-table-card .admin-table-wrapper > .filter-wrapper:has(> .table-filter-wrapper > .table-filter.bulk) {
 	display: none;
 }
-
 // ---- The card (list pages; a table nested in another card keeps that card's chrome) ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card > .admin-table-wrapper:not(.card-content .admin-table-wrapper) {
 	position: relative;
@@ -37,35 +25,30 @@ $lavender: #f0ebfe;
 	border: 0;
 	background: transparent;
 	box-shadow: none;
-
 	// The card's surface, from the toolbar down; the status chips above it stay on the page.
 	&::before {
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.875rem;
-		background: #fff;
+		background: $background-white;
 		content: "";
 	}
-
 	&:has(> .admin-top-filter > .top-filter-wrapper)::before {
 		top: 3.25rem;
 	}
-
 	// zyra paints the table and the pager white; the card's surface shows through instead, so its rounded corners
 	// and border stay visible.
 	.admin-table,
 	> .admin-pagination {
 		background: transparent;
 	}
-
 	// zyra's wrappers step aside so search, filters and the menu share one row.
 	> .admin-top-filter,
 	> .admin-top-filter > .table-action-wrapper {
 		display: contents;
 	}
-
 	> .admin-top-filter > .top-filter-wrapper {
 		display: flex;
 		flex: 0 0 100%;
@@ -75,73 +58,63 @@ $lavender: #f0ebfe;
 		justify-content: flex-start;
 		min-height: 2.25rem;
 		margin: 0 0 1rem;
-
 		.filters,
 		.choice-toggle-wrapper {
 			margin: 0;
 			justify-content: flex-start;
 		}
 	}
-
 	.table-action-wrapper > .search-field {
 		position: relative;
 		order: 2;
 		width: 17.5rem;
 		height: 2.25rem;
 		margin: 0.75rem 0 0.75rem 1rem;
-		border-color: $line;
+		border-color: $border-color;
 		border-radius: 0.5625rem;
-		background: #fff;
+		background: $background-white;
 		transition: width 0.2s ease, border-color 0.15s, box-shadow 0.15s;
-
 		&:focus-within {
 			width: 21rem;
-			border-color: $accent;
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			border-color: $theme-color;
+			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
-
 		// The "/" shortcut, as a key cap at the end of the field.
 		&::after {
 			align-self: center;
 			margin-inline-end: 0.625rem;
 			padding: 0 0.3125rem;
-			border: 1px solid #dcdce3;
+			border: 1px solid $border-color;
 			border-radius: 0.25rem;
 			font-size: 0.6875rem;
 			font-weight: 600;
 			line-height: 1.125rem;
-			color: $faint;
+			color: $text-color-faint;
 			content: "/";
 		}
-
 		&:focus-within::after {
 			visibility: hidden;
 		}
 	}
-
 	> .vc-table-filters {
 		flex: 1 1 0;
 		order: 3;
 		min-width: 12rem;
 		margin: 0.75rem 0;
 	}
-
 	.table-action-wrapper > :not(.search-field):not(.menu-dropdown) {
 		order: 4;
 		margin-block: 0.75rem;
 	}
-
 	// "Columns": zyra's ⋮ menu, as a quiet square button with a columns glyph, at the end of the toolbar.
 	.table-action-wrapper > .menu-dropdown {
 		order: 5;
 		margin: 0.75rem 1rem 0.75rem auto;
 	}
-
 	// No search box: the filters start at the card's edge.
 	&:not(:has(.search-field)) > .vc-table-filters {
 		margin-inline-start: 1rem;
 	}
-
 	// No toolbar at all (no search, filters or menu): the rows start at the top of the card.
 	> .table-wrapper {
 		flex: 0 0 100%;
@@ -149,16 +122,14 @@ $lavender: #f0ebfe;
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 		border-radius: 0;
 		background: transparent;
 		box-shadow: none;
 	}
-
 	&:not(:has(> .admin-top-filter)) > .table-wrapper {
 		border-top: 0;
 	}
-
 	> .admin-pagination {
 		box-sizing: border-box;
 		display: flex;
@@ -170,176 +141,145 @@ $lavender: #f0ebfe;
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.75rem 1rem;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 	}
 }
-
 // ---- Rows ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-table-wrapper .table-wrapper .admin-table {
 	.admin-table-header .header-row {
-		border-bottom: 1px solid $hair;
-		background: #fafafb;
+		border-bottom: 1px solid $background-color;
+		background: $background-muted;
 	}
-
 	.admin-table-header .header-col {
-		color: $faint;
+		color: $text-color-faint;
 		font-size: 0.6875rem;
 		letter-spacing: 0.06em;
 	}
-
 	.admin-table-header .header-col:first-child,
 	.admin-table-body .admin-column:first-child {
 		padding-inline-start: 1.25rem;
 	}
-
 	.admin-table-header .header-col:last-child,
 	.admin-table-body .admin-column:last-child {
 		padding-inline-end: 1.25rem;
 	}
-
 	.admin-table-body .admin-row {
-		border-bottom-color: $hair;
-
+		border-bottom-color: $background-color;
 		&:hover {
-			background: #fafafb;
+			background: $background-muted;
 		}
-
 		// A ticked row reads as picked.
 		&:has(> .admin-column.select > input:checked) {
-			background: #f8f5ff;
+			background: $background-muted;
 		}
 	}
-
 	.admin-table-body .admin-column {
-		color: $ink;
+		color: $text-color;
 		overflow-wrap: anywhere;
 	}
-
 	// A tablet's columns are narrow: less room between them and statuses that may wrap, so nothing is cut off.
 	@media (max-width: 1100px) {
 		&:not(#_) :is(.header-col, .admin-column):not(:first-child, :last-child) {
 			padding-inline: 0.375rem;
 		}
-
 		.vc-record-head .vc-status {
 			white-space: normal;
 		}
 	}
-
 	input[type="checkbox"]:checked {
-		border-color: $accent;
-		background-color: $accent;
+		border-color: $theme-color;
+		background-color: $theme-color;
 	}
-
 	// Sortable headers: the arrows only while hovered or sorted, so the header row stays quiet.
 	.header-col.sortable .sort-icon {
 		opacity: 0.35;
 	}
-
 	.header-col.sortable:hover .sort-icon,
 	.header-col.sortable[aria-sort] .sort-icon {
 		opacity: 1;
 	}
-
 	// Empty and no-results: centred, with room to breathe.
 	.admin-column.empty-table {
 		padding: 3rem 1rem;
 	}
 }
-
 // ---- Pager: "1–10 of 48", rows per page, then the page buttons ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-pagination {
 	font-size: 0.8125rem;
-	color: $muted;
-
+	color: $sub-text-color;
 	.pagination-number-wrapper {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		font-size: 0.8125rem;
-		color: $muted;
+		color: $sub-text-color;
 	}
-
 	.show-section {
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: $ink;
+		color: $text-color;
 	}
-
 	// zyra's "Show [10] entries" and "Go to page" are fixed English words: hidden, and "Rows per page" (translated,
 	// passed in by TableCard as a CSS variable) goes before the size picker instead.
 	.showing-number,
 	.pagination-number-wrapper:has(> .pagination-arrow) {
 		font-size: 0;
 	}
-
 	.showing-number::before {
 		font-size: 0.8125rem;
 		content: var(--vc-rows-label, "");
 	}
-
 	.showing-number {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		font-size: 0;
-
 		.select-prefix__control {
 			min-height: 2rem;
-			border-color: $line;
+			border-color: $border-color;
 			border-radius: 0.5rem;
 			font-size: 0.8125rem;
 		}
-
 		.select-prefix__indicator-separator {
 			display: none;
 		}
 	}
-
 	// "Go to page" box: the buttons already do that job.
 	.pagination-page-picker-input,
 	.input-wrapper:has(.pagination-page-picker-input) {
 		display: none;
 	}
-
 	.pagination-arrow {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
-
 		> span {
 			display: inline-grid;
 			place-items: center;
 			width: 2rem;
 			height: 2rem;
 			border-radius: 0.5rem;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
-
 			&:hover {
-				background: $quiet;
+				background: $background-color;
 			}
-
 			&.pagination-button-disabled {
-				color: #c9c8d2;
+				color: $text-color-faint;
 				cursor: default;
-
 				&:hover {
 					background: transparent;
 				}
 			}
 		}
 	}
-
 	.pagination {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
-
 		.buttons-wrapper {
 			margin: 0;
 		}
-
 		.admin-btn {
 			display: inline-grid;
 			place-items: center;
@@ -352,20 +292,17 @@ $lavender: #f0ebfe;
 			background: transparent;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
-
+			color: $text-color;
 			&:hover {
-				background: $quiet;
+				background: $background-color;
 			}
-
-			&.btn-purple-bg {
-				background: $accent;
-				color: #fff;
+			&.btn-primary {
+				background: $theme-color;
+				color: $color-on-accent;
 			}
 		}
 	}
 }
-
 // ---- Columns menu ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .table-action-wrapper > .menu-dropdown {
 	.popup-icon,
@@ -375,12 +312,11 @@ $lavender: #f0ebfe;
 		place-items: center;
 		width: 2.25rem;
 		height: 2.25rem;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.5625rem;
-		background: #fff;
-		color: $ink;
+		background: $background-white;
+		color: $text-color;
 	}
-
 	// zyra's toggle is a ⋮ glyph; a columns glyph says what the menu does.
 	.adminfont-more-vertical::before {
 		display: block;
@@ -391,7 +327,6 @@ $lavender: #f0ebfe;
 		content: "";
 	}
 }
-
 // ---- Filter pills ----
 .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .vc-table-filters {
 	.table-filter-wrapper,
@@ -404,7 +339,6 @@ $lavender: #f0ebfe;
 		padding: 0;
 		background: transparent;
 	}
-
 	.vc-filter-pill {
 		position: relative;
 		display: inline-flex;
@@ -413,33 +347,28 @@ $lavender: #f0ebfe;
 		min-width: 0;
 		height: 2.25rem;
 		margin: 0;
-		border: 1px dashed #d4d4db;
+		border: 1px dashed $border-color-strong;
 		border-radius: 999px;
-		background: #fff;
+		background: $background-white;
 		transition: border-color 0.15s, background 0.15s;
-
 		&:hover {
-			border-color: #b9b8c3;
+			border-color: $border-color-strong;
 		}
-
 		&.is-set {
 			padding-inline-start: 0.875rem;
-			border: 1px solid #ddd0fb;
-			background: $lavender;
+			border: 1px solid color-mix(in srgb, $theme-color 15%, $background-white);
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
 		}
 	}
-
 	.vc-filter-name {
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: $muted;
+		color: $sub-text-color;
 		white-space: nowrap;
-
 		&::after {
 			content: ":";
 		}
 	}
-
 	.vc-filter-remove {
 		display: inline-grid;
 		place-items: center;
@@ -450,25 +379,21 @@ $lavender: #f0ebfe;
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: $accent;
+		color: $theme-color;
 		cursor: pointer;
-
 		i {
 			font-size: 0.5625rem;
 		}
-
 		&:hover {
-			background: rgba(80, 7, 170, 0.1);
+			background: color-mix(in srgb, $theme-color 10%, transparent);
 		}
 	}
-
 	.form-select-field,
 	.select-wrapper {
 		width: auto;
 		min-width: 0;
 		margin: 0;
 	}
-
 	.select-prefix__control {
 		min-height: 2.125rem;
 		height: 2.125rem;
@@ -479,70 +404,57 @@ $lavender: #f0ebfe;
 		box-shadow: none;
 		cursor: pointer;
 	}
-
 	.select-prefix__value-container {
 		padding: 0 0.25rem 0 0.875rem;
 	}
-
 	.is-set .select-prefix__value-container {
 		padding-inline-start: 0.25rem;
 	}
-
 	.select-prefix__placeholder {
 		margin: 0;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
-
 		&::before {
 			margin-inline-end: 0.375rem;
 			font-weight: 500;
-			color: $faint;
+			color: $text-color-faint;
 			content: "+";
 		}
 	}
-
 	.select-prefix__single-value,
 	.select-prefix__multi-value__label {
 		margin: 0;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: $accent;
+		color: $theme-color;
 	}
-
 	.select-prefix__multi-value {
 		border-radius: 999px;
-		background: #fff;
+		background: $background-white;
 	}
-
 	.select-prefix__indicator-separator,
 	.is-set .select-prefix__indicators {
 		display: none;
 	}
-
 	.select-prefix__indicator {
 		padding: 0 0.625rem 0 0;
-		color: $faint;
-
+		color: $text-color-faint;
 		svg {
 			width: 0.875rem;
 			height: 0.875rem;
 		}
 	}
-
 	// Date range: the same pill, with a calendar glyph.
 	.is-date {
 		padding-inline-start: 0.875rem;
-
 		&.is-set {
 			padding-inline-start: 0.875rem;
 		}
-
 		.settings-calender {
 			width: auto;
 		}
-
 		.basic-input.basic-input {
 			box-sizing: border-box;
 			field-sizing: content;
@@ -557,72 +469,48 @@ $lavender: #f0ebfe;
 			box-shadow: none;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
-
 			&::placeholder {
-				color: $ink;
+				color: $text-color;
 			}
 		}
-
 		&.is-set .basic-input.basic-input {
-			color: $accent;
+			color: $theme-color;
 		}
-
 		&:not(.is-set)::before {
 			margin-inline-end: 0.125rem;
 			font-size: 0.8125rem;
-			color: $faint;
+			color: $text-color-faint;
 			content: "+";
 		}
 	}
-
 	.vc-filter-clear {
 		margin: 0;
-		padding: 0.25rem 0.5rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $accent;
-		cursor: pointer;
-
-		&:hover {
-			background: rgba(80, 7, 170, 0.08);
-		}
-
-		&:focus-visible {
-			outline: 2px solid $accent;
-			outline-offset: 1px;
-		}
 	}
 }
-
 // ---- Bulk bar (portalled to <body>, so it carries its own font) ----
 .vc-table-card.has-selection .admin-table-wrapper {
 	margin-bottom: 5rem;
 }
-
 .vc-bulk-bar {
 	position: fixed;
 	bottom: 1.5rem;
 	left: 50%;
-	z-index: 99990;
+	z-index: $z-modal;
 	display: flex;
 	align-items: center;
 	gap: 0.25rem;
 	max-width: calc(100vw - 2rem);
 	padding: 0.375rem 0.375rem 0.375rem 1rem;
 	border-radius: 0.75rem;
-	background: $ink;
-	box-shadow: 0 0.75rem 2rem rgba(22, 21, 29, 0.28), 0 0.125rem 0.375rem rgba(22, 21, 29, 0.16);
+	background: $text-color;
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 28%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, $color-shadow 16%, transparent);
 	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 0.875rem;
-	color: #fff;
+	color: $color-on-accent;
 	transform: translateX(-50%);
 	animation: vc-bulk-in 0.18s ease-out;
-
 	button {
 		display: inline-flex;
 		align-items: center;
@@ -634,60 +522,49 @@ $lavender: #f0ebfe;
 		background: transparent;
 		font: inherit;
 		font-weight: 600;
-		color: #fff;
+		color: $color-on-accent;
 		white-space: nowrap;
 		cursor: pointer;
-
 		&:hover {
-			background: rgba(255, 255, 255, 0.12);
+			background: color-mix(in srgb, $color-on-accent 12%, transparent);
 		}
-
 		&:focus-visible {
-			outline: 2px solid #c9b6ff;
+			outline: 2px solid color-mix(in srgb, $theme-color 35%, $background-white);
 			outline-offset: 1px;
 		}
-
 		i {
 			font-size: 0.875rem;
 		}
 	}
-
 	.is-danger {
-		color: #ff8f8f;
+		color: color-mix(in srgb, $color-error 55%, $background-white);
 	}
 }
-
 .vc-bulk-count {
 	margin-inline-end: 0.25rem;
 	font-weight: 700;
 	white-space: nowrap;
 }
-
 .vc-bulk-bar .vc-bulk-link {
-	color: #c9b6ff;
+	color: color-mix(in srgb, $theme-color 55%, $background-white);
 }
-
 .vc-bulk-divider {
 	width: 1px;
 	height: 1.25rem;
 	margin: 0 0.25rem;
-	background: rgba(255, 255, 255, 0.18);
+	background: color-mix(in srgb, $color-on-accent 18%, transparent);
 }
-
 .vc-bulk-bar .vc-bulk-close {
 	width: 2.125rem;
 	padding: 0;
 	justify-content: center;
-	color: rgba(255, 255, 255, 0.7);
-
+	color: color-mix(in srgb, $color-on-accent 70%, transparent);
 	i {
 		font-size: 0.625rem;
 	}
 }
-
 .vc-bulk-more {
 	position: relative;
-
 	ul {
 		position: absolute;
 		bottom: calc(100% + 0.5rem);
@@ -696,50 +573,42 @@ $lavender: #f0ebfe;
 		margin: 0;
 		padding: 0.375rem;
 		list-style: none;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: #fff;
-		box-shadow: 0 8px 24px rgba(22, 21, 29, 0.14);
+		background: $background-white;
+		box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 14%, transparent);
 	}
-
 	li {
 		margin: 0;
 	}
-
 	ul button {
 		width: 100%;
-		color: $ink;
+		color: $text-color;
 		font-weight: 500;
-
 		&:hover {
-			background: $quiet;
+			background: $background-color;
 		}
 	}
 }
-
 @keyframes vc-bulk-in {
 	from {
 		opacity: 0;
 		transform: translate(-50%, 0.5rem);
 	}
 }
-
 @media (prefers-reduced-motion: reduce) {
 	.vc-bulk-bar {
 		animation: none;
 	}
 }
-
 @media (max-width: 782px) {
 	.admin-main-wrapper.admin-main-wrapper .vc-table-card > .admin-table-wrapper:not(.card-content .admin-table-wrapper) .table-action-wrapper > .search-field {
 		width: calc(100% - 5.5rem);
 	}
-
 	.vc-bulk-bar {
 		overflow-x: auto;
 	}
 }
-
 // ---- Empty states: no results (with Clear buttons) and first run (with what to do next) ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-column.empty-table {
 	// zyra's plain "No data" guard gives way to the richer panel when there is one.
@@ -747,7 +616,6 @@ $lavender: #f0ebfe;
 		display: none;
 	}
 }
-
 .vc-table-empty {
 	display: flex;
 	flex-direction: column;
@@ -759,7 +627,6 @@ $lavender: #f0ebfe;
 	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	white-space: normal;
 }
-
 .vc-table-empty-icon {
 	display: grid;
 	place-items: center;
@@ -767,27 +634,24 @@ $lavender: #f0ebfe;
 	height: 3rem;
 	margin-bottom: 0.875rem;
 	border-radius: 0.875rem;
-	background: $lavender;
-	color: $accent;
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 1.25rem;
 }
-
 .vc-table-empty .vc-table-empty-title {
 	margin: 0;
 	font-size: 1rem;
 	font-weight: 600;
 	line-height: 1.4;
-	color: $ink;
+	color: $text-color;
 	overflow-wrap: anywhere;
 }
-
 .vc-table-empty .vc-table-empty-desc {
 	margin: 0.25rem 0 0;
 	font-size: 0.875rem;
 	line-height: 1.5;
-	color: $muted;
+	color: $sub-text-color;
 }
-
 .vc-table-empty-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -795,160 +659,42 @@ $lavender: #f0ebfe;
 	gap: 0.5rem;
 	margin-top: 1.125rem;
 }
-
 .vc-table-empty-button {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	height: 2.25rem;
 	padding: 0 0.875rem;
-	border: 1px solid #d9d9e3;
+	border: 1px solid $border-color-strong;
 	border-radius: 9px;
-	background: #fff;
+	background: $background-white;
 	font: 600 0.875rem/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-	color: $ink;
+	color: $text-color;
 	text-decoration: none;
 	cursor: pointer;
-
 	&:hover {
-		border-color: #c9c8d3;
-		background: #fafafb;
-		color: $ink;
+		border-color: $border-color-strong;
+		background: $background-muted;
+		color: $text-color;
 	}
-
 	&:focus-visible {
-		outline: 2px solid $accent;
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
-
 	&.is-primary {
-		border-color: $accent;
-		background: $accent;
-		color: #fff;
-
+		border-color: $theme-color;
+		background: $theme-color;
+		color: $color-on-accent;
 		&:hover {
-			border-color: $accent-dark;
-			background: $accent-dark;
-			color: #fff;
+			border-color: $color-primary-hover;
+			background: $color-primary-hover;
+			color: $color-on-accent;
 		}
 	}
-
 	i {
 		font-size: 0.8125rem;
 	}
 }
-
-// ---- Undo toast: "3 products deleted · Undo", where the bulk bar was ----
-.vc-undo-toast {
-	position: fixed;
-	bottom: 1.5rem;
-	left: calc(50% + 80px); // centred in the content area, beside the 160px admin menu
-	z-index: 99990;
-	display: flex;
-	align-items: center;
-	gap: 0.25rem;
-	overflow: hidden;
-	max-width: calc(100vw - 2rem);
-	padding: 0.375rem 0.375rem 0.375rem 1rem;
-	border-radius: 0.75rem;
-	background: $ink;
-	box-shadow: 0 0.75rem 2rem rgba(22, 21, 29, 0.28), 0 0.125rem 0.375rem rgba(22, 21, 29, 0.16);
-	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-	font-size: 0.875rem;
-	color: #fff;
-	transform: translateX(-50%);
-	animation: vc-bulk-in 0.18s ease-out;
-
-	button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		height: 2.125rem;
-		padding: 0 0.75rem;
-		border: 0;
-		border-radius: 0.5rem;
-		background: transparent;
-		font: inherit;
-		font-weight: 600;
-		color: #fff;
-		cursor: pointer;
-
-		&:hover {
-			background: rgba(255, 255, 255, 0.12);
-		}
-
-		&:focus-visible {
-			outline: 2px solid #c9b6ff;
-			outline-offset: 1px;
-		}
-	}
-}
-
-.folded .vc-undo-toast {
-	left: calc(50% + 18px);
-}
-
-// WordPress folds its menu to 36px up to 960px wide, and hides it below 783px.
-@media (max-width: 960px) {
-	.vc-undo-toast {
-		left: calc(50% + 18px);
-	}
-}
-
-@media (max-width: 782px) {
-	.vc-undo-toast {
-		left: 50%;
-	}
-}
-
-.vc-undo-text {
-	margin-right: 0.5rem;
-	white-space: nowrap;
-}
-
-.vc-undo-toast .vc-undo-button {
-	color: #c9b6ff;
-}
-
-.vc-undo-toast .vc-undo-close {
-	width: 2.125rem;
-	padding: 0;
-	color: rgba(255, 255, 255, 0.7);
-
-	i {
-		font-size: 0.625rem;
-	}
-}
-
-// Time left to undo, as a line that shrinks along the bottom edge.
-.vc-undo-timer {
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	height: 2px;
-	background: #c9b6ff;
-	transform-origin: left center;
-	animation: vc-undo-timer linear forwards;
-}
-
-@keyframes vc-undo-timer {
-	from {
-		transform: scaleX(1);
-	}
-
-	to {
-		transform: scaleX(0);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.vc-undo-toast,
-	.vc-undo-timer {
-		animation: none;
-	}
-}
-
 // A row's "more" menu is cut off by the scrolling wrapper when the table is short (one or two rows). Let it out while
 // it is open, where the table is wide enough not to scroll sideways.
 @media (min-width: 1200px) {

@@ -8,10 +8,10 @@ import {
 	ModuleGuardComponent,
 	NoticeManager,
 	PopupComponent,
-	SectionComponent
+	SectionComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
-import ShowProPopup from '../../components/Popup/Popup';
 import { FixOutcome } from '../../services/showFixOutcome';
 import { useFixNotice } from '../../services/useFixNotice';
 import { PRIORITY_SEVERITIES, Priority, RawFinding } from './seoIssuesShared';
@@ -262,9 +262,9 @@ const SeoSiteWideIssuesTable = ({
 				position="lightbox"
 			>
 				{vulopilotAppLocalizer.is_data_populated ? (
-					<ShowProPopup moduleName="one-click-fix" />
+					<ProPopupComponent moduleName="one-click-fix" />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

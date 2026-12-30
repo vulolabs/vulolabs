@@ -189,7 +189,7 @@ const Managestock = () => {
                 heading: __('No products yet', 'woocommerce-product-stock-alert'),
                 actions: (
                     <a
-                        className="nf-locked-button"
+                        className="zyra-locked-button"
                         href={`${notifimaAppLocalizer.admin_url}post-new.php?post_type=product`}
                     >
                         {__('Add a product', 'woocommerce-product-stock-alert')}

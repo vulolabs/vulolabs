@@ -1,47 +1,39 @@
 @use './dashboardCommon.scss' as *;
 @use '../components/dashboard.scss' as *;
 @use './dashboardConfig.scss' as *;
-
 ul {
     padding: 0;
 }
-
 // input[type="checkbox"]:checked {
 //     width: 0 !important;
 // }
-
 input[type="checkbox"]:checked::before {
     background: $theme-color !important;
     padding: 0.063rem !important;
 }
-
 // body:has(#store-dashboard) input, 
 body:has(#store-dashboard) {
-    background: #f3f5f7;
+    background: $background-color;
     font-family: Figtree, sans-serif;
     font-weight: 400;
     font-size: 0.95rem;
     color: $text-color;
     line-height: 0.95rem;
-
     #store-dashboard.collapsed {
         .tab-wrapper,
         .top-navbar {
             margin-left: 4rem;
         }
-
         &.minimize {
             .dashboard-tabs-wrapper {
                 width: 4rem;
-
                 .logo-wrapper {
                     margin: auto;
                     padding: 0.875rem 0;
-
                     .site-name {
                         padding: 0.313rem;
                         background: $theme-color;
-                        color: #fff;
+                        color: $color-on-accent;
                         width: 1.5rem;
                         height: 1.5rem;
                         margin: auto;
@@ -51,7 +43,6 @@ body:has(#store-dashboard) {
                         border-radius: $border-radius-small;
                     }
                 }
-
                 .dashboard-tabs {
                     .tab-name {
                         .subtabs,
@@ -59,11 +50,10 @@ body:has(#store-dashboard) {
                         span {
                             display: none;
                         }
-
                         .subtabs .active {
                             a {
                                 background: $theme-color;
-                                color: #fff;
+                                color: $color-on-accent;
                             }
                         }
                     }
@@ -72,11 +62,9 @@ body:has(#store-dashboard) {
         }
     }
 }
-
 a {
     text-decoration: none;
 }
-
 .dashboard-tabs-wrapper {
     width: 16rem;
     overflow: hidden;
@@ -86,65 +74,54 @@ a {
     left: 0;
     top: 0;
     background: $background-white;
-    z-index: 9999;
+    z-index: $z-overlay;
     border-right: $border-light-small;
     transition: all 0.5s ease;
-
     .close-btn {
         display: none;
     }
-
     .logo-wrapper {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 0.875rem 1.5rem;
         height: 4.063rem;
-
         img {
             width: auto;
             height: 2.625rem;
         }
-
         .site-name {
             font-size: 1.5rem;
             font-weight: 600;
             color: $theme-color;
         }
-
         i {
             cursor: pointer;
         }
     }
-
     .dashboard-tabs {
         height: 87vh;
         position: relative;
     }
-
     ul {
         padding: 0;
         max-height: 80vh;
         overflow: auto;
         margin: 0;
-
         li {
             padding: 0 0.75rem;
             position: relative;
             margin-top: 0.5rem;
-
             .admin-arrow {
                 position: absolute;
                 top: 25%;
                 right: 1rem;
                 font-size: 1.4rem;
                 transition: transform 0.3s ease;
-
                 &.rotate {
                     transform: rotate(90deg);
                 }
             }
-
             a {
                 display: flex;
                 position: relative;
@@ -155,61 +132,51 @@ a {
                 text-transform: none;
                 line-height: 1.25rem;
                 padding: 0.75rem;
-                border-radius: 0.375rem;
+                border-radius: $border-radius-sm;
                 gap: 0.5rem;
                 text-decoration: none;
                 font-weight: 500;
-
                 i {
                     font-size: 1.25rem;
                 }
-
                 span {
                     line-height: 1;
                 }
-
                 .tab-name {
                     display: flex;
                     gap: 0.875rem;
                     align-items: center;
                 }
             }
-
             .subtabs {
                 display: none;
-
                 &.open {
                     display: block;
                 }
             }
-
             &:not(.active) {
                 a:hover {
                     color: $theme-color;
                     background: $theme-background-color;
                 }
             }
-
             a.active.tab,
             a.active.tab:hover {
                 background-color: $theme-color;
-                color: #fff;
+                color: $color-on-accent;
             }
         }
-
         li:has(.adminfont-setting) {
             position: absolute;
             width: 100%;
             box-sizing: border-box;
             bottom: 0;
             color: $theme-color;
-
             &.active {
                 a {
                     color: $theme-color;
                 }
             }
-
             a.tab.active,
             a.tab.active:hover {
                 color: $theme-color;
@@ -218,8 +185,6 @@ a {
         }
     }
 }
-
-
 // dasboard  Top Navbar
 .tab-wrapper {
     width: 100%;
@@ -227,7 +192,6 @@ a {
     margin-left: 16rem;
     transition: all 0.4s ease;
     position: relative;
-
     .top-navbar-wrapper {
         position: fixed;
         z-index: 999;
@@ -236,7 +200,6 @@ a {
         border-bottom: $border-light-small;
         right: 0;
         transition: all 0.4s ease;
-
         .top-navbar {
             display: flex;
             justify-content: space-between;
@@ -246,39 +209,32 @@ a {
             align-items: center;
             padding: 0 2rem;
             margin-left: 16rem;
-
             .navbar-leftside {
                 .toggle-menu-icon {
                     font-size: 1.625rem;
                     color: $sub-text-color;
                     cursor: pointer;
-
                     &.hamburger {
                         display: none;
                     }
                 }
             }
-
             .navbar-right {
                 display: flex;
                 gap: 0.313rem;
                 align-items: center;
                 list-style-type: none;
                 margin: 0;
-
                 li {
                     position: relative;
                     cursor: pointer;
-
                     &.dark-icon {
                         font-size: 1.625rem;
                     }
                 }
-
                 // user dropdown start
                 .dropdown {
                     position: relative;
-
                     .avatar-wrapper {
                         background: $theme-color;
                         border-radius: 50%;
@@ -287,85 +243,70 @@ a {
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        color: #fff;
-
+                        color: $color-on-accent;
                         i {
                             font-size: 1.2rem;
-                            color: #fff;
+                            color: $color-on-accent;
                         }
                     }
                 }
-
                 // user dropdown end
             }
         }
     }
-
     .content-wrapper {
         min-height: 100vh;
         padding: 7rem 3rem;
-
         .title-section {
             margin: 0 0 2rem;
         }
     }
 }
-
 // table style
 #store-dashboard {
     display: flex;
-
     .admin-table-wrapper {
         margin: 0;
         width: 100%;
     }
-
     .header-wrapper {
-        background: #fff;
+        background: $background-white;
         display: flex;
         justify-content: end;
         padding: 2rem;
         padding-bottom: 0;
         gap: 1rem;
     }
-
     &.menu-opened {
         .tab-wrapper {
             margin-left: 3rem;
         }
-
         .dashboard-tabs-wrapper {
             width: 4rem;
-
             .tab-name span,
             .admin-arrow,
             .site-name {
                 display: none;
             }
         }
-
         .top-navbar {
             margin-left: 4rem;
         }
     }
 }
-
-
 // .content {
 //     flex-direction: column;
 // }
-
 // dropdown style common start  common 
 .icon-wrapper {
     position: relative;
-
     .count {
         position: absolute;
         font-size: 0.75rem;
         right: -0.25rem;
         top: -0.45rem;
         padding: 0.125rem;
-        background: #f00;
+        background: $color-error;
         border-radius: 50%;
         width: 0.75rem;
         height: 0.75rem;
@@ -374,7 +315,6 @@ a {
         align-items: center;
     }
 }
-
 .dropdown-menu {
     position: absolute;
     top: 2rem;
@@ -386,24 +326,21 @@ a {
     background: $background-white;
     border-radius: $border-radius-small;
     transition: all 0.3s ease;
-    z-index: 9999;
-
+    z-index: $z-overlay;
     .dropdown-header {
         padding: 1rem 1rem 1rem 1.125rem;
         border-bottom: $border-light-small;
-
         .user-card {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-
             .user-avatar {
                 height: 2.5rem;
                 width: 2.5rem;
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                color: #fff;
+                color: $color-on-accent;
                 background: $theme-color;
                 font-size: 0.875rem;
                 font-weight: 700;
@@ -411,30 +348,25 @@ a {
                 flex-shrink: 0;
                 position: relative;
                 border-radius: 50%;
-
                 span {
-                    color: #fff;
+                    color: $color-on-accent;
                     font-size: 0.875rem;
                     font-weight: 700;
                     letter-spacing: .06em;
                 }
-
                 img {
                     border-radius: 50%;
                 }
             }
-
             .user-info {
                 display: flex;
                 flex-direction: column;
                 gap: 0.125rem;
-
                 .user-name {
                     font-size: 1rem;
                     font-weight: 700;
                     color: $text-color;
                 }
-
                 .user-email {
                     font-size: 0.813rem;
                     font-weight: 400;
@@ -442,23 +374,18 @@ a {
                 }
             }
         }
-
         h3 i {
             margin-right: 0.625rem;
         }
     }
-
     .dropdown-body {
         margin: 0;
-
         ul {
             list-style: none;
             padding: 0.5rem;
             margin: 0;
-
             li {
                 margin: 0.313rem 0;
-
                 a {
                     display: flex;
                     align-items: end;
@@ -472,34 +399,26 @@ a {
                     border-radius: $border-radius-small;
                     line-height: 1rem;
                     cursor: pointer;
-
                     i {
                         font-size: 1.25rem;
                     }
-
                     &:hover {
-                        background: #52648414;
+                        background: color-mix(in srgb, $text-color-2 8%, transparent);
                     }
                 }
             }
         }
     }
-
     .footer {
         padding: 0.75rem;
-
         // border-top: $border-light-small;
-
         a {
             width: 100%;
             box-sizing: border-box;
         }
     }
-
-
     &.notification {
         min-width: 25rem !important;
-
         .title {
             padding: 0.75rem;
             border-bottom: $border-light-small;
@@ -508,16 +427,13 @@ a {
             font-size: 1.25rem;
             align-items: center;
         }
-
         ul {
             margin: 0;
             max-height: 20rem;
             overflow: auto;
-
             li {
                 margin: 0;
             }
-
             .item,
             a {
                 display: flex;
@@ -525,42 +441,34 @@ a {
                 padding: 0.75rem;
                 align-items: start;
                 border-bottom: $border-light-small;
-
                 &:hover {
-                    background: #f3f3f3;
+                    background: $background-color;
                 }
-
                 .icon {
                     padding: 0.313rem;
                     border-radius: 50%;
                     display: flex;
                     justify-content: center;
                     align-items: center;
-
                     i {
                         font-size: 1.5rem;
                     }
                 }
-
                 .check-icon {
                     font-size: 1.125rem;
                 }
-
                 .details {
                     span {
                         display: block;
                     }
-
                     .heading {
                         font-size: 0.95rem;
                         color: $text-color
                     }
-
                     .message {
                         color: $sub-text-color;
                         padding: 0.313rem 0;
                     }
-
                     .time {
                         position: absolute;
                         top: 0.5rem;
@@ -572,86 +480,72 @@ a {
         }
     }
 }
-
 // dropdown style common end
-
 // top customer
 .top-customer-wrapper {
     .customer {
         display: flex;
         justify-content: space-between;
         padding: 0.313rem 0;
-
         .left-section {
             display: flex;
             gap: 0.813rem;
-
             .profile {
                 i {
                     padding: 0.5rem;
                     background: $theme-color;
                     font-size: 1.25rem;
-                    color: #fff;
+                    color: $color-on-accent;
                     border-radius: 50%;
                 }
             }
-
             .name {
                 font-size: 1.063rem;
                 font-weight: 500;
                 line-height: 1rem;
             }
-
             .order-number {
                 font-size: 0.95rem;
                 padding-top: 0.4rem;
-                color: #0000006b;
+                color: color-mix(in srgb, $color-shadow 42%, transparent);
             }
         }
-
         .price-section {
             font-size: 1.125rem;
             font-weight: 600;
         }
     }
 }
-
 // progress-bar
 .progress-bar {
     width: 100%;
-
     div {
         width: 80%;
         height: 0.313rem;
-        border-radius: 0.5rem;
+        border-radius: $border-radius-md;
         position: relative;
-
         span {
             position: absolute;
             content: "";
             height: 0.313rem;
-            border-radius: 0.5rem;
+            border-radius: $border-radius-md;
             left: 0;
             top: 0;
             width: 56%;
         }
     }
 }
-
 // store profile start
 .store-owner-details {
     display: flex;
     align-items: start;
     margin-bottom: 0.313rem;
-
     .contact-details {
         flex-direction: column;
         gap: 0.5rem;
     }
-
     .right-details {
         text-align: right;
-
         .price {
             font-size: 1.063rem;
             font-weight: 600;
@@ -659,83 +553,67 @@ a {
             padding-bottom: 0.125rem;
         }
     }
-
     &.owner {
         flex-direction: column;
     }
 }
-
 .profile {
     display: flex;
     gap: 0.75rem;
     padding-bottom: 1rem;
-
     .details {
         display: flex;
         flex-direction: column;
         gap: 0.125rem;
-
         .name {
             font-size: 1.063rem;
-            color: #000000ed;
+            color: color-mix(in srgb, $color-shadow 93%, transparent);
             font-weight: 500;
-
             // padding-bottom: 0.313rem;
             position: relative;
             padding-right: 0.625rem;
         }
-
         .des {
-            color: #0000007c;
+            color: color-mix(in srgb, $color-shadow 49%, transparent);
         }
     }
 }
-
 // store profile end
-
 // switch store start
 .switch-store-wrapper {
     position: relative;
-
     .switch-store-preview {
         position: absolute;
         right: 0;
         display: flex;
         gap: 0.125rem;
-
         .arrow-icon {
             font-size: 1.25rem;
         }
     }
-
     .switch-store-list {
         border-radius: $border-radius-small;
         margin-top: 0.45rem;
         max-height: 8rem;
         overflow: auto;
         border: $border-light-small;
-
         .store {
             border-bottom: $border-light-small;
-
             &:last-child {
                 border: none;
             }
-
             .store-name {
                 color: $text-color;
             }
-
             .des {
                 font-size: 0.813rem;
             }
         }
     }
 }
-
 .store-icon {
     background: $theme-color;
-    color: #fff;
+    color: $color-on-accent;
     padding: 0.313rem;
     border-radius: 50%;
     width: 1rem;
@@ -743,17 +621,14 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-
     &.number {
         background: $theme-color;
-        color: #fff;
+        color: $color-on-accent;
     }
 }
-
 // compliance-list start
 .compliance-item {
     padding: '1.25rem';
     border-bottom: $border-light-small;
 }
-
 // compliance-list end

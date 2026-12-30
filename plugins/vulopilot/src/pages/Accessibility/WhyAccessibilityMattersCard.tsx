@@ -1,11 +1,12 @@
 import { __ } from '@wordpress/i18n';
-import { Card, IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { CardComponent, IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
+
 
 const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 	{
 		icon: 'person',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('More people can use your site', 'vulopilot'),
 		text: __('Around one in six people lives with a disability.', 'vulopilot'),
 	},
@@ -25,11 +26,11 @@ const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 
 /** Why the checks above are worth fixing, in three lines. */
 const WhyAccessibilityMattersCard = () => (
-	<Card
-		id="why-accessibility-matters-card"
+	<CardComponent
 		className="vp-a11y-why"
+		id="why-accessibility-matters-card"
 		title={__('Why it matters', 'vulopilot')}
-		icon="question"
+		titleIcon="question"
 		desc={__('More than a checkbox - it is good for every visitor.', 'vulopilot')}
 		link={{
 			label: __('Learn more', 'vulopilot'),
@@ -39,7 +40,7 @@ const WhyAccessibilityMattersCard = () => (
 		<ul className="vp-a11y-why-list">
 			{REASONS.map((reason) => (
 				<li key={reason.title}>
-					<IconTile icon={reason.icon} tone={reason.tone} size="sm" />
+					<IconComponent variant="tile" name={reason.icon} tone={reason.tone} tileSize="sm" />
 					<div>
 						<strong>{reason.title}</strong>
 						<span>{reason.text}</span>
@@ -47,7 +48,7 @@ const WhyAccessibilityMattersCard = () => (
 				</li>
 			))}
 		</ul>
-	</Card>
+	</CardComponent>
 );
 
 export default WhyAccessibilityMattersCard;

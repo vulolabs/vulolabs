@@ -172,7 +172,7 @@ const PendingRefund: React.FC<object> = () => {
 							{
 								icon: 'preview',
 								text: __('View Details', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () => {
 									window.open(
 										getUrl(row.id, 'order'),
@@ -183,7 +183,7 @@ const PendingRefund: React.FC<object> = () => {
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () => {
 									setViewOrder(row);
 									setPopupOpen(true);
@@ -359,7 +359,7 @@ const PendingRefund: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=refunds'}
 							>
 								{__('Refund settings', 'dc-woocommerce-multi-vendor')}

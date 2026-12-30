@@ -1,5 +1,6 @@
 /* global vulocartLocalizer */
 import { __ } from '@wordpress/i18n';
+import { showToast as showZyraToast } from '@zyra/components';
 
 /**
  * Surfaces a failed VuloCart REST call as a dismissing toast. Pro module pages fire their axios
@@ -34,12 +35,7 @@ const messageOf = ( reason: unknown ): string | null => {
 
 /** Shows a short success or error message in the corner of the screen. */
 export function showToast( type: 'success' | 'error', message: string ) {
-	const toast = document.createElement( 'div' );
-	toast.className = `vulocart-toast is-${ type }`;
-	toast.setAttribute( 'role', 'error' === type ? 'alert' : 'status' );
-	toast.textContent = message;
-	document.body.appendChild( toast );
-	window.setTimeout( () => toast.remove(), TOAST_MS );
+	showZyraToast( { type, message, duration: TOAST_MS } );
 }
 
 /** Shows an error toast. */
@@ -57,8 +53,8 @@ export function errorMessageOf( error: unknown ): string {
  * screens.
  */
 export function registerRestErrorToasts() {
-	// vulocart-pro ships its own copy of zyra, so its NoticeManager is not the one this page listens to: its list pages
-	// (save / delete / validation messages) toast through this instead.
+	// For Pro's list pages (save / delete / validation messages): a Pro release built with an older zyra keeps its own
+	// list of notices, which this page's header does not show.
 	( window as unknown as { vulocartToast?: typeof showToast } ).vulocartToast = showToast;
 
 	window.addEventListener( 'unhandledrejection', ( event ) => {

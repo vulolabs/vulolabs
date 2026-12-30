@@ -147,13 +147,13 @@ const SubscribersList = () => {
                 actions: (
                     <>
                         <a
-                            className="nf-locked-button"
+                            className="zyra-locked-button"
                             href="#&tab=settings&subtab=subscription-form-designer"
                         >
                             {__('Design the form', 'woocommerce-product-stock-alert')}
                         </a>
                         <a
-                            className="nf-locked-link"
+                            className="zyra-locked-link"
                             href="#&tab=settings&subtab=automation"
                         >
                             {__('Review automation', 'woocommerce-product-stock-alert')}

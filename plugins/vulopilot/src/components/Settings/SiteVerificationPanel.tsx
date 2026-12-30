@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
 import { ButtonInput, TextInput, TextAreaInput } from '@zyra/inputs';
-import { NoticeComponent, NoticeManager, FormGroupWrapperComponent, FormGroupComponent } from '@zyra/components';
-import CardHeader from '../CardHeader';
+import { NoticeComponent, NoticeManager, FormGroupWrapperComponent, FormGroupComponent, CardComponent } from '@zyra/components';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
 
@@ -35,25 +34,19 @@ interface ProviderCardProps {
 
 /** One provider card. */
 const ProviderCard = ({ icon, title, badge, steps, guideLabel, guideUrl, children }: ProviderCardProps) => (
-	<CardHeader
-		className="compact"
-		icon={icon}
-		title={title}
-		badge={badge}
-		desc={
+	<CardComponent
+		titleIcon={icon}
+		title={
 			<>
-				{steps}
-				<br />
-				<a className="link-item" href={guideUrl} target="_blank" rel="noopener noreferrer">
-					{guideLabel} <i className="adminfont-external-link" />
-				</a>
+				{title}
+				{badge}
 			</>
 		}
+		desc={steps}
+		link={{ label: guideLabel, href: guideUrl, target: '_blank' }}
 	>
-		<div className="ai-provider-card-body gsc-service-body">
-			<div className="ai-provider-field site-verification-code-field">{children}</div>
-		</div>
-	</CardHeader>
+		<div className="ai-provider-field site-verification-code-field">{children}</div>
+	</CardComponent>
 );
 
 /** Baidu/Yandex/Norton - plain code field, saved on a debounce. */
@@ -205,16 +198,18 @@ const ProviderRow = ({ provider, icon, title, steps, guideLabel, guideUrl }: Pro
 					placeholder={__('Paste your verification code', 'vulopilot')}
 				/>
 				<ButtonInput
-					buttons={{
-						text: isVerifying
-							? __('Verifying…', 'vulopilot')
-							: isVerified
-								? __('Manage Verification', 'vulopilot')
-								: __('Verify', 'vulopilot'),
-						color: 'text-purple',
-						disabled: isVerifying,
-						onClick: verify,
-					}}
+					buttons={[
+						{
+							text: isVerifying
+								? __('Verifying…', 'vulopilot')
+								: isVerified
+									? __('Manage Verification', 'vulopilot')
+									: __('Verify', 'vulopilot'),
+							color: 'text-primary',
+							disabled: isVerifying,
+							onClick: verify,
+						},
+					]}
 				/>
 			</div>
 			<span className="desc">{HELPER_TEXT}</span>
@@ -267,33 +262,28 @@ const CustomTagsField = () => {
 	const isAdded = '' !== value.trim();
 
 	return (
-		<CardHeader
-			className="compact"
-			icon="shortcode"
-			title={__('Custom webmaster tags', 'vulopilot')}
-			badge={
-				<StatusBadge
-					done={isAdded}
-					doneLabel={__('Added', 'vulopilot')}
-					todoLabel={__('Not Added', 'vulopilot')}
-				/>
+		<CardComponent
+			titleIcon="shortcode"
+			title={
+				<>
+					{__('Custom webmaster tags', 'vulopilot')}
+					<StatusBadge done={isAdded} doneLabel={__('Added', 'vulopilot')} todoLabel={__('Not Added', 'vulopilot')} />
+				</>
 			}
 			desc={__('Paste complete verification meta tags from other services. Only <meta> tags are kept.', 'vulopilot')}
 		>
-			<div className="ai-provider-card-body gsc-service-body">
-				<div className="ai-provider-field site-verification-code-field">
-					<TextAreaInput
-						id="webmaster_custom_tags-input"
-						value={value}
-						onChange={(next) => {
-							const nextValue = String(next);
-							setValue(nextValue);
-							scheduleSave(nextValue);
-						}}
-					/>
-				</div>
+			<div className="ai-provider-field site-verification-code-field">
+				<TextAreaInput
+					id="webmaster_custom_tags-input"
+					value={value}
+					onChange={(next) => {
+						const nextValue = String(next);
+						setValue(nextValue);
+						scheduleSave(nextValue);
+					}}
+				/>
 			</div>
-		</CardHeader>
+		</CardComponent>
 	);
 };
 

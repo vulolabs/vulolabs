@@ -1,18 +1,8 @@
 @use '../config' as *;
-
 .ai-card-wrapper {
-	padding: 0 !important;
-	gap: 0 !important;
-	border: 0.063rem solid #ea7a2f41;
-
 	.chat-composer-body {
-		background: #fff9f4;
-	}
-
-	.card-header {
-		margin: 1rem;
-		border: none;
-		margin-bottom: 0;
+		border-radius: $border-radius-md;
+		background: $background-muted;
 	}
 	.chat-turns{
 		padding-bottom: 7rem;
@@ -21,18 +11,15 @@
 		min-height: 35rem;
 		max-height: 35rem;
 		overflow: auto;
-
 		.module-guard {
 			height: 100%;
 		}
 		.chat-message{
 			padding: 0.625rem 1rem;
-
 			.chat-message-content{
-				background: #fff;
+				background: $background-white;
 			}
 		}
-
 		.attachment-icon{
 			font-size: 1.813rem;
 		}
@@ -43,8 +30,7 @@
 			width: 100%;
 			box-sizing: border-box;
 			bottom: 0;
-			background: #fff;
-
+			background: $background-white;
 			.chat-input-row {
 				display: flex;
 				align-items: center;
@@ -53,12 +39,10 @@
 				border: $border-light-small;
 				border-radius: $border-radius-small;
 				padding: 0.45rem;
-
 				textarea{
 					border: none !important;
 				}
 			}
-
 			.chat-input-actions {
 				display: flex;
 				justify-content: space-between;
@@ -67,16 +51,11 @@
 		}
 	}
 }
-
-$chat-message-bubble-bg: #fff9f4;
-$chat-message-avatar-bg: #e67a2e;
-
 .chat-message {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.75rem;
 }
-
 .chat-message-avatar {
 	flex-shrink: 0;
 	width: 2.5rem;
@@ -85,41 +64,34 @@ $chat-message-avatar-bg: #e67a2e;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: $chat-message-avatar-bg;
+	background: $color-orange;
 	color: $color-white;
-
 	i {
 		font-size: 1.125rem;
 	}
 }
-
 .chat-message-content {
 	flex: 1;
 	min-width: 0;
-	background: $chat-message-bubble-bg;
+	background: $background-muted;
 	border-radius: $border-radius-small;
 	padding: 1rem 1.25rem;
 	font-size: 0.9375rem;
 	color: $text-color;
 	line-height: 1.5;
-
 	strong {
 		font-weight: 700;
 	}
 }
-
 .chat-message-user {
 	flex-direction: row-reverse;
-
 	.chat-message-avatar {
 		background: $sub-text-color;
 	}
-
 	.chat-message-content {
-		background: $chat-message-bubble-bg;
+		background: $background-muted;
 	}
 }
-
 .chat-input-textarea {
 	flex: 1 1 10rem;
 	min-width: 0;
@@ -131,39 +103,31 @@ $chat-message-avatar-bg: #e67a2e;
 	color: $text-color;
 	line-height: 1.4;
 	font-family: inherit;
-
 	&::placeholder {
 		color: $sub-text-color;
 	}
 }
-
 .chat-input-send {
 	border-radius: 50% !important;
 	padding: 0.625rem !important;
-
 	&:disabled,
 	&[aria-disabled='true'] {
-
 		cursor: not-allowed;
 	}
-
 	i {
 		font-size: 1rem;
 	}
 }
-
 .chat-input-autoapply {
 	flex-shrink: 0;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
 }
-
 .chat-input-autoapply-label {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 .chat-empty-state {
 	display: flex;
 	flex-direction: column;
@@ -173,19 +137,16 @@ $chat-message-avatar-bg: #e67a2e;
 	gap: 0.375rem;
 	padding: 2rem 1rem;
 	min-height: 27rem;
-
 	.chat-empty-state-image {
 		width: 10rem;
 		height: auto;
 		margin-bottom: 0.5rem;
 	}
-
 	.chat-empty-state-title {
 		font-size: 1.25rem;
 		font-weight: 700;
 		color: $text-color;
 	}
-
 	.chat-empty-state-desc {
 		font-size: 0.875rem;
 		color: $sub-text-color;

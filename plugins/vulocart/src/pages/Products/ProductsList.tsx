@@ -5,11 +5,11 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
+import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
-import { useUndoableDelete } from '../../components/TableCard/UndoToast';
+import { useUndoableDelete } from '../../components/TableCard/useUndoableDelete';
 import { showErrorToast } from '../../services/rest-errors';
 import { downloadCSV } from '../../services/utils';
 import { formatMoney } from '../../blocks/shared/money';
@@ -221,7 +221,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 						buttons={[
 							{
 								text: __('Cancel', 'vulocart'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: onClose,
 							},
 							{
@@ -245,7 +245,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{STATUS_OPTIONS.map((option) => (
-							<button
+							<ButtonInput unstyled
 								key={option.value}
 								type="button"
 								role="radio"
@@ -254,7 +254,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</button>
+							</ButtonInput>
 						))}
 					</div>
 				</div>
@@ -266,12 +266,17 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 					</label>
 					<label className="vulocart-qe-field">
 						<span>{__('Catalog visibility', 'vulocart')}</span>
-						<select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
-							<option value="shop_and_search">{__('Shop and search', 'vulocart')}</option>
-							<option value="shop_only">{__('Shop only', 'vulocart')}</option>
-							<option value="search_only">{__('Search only', 'vulocart')}</option>
-							<option value="hidden">{__('Hidden', 'vulocart')}</option>
-						</select>
+						<SelectInput
+							type="single-select"
+							value={ visibility }
+							options={ [
+								{ value: 'shop_and_search', label: __('Shop and search', 'vulocart') },
+								{ value: 'shop_only', label: __('Shop only', 'vulocart') },
+								{ value: 'search_only', label: __('Search only', 'vulocart') },
+								{ value: 'hidden', label: __('Hidden', 'vulocart') },
+							] }
+							onChange={ (value) => setVisibility(String(value)) }
+						/>
 					</label>
 				</div>
 
@@ -293,13 +298,12 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Availability', 'vulocart')}</span>
-						<select value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
-							{STOCK_STATUS_OPTIONS.map((option) => (
-								<option key={option.value} value={option.value}>
-									{option.label}
-								</option>
-							))}
-						</select>
+						<SelectInput
+							type="single-select"
+							value={ stockStatus }
+							options={ STOCK_STATUS_OPTIONS.map((option) => ({ value: option.value, label: option.label })) }
+							onChange={ (value) => setStockStatus(String(value)) }
+						/>
 					</label>
 					{tracked ? (
 						<label className="vulocart-qe-field">
@@ -314,15 +318,13 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 					)}
 				</div>
 
-				<label className="vulocart-qe-switch">
-					<button type="button" role="switch" aria-checked={featured} className={`vulocart-switch${featured ? ' is-on' : ''}`} onClick={() => setFeatured(!featured)}>
-						<span aria-hidden="true" />
-					</button>
+				<div className="vulocart-qe-switch">
+					<SettingToggle label={false} checked={featured} onChange={setFeatured} ariaLabel={__('Featured', 'vulocart')} />
 					<div>
 						<strong>{__('Featured', 'vulocart')}</strong>
 						<small>{__('Highlight it in featured sections of your store.', 'vulocart')}</small>
 					</div>
-				</label>
+				</div>
 
 				{error && (
 					<p className="vulocart-qe-error" role="alert">
@@ -420,7 +422,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 						buttons={[
 							{
 								text: __('Cancel', 'vulocart'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: onClose,
 							},
 							{
@@ -439,7 +441,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{[{ label: __('No change', 'vulocart'), value: '' }, ...STATUS_OPTIONS].map((option) => (
-							<button
+							<ButtonInput unstyled
 								key={option.value || 'none'}
 								type="button"
 								role="radio"
@@ -448,7 +450,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</button>
+							</ButtonInput>
 						))}
 					</div>
 				</div>
@@ -476,14 +478,16 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Availability', 'vulocart')}</span>
-						<select value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
-							<option value="">{__('No change', 'vulocart')}</option>
-							{STOCK_STATUS_OPTIONS.map((option) => (
-								<option key={option.value} value={option.value}>
-									{option.label}
-								</option>
-							))}
-						</select>
+						<SelectInput
+							type="single-select"
+							value={ stockStatus }
+							options={ [
+								{ value: '', label: __('No change', 'vulocart') },
+								...STOCK_STATUS_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+							] }
+							onChange={ (value) => setStockStatus(String(value)) }
+							placeholder={ __('No change', 'vulocart') }
+						/>
 					</label>
 					<label className="vulocart-qe-field">
 						<span>{__('Units in stock', 'vulocart')}</span>
@@ -518,7 +522,7 @@ const PRODUCT_STATUSES = ['published', 'draft', 'archived'];
 const LAYOUT_KEY = 'vulocart_products_layout';
 
 /** Soft tile colours for products without a photo: one per product, from its id. */
-const TILES = ['#e7f3ec', '#efe6dc', '#fdf1e3', '#e6edfb', '#efece4', '#eeeff3', '#f5e8ef', '#f6f0dc'];
+const TILES = ['var(--color-success-soft)', 'var(--color-orange-soft)', 'var(--color-warning-soft)', 'var(--color-info-soft)', 'var(--border-color)', 'var(--background-color)', 'var(--color-pink-soft)', 'var(--color-warning-soft)'];
 
 type Pill = {
 	id: string;
@@ -820,7 +824,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const {
 		hidden: deletedIds,
 		schedule: deleteLater,
-		toast: undoToast,
 	} = useUndoableDelete({
 		commit: (ids, keepalive) =>
 			fetch(getApiLink(vulocartLocalizer, 'products/bulk-delete'), {
@@ -1101,13 +1104,12 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									{
 										text: __('Export', 'vulocart'),
 										icon: 'download',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => downloadAllCSV(lastQuery),
 									},
 									{
 										text: __('Add product', 'vulocart'),
 										icon: 'plus',
-										color: '',
 										onClick: () => {
 											window.location.href = 'admin.php?page=products&action=add';
 										},
@@ -1138,37 +1140,37 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 							.filter((pill) => pill.always || pill.id === activeView || (counts[pill.id] ?? 0) > 0)
 							.map((pill) => (
 								<span key={pill.id} className={`vc-pill${pill.id === activeView ? ' is-active' : ''}`}>
-									<button type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
+									<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
 										{pill.dot && <i className={`vc-pill-dot is-${pill.dot}`} aria-hidden="true" />}
 										{pill.label}
 										{undefined !== counts[pill.id] && <span className="vc-pill-count">{counts[pill.id]}</span>}
-									</button>
+									</ButtonInput>
 									{pill.saved && (
-										<button
+										<ButtonInput unstyled
 											type="button"
 											className="vc-pill-remove"
 											aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
 											onClick={() => deleteSavedView(pill.label)}
 										>
 											<i className="adminfont-close" aria-hidden="true" />
-										</button>
+										</ButtonInput>
 									)}
 								</span>
 							))}
 						{canSaveView && (
-							<button type="button" className="vc-pill-save" onClick={() => setIsNamingView(true)}>
+							<ButtonInput type="button" color="dashed" className="pill" onClick={() => setIsNamingView(true)}>
 								+ {__('Save view', 'vulocart')}
-							</button>
+							</ButtonInput>
 						)}
 					</div>
 
 					<div className="vc-layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
-						<button type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
+						<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
 							{__('List', 'vulocart')}
-						</button>
-						<button type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
+						</ButtonInput>
+						<ButtonInput unstyled type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
 							{__('Grid', 'vulocart')}
-						</button>
+						</ButtonInput>
 					</div>
 				</div>
 
@@ -1247,7 +1249,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</a>
 									<span className="vc-prod-card-actions">
 										{rowActions.map((action) => (
-											<button
+											<ButtonInput unstyled
 												key={action.label}
 												type="button"
 												title={action.label}
@@ -1255,7 +1257,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 												onClick={() => action.onClick(row as Record<string, unknown>)}
 											>
 												<i className={`adminfont-${action.icon}`} aria-hidden="true" />
-											</button>
+											</ButtonInput>
 										))}
 									</span>
 								</li>
@@ -1275,8 +1277,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					</p>
 				)}
 			</ColumnComponent>
-
-			{undoToast}
 
 			{isNamingView && <SavedViewName description={ __( 'Keeps the current status, type, category and search.', 'vulocart' ) } onClose={() => setIsNamingView(false)} onSave={saveCurrentView} />}
 

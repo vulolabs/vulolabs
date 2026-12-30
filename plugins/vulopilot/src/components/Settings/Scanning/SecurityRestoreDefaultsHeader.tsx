@@ -57,13 +57,15 @@ const SecurityRestoreDefaultsHeader = () => {
 	return (
 		<ButtonInput
 			wrapperClass="ai-visibility-restore-defaults"
-			buttons={{
-				text: isResetting ? __('Restoring…', 'vulopilot') : __('Restore Defaults', 'vulopilot'),
-				icon: 'refresh',
-				color: 'border-purple',
-				disabled: isResetting,
-				onClick: restoreDefaults,
-			}}
+			buttons={[
+				{
+					text: isResetting ? __('Restoring…', 'vulopilot') : __('Restore Defaults', 'vulopilot'),
+					icon: 'refresh',
+					color: 'border-primary',
+					disabled: isResetting,
+					onClick: restoreDefaults,
+				},
+			]}
 		/>
 	);
 };

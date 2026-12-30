@@ -46,7 +46,7 @@ const AiCreditsIndicator = () => {
 
 	return (
 		<div className="ai-credits-indicator">
-			<button
+			<ButtonInput unstyled
 				type="button"
 				className={`vp-credits is-${state}`}
 				disabled={isConnecting}
@@ -61,7 +61,7 @@ const AiCreditsIndicator = () => {
 				</span>
 				<span className="vp-credits-text">{label}</span>
 				{status.connected && <i className="adminfont-keyboard-arrow-down" aria-hidden="true" />}
-			</button>
+			</ButtonInput>
 
 			{status.connected && (
 				<PopupComponent
@@ -176,7 +176,7 @@ const AiCreditsBalancePanel = ({
 							: __('Buy More Credits', 'vulopilot'),
 						leftIcon: 'cart',
 						rightIcon: 'arrow-right',
-						color: 'purple-bg',
+						color: 'primary',
 						onClick: () => {
 							window.open(vulopilotAppLocalizer.shop_url, '_blank', 'noopener,noreferrer');
 						},
@@ -185,7 +185,7 @@ const AiCreditsBalancePanel = ({
 						text: __('Explore VuloPilot Pro', 'vulopilot'),
 						leftIcon: 'pro-tag',
 						rightIcon: 'arrow-right',
-						color: 'border-purple',
+						color: 'border-primary',
 						onClick: () => {
 							window.open(vulopilotAppLocalizer.shop_url, '_blank', 'noopener,noreferrer');
 						},
@@ -193,14 +193,14 @@ const AiCreditsBalancePanel = ({
 				]}
 			/>
 
-			<button
+			<ButtonInput unstyled
 				type="button"
 				className="ai-credits-balance-panel-refresh"
 				onClick={onRefresh}
 			>
 				<i className="adminfont-refresh" />
 				{__('Refresh balance', 'vulopilot')}
-			</button>
+			</ButtonInput>
 		</div>
 	);
 };

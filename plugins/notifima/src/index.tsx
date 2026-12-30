@@ -5,6 +5,8 @@ import App from './app';
 import DeactivationPopup from './components/DeactivationPopup/DeactivationPopup';
 import EmailLogs from './components/EmailLogs/EmailLogs';
 import { configureZyra } from '@zyra/core';
+import { PRO_CONFIG } from './services/pro';
+import './components/Popup/Popup.scss';
 
 // notifimaAppLocalizer is only localized onto this bundle on Notifima's own settings page
 // (Admin::enqueue_admin_assets) - on the Plugins screen (DeactivationPopup's mount point),
@@ -12,6 +14,7 @@ import { configureZyra } from '@zyra/core';
 // script before the popup's own mount code below ever ran.
 if ( typeof notifimaAppLocalizer !== 'undefined' ) {
     configureZyra( notifimaAppLocalizer );
+    configureZyra({ pro: PRO_CONFIG });
 }
 
 /**

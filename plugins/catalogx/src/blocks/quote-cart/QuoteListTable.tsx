@@ -355,6 +355,7 @@ const QuoteList = () => {
                                             data-label={__('Username', 'woocommerce-catalog-enquiry')}
                                         >
                                             <input
+                                                aria-label={__('Quantity', 'woocommerce-catalog-enquiry')}
                                                 type="number"
                                                 className="basic-input"
                                                 min="1"
@@ -416,6 +417,7 @@ const QuoteList = () => {
                                     </label>
 
                                     <input
+                                        aria-label={__('Name', 'woocommerce-catalog-enquiry')}
                                         type="text"
                                         name="name"
                                         value={formData.name}
@@ -432,6 +434,7 @@ const QuoteList = () => {
                                     </label>
 
                                     <input
+                                        aria-label={__('Email', 'woocommerce-catalog-enquiry')}
                                         type="email"
                                         name="email"
                                         value={formData.email}
@@ -447,6 +450,7 @@ const QuoteList = () => {
                                     </label>
 
                                     <input
+                                        aria-label={__('Phone', 'woocommerce-catalog-enquiry')}
                                         type="tel"
                                         name="phone"
                                         className='woocommerce-Input input-text'

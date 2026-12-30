@@ -6,8 +6,11 @@ import DashboardRoutes from './dashboardRoutes';
 import 'leaflet/dist/leaflet.css';
 
 import { configureZyra, initializeModules } from '@zyra/core';
+import { getProConfig } from './services/pro';
+import './components/Popup/Popup.scss';
 
 configureZyra(multivendorxAppLocalizer);
+configureZyra({ pro: getProConfig() });
 initializeModules('multivendorx', 'free', 'modules');
 
 // 1. Try to mount admin panel if element is found

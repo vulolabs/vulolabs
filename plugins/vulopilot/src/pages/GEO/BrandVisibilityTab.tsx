@@ -6,14 +6,14 @@ import {
 	ColumnComponent,
 	ModuleGuardComponent,
 	ContainerComponent,
-	PopupComponent
+	PopupComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import BrandScoreCard from './BrandScoreCard';
 import SectionedFindingsTab, { SECTIONED_FINDINGS_TABLE_ID } from '../Security/SectionedFindingsTab';
 import type { FindingsSection } from '../Security/SectionedFindingsTab';
 import type { SectionedIssuesTab } from '../Security/SectionedIssuesTable';
 import { useFilterSlot } from '../../services/useFilterSlot';
-import ShowProPopup from '../../components/Popup/Popup';
 import {
 	AuthorityTrendsDummy,
 	KnowledgePanelDummy,
@@ -204,9 +204,9 @@ const BrandVisibilityTab = ({ initialScannerId }: BrandVisibilityTabProps) => {
 				position="lightbox"
 			>
 				{isModuleGate ? (
-					<ShowProPopup moduleName={BRAND_MODULE_ID} />
+					<ProPopupComponent moduleName={BRAND_MODULE_ID} />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

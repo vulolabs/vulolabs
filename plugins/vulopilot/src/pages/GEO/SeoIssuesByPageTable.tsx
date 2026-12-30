@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 import React from 'react';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -315,6 +316,9 @@ const SeoIssuesByPageTable = ({
 									</div>
 								) : (
 									<div
+										role="button"
+										tabIndex={0}
+										onKeyDown={onKeyActivate}
 										className="seo-issues-row-expand-trigger"
 										onClick={toggleRowExpansion}
 									>
@@ -402,6 +406,9 @@ const SeoIssuesByPageTable = ({
 										render: (row: TableRow) =>
 											isFindingRow(row) ? null : (
 												<span
+													role="button"
+													tabIndex={0}
+													onKeyDown={onKeyActivate}
 													className="seo-issues-row-expand-trigger"
 													onClick={toggleRowExpansion}
 												>
@@ -433,6 +440,9 @@ const SeoIssuesByPageTable = ({
 											isFindingRow(row) ||
 											row.seoScore === undefined ? null : (
 												<span
+													role="button"
+													tabIndex={0}
+													onKeyDown={onKeyActivate}
 													className="seo-issues-row-expand-trigger"
 													onClick={toggleRowExpansion}
 												>
@@ -453,6 +463,9 @@ const SeoIssuesByPageTable = ({
 											isFindingRow(row) ||
 											row.seoScoreChange === undefined ? null : (
 												<span
+													role="button"
+													tabIndex={0}
+													onKeyDown={onKeyActivate}
 													className="seo-issues-row-expand-trigger"
 													onClick={toggleRowExpansion}
 												>
@@ -471,6 +484,9 @@ const SeoIssuesByPageTable = ({
 											isFindingRow(row) ||
 											row.contentQualityScore === undefined ? null : (
 												<span
+													role="button"
+													tabIndex={0}
+													onKeyDown={onKeyActivate}
 													className="seo-issues-row-expand-trigger"
 													onClick={toggleRowExpansion}
 												>
@@ -501,7 +517,7 @@ const SeoIssuesByPageTable = ({
 									color: (row) =>
 										(row as unknown as PageRow).id === activePostId
 											? 'text-green'
-											: 'text-purple',
+											: 'text-primary',
 									icon: (row) =>
 										(row as unknown as PageRow).id === activePostId
 											? 'eye'

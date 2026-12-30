@@ -154,7 +154,7 @@ export default {
 			label: ' ',
 			position: 'right',
 			rightIcon: 'send',
-			color: 'text-purple',
+			color: 'text-primary',
 			apilink: 'settings/test-email',
 			method: 'POST',
 		},

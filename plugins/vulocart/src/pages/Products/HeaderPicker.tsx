@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
+import { ButtonInput } from '@zyra/components';
 
 export interface PickerOption {
 	value: string;
@@ -47,7 +48,7 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 	return (
 		<div className="vulocart-type-picker" ref={ rootRef }>
 			<span className="vulocart-type-caption">{ caption }</span>
-			<button
+			<ButtonInput unstyled
 				type="button"
 				className={ `vulocart-type-button${ isOpen ? ' is-open' : '' }` }
 				aria-haspopup="listbox"
@@ -56,12 +57,12 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 			>
 				<span>{ options.find( ( option ) => option.value === value )?.label ?? value }</span>
 				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-			</button>
+			</ButtonInput>
 			{ isOpen && (
 				<ul className="vulocart-status-menu vulocart-type-menu vulocart-type-menu--described" role="listbox" aria-label={ ariaLabel }>
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<button
+							<ButtonInput unstyled
 								type="button"
 								role="option"
 								aria-selected={ option.value === value }
@@ -76,7 +77,7 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 									{ option.hint ? <small>{ option.hint }</small> : null }
 								</span>
 								{ option.value === value && <i className="adminfont-check" aria-hidden="true" /> }
-							</button>
+							</ButtonInput>
 						</li>
 					) ) }
 				</ul>

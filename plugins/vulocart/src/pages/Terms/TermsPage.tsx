@@ -359,21 +359,23 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 
 							<div className="vulocart-terms-form-actions">
 								<ButtonInput
-									buttons={ {
-										text: isSaving
-											? __( 'Saving…', 'vulocart' )
-											: editingId
-											? /* translators: %s: item label, e.g. Category. */ sprintf( __( 'Update %s', 'vulocart' ), lowerItem )
-											: /* translators: %s: item label, e.g. Category. */ sprintf( __( 'Add new %s', 'vulocart' ), lowerItem ),
-										icon: editingId ? 'save' : 'plus',
-										onClick: handleSave,
-										disabled: isSaving,
-									} }
+									buttons={ [
+										{
+											text: isSaving
+												? __( 'Saving…', 'vulocart' )
+												: editingId
+												? /* translators: %s: item label, e.g. Category. */ sprintf( __( 'Update %s', 'vulocart' ), lowerItem )
+												: /* translators: %s: item label, e.g. Category. */ sprintf( __( 'Add new %s', 'vulocart' ), lowerItem ),
+											icon: editingId ? 'save' : 'plus',
+											onClick: handleSave,
+											disabled: isSaving,
+										},
+									] }
 								/>
 								{ editingId && (
-									<button type="button" className="vulocart-term-more" onClick={ closeForm }>
+									<ButtonInput unstyled type="button" className="vulocart-term-more" onClick={ closeForm }>
 										{ __( 'Cancel', 'vulocart' ) }
-									</button>
+									</ButtonInput>
 								) }
 							</div>
 						</CardComponent>

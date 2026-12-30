@@ -167,7 +167,7 @@ const IndexNowPanel = () => {
 										)
 							}
 							// Zyra palette green, as this codebase's other `.is-good` rules mirror it.
-							borderColor={apiKey ? '#16a34a' : undefined}
+							borderColor={apiKey ? 'var(--color-success)' : undefined}
 							action={
 								<span className={`admin-badge ${apiKey ? 'green' : 'blue'}`}>
 									{apiKey ? __('Active', 'vulopilot') : __('Inactive', 'vulopilot')}
@@ -224,14 +224,16 @@ const IndexNowPanel = () => {
 						onChange={(newValue) => setUrlsText(newValue as string)}
 					/>
 					<ButtonInput
-						buttons={{
-							text: isSubmitting
-								? __('Submitting…', 'vulopilot')
-								: __('Submit URLs', 'vulopilot'),
-							icon: 'send',
-							onClick: handleSubmitUrls,
-							disabled: isSubmitting,
-						}}
+						buttons={[
+							{
+								text: isSubmitting
+									? __('Submitting…', 'vulopilot')
+									: __('Submit URLs', 'vulopilot'),
+								icon: 'send',
+								onClick: handleSubmitUrls,
+								disabled: isSubmitting,
+							},
+						]}
 					/>
 				</FormGroupComponent>
 
@@ -245,12 +247,14 @@ const IndexNowPanel = () => {
 				isLoading={isLoadingHistory || undefined}
 				action={
 					<ButtonInput
-						buttons={{
-							text: __('Response code help', 'vulopilot'),
-							rightIcon: 'question',
-							color: 'text-purple',
-							onClick: () => setShowResponseHelp(!showResponseHelp),
-						}}
+						buttons={[
+							{
+								text: __('Response code help', 'vulopilot'),
+								rightIcon: 'question',
+								color: 'text-primary',
+								onClick: () => setShowResponseHelp(!showResponseHelp),
+							},
+						]}
 					/>
 				}
 			>

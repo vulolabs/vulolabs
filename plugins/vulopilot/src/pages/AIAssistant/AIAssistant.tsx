@@ -9,12 +9,12 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	NoticeManager,
-	PopupComponent,
+	PopupComponent, BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { getApiLink, scrollToId, sendApiResponse } from '@zyra/core';
-import ShowProPopup from '../../components/Popup/Popup';
-import { Pill } from '../../components/ui';
+import { VuloCloudPopup } from '../../components/VuloCloud';
+
 import { useAiCredits } from '../../services/useAiCredits';
 import { useCopilotChat } from '../../services/useCopilotChat';
 import { useGuidedCopilotFlow } from '../../services/useGuidedCopilotFlow';
@@ -160,19 +160,21 @@ const AIAssistant = () => {
 					'unknown' === cloudState ? undefined : (
 						<div className="vp-copilot-status">
 							{'on' === cloudState ? (
-								<Pill status="good">{__('VuloCloud connected', 'vulopilot')}</Pill>
+								<BadgeComponent variant="pill" color="good">{__('VuloCloud connected', 'vulopilot')}</BadgeComponent>
 							) : (
 								<>
-									<Pill status="off">{__('VuloCloud not connected', 'vulopilot')}</Pill>
+									<BadgeComponent variant="pill" color="off">{__('VuloCloud not connected', 'vulopilot')}</BadgeComponent>
 									<ButtonInput
-										buttons={{
-											text: __('Connect VuloCloud', 'vulopilot'),
-											icon: 'link',
-											color: 'purple-bg',
-											onClick: () => {
-												window.location.href = CONNECT_URL;
+										buttons={[
+											{
+												text: __('Connect VuloCloud', 'vulopilot'),
+												icon: 'link',
+												color: 'primary',
+												onClick: () => {
+													window.location.href = CONNECT_URL;
+												},
 											},
-										}}
+										]}
 									/>
 								</>
 							)}
@@ -183,7 +185,7 @@ const AIAssistant = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-copilot">
+					<div className="zyra-page vp-copilot">
 						{/* 1. The conversation, beside the ways into one. */}
 						<div className="vp-command">
 							<div className="vp-copilot-main" ref={chatRef}>
@@ -236,7 +238,7 @@ const AIAssistant = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup vulocloud />
+				<VuloCloudPopup />
 			</PopupComponent>
 		</>
 	);

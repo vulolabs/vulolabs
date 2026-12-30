@@ -1,10 +1,14 @@
 /* global notifimaAppLocalizer */
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import {
+	CardComponent,
+	FormGroupComponent,
+	FormGroupWrapperComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
-import '../Popup/locked-preview.scss';
 
 /** Settings → Subscription Form Designer: default email field shown when VuloForm isn't active. */
 const DefaultSubscriptionField: React.FC = () => (
@@ -22,68 +26,60 @@ const DefaultSubscriptionField: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div className="nf-locked" style={{ minHeight: '20rem' }}>
-			<div
-				className="nf-locked-preview"
-				style={{ maxHeight: '20rem' }}
-				aria-hidden="true"
-				{...({ inert: '' } as Record<string, unknown>)}
-			>
-				<FormGroupWrapperComponent>
-					<FormGroupComponent
-						row
-						label={__('Phone (for SMS alerts)', 'woocommerce-product-stock-alert')}
+		<DummyDataComponent
+			compact
+			feature={{
+				icon: 'form',
+				title: __('Catch every restock sale', 'woocommerce-product-stock-alert'),
+				description: __(
+					'An email gets the alert out. Install VuloForm for free to also collect a phone number for SMS, customize the wording, and edit this form yourself -- no code needed.',
+					'woocommerce-product-stock-alert'
+				),
+			}}
+			heading={__('Catch every restock sale', 'woocommerce-product-stock-alert')}
+			actions={
+				<>
+					<a
+						className="zyra-locked-button"
+						href={notifimaAppLocalizer.vuloform.plugin_url}
 					>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-					<FormGroupComponent
-						row
-						label={__('Message to shopper', 'woocommerce-product-stock-alert')}
+						{notifimaAppLocalizer.vuloform.can_activate
+							? __('Activate VuloForm', 'woocommerce-product-stock-alert')
+							: __('Install VuloForm for free', 'woocommerce-product-stock-alert')}
+					</a>
+					<a
+						className="zyra-locked-link"
+						href="https://wordpress.org/plugins/vuloform/"
+						target="_blank"
+						rel="noopener noreferrer"
 					>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-					<FormGroupComponent
-						row
-						label={__('Marketing consent', 'woocommerce-product-stock-alert')}
-					>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-				</FormGroupWrapperComponent>
-			</div>
-
-			<div className="nf-locked-overlay">
-				<div className="nf-locked-card">
-					<span className="nf-locked-icon" aria-hidden="true">
-						<i className="adminfont-form" />
-					</span>
-					<h2>{__('Catch every restock sale', 'woocommerce-product-stock-alert')}</h2>
-					<p>
-						{__(
-							'An email gets the alert out. Install VuloForm for free to also collect a phone number for SMS, customize the wording, and edit this form yourself -- no code needed.',
-							'woocommerce-product-stock-alert'
-						)}
-					</p>
-					<div className="nf-locked-actions">
-						<a
-							className="nf-locked-button"
-							href={notifimaAppLocalizer.vuloform.plugin_url}
-						>
-							{notifimaAppLocalizer.vuloform.can_activate
-								? __('Activate VuloForm', 'woocommerce-product-stock-alert')
-								: __('Install VuloForm for free', 'woocommerce-product-stock-alert')}
-						</a>
-						<a
-							className="nf-locked-link"
-							href="https://wordpress.org/plugins/vuloform/"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{__('See what it adds', 'woocommerce-product-stock-alert')}
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
+						{__('See what it adds', 'woocommerce-product-stock-alert')}
+					</a>
+				</>
+			}
+			note=""
+		>
+			<FormGroupWrapperComponent>
+				<FormGroupComponent
+					row
+					label={__('Phone (for SMS alerts)', 'woocommerce-product-stock-alert')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+				<FormGroupComponent
+					row
+					label={__('Message to shopper', 'woocommerce-product-stock-alert')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+				<FormGroupComponent
+					row
+					label={__('Marketing consent', 'woocommerce-product-stock-alert')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+			</FormGroupWrapperComponent>
+		</DummyDataComponent>
 	</CardComponent>
 );
 

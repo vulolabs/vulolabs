@@ -3,6 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
 import { CollapsibleCard } from './CollapsibleCard';
+import { ButtonInput } from '@zyra/components';
 
 interface SdkConfig {
 	siteUrl: string;
@@ -98,23 +99,23 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 
 				<div className="vulocart-embed-code-modes">
 					{ availableModes.map( ( key ) => (
-						<button
+						<ButtonInput unstyled
 							key={ key }
 							type="button"
 							className={ key === activeMode ? 'is-active' : '' }
 							onClick={ () => setMode( key ) }
 						>
 							{ snippets[ key ].label }
-						</button>
+						</ButtonInput>
 					) ) }
 				</div>
 
 				<div className="vulocart-embed-code-block">
 					<div className="vulocart-embed-code-block-header">
 						<span>{ __( 'Plain HTML / any site', 'vulocart' ) }</span>
-						<button type="button" onClick={ () => copy( 'html', active.html ) }>
+						<ButtonInput unstyled type="button" onClick={ () => copy( 'html', active.html ) }>
 							{ 'html' === copied ? __( 'Copied!', 'vulocart' ) : __( 'Copy', 'vulocart' ) }
-						</button>
+						</ButtonInput>
 					</div>
 					<pre>{ active.html }</pre>
 				</div>
@@ -122,9 +123,9 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 				<div className="vulocart-embed-code-block">
 					<div className="vulocart-embed-code-block-header">
 						<span>{ __( 'React / Next.js (@vulocart/react)', 'vulocart' ) }</span>
-						<button type="button" onClick={ () => copy( 'react', active.react ) }>
+						<ButtonInput unstyled type="button" onClick={ () => copy( 'react', active.react ) }>
 							{ 'react' === copied ? __( 'Copied!', 'vulocart' ) : __( 'Copy', 'vulocart' ) }
-						</button>
+						</ButtonInput>
 					</div>
 					<pre>{ active.react }</pre>
 				</div>

@@ -1,9 +1,9 @@
 /* global multivendorxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
+import { ListGateComponent, ProFeature } from '@zyra/components';
 import { useModules } from '@zyra/core';
 import LockedPreview from './LockedPreview';
-import type { ProFeature } from './Popup';
 
 interface ListGateProps {
 	/** The page (title, description, icon); the Pro card names it and the Pro popup lists it first. */
@@ -28,81 +28,52 @@ interface ListGateProps {
 }
 
 /**
- * The states of a MultiVendorX list table, each drawn the same way as in Notifima, MooWoodle and CatalogX:
- * - a Pro table without MultiVendorX Pro: the table with sample rows behind the "comes with MultiVendorX Pro" card;
- * - its module off: the same preview, with a card that links to the module;
- * - nothing yet: the same preview, with what to do to get the first record;
- * - otherwise: the real table.
+ * The states of a MultiVendorX list table: a Pro table without Pro, its module off, nothing yet, or the real table. The
+ * states are drawn by zyra's ListGateComponent.
  *
- * A search or filter with no match is not "nothing yet": useNoRecordsYet only counts the plain first page, so that
- * stays zyra's normal empty table.
+ * A search or filter with no match is not "nothing yet": useNoRecordsYet only counts the plain first page.
  */
-export function ListGate({
-	feature,
-	pro = false,
-	module,
-	sample,
-	isEmpty,
-	empty,
-	children,
-}: ListGateProps) {
+export function ListGate({ pro = false, module, ...rest }: ListGateProps) {
 	const { modules } = useModules();
+	const moduleOff = module && !modules.includes(module.id);
 
-	if (pro && !multivendorxAppLocalizer.is_data_populated) {
-		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
-	}
-
-	if (module && !modules.includes(module.id)) {
-		return (
-			<LockedPreview
-				feature={{
-					...feature,
-					description: sprintf(
+	return (
+		<ListGateComponent
+			{...rest}
+			preview={LockedPreview}
+			locked={pro && !multivendorxAppLocalizer.is_data_populated}
+			moduleOff={
+				moduleOff
+					? {
+							name: module.name,
+							href: `${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`,
+						}
+					: undefined
+			}
+			labels={{
+				moduleOffDescription: (name) =>
+					sprintf(
 						/* translators: %s: module name, e.g. "Marketplace Refund". */
 						__(
 							'This list belongs to the %s module, which is switched off. Turn it on under Modules.',
 							'dc-woocommerce-multi-vendor'
 						),
-						module.name
+						name
 					),
-				}}
-				heading={sprintf(
-					/* translators: %s: module name, e.g. "Marketplace Refund". */
-					__('Turn on %s', 'dc-woocommerce-multi-vendor'),
-					module.name
-				)}
-				actions={
-					<a
-						className="mvx-locked-button"
-						href={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`}
-					>
-						{__('Open Modules', 'dc-woocommerce-multi-vendor')}
-					</a>
-				}
-				note={__(
+				turnOn: (name) =>
+					sprintf(
+						/* translators: %s: module name, e.g. "Marketplace Refund". */
+						__('Turn on %s', 'dc-woocommerce-multi-vendor'),
+						name
+					),
+				openModules: __('Open Modules', 'dc-woocommerce-multi-vendor'),
+				moduleOffNote: __(
 					'A preview with sample data. Your own records show here once the module is on.',
 					'dc-woocommerce-multi-vendor'
-				)}
-			>
-				{sample}
-			</LockedPreview>
-		);
-	}
-
-	if (isEmpty) {
-		return (
-			<LockedPreview
-				feature={{ ...feature, description: empty.description }}
-				heading={empty.heading}
-				actions={empty.actions}
-				note={empty.note}
-			>
-				{sample}
-			</LockedPreview>
-		);
-	}
-
-	return <>{children}</>;
+				),
+			}}
+		/>
+	);
 }
 
 export default ListGate;

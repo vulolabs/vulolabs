@@ -232,15 +232,17 @@ const Withdrawals: React.FC = () => {
 						)}
 
 						<ButtonInput
-							buttons={{
-								icon: 'eye',
-								text: __(
-									'View transaction history',
-									'dc-woocommerce-multi-vendor'
-								),
-								onClick: () =>
-									(window.location.href = `${multivendorxAppLocalizer.site_url}/dashboard/transactions/`),
-							}}
+							buttons={[
+								{
+									icon: 'eye',
+									text: __(
+										'View transaction history',
+										'dc-woocommerce-multi-vendor'
+									),
+									onClick: () =>
+										(window.location.href = `${multivendorxAppLocalizer.site_url}/dashboard/transactions/`),
+								},
+							]}
 						/>
 					</CardComponent>
 				</ColumnComponent>
@@ -415,14 +417,16 @@ const Withdrawals: React.FC = () => {
 								</>
 							)}
 							<ButtonInput
-								buttons={{
-									icon: 'withdraw',
-									text: __(
-										'Request Withdrawal',
-										'dc-woocommerce-multi-vendor'
-									),
-									onClick: () => setRequestWithdrawal(true),
-								}}
+								buttons={[
+									{
+										icon: 'withdraw',
+										text: __(
+											'Request Withdrawal',
+											'dc-woocommerce-multi-vendor'
+										),
+										onClick: () => setRequestWithdrawal(true),
+									},
+								]}
 							/>
 						</div>
 					</CardComponent>
@@ -451,7 +455,7 @@ const Withdrawals: React.FC = () => {
 									{
 										icon: 'wallet',
 										text: __('Disburse', 'dc-woocommerce-multi-vendor'),
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => handleWithdrawal(),
 									},
 								]}

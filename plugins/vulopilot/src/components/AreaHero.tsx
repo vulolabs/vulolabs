@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { ScoreRing, Skeleton, scoreTone } from './ui';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent, scoreTone } from '@zyra/components';
 import type { FindingGroup } from './Issues/issuesTypes';
 import type { IssueArea } from '../pages/AIAssistant/IssuesList';
 import { getRating } from '../pages/Dashboard/scoring';
 import '../dashboard-widgets/dashboard.scss';
-import './AreaHero.scss';
 
 const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 
@@ -85,8 +84,8 @@ const AreaHero = ({
 	if (isLoading) {
 		return (
 			<section className="vp-hero is-loading" aria-busy="true">
-				<Skeleton size="hero" />
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={5.5} />
+				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
 		);
 	}
@@ -101,7 +100,7 @@ const AreaHero = ({
 	return (
 		<section className="vp-hero vp-area-hero" aria-label={label}>
 			<div className="vp-hero-main">
-				<ScoreRing score={shown} />
+				<ScoreRingComponent variant="banded" score={shown} label={__('of 100', 'vulopilot')} />
 				<div className="vp-hero-copy">
 					<span className={`vp-hero-eyebrow is-${scoreTone(shown)}`}>
 						{sprintf(
@@ -126,40 +125,32 @@ const AreaHero = ({
 					{groups.length > 0 && (
 						<div className="vp-hero-cta">
 							<ButtonInput
-								buttons={{
-									text: reviewLabel,
-									icon: 'arrow-down',
-									color: 'purple-bg',
-									onClick: () => onReview('all'),
-								}}
+								buttons={[
+									{
+										text: reviewLabel,
+										icon: 'arrow-down',
+										color: 'primary',
+										onClick: () => onReview('all'),
+									},
+								]}
 							/>
 						</div>
 					)}
 				</div>
 			</div>
 
-			<div className="vp-hero-areas">
-				<span className="vp-hero-areas-title">{areasTitle}</span>
-				<ul className="vp-area-list">
-					{rows.map((area) => (
-						<li key={area.id}>
-							<button
-								type="button"
-								className={`is-${area.status.tone}`}
-								disabled={'good' === area.status.tone}
-								onClick={() => onReview(area.id)}
-							>
-								<i className={`adminfont-${area.icon}`} aria-hidden="true" />
-								<span className="vp-area-name">{area.label}</span>
-								<span className="vp-area-state">
-									{'good' === area.status.tone && <i className="adminfont-check" aria-hidden="true" />}
-									{area.status.text}
-								</span>
-							</button>
-						</li>
-					))}
-				</ul>
-			</div>
+			<StatusRowListComponent
+				panel
+				title={areasTitle}
+				items={rows.map((area) => ({
+					id: area.id,
+					icon: area.icon,
+					label: area.label,
+					status: area.status.text,
+					tone: area.status.tone,
+				}))}
+				onSelect={onReview}
+			/>
 		</section>
 	);
 };

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { Skeleton } from '../../components/ui';
+import { SkeletonComponent } from '@zyra/components';
 import { formatWpTime, isWpToday } from '../../services/formatWpDate';
 import BuiltinAutomationCard from './BuiltinAutomationCard';
 import { REPORT_TRIGGER, SCAN_TRIGGER } from './automationsTypes';
@@ -100,8 +100,8 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 	if (isLoading && 0 === builtins.length) {
 		return (
 			<div className="vp-auto-grid">
-				<Skeleton size="tall" />
-				<Skeleton size="tall" />
+				<SkeletonComponent variant="rectangular" height={22} />
+				<SkeletonComponent variant="rectangular" height={22} />
 			</div>
 		);
 	}

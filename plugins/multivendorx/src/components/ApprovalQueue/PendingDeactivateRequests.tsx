@@ -43,6 +43,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
@@ -51,14 +52,14 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('approve', row.id),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
 							},
@@ -139,6 +140,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					format={multivendorxAppLocalizer.date_format}
 					rows={sampleRowsData.map(toInfoRow)}
 					totalRows={sampleRowsData.length}
@@ -153,7 +155,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				),
 				actions: (
 					<>
-						<a className="mvx-locked-button" href={'#&tab=stores'}>
+						<a className="zyra-locked-button" href={'#&tab=stores'}>
 							{__('View all stores', 'dc-woocommerce-multi-vendor')}
 						</a>
 					</>
@@ -167,6 +169,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			<TableCard
 				headers={headers}
 				variant="transparent"
+				hideHeader={false}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

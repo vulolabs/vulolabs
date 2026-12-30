@@ -10,9 +10,8 @@ import {
 	useModules,
 	useSetting,
 } from '@zyra/core';
-import { NavigatorComponent, type SaveStatus } from '@zyra/components';
+import { NavigatorComponent, type SaveStatus, ProPopupComponent } from '@zyra/components';
 import { getTemplateData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 
 type NavigatorType = 'settings' | 'synchronization';
 
@@ -203,7 +202,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			setting={setting}
 			updateSetting={updateSetting}
 			modules={modules}
-			Popup={ShowProPopup}
+			Popup={ProPopupComponent}
 			// A tab opts in to the card-per-section layout with `groupBySections: true`.
 			groupBySections={settingModal?.groupBySections}
 			onSaveStatusChange={onSaveStatusChange}
@@ -269,8 +268,8 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 				}
 				Link={Link}
 				settingName={title}
-				// `admin-settings` is the class zyra scopes its settings spacing under; `moowoodle-settings` is the
-				// one styles/design-system.scss draws the section menu and cards with.
+				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
+				// `moowoodle-settings` scopes this plugin's own settings tweaks in zyra.
 				className="admin-settings moowoodle-settings"
 				menuIcon
 				saveStatus={isPanelTab ? undefined : saveStatus}

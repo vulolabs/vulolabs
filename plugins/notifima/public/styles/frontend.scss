@@ -1,65 +1,59 @@
+@use '../../src/storefront-config.scss' as *;
 .notifima-popup-overlay {
   margin: 0;
   position: fixed;
   top: 0;
   left: 0;
-  background: #00000029;
+  background: color-mix(in srgb, $color-shadow 16%, transparent);
   width: 100vw;
   height: 100vh;
-  z-index: 123570;
+  z-index: $z-modal;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow-y: auto;
   gap: 1rem;
   max-width: 100% !important;
-
   .notifima-popup {
     overflow-y: auto;
-    background-color: #fff;
+    background-color: $background-white;
     width: 40%;
     max-height: 80vh;
     padding: 1rem;
     position: relative;
-
     .notifima-popup-logo {
       display: block;
-      max-width: 160px;
+      max-width: 10rem;
       height: auto;
       margin: 0 auto 1rem;
     }
-
     .notifima-popup-close {
       position: absolute;
       right: 1rem;
-      color: #cd2020;
+      color: $color-error;
       border: none;
-      background: #cd202024;
+      background: color-mix(in srgb, $color-error 14%, transparent);
       font-size: 1.125rem;
       border-radius: 50%
     }
   }
 }
-
 // Manage Stock Wishlist section
 .notifima-manage-stock {
   .product-details {
     display: flex;
     gap: 1rem;
     margin-bottom: 2rem;
-
     .product-image {
       height: 8rem;
     }
   }
 }
-
 .notifima-subscribe-form form {
   display: flex;
   flex-direction: column;
   width: 100%;
 }
-
 @media screen and (width <=37.5rem) {
   .notifima-popup{
     width: 95% !important;

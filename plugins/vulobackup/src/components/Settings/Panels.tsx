@@ -2,10 +2,8 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType, Dispatch } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, ModuleGuardComponent, NoticeComponent } from '@zyra/components';
-import { ButtonInput, SelectInput, TextAreaInput, TextInput } from '@zyra/inputs';
-import { Row, Section, Sections, Segmented, Wide } from '../Section';
-import Switch from '../Switch';
+import { CardComponent, ModuleGuardComponent, NoticeComponent, SettingRowComponent, SettingToggle, SettingsFieldComponent, SettingsSectionComponent, SettingsPanelComponent, SettingsWideComponent } from '@zyra/components';
+import { ButtonInput, SelectInput, TextAreaInput, TextInput, ToggleInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../../services/api';
 import { errorMessage, notify } from '../../services/notify';
 import { useSettings } from '../../services/useSettings';
@@ -68,20 +66,32 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 	}, [values.retention_count, values.retention_remote_count]);
 
 	return (
-		<Sections>
-			<Section
+		<SettingsPanelComponent>
+			<SettingsSectionComponent
 				icon="clock"
 				title={__('Schedule', 'vulobackup')}
 				desc={__('How often backups are made by themselves. When files and the database are due together they are made as one backup.', 'vulobackup')}
 			>
-				<Row label={__('Database', 'vulobackup')} desc={__('Posts, pages, users, orders and settings. It changes most often and is small, so back it up most often.', 'vulobackup')}>
-					<Segmented label={__('Database schedule', 'vulobackup')} value={values.schedule_database} options={FREQUENCIES} onChange={(schedule_database) => set({ schedule_database })} />
-				</Row>
-				<Row label={__('Files', 'vulobackup')} desc={__('Plugins, themes, uploads and the other folders chosen under "What to back up".', 'vulobackup')}>
-					<Segmented label={__('Files schedule', 'vulobackup')} value={values.schedule_files} options={FREQUENCIES} onChange={(schedule_files) => set({ schedule_files })} />
-				</Row>
+				<SettingsFieldComponent label={__('Database', 'vulobackup')} desc={__('Posts, pages, users, orders and settings. It changes most often and is small, so back it up most often.', 'vulobackup')}>
+					<ToggleInput
+						variant="filled"
+						ariaLabel={__('Database schedule', 'vulobackup')}
+						value={values.schedule_database}
+						options={FREQUENCIES}
+						onChange={(next) => set({ schedule_database: String(next) })}
+					/>
+				</SettingsFieldComponent>
+				<SettingsFieldComponent label={__('Files', 'vulobackup')} desc={__('Plugins, themes, uploads and the other folders chosen under "What to back up".', 'vulobackup')}>
+					<ToggleInput
+						variant="filled"
+						ariaLabel={__('Files schedule', 'vulobackup')}
+						value={values.schedule_files}
+						options={FREQUENCIES}
+						onChange={(next) => set({ schedule_files: String(next) })}
+					/>
+				</SettingsFieldComponent>
 				{scheduled.length > 0 && (
-					<Row label={__('Time of day', 'vulobackup')} desc={__('In the site\'s timezone. Choose an hour when the site is quiet.', 'vulobackup')}>
+					<SettingsFieldComponent label={__('Time of day', 'vulobackup')} desc={__('In the site\'s timezone. Choose an hour when the site is quiet.', 'vulobackup')}>
 						<SelectInput
 							type="single-select"
 							name="schedule_hour"
@@ -90,10 +100,10 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 							value={String(values.schedule_hour)}
 							onChange={(hour) => set({ schedule_hour: Number(hour) })}
 						/>
-					</Row>
+					</SettingsFieldComponent>
 				)}
 				{scheduled.includes('weekly') && (
-					<Row label={__('Day of the week', 'vulobackup')} desc={__('For weekly backups.', 'vulobackup')}>
+					<SettingsFieldComponent label={__('Day of the week', 'vulobackup')} desc={__('For weekly backups.', 'vulobackup')}>
 						<SelectInput
 							type="single-select"
 							name="schedule_weekday"
@@ -102,15 +112,15 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 							value={String(values.schedule_weekday)}
 							onChange={(day) => set({ schedule_weekday: Number(day) })}
 						/>
-					</Row>
+					</SettingsFieldComponent>
 				)}
 				{scheduled.includes('monthly') && (
-					<Row label={__('Day of the month', 'vulobackup')} desc={__('For monthly backups. 1 to 28, so that every month has it.', 'vulobackup')}>
+					<SettingsFieldComponent label={__('Day of the month', 'vulobackup')} desc={__('For monthly backups. 1 to 28, so that every month has it.', 'vulobackup')}>
 						{number('schedule_monthday', values.schedule_monthday, (schedule_monthday) => set({ schedule_monthday }), 1, 28)}
-					</Row>
+					</SettingsFieldComponent>
 				)}
 				{scheduled.length > 0 && (
-					<Wide>
+					<SettingsWideComponent>
 						<NoticeComponent
 							displayPosition="inline-notice"
 							type="info"
@@ -119,48 +129,53 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 								'vulobackup'
 							)}
 						/>
-					</Wide>
+					</SettingsWideComponent>
 				)}
-			</Section>
-			<Section
+			</SettingsSectionComponent>
+			<SettingsSectionComponent
 				icon="database"
 				title={__('How many to keep', 'vulobackup')}
 				desc={__('Older backups are removed only after a new one has completed and been verified, never because one failed.', 'vulobackup')}
 			>
-				<Row label={__('On this server', 'vulobackup')} desc={__('The newest backups kept here. 0 keeps every backup.', 'vulobackup')}>
+				<SettingsFieldComponent label={__('On this server', 'vulobackup')} desc={__('The newest backups kept here. 0 keeps every backup.', 'vulobackup')}>
 					{number('retention_count', values.retention_count, (retention_count) => set({ retention_count }), 0, 365, __('backups', 'vulobackup'))}
-				</Row>
-				<Row label={__('At each remote destination', 'vulobackup')} desc={__('Counted separately for each destination. 0 keeps every backup.', 'vulobackup')}>
+				</SettingsFieldComponent>
+				<SettingsFieldComponent label={__('At each remote destination', 'vulobackup')} desc={__('Counted separately for each destination. 0 keeps every backup.', 'vulobackup')}>
 					{number('retention_remote_count', values.retention_remote_count, (retention_remote_count) => set({ retention_remote_count }), 0, 365, __('backups', 'vulobackup'))}
-				</Row>
-				<Wide>
-					<Switch
-						name="keep_local_copy"
-						label={__('Keep a copy on this server after uploading', 'vulobackup')}
+				</SettingsFieldComponent>
+				<SettingsWideComponent>
+					<SettingRowComponent
+						title={__('Keep a copy on this server after uploading', 'vulobackup')}
 						desc={__('Off: once a backup has been uploaded to every destination and confirmed, its archives are removed from this server to save space. A restore downloads them again.', 'vulobackup')}
-						checked={values.keep_local_copy}
-						onChange={(keep_local_copy) => set({ keep_local_copy })}
+						control={
+							<SettingToggle
+								label={false}
+								ariaLabel={__('Keep a copy on this server after uploading', 'vulobackup')}
+								checked={values.keep_local_copy}
+								onChange={(keep_local_copy) => set({ keep_local_copy })}
+							/>
+						}
 					/>
-				</Wide>
+				</SettingsWideComponent>
 				{preview && preview.length > 0 && (
-					<Wide>
+					<SettingsWideComponent>
 						<NoticeComponent
 							displayPosition="inline-notice"
 							type="warning"
 							title={__('The next successful backup will remove', 'vulobackup')}
 							message={preview.map((line) => `${line.name} (${line.date}, ${line.where})`).join('; ')}
 						/>
-					</Wide>
+					</SettingsWideComponent>
 				)}
-			</Section>
-		</Sections>
+			</SettingsSectionComponent>
+		</SettingsPanelComponent>
 	);
 };
 
 const ContentsPanel = ({ values, set }: PanelProps) => (
-	<Sections>
-		<Section icon="database" title={__('Files', 'vulobackup')} desc={__('The folders a full or files backup includes. You can change the choice for a single backup when you start it.', 'vulobackup')}>
-			<Wide>
+	<SettingsPanelComponent>
+		<SettingsSectionComponent icon="database" title={__('Files', 'vulobackup')} desc={__('The folders a full or files backup includes. You can change the choice for a single backup when you start it.', 'vulobackup')}>
+			<SettingsWideComponent>
 				<div className="vulobackup-checks">
 					{vulobackupAppLocalizer.areas.map((area) => (
 						<label key={area} htmlFor={`vulobackup-setting-area-${area}`}>
@@ -177,48 +192,54 @@ const ContentsPanel = ({ values, set }: PanelProps) => (
 						</label>
 					))}
 				</div>
-			</Wide>
-			<Wide>
-				<Switch
-					name="include_wp_config"
-					label={__('Include wp-config.php', 'vulobackup')}
+			</SettingsWideComponent>
+			<SettingsWideComponent>
+				<SettingRowComponent
+					title={__('Include wp-config.php', 'vulobackup')}
 					desc={__('Only with "WordPress itself". The file holds your database password and secret keys, so anyone who gets the backup gets them. It is never put back by a restore, on any site.', 'vulobackup')}
-					checked={values.include_wp_config}
-					onChange={(include_wp_config) => set({ include_wp_config })}
+					control={
+						<SettingToggle
+							label={false}
+							ariaLabel={__('Include wp-config.php', 'vulobackup')}
+							checked={values.include_wp_config}
+							onChange={(include_wp_config) => set({ include_wp_config })}
+						/>
+					}
 				/>
-			</Wide>
-		</Section>
-		<Section icon="filter" title={__('Left out', 'vulobackup')} desc={__('Caches, temporary files and other plugins\' backups are always left out. Add your own here.', 'vulobackup')}>
-			<Row
+			</SettingsWideComponent>
+		</SettingsSectionComponent>
+		<SettingsSectionComponent icon="filter" title={__('Left out', 'vulobackup')} desc={__('Caches, temporary files and other plugins\' backups are always left out. Add your own here.', 'vulobackup')}>
+			<SettingsFieldComponent
 				label={__('Also leave out', 'vulobackup')}
 				desc={__('One per line, as folder/path. * matches within a name and ** across folders. Examples: uploads/videos/**   *.zip   plugins/my-plugin/cache/**', 'vulobackup')}
 			>
 				<TextAreaInput name="exclude_patterns" rowNumber={5} usePlainText value={values.exclude_patterns} onChange={(value) => set({ exclude_patterns: String(value) })} />
-			</Row>
-			<Row label={__('Skip files larger than', 'vulobackup')} desc={__('0 for no limit. Skipped files are listed in the backup\'s warnings.', 'vulobackup')}>
+			</SettingsFieldComponent>
+			<SettingsFieldComponent label={__('Skip files larger than', 'vulobackup')} desc={__('0 for no limit. Skipped files are listed in the backup\'s warnings.', 'vulobackup')}>
 				{number('max_file_size_mb', values.max_file_size_mb, (max_file_size_mb) => set({ max_file_size_mb }), 0, 102400, 'MB')}
-			</Row>
-			<Wide>
+			</SettingsFieldComponent>
+			<SettingsWideComponent>
 				<details>
 					<summary>{__('Always left out', 'vulobackup')}</summary>
 					<span className="vulobackup-hash">{values.default_exclusions.join('   ')}</span>
 				</details>
-			</Wide>
-		</Section>
-		<Section icon="database" title={__('Database', 'vulobackup')} desc={__('Which tables a database backup includes.', 'vulobackup')}>
-			<Row label={__('Tables', 'vulobackup')} desc={__('"Every table" also backs up tables of other software sharing this database. A restore only ever replaces the tables that are in the backup.', 'vulobackup')}>
-				<Segmented
-					label={__('Tables', 'vulobackup')}
+			</SettingsWideComponent>
+		</SettingsSectionComponent>
+		<SettingsSectionComponent icon="database" title={__('Database', 'vulobackup')} desc={__('Which tables a database backup includes.', 'vulobackup')}>
+			<SettingsFieldComponent label={__('Tables', 'vulobackup')} desc={__('"Every table" also backs up tables of other software sharing this database. A restore only ever replaces the tables that are in the backup.', 'vulobackup')}>
+				<ToggleInput
+					variant="filled"
+					ariaLabel={__('Tables', 'vulobackup')}
 					value={values.db_scope}
 					options={[
 						{ value: 'prefix', label: __('This WordPress site\'s tables', 'vulobackup') },
 						{ value: 'all', label: __('Every table in the database', 'vulobackup') },
 					]}
-					onChange={(db_scope) => set({ db_scope })}
+					onChange={(next) => set({ db_scope: String(next) })}
 				/>
-			</Row>
-		</Section>
-	</Sections>
+			</SettingsFieldComponent>
+		</SettingsSectionComponent>
+	</SettingsPanelComponent>
 );
 
 const SecurityPanel = ({ values, replace }: PanelProps) => {
@@ -239,25 +260,25 @@ const SecurityPanel = ({ values, replace }: PanelProps) => {
 	};
 
 	return (
-		<Sections>
-			<Section
+		<SettingsPanelComponent>
+			<SettingsSectionComponent
 				icon="lock"
 				title={__('Encrypt backups', 'vulobackup')}
 				desc={__('Protects backups wherever they are copied: a download, a storage bucket, an SFTP server. Archives are encrypted with a key made from your password.', 'vulobackup')}
 			>
 				{!values.encryption_available && (
-					<Wide>
+					<SettingsWideComponent>
 						<NoticeComponent
 							displayPosition="inline-notice"
 							type="warning"
 							title={__('Not available on this server', 'vulobackup')}
 							message={__('Encryption needs PHP\'s sodium extension, which this server does not have. Ask your host to enable it.', 'vulobackup')}
 						/>
-					</Wide>
+					</SettingsWideComponent>
 				)}
 				{values.encryption_available && (
 					<>
-						<Wide>
+						<SettingsWideComponent>
 							<NoticeComponent
 								displayPosition="inline-notice"
 								type="warning"
@@ -267,8 +288,8 @@ const SecurityPanel = ({ values, replace }: PanelProps) => {
 									'vulobackup'
 								)}
 							/>
-						</Wide>
-						<Row
+						</SettingsWideComponent>
+						<SettingsFieldComponent
 							label={values.encryption_has_password ? __('New password', 'vulobackup') : __('Password', 'vulobackup')}
 							desc={
 								values.encryption_has_password
@@ -277,8 +298,8 @@ const SecurityPanel = ({ values, replace }: PanelProps) => {
 							}
 						>
 							<TextInput name="encryption-password" type="password" value={password} onChange={(value) => setPassword(String(value))} />
-						</Row>
-						<Wide>
+						</SettingsFieldComponent>
+						<SettingsWideComponent>
 							<div className="vulobackup-inline">
 								<ButtonInput
 									buttons={[
@@ -295,28 +316,33 @@ const SecurityPanel = ({ values, replace }: PanelProps) => {
 								/>
 								<span className="vulobackup-secondary">{values.encrypt ? __('Encryption is on.', 'vulobackup') : __('Encryption is off.', 'vulobackup')}</span>
 							</div>
-						</Wide>
+						</SettingsWideComponent>
 					</>
 				)}
-			</Section>
-		</Sections>
+			</SettingsSectionComponent>
+		</SettingsPanelComponent>
 	);
 };
 
 const NotificationsPanel = ({ values, set }: PanelProps) => (
-	<Sections>
-		<Section icon="notification" title={__('Email', 'vulobackup')} desc={__('Be told when a backup fails or cannot be copied to remote storage. One email per failed backup.', 'vulobackup')}>
-			<Wide>
-				<Switch
-					name="notify_failure"
-					label={__('Email me when a backup fails', 'vulobackup')}
+	<SettingsPanelComponent>
+		<SettingsSectionComponent icon="notification" title={__('Email', 'vulobackup')} desc={__('Be told when a backup fails or cannot be copied to remote storage. One email per failed backup.', 'vulobackup')}>
+			<SettingsWideComponent>
+				<SettingRowComponent
+					title={__('Email me when a backup fails', 'vulobackup')}
 					desc={__('Sent with your site\'s own email. Whether it arrives depends on how the site sends email.', 'vulobackup')}
-					checked={values.notify_failure}
-					onChange={(notify_failure) => set({ notify_failure })}
+					control={
+						<SettingToggle
+							label={false}
+							ariaLabel={__('Email me when a backup fails', 'vulobackup')}
+							checked={values.notify_failure}
+							onChange={(notify_failure) => set({ notify_failure })}
+						/>
+					}
 				/>
-			</Wide>
+			</SettingsWideComponent>
 			{values.notify_failure && (
-				<Row
+				<SettingsFieldComponent
 					label={__('Send to', 'vulobackup')}
 					desc={sprintf(
 						/* translators: %s: email address. */
@@ -325,50 +351,56 @@ const NotificationsPanel = ({ values, set }: PanelProps) => (
 					)}
 				>
 					<TextInput name="notify_email" type="email" value={values.notify_email} placeholder={values.admin_email} onChange={(value) => set({ notify_email: String(value) })} />
-				</Row>
+				</SettingsFieldComponent>
 			)}
-		</Section>
-		<Section icon="clock" title={__('Activity log', 'vulobackup')} desc={__('What VuloBackup did and when, shown under Diagnostics. It never holds passwords, keys or the contents of your database.', 'vulobackup')}>
-			<Row label={__('Keep activity for', 'vulobackup')}>{number('log_retention_days', values.log_retention_days, (log_retention_days) => set({ log_retention_days }), 1, 365, __('days', 'vulobackup'))}</Row>
-		</Section>
-	</Sections>
+		</SettingsSectionComponent>
+		<SettingsSectionComponent icon="clock" title={__('Activity log', 'vulobackup')} desc={__('What VuloBackup did and when, shown under Diagnostics. It never holds passwords, keys or the contents of your database.', 'vulobackup')}>
+			<SettingsFieldComponent label={__('Keep activity for', 'vulobackup')}>{number('log_retention_days', values.log_retention_days, (log_retention_days) => set({ log_retention_days }), 1, 365, __('days', 'vulobackup'))}</SettingsFieldComponent>
+		</SettingsSectionComponent>
+	</SettingsPanelComponent>
 );
 
 const AdvancedPanel = ({ values, set }: PanelProps) => (
-	<Sections>
-		<Section icon="refresh" title={__('Restore', 'vulobackup')} desc={__('What a restore does before it replaces anything.', 'vulobackup')}>
-			<Wide>
-				<Switch
-					name="safety_backup"
-					label={__('Suggest a safety backup before every restore', 'vulobackup')}
+	<SettingsPanelComponent>
+		<SettingsSectionComponent icon="refresh" title={__('Restore', 'vulobackup')} desc={__('What a restore does before it replaces anything.', 'vulobackup')}>
+			<SettingsWideComponent>
+				<SettingRowComponent
+					title={__('Suggest a safety backup before every restore', 'vulobackup')}
 					desc={__('The restore screen starts with "Back up the current site first" switched on. The newest two safety backups are kept.', 'vulobackup')}
-					checked={values.safety_backup}
-					onChange={(safety_backup) => set({ safety_backup })}
+					control={
+						<SettingToggle
+							label={false}
+							ariaLabel={__('Suggest a safety backup before every restore', 'vulobackup')}
+							checked={values.safety_backup}
+							onChange={(safety_backup) => set({ safety_backup })}
+						/>
+					}
 				/>
-			</Wide>
-		</Section>
-		<Section icon="tools" title={__('Server limits', 'vulobackup')} desc={__('Change these only if backups stop part-way. Diagnostics shows this server\'s limits.', 'vulobackup')}>
-			<Row label={__('Seconds per step', 'vulobackup')} desc={__('A backup is made in short steps so it fits within PHP\'s time limit. Lower this if backups keep stopping at the same point.', 'vulobackup')}>
+			</SettingsWideComponent>
+		</SettingsSectionComponent>
+		<SettingsSectionComponent icon="tools" title={__('Server limits', 'vulobackup')} desc={__('Change these only if backups stop part-way. Diagnostics shows this server\'s limits.', 'vulobackup')}>
+			<SettingsFieldComponent label={__('Seconds per step', 'vulobackup')} desc={__('A backup is made in short steps so it fits within PHP\'s time limit. Lower this if backups keep stopping at the same point.', 'vulobackup')}>
 				{number('step_seconds', values.step_seconds, (step_seconds) => set({ step_seconds }), 5, 120, __('seconds', 'vulobackup'))}
-			</Row>
-			<Row label={__('Archive size', 'vulobackup')} desc={__('Files are packed into archives of about this size. Smaller archives need less memory and resume faster after an interrupted upload.', 'vulobackup')}>
+			</SettingsFieldComponent>
+			<SettingsFieldComponent label={__('Archive size', 'vulobackup')} desc={__('Files are packed into archives of about this size. Smaller archives need less memory and resume faster after an interrupted upload.', 'vulobackup')}>
 				{number('part_size_mb', values.part_size_mb, (part_size_mb) => set({ part_size_mb }), 10, 2000, 'MB')}
-			</Row>
-		</Section>
-		<Section icon="delete" title={__('When VuloBackup is deleted', 'vulobackup')} desc={__('Your backups are never deleted with the plugin. This is about its settings only.', 'vulobackup')}>
-			<Row label={__('Settings', 'vulobackup')} desc={__('The backup folder and everything in it always stays on the server; delete it yourself if you no longer want it.', 'vulobackup')}>
-				<Segmented
-					label={__('Settings on uninstall', 'vulobackup')}
+			</SettingsFieldComponent>
+		</SettingsSectionComponent>
+		<SettingsSectionComponent icon="delete" title={__('When VuloBackup is deleted', 'vulobackup')} desc={__('Your backups are never deleted with the plugin. This is about its settings only.', 'vulobackup')}>
+			<SettingsFieldComponent label={__('Settings', 'vulobackup')} desc={__('The backup folder and everything in it always stays on the server; delete it yourself if you no longer want it.', 'vulobackup')}>
+				<ToggleInput
+					variant="filled"
+					ariaLabel={__('Settings on uninstall', 'vulobackup')}
 					value={values.keep_data_uninstall}
 					options={[
 						{ value: 'keep_data', label: __('Keep settings', 'vulobackup') },
 						{ value: 'delete_everything', label: __('Delete settings and stored credentials', 'vulobackup') },
 					]}
-					onChange={(keep_data_uninstall) => set({ keep_data_uninstall })}
+					onChange={(next) => set({ keep_data_uninstall: String(next) })}
 				/>
-			</Row>
-		</Section>
-	</Sections>
+			</SettingsFieldComponent>
+		</SettingsSectionComponent>
+	</SettingsPanelComponent>
 );
 
 export const Schedule = withSettings(__('Schedule', 'vulobackup'), 'clock', SchedulePanel);

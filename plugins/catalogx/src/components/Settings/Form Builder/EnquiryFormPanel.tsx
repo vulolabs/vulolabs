@@ -1,11 +1,15 @@
 /* global catalogxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import {
+	CardComponent,
+	FormGroupComponent,
+	FormGroupWrapperComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
-import '../../Popup/locked-preview.scss';
 
 const DefaultEnquiryFields: React.FC = () => (
 	<CardComponent
@@ -25,64 +29,54 @@ const DefaultEnquiryFields: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div className="cx-locked" style={{ minHeight: '20rem' }}>
-			<div
-				className="cx-locked-preview"
-				style={{ maxHeight: '20rem' }}
-				aria-hidden="true"
-				{...({ inert: '' } as Record<string, unknown>)}
-			>
-				<FormGroupWrapperComponent>
-					<FormGroupComponent row label={__('Quantity', 'woocommerce-catalog-enquiry')}>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-					<FormGroupComponent row label={__('Budget', 'woocommerce-catalog-enquiry')}>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-					<FormGroupComponent
-						row
-						label={__('Spec sheet upload', 'woocommerce-catalog-enquiry')}
+		<DummyDataComponent
+			compact
+			feature={{
+				icon: 'form',
+				title: __('Turn browsers into buyers', 'woocommerce-catalog-enquiry'),
+				description: __(
+					'A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed.',
+					'woocommerce-catalog-enquiry'
+				),
+			}}
+			heading={__('Turn browsers into buyers', 'woocommerce-catalog-enquiry')}
+			actions={
+				<>
+					<a
+						className="zyra-locked-button"
+						href={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
 					>
-						<TextInput value="" disabled onChange={() => {}} />
-					</FormGroupComponent>
-				</FormGroupWrapperComponent>
-			</div>
-
-			<div className="cx-locked-overlay">
-				<div className="cx-locked-card">
-					<span className="cx-locked-icon" aria-hidden="true">
-						<i className="adminfont-form" />
-					</span>
-					<h2>
-						{__('Turn browsers into buyers', 'woocommerce-catalog-enquiry')}
-					</h2>
-					<p>
-						{__(
-							'A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed.',
-							'woocommerce-catalog-enquiry'
-						)}
-					</p>
-					<div className="cx-locked-actions">
-						<a
-							className="cx-locked-button"
-							href={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
-						>
-							{catalogxAppLocalizer.vuloform_enquiry.can_activate
-								? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
-								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
-						</a>
-						<a
-							className="cx-locked-link"
-							href="https://wordpress.org/plugins/vuloform/"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{__('See what it adds', 'woocommerce-catalog-enquiry')}
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
+						{catalogxAppLocalizer.vuloform_enquiry.can_activate
+							? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
+							: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
+					</a>
+					<a
+						className="zyra-locked-link"
+						href="https://wordpress.org/plugins/vuloform/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{__('See what it adds', 'woocommerce-catalog-enquiry')}
+					</a>
+				</>
+			}
+			note=""
+		>
+			<FormGroupWrapperComponent>
+				<FormGroupComponent row label={__('Quantity', 'woocommerce-catalog-enquiry')}>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+				<FormGroupComponent row label={__('Budget', 'woocommerce-catalog-enquiry')}>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+				<FormGroupComponent
+					row
+					label={__('Spec sheet upload', 'woocommerce-catalog-enquiry')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+			</FormGroupWrapperComponent>
+		</DummyDataComponent>
 	</CardComponent>
 );
 

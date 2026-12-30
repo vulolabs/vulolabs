@@ -3,14 +3,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../../components/Popup/Popup';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
 import { FixOutcome } from '../../services/showFixOutcome';
 import { useFixNotice } from '../../services/useFixNotice';
-import { EmptyState, Skeleton } from '../ui';
 import './IssueDetailPanel.scss';
 
 interface BatchFixOutcome extends Omit<FixOutcome, 'noFixAvailable'> {
@@ -221,16 +219,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	if (!group) {
 		return (
-			<section className="vp-card vp-issue-detail">
-				<div className="vp-card-body">
-					<EmptyState
-						icon="issue"
-						tone="neutral"
-						title={__('Pick an issue', 'vulopilot')}
-						text={__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
-					/>
-				</div>
-			</section>
+			<CardComponent className="vp-issue-detail">
+				<EmptyStateComponent
+					icon="issue"
+					title={__('Pick an issue', 'vulopilot')}
+				>
+					{__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
+				</EmptyStateComponent>
+			</CardComponent>
 		);
 	}
 
@@ -561,7 +557,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 				<span>{group.count}</span>
 			</h4>
 
-			{isLoadingAffected && <Skeleton />}
+			{isLoadingAffected && <SkeletonComponent variant="rectangular" height={3} />}
 
 			{!isLoadingAffected && affectedItems && 0 === affectedItems.length && (
 				<p className="vp-issue-note">{__('No individual findings could be loaded for this group right now.', 'vulopilot')}</p>
@@ -621,10 +617,13 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	return (
 		<>
-			<section className={`vp-card vp-issue-detail is-${group.severity}`} aria-label={__('Issue details', 'vulopilot')}>
+			<CardComponent
+				className={`vp-issue-detail is-${group.severity}`}
+				ariaLabel={__('Issue details', 'vulopilot')}
+			>
 				<header className="vp-issue-detail-head">
 					<span className="vp-issue-detail-eyebrow">
-						{group.fixed && <span className="vp-pill">{__('Fixed', 'vulopilot')}</span>}
+						{group.fixed && <span className="zyra-pill">{__('Fixed', 'vulopilot')}</span>}
 						<em>{SEVERITY_LABEL[group.severity]}</em>
 						<span aria-hidden="true">·</span>
 						{CATEGORY_LABELS[group.category] ?? group.category}
@@ -632,10 +631,10 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<h3>{group.label}</h3>
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
-						<button type="button" className="vp-issue-ask" onClick={() => onAsk(group)}>
+						<ButtonInput type="button" color="secondary" className="vp-issue-ask pill" onClick={() => onAsk(group)}>
 							<i className="adminfont-ai" aria-hidden="true" />
 							{__('Ask Copilot about this', 'vulopilot')}
-						</button>
+						</ButtonInput>
 					)}
 				</header>
 
@@ -728,12 +727,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 										  )}
 								</span>
 								<ButtonInput
-									buttons={{
-										text: __('Unlock with Pro', 'vulopilot'),
-										icon: 'pro-tag',
-										color: 'purple-bg',
-										onClick: () => setProPopup('generic'),
-									}}
+									buttons={[
+										{
+											text: __('Unlock with Pro', 'vulopilot'),
+											icon: 'pro-tag',
+											color: 'primary',
+											onClick: () => setProPopup('generic'),
+										},
+									]}
 								/>
 							</div>
 						</>
@@ -744,20 +745,20 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<footer className="vp-issue-detail-actions">
 						{fixNotice}
 						<div className="vp-issue-detail-buttons">
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className="vp-text-btn is-danger"
 								disabled={isBusy}
 								onClick={() => handleBulkStatus('ignored', __('All findings in this group ignored.', 'vulopilot'))}
 							>
 								{__('Ignore all', 'vulopilot')}
-							</button>
+							</ButtonInput>
 							<ButtonInput
 								buttons={[
 									{
 										text: __('Resolve all', 'vulopilot'),
 										icon: 'check',
-										color: hasFix ? 'purple' : 'purple-bg',
+										color: hasFix ? 'secondary' : 'primary',
 										disabled: isBusy,
 										onClick: () =>
 											handleBulkStatus('resolved', __('All findings in this group marked resolved.', 'vulopilot')),
@@ -768,7 +769,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 												{
 													text: __('Fix with AI', 'vulopilot'),
 													icon: 'ai',
-													color: 'purple-bg',
+													color: 'primary',
 													disabled: isBusy,
 													onClick: handleFix,
 												},
@@ -779,10 +780,10 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 						</div>
 					</footer>
 				)}
-			</section>
+			</CardComponent>
 
 			<PopupComponent open={!!proPopup} onClose={() => setProPopup(null)} width={31.25} height="auto" position="lightbox">
-				{'one-click-fix' === proPopup ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{'one-click-fix' === proPopup ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 		</>
 	);

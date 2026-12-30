@@ -1,3 +1,4 @@
+@use '../../src/storefront-config.scss' as *;
 // common style start
 .status-badge {
     font-size: 0.813rem;
@@ -6,101 +7,81 @@
     border-radius: 0.313rem;
     border: 0.063rem solid;
     font-weight: 500;
-
     &.red-badge,
     &.badge-outofstock {
-        color: #f7a79a;
-        background-color: #fff3f1;
+        color: color-mix(in srgb, $color-error 55%, $background-white);
+        background-color: $color-error-soft;
     }
-
     &.green-badge,
     &.badge-instock {
-        color: #6bbf8f;
-        background-color: #e8fbea;
+        color: $color-success;
+        background-color: $color-success-soft;
     }
-
     &.yellow-badge {
-        color: #d4b86a;
-        background-color: #fffce8;
+        color: $color-warning;
+        background-color: $color-warning-soft;
     }
-
     &.blue-badge {
-        color: #6f78c7;
-        background-color: #e8efff;
+        color: $color-info;
+        background-color: $color-info-soft;
     }
 }
-
 // for form error text
 .error-text{
     font-size: 0.875rem;
     display: block;
-    color: #ff0000d6;
+    color: color-mix(in srgb, $color-error 84%, transparent);
 }
-
 /* Loader Styles */
 .skeleton {
     display: inline-block;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(90deg, #dbdbdb 25%, #fff 37%, #dbdbdb 63%);
+    background: linear-gradient(90deg, $border-color-strong 25%, $background-white 37%, $border-color-strong 63%);
     background-size: 400% 100%;
     animation: skeleton-loading 1.4s ease infinite;
     font-size: inherit;
     line-height: inherit;
-
     &-text {
         height: 1em;
         border-radius: 0.313rem;
     }
-
     &-rectangular {
         border-radius: 0.313rem;
     }
-
     &-circular {
         border-radius: 50%;
     }
 }
-
 @keyframes skeleton-loading {
     0% {
         background-position: 100% 0;
     }
-
     100% {
         background-position: -100% 0;
     }
 }
-
 // common style end
-
-
 .catalogx-table {
     .product-cell {
         display: flex;
         gap: 0.5rem;
         align-items: center;
-
-
         img {
             width: 3rem;
         }
-
         svg {
-            color: #ff0000c2;
+            color: color-mix(in srgb, $color-error 76%, transparent);
             cursor: pointer;
         }
-
         span {
             font-size: 0.913rem;
         }
     }
-
     .regular-price {
         text-decoration: line-through;
     }
 }
-
 // table filter
 .table-filters {
     display: flex;
@@ -108,49 +89,37 @@
     align-items: center;
     margin-bottom: 1rem;
 }
-
-
-
 // My Quote page start
-
 .update-cart-btn {
     margin-bottom: 1rem;
 }
-
 // My Quote page end
-
 // shop page start
 .enquiry-btn,
 .quote-btn {
     display: inline-block;
 }
-
 // shop page end
-
 // quote thank you page start
 .quote-thank-you-section {
     text-align: center;
     padding: 2rem;
-    border: 0.063rem solid #00000030;
+    border: 0.063rem solid color-mix(in srgb, $color-shadow 19%, transparent);
     border-radius: 0.313rem;
-
     h2 {
         margin: 0;
     }
 }
-
 .added_to_cart,
 .catalogx-add-request-quote-button {
     margin-bottom: 0.238rem;
 }
-
 // single product qty dropdown start
 .quantity {
     position: relative;
-
     .qty-dropdown-wrapper {
         position: absolute;
-        background: #fff;
+        background: $background-white;
         border: 0.063rem solid;
         width: 20rem;
         padding: 0.625rem;
@@ -158,52 +127,43 @@
         z-index: 99;
         bottom: -100%;
         display: none; // for hide rule dropdown on page load
-
         .qty-option {
             display: flex;
             justify-content: space-between;
-            border-bottom: .063rem solid #00000038;
+            border-bottom: .063rem solid color-mix(in srgb, $color-shadow 22%, transparent);
             padding: 0.25rem 0.625rem;
         }
-
         .qty-option:last-child{
             border-bottom: none;
         }
     }
 }
-
-
 // single product qty dropdown end
-
 // single product page buy more section
 .buy-more-save-more {
     .container {
         display: flex;
         flex-direction: row;
         gap: 0.625rem;
-        border: 0.063rem solid #ddd;
+        border: 0.063rem solid $border-color-strong;
         padding: 0.625rem;
         overflow-x: auto;
         margin-top: 1rem;
-
         .card {
             flex: 1;
             min-width: 9.375rem;
-            border: 0.063rem solid #eee;
+            border: 0.063rem solid $border-color;
             padding: 0.625rem;
             border-radius: 0.313rem;
             text-align: center;
-            box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 10%);
+            box-shadow: 0 0.125rem 0.25rem color-mix(in srgb, $color-shadow 10%, transparent);
             position: relative;
-
             h3 {
                 margin: 1.45rem 0 0.313rem; // for overwrite theme style
             }
-
             h4{
                 margin: 0 !important; // for overwrite theme style
             }
-
             .discounted-amount {
                 position: absolute;
                 top: 0.5rem;
@@ -212,5 +172,4 @@
         }
     }
 }
-
 // single product page buy more section

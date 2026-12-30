@@ -10,6 +10,7 @@ import {
 	ContainerComponent,
 	InformationItemComponent,
 	TrendStatComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { getApiLink, useModules } from '@zyra/core';
 import { formatCurrency } from '../../../services/commonFunction';
@@ -187,10 +188,10 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 		onClick: () => void,
 		label: string = __('View all', 'dc-woocommerce-multi-vendor')
 	) => (
-		<button type="button" className="mvx-store-more" onClick={onClick}>
+		<ButtonInput unstyled type="button" className="mvx-store-more" onClick={onClick}>
 			{label}
 			<i className="adminfont-arrow-right" aria-hidden="true" />
-		</button>
+		</ButtonInput>
 	);
 
 	const primaryMethodId = getPrimaryPaymentMethodId(
@@ -402,10 +403,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 				</ColumnComponent>
 				<ColumnComponent grid={4}>
 					{/* The facts an admin checks first, as one list: label left, value right. */}
-					<CardComponent
-						title={__('Store details', 'dc-woocommerce-multi-vendor')}
-						className="mvx-store-details"
-					>
+					<CardComponent title={__('Store details', 'dc-woocommerce-multi-vendor')}>
 						<dl className="mvx-store-facts">
 							<div>
 								<dt>{__('Owner', 'dc-woocommerce-multi-vendor')}</dt>

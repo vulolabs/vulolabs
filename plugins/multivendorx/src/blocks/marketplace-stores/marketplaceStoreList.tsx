@@ -1,7 +1,7 @@
 /* global storesList */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import { MapComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 
@@ -400,6 +400,9 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 					<div className="view-tabs-wrapper">
 						<ul className="view-tabs">
 							<li
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								className={viewMode === 'list' ? 'active' : ''}
 								onClick={() => setViewMode('list')}
 							>
@@ -407,6 +410,9 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 							</li>
 
 							<li
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								className={viewMode === 'split' ? 'active' : ''}
 								onClick={() => setViewMode('split')}
 							>
@@ -414,6 +420,9 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 							</li>
 
 							<li
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								className={viewMode === 'map' ? 'active' : ''}
 								onClick={() => setViewMode('map')}
 							>
@@ -428,6 +437,10 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 								<div className="woocommerce-widget-layered-nav-list">
 									<div className="woocommerce-product-search">
 										<input
+											aria-label={__(
+												'Enter Address',
+												'dc-woocommerce-multi-vendor'
+											)}
 											type="text"
 											className="search-field"
 											value={filters.address}

@@ -1,6 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { CardComponent, ButtonInput } from '@zyra/components';
 
 /** The setup checklist's steps. A tab's form reports the ones it saves (see `onProgress`), so ticks follow edits. */
 export type SetupStepKey =
@@ -302,42 +303,37 @@ const StoreTabLayout = ({
 			</div>
 			<aside className="mvx-store-aside">
 				{sections.length > 1 && (
-					<nav
-						className="mvx-aside-card mvx-aside-sections"
-						aria-label={__('Sections on this tab', 'dc-woocommerce-multi-vendor')}
-					>
-						<h2 className="mvx-aside-title">
-							{__('On this tab', 'dc-woocommerce-multi-vendor')}
-						</h2>
-						<ul>
-							{sections.map((section, index) => (
-								<li key={section.title}>
-									<button
-										type="button"
-										className={
-											index === activeSection
-												? 'is-active'
-												: ''
-										}
-										aria-current={
-											index === activeSection
-												? 'location'
-												: undefined
-										}
-										onClick={() => jumpTo(index)}
-									>
-										{section.title}
-									</button>
-								</li>
-							))}
-						</ul>
-					</nav>
+					<CardComponent className="mvx-aside-card mvx-aside-sections" title={__('On this tab', 'dc-woocommerce-multi-vendor')}>
+						<nav aria-label={__('Sections on this tab', 'dc-woocommerce-multi-vendor')}>
+							<ul>
+								{sections.map((section, index) => (
+									<li key={section.title}>
+										<ButtonInput unstyled
+											type="button"
+											className={
+												index === activeSection
+													? 'is-active'
+													: ''
+											}
+											aria-current={
+												index === activeSection
+													? 'location'
+													: undefined
+											}
+											onClick={() => jumpTo(index)}
+										>
+											{section.title}
+										</ButtonInput>
+									</li>
+								))}
+							</ul>
+						</nav>
+					</CardComponent>
 				)}
-				<section className="mvx-aside-card mvx-aside-setup">
-					<div className="mvx-aside-setup-head">
-						<h2 className="mvx-aside-title">
-							{__('Store setup', 'dc-woocommerce-multi-vendor')}
-						</h2>
+				<CardComponent
+					className="mvx-aside-card mvx-aside-setup"
+					title={__('Store setup', 'dc-woocommerce-multi-vendor')}
+					action={
 						<span className="mvx-aside-count">
 							{sprintf(
 								/* translators: 1: steps done, 2: all steps. */
@@ -346,7 +342,8 @@ const StoreTabLayout = ({
 								steps.length
 							)}
 						</span>
-					</div>
+					}
+				>
 					<div
 						className="mvx-aside-progress"
 						role="progressbar"
@@ -378,7 +375,7 @@ const StoreTabLayout = ({
 							const done = isDone(step.key);
 							return (
 								<li key={step.key}>
-									<button
+									<ButtonInput unstyled
 										type="button"
 										className={done ? 'is-done' : ''}
 										onClick={() => goToStep(step)}
@@ -403,12 +400,12 @@ const StoreTabLayout = ({
 											className="adminfont-arrow-right mvx-aside-go"
 											aria-hidden="true"
 										/>
-									</button>
+									</ButtonInput>
 								</li>
 							);
 						})}
 					</ul>
-				</section>
+				</CardComponent>
 			</aside>
 		</div>
 	);

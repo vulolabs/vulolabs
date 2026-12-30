@@ -1072,17 +1072,19 @@ const AddOrder = () => {
 								</FormGroupWrapperComponent>
 
 								<ButtonInput
-									buttons={{
-										icon: 'plus',
-										text: __(
-											'Add New Customer',
-											'dc-woocommerce-multi-vendor'
-										),
-										onClick: () =>
-											setShowCreateCustomer(
-												!showCreateCustomer
+									buttons={[
+										{
+											icon: 'plus',
+											text: __(
+												'Add New Customer',
+												'dc-woocommerce-multi-vendor'
 											),
-									}}
+											onClick: () =>
+												setShowCreateCustomer(
+													!showCreateCustomer
+												),
+										},
+									]}
 								/>
 							</>
 						)}
@@ -1223,11 +1225,13 @@ const AddOrder = () => {
 							</FormGroupWrapperComponent>
 
 							<ButtonInput
-								buttons={{
-									icon: 'plus',
-									text: __('Create', 'dc-woocommerce-multi-vendor'),
-									onClick: () => createCustomer(),
-								}}
+								buttons={[
+									{
+										icon: 'plus',
+										text: __('Create', 'dc-woocommerce-multi-vendor'),
+										onClick: () => createCustomer(),
+									},
+								]}
 							/>
 						</CardComponent>
 					)}

@@ -119,7 +119,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 			<div className="vulocart-term-head">
 				<h4>{ label }</h4>
 				{ ! isOpen && (
-					<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-purple', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-primary', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } ] } />
 				) }
 			</div>
 
@@ -129,13 +129,13 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					{ selected.map( ( option ) => (
 						<span className="vulocart-term-chip" key={ option.value }>
 							{ plain( option.label ) }
-							<button
+							<ButtonInput unstyled
 								type="button"
 								aria-label={ sprintf( /* translators: %s: term name. */ __( 'Remove %s', 'vulocart' ), plain( option.label ) ) }
 								onClick={ () => onChange( value.filter( ( slug ) => slug !== option.value ) ) }
 							>
 								<i className="adminfont-close" aria-hidden="true" />
-							</button>
+							</ButtonInput>
 						</span>
 					) ) }
 				</div>
@@ -169,24 +169,24 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 								}
 							} }
 						/>
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Done', 'vulocart' ), color: 'text-purple', onClick: close } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Done', 'vulocart' ), color: 'text-primary', onClick: close } ] } />
 					</div>
 
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (
 							<li key={ option.value }>
-								<button type="button" onClick={ () => choose( option.value ) }>
+								<ButtonInput unstyled type="button" onClick={ () => choose( option.value ) }>
 									{ plain( option.label ) }
-								</button>
+								</ButtonInput>
 							</li>
 						) ) }
 
 						{ onCreate && typed && ! exact && (
 							<li className="is-create">
-								<button type="button" disabled={ isCreating } onClick={ create }>
+								<ButtonInput unstyled type="button" disabled={ isCreating } onClick={ create }>
 									<i className="adminfont-plus" aria-hidden="true" />
 									{ isCreating ? __( 'Adding…', 'vulocart' ) : sprintf( /* translators: %s: typed name. */ __( 'Create “%s”', 'vulocart' ), typed ) }
-								</button>
+								</ButtonInput>
 							</li>
 						) }
 

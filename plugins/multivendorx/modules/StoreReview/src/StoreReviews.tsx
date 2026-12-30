@@ -4,13 +4,14 @@ import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput, TextAreaInput } from '@zyra/inputs';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
-import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	formatLocalDate,
@@ -128,7 +129,12 @@ const StoreReviews: React.FC = () => {
 				setReplyText('');
 			})
 			.catch(() => {
-				alert(__('Failed to save reply', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to save reply', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -145,7 +151,12 @@ const StoreReviews: React.FC = () => {
 				}
 			})
 			.catch(() => {
-				alert(__('Failed to fetch review data', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to fetch review data', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -349,10 +360,9 @@ const StoreReviews: React.FC = () => {
 				onClose={() => setConfirmOpen(false)}
 				width={31.25}
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Review', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={
+					message={
 						selectedRv
 							? __(
 									'Are you sure you want to delete review?',
@@ -360,8 +370,8 @@ const StoreReviews: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);
@@ -404,7 +414,7 @@ const StoreReviews: React.FC = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=store-reviews'}
 							>
 								{__('Review settings', 'dc-woocommerce-multi-vendor')}
@@ -452,7 +462,7 @@ const StoreReviews: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedReview(null),
 								},
 								{
@@ -468,7 +478,7 @@ const StoreReviews: React.FC = () => {
 						<div className="review-popup-wrapper">
 							<div className="customer-wrapper">
 								<div className="avatar">
-									<span className="purple-bg">
+									<span className="primary">
 										{selectedReview.customer_name
 											.charAt(0)
 											.toUpperCase()}

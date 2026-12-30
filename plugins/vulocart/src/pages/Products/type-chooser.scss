@@ -1,19 +1,10 @@
+@use '../../styles/config' as *;
 // "What are you selling?" - the first step of Add product. Same look as the dashboard: a soft lavender band behind
 // one white hairline card, quiet type, a single accent.
 .vulocart-product-edit-page.vc-chooser-page {
-	--vc-c-ink: #16151d;
-	--vc-c-muted: #75747f;
-	--vc-c-soft: #a3a2ad;
-	--vc-c-line: #ebebef;
-	--vc-c-hair: #f0f0f3;
-	--vc-c-accent: #5007aa;
-	--vc-c-quiet: #f1f1f4;
-	--vc-c-lav: #f0ebfe;
-
 	position: relative;
 	padding: 2.5rem 1.5rem 3rem !important;
 	isolation: isolate;
-
 	// The band: a pale wash fading into the page, like the dashboard header.
 	&::before {
 		content: "";
@@ -23,29 +14,26 @@
 		z-index: -1;
 		border-radius: 1rem;
 		background:
-			radial-gradient(40rem 12rem at 85% -10%, rgba(80, 7, 170, 0.09), transparent 70%),
-			linear-gradient(180deg, #f6f3fe, rgba(246, 243, 254, 0));
+			radial-gradient(40rem 12rem at 85% -10%, color-mix(in srgb, $theme-color 9%, transparent), transparent 70%),
+			linear-gradient(180deg, $background-color, transparent);
 	}
 }
-
 .vc-chooser {
 	max-width: 50rem;
 	margin: 0 auto;
 	padding: 1.75rem 1.75rem 0;
-	background: #fff;
-	border: 1px solid var(--vc-c-line);
+	background: $background-white;
+	border: 1px solid $border-color;
 	border-radius: 14px;
-	box-shadow: 0 1px 2px rgba(22, 21, 29, 0.04), 0 12px 32px -16px rgba(22, 21, 29, 0.12);
-	color: var(--vc-c-ink);
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent), 0 12px 32px -16px color-mix(in srgb, $color-shadow 12%, transparent);
+	color: $text-color;
 }
-
 .vc-chooser-head {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: 1rem;
 	margin-bottom: 1.375rem;
-
 	h1 {
 		margin: 0;
 		padding: 0;
@@ -53,16 +41,14 @@
 		line-height: 1.3;
 		font-weight: 600;
 		letter-spacing: -0.01em;
-		color: var(--vc-c-ink);
+		color: $text-color;
 	}
-
 	p {
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
-		color: var(--vc-c-muted);
+		color: $sub-text-color;
 	}
 }
-
 .vc-chooser-close {
 	display: inline-flex;
 	align-items: center;
@@ -71,16 +57,14 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: 9px;
-	color: var(--vc-c-muted);
+	color: $sub-text-color;
 	text-decoration: none;
-
 	&:hover,
 	&:focus-visible {
-		background: var(--vc-c-quiet);
-		color: var(--vc-c-ink);
+		background: $background-color;
+		color: $text-color;
 	}
 }
-
 // The types that can be started now.
 .vc-type-big {
 	display: grid;
@@ -89,12 +73,10 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
 }
-
 .vc-type-card {
 	display: flex;
 	align-items: flex-start;
@@ -102,29 +84,26 @@
 	width: 100%;
 	height: 100%;
 	padding: 1.125rem;
-	border: 1px solid var(--vc-c-line);
+	border: 1px solid $border-color;
 	border-radius: 12px;
-	background: #fff;
+	background: $background-white;
 	text-align: left;
 	cursor: pointer;
 	font: inherit;
 	color: inherit;
 	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-
 	&:hover,
 	&:focus-visible {
-		border-color: #c9b6f4;
-		box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.08), 0 8px 20px -12px rgba(80, 7, 170, 0.35);
+		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 8%, transparent), 0 8px 20px -12px color-mix(in srgb, $color-shadow 35%, transparent);
 		outline: none;
-
 		.vc-type-card-go {
-			background: var(--vc-c-accent);
-			color: #fff;
+			background: $theme-color;
+			color: $color-on-accent;
 			transform: translateX(2px);
 		}
 	}
 }
-
 .vc-type-card-icon {
 	display: inline-flex;
 	align-items: center;
@@ -133,18 +112,16 @@
 	width: 2.75rem;
 	height: 2.75rem;
 	border-radius: 10px;
-	background: var(--vc-c-lav);
-	color: var(--vc-c-accent);
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 1.25rem;
 }
-
 .vc-type-card-text {
 	display: flex;
 	flex-direction: column;
 	gap: 0.1875rem;
 	flex: 1;
 	min-width: 0;
-
 	strong {
 		display: flex;
 		align-items: center;
@@ -152,31 +129,27 @@
 		gap: 0.5rem;
 		font-size: 0.9688rem;
 		font-weight: 600;
-		color: var(--vc-c-ink);
+		color: $text-color;
 	}
-
 	> span {
 		font-size: 0.8125rem;
-		color: var(--vc-c-muted);
+		color: $sub-text-color;
 	}
-
 	small {
 		margin-top: 0.375rem;
 		font-size: 0.75rem;
-		color: var(--vc-c-soft);
+		color: $text-color-faint;
 	}
 }
-
 .vc-type-badge {
 	padding: 0.125rem 0.5rem;
 	border-radius: 999px;
-	background: var(--vc-c-lav);
-	color: var(--vc-c-accent);
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 0.6875rem;
 	font-weight: 600;
 	line-height: 1.5;
 }
-
 .vc-type-card-go {
 	display: inline-flex;
 	align-items: center;
@@ -186,16 +159,14 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 50%;
-	background: var(--vc-c-quiet);
-	color: var(--vc-c-muted);
+	background: $background-color;
+	color: $sub-text-color;
 	font-size: 0.75rem;
 	transition: background 0.15s, color 0.15s, transform 0.15s;
 }
-
 // The types waiting on Pro, a module or a setting.
 .vc-type-group {
 	margin-top: 1.625rem;
-
 	h2 {
 		display: flex;
 		align-items: center;
@@ -206,19 +177,17 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--vc-c-muted);
+		color: $sub-text-color;
 	}
 }
-
 .vc-type-pro {
 	padding: 0.0625rem 0.4375rem;
 	border-radius: 5px;
-	background: var(--vc-c-ink);
-	color: #fff;
+	background: $text-color;
+	color: $color-on-accent;
 	font-size: 0.625rem;
 	letter-spacing: 0.06em;
 }
-
 .vc-chooser .vc-type-group-link {
 	margin-left: auto;
 	padding: 0;
@@ -227,21 +196,19 @@
 	border: 0;
 	background: none;
 	box-shadow: none;
-	color: var(--vc-c-accent);
+	color: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	letter-spacing: 0;
 	text-transform: none;
 	text-decoration: none;
 	cursor: pointer;
-
 	&:hover,
 	&:focus-visible {
 		background: none;
 		text-decoration: underline;
 	}
 }
-
 .vc-type-tiles {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -249,13 +216,11 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		min-width: 0;
 		margin: 0;
 	}
 }
-
 .vc-type-tile {
 	position: relative;
 	display: flex;
@@ -265,47 +230,40 @@
 	width: 100%;
 	height: 100%;
 	padding: 0.75rem;
-	border: 1px solid var(--vc-c-hair);
+	border: 1px solid $background-color;
 	border-radius: 10px;
-	background: #fcfcfd;
+	background: $background-muted;
 	text-align: left;
 	font: inherit;
 	color: inherit;
-
 	&:is(button) {
 		cursor: pointer;
-
 		&:hover,
 		&:focus-visible {
-			border-color: var(--vc-c-line);
-			background: #fff;
+			border-color: $border-color;
+			background: $background-white;
 			outline: none;
-
 			.vc-type-tip {
 				opacity: 1;
 				transform: translate(-50%, 0);
 			}
 		}
 	}
-
 	strong {
 		margin-top: 0.5rem;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: var(--vc-c-ink);
+		color: $text-color;
 	}
-
 	small {
 		font-size: 0.7188rem;
 		line-height: 1.35;
-		color: var(--vc-c-soft);
+		color: $text-color-faint;
 	}
-
 	.vc-type-tile-why {
-		color: #b45309;
+		color: $color-warning;
 	}
 }
-
 .vc-type-tile-icon {
 	display: inline-flex;
 	align-items: center;
@@ -313,19 +271,17 @@
 	width: 1.875rem;
 	height: 1.875rem;
 	border-radius: 8px;
-	background: var(--vc-c-quiet);
-	color: var(--vc-c-muted);
+	background: $background-color;
+	color: $sub-text-color;
 	font-size: 0.9375rem;
 }
-
 .vc-type-tile-lock {
 	position: absolute;
 	top: 0.75rem;
 	right: 0.75rem;
 	font-size: 0.6875rem;
-	color: var(--vc-c-soft);
+	color: $text-color-faint;
 }
-
 .vc-type-enable {
 	max-width: 100%;
 	min-width: 0;
@@ -333,26 +289,23 @@
 	text-align: left;
 	white-space: normal;
 	padding: 0.3125rem 0.625rem;
-	border: 1px solid var(--vc-c-line);
+	border: 1px solid $border-color;
 	border-radius: 9px;
-	background: #fff;
-	color: var(--vc-c-ink);
+	background: $background-white;
+	color: $text-color;
 	font: inherit;
 	font-size: 0.75rem;
 	font-weight: 500;
 	cursor: pointer;
-
 	&:hover:not(:disabled) {
-		border-color: var(--vc-c-accent);
-		color: var(--vc-c-accent);
+		border-color: $theme-color;
+		color: $theme-color;
 	}
-
 	&:disabled {
 		opacity: 0.6;
 		cursor: progress;
 	}
 }
-
 .vc-type-tip {
 	position: absolute;
 	bottom: calc(100% + 0.5rem);
@@ -361,8 +314,8 @@
 	width: 13rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: 9px;
-	background: var(--vc-c-ink);
-	color: rgba(255, 255, 255, 0.78);
+	background: $text-color;
+	color: color-mix(in srgb, $color-on-accent 78%, transparent);
 	font-size: 0.75rem;
 	line-height: 1.45;
 	text-align: left;
@@ -370,55 +323,47 @@
 	pointer-events: none;
 	transform: translate(-50%, 4px);
 	transition: opacity 0.12s, transform 0.12s;
-
 	b {
-		color: #fff;
+		color: $color-on-accent;
 		font-weight: 600;
 	}
-
 	em {
 		display: block;
 		margin-top: 0.25rem;
 		font-style: normal;
-		color: #cdb8ff;
+		color: color-mix(in srgb, $theme-color 55%, $background-white);
 	}
 }
-
 .vc-chooser-foot {
 	display: flex;
 	align-items: center;
 	margin: 1.625rem -1.75rem 0;
 	padding: 0.875rem 1.75rem;
-	border-top: 1px solid var(--vc-c-hair);
+	border-top: 1px solid $background-color;
 	border-radius: 0 0 14px 14px;
-	background: #fcfcfd;
-
+	background: $background-muted;
 	label {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 		font-size: 0.8125rem;
-		color: var(--vc-c-muted);
+		color: $sub-text-color;
 		cursor: pointer;
 	}
-
 	input[type="checkbox"] {
 		margin: 0;
 	}
 }
-
 @media (max-width: 960px) {
 	.vc-type-tiles {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
-
 @media (max-width: 600px) {
 	.vc-type-big,
 	.vc-type-tiles {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-
 	.vc-type-big {
 		grid-template-columns: 1fr;
 	}

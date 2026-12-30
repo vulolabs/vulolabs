@@ -4,15 +4,15 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	ModuleGridComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { getModuleData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import './modules.scss';
 
 /**
  * Settings → Modules, laid out like VuloCart's: category pills, an All / Active / Inactive switch with search, then a
  * compact card per module (icon, name, category, settings link and switch, two lines of description, what is
- * included free and what Pro adds). The cards are zyra's `ModuleGridComponent`; modules.scss restyles it.
+ * included free and what Pro adds). The cards are zyra's `ModuleGridComponent`.
  *
  * zyra reads the active state from its `useModules()` store and POSTs `{ id, action }` to `catalogx/v1/modules` when a
  * switch is flipped. A locked Pro module opens the Pro popup instead.
@@ -32,7 +32,7 @@ const PluginModules: React.FC = () => (
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="catalogx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				freeBadgeText={__('Included', 'woocommerce-catalog-enquiry')}
 				proBadgeText={__('With Pro', 'woocommerce-catalog-enquiry')}
 				labels={{

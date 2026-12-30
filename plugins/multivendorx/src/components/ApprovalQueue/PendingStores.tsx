@@ -201,6 +201,7 @@ const PendingStores: React.FC<object> = () => {
 					<TableCard
 						headers={headers}
 						variant="transparent"
+						hideHeader={false}
 						search={{
 							placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -223,13 +224,13 @@ const PendingStores: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=registration'}
 							>
 								{__('Registration settings', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
-								className="mvx-locked-link"
+								className="zyra-locked-link"
 								href={'#&tab=stores'}
 							>
 								{__('View all stores', 'dc-woocommerce-multi-vendor')}
@@ -245,6 +246,7 @@ const PendingStores: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}
@@ -278,7 +280,7 @@ const PendingStores: React.FC<object> = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setRejectPopupOpen(false);
 										setRejectReason('');
@@ -287,7 +289,7 @@ const PendingStores: React.FC<object> = () => {
 								{
 									icon: 'permanently-rejected',
 									text: __('Reject', 'dc-woocommerce-multi-vendor'),
-									color: 'red-bg',
+									color: 'danger-bg',
 									onClick: () => submitReject(),
 								},
 							]}

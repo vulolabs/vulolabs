@@ -3,9 +3,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, ConfirmPopupComponent } from '@zyra/components';
 import { TableCard, TableRow, QueryProps } from '@zyra/table';
-import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	getUrl,
@@ -60,7 +59,12 @@ const PendingReportAbuse: React.FC<object> = () => {
 				doRefreshTableData({});
 			})
 			.catch(() => {
-				alert(__('Failed to delete report', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to delete report', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			})
 			.finally(() => {
 				setConfirmOpen(false);
@@ -245,7 +249,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={
 									'#&tab=settings&subtab=product-compliance'
 								}
@@ -278,15 +282,14 @@ const PendingReportAbuse: React.FC<object> = () => {
 				onClose={() => setConfirmOpen(false)}
 				width={31.25}
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={__(
+					message={__(
 						'Are you sure you want to delete this abuse report?',
 						'dc-woocommerce-multi-vendor'
 					)}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);

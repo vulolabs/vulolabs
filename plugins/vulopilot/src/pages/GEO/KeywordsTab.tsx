@@ -1,9 +1,8 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, ColumnComponent, NoticeComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, ColumnComponent, NoticeComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../../components/Popup/Popup';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './SeoVisibility.scss';
@@ -54,11 +53,13 @@ const KeywordsTab = () => {
 					}
 				>
 					<ButtonInput
-						buttons={{
-							text: __('Connect Google Services', 'vulopilot'),
-							icon: 'link',
-							onClick: () => setIsPopupOpen(true),
-						}}
+						buttons={[
+							{
+								text: __('Connect Google Services', 'vulopilot'),
+								icon: 'link',
+								onClick: () => setIsPopupOpen(true),
+							},
+						]}
 					/>
 					<div className="gsc-benefits-title">
 						{__('Benefits of connecting your Google account', 'vulopilot')}
@@ -87,9 +88,9 @@ const KeywordsTab = () => {
 				position="lightbox"
 			>
 				{isModuleGate ? (
-					<ShowProPopup moduleName={KEYWORDS_MODULE_ID} />
+					<ProPopupComponent moduleName={KEYWORDS_MODULE_ID} />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</ColumnComponent>

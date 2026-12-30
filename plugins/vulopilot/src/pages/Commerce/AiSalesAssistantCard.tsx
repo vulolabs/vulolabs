@@ -64,7 +64,7 @@ const AiSalesAssistantCard = ({
 							},
 							{
 								text: __('Review Suggestions First', 'vulopilot'),
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: onReviewIssues,
 							},
 						]}

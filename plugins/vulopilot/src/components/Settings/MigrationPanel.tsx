@@ -147,12 +147,14 @@ const MigrationPanel = () => {
 						</p>
 					</div>
 					<ButtonInput
-						buttons={{
-							text: __('Start migration', 'vulopilot'),
-							icon: 'import',
-							color: 'purple-bg',
-							onClick: openWizard,
-						}}
+						buttons={[
+							{
+								text: __('Start migration', 'vulopilot'),
+								icon: 'import',
+								color: 'primary',
+								onClick: openWizard,
+							},
+						]}
 					/>
 				</header>
 
@@ -222,15 +224,17 @@ const MigrationPanel = () => {
 					)}
 
 					<ButtonInput
-						buttons={{
-							text: isImporting
-								? __('Importing…', 'vulopilot')
-								: __('Import', 'vulopilot'),
-							icon: 'cloud-upload',
-							color: 'purple-bg',
-							disabled: 0 === sources.length || isImporting,
-							onClick: runImport,
-						}}
+						buttons={[
+							{
+								text: isImporting
+									? __('Importing…', 'vulopilot')
+									: __('Import', 'vulopilot'),
+								icon: 'cloud-upload',
+								color: 'primary',
+								disabled: 0 === sources.length || isImporting,
+								onClick: runImport,
+							},
+						]}
 					/>
 				</div>
 

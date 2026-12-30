@@ -113,6 +113,7 @@ const PendingProducts: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				return (
@@ -121,14 +122,14 @@ const PendingProducts: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('publish', row.id),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
 							},
@@ -231,7 +232,7 @@ const PendingProducts: React.FC<object> = () => {
 			{ text: formatDate(row.date_created), color: 'blue' },
 			...(row.categories || []).map((cat) => ({
 				text: cat.name,
-				color: 'purple',
+				color: 'primary',
 			})),
 		],
 	});
@@ -256,6 +257,7 @@ const PendingProducts: React.FC<object> = () => {
 					<TableCard
 						headers={headers}
 						variant="transparent"
+						hideHeader={false}
 						search={{
 							placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -285,13 +287,13 @@ const PendingProducts: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=store-permissions'}
 							>
 								{__('Store permissions', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
-								className="mvx-locked-link"
+								className="zyra-locked-link"
 								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product`}
 							>
 								{__('View products', 'dc-woocommerce-multi-vendor')}
@@ -307,6 +309,7 @@ const PendingProducts: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}
@@ -347,7 +350,7 @@ const PendingProducts: React.FC<object> = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setRejectPopupOpen(false);
 										setRejectReason('');

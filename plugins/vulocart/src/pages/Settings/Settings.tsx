@@ -6,10 +6,9 @@ import { applyFilters } from '@wordpress/hooks';
 import { useLocation, Link } from 'react-router-dom';
 import { getApiLink, getApiResponse, getAvailableSettings, getSettingById } from '@zyra/core';
 import { InputRenderer } from '@zyra/inputs';
-import { CardComponent, NavigatorComponent, type SaveStatus } from '@zyra/components';
+import { CardComponent, NavigatorComponent, type SaveStatus, ProPopupComponent } from '@zyra/components';
 import { SettingProvider, useSetting } from '../../contexts/SettingContext';
 import { getTemplateData } from '../../services/templateService';
-import Popup from '../../components/Popup/Popup';
 import ModulesPanel from '../../components/Settings/ModulesPanel';
 import { getStates } from '../../blocks/shared/geo';
 
@@ -176,7 +175,7 @@ const Settings = () => {
 						settings={ settingModal }
 						setting={ setting }
 						updateSetting={ updateSetting }
-						Popup={ Popup }
+						Popup={ ProPopupComponent }
 						// A tab can opt in to InputRenderer's card-grouped layout with `groupBySections: true`
 						// (General.ts is the first).
 						groupBySections={ settingModal?.groupBySections }

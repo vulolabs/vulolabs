@@ -5,11 +5,10 @@ import type { MouseEvent, ReactNode } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput } from '@zyra/components';
 import { formatWpDate } from '../../services/formatWpDate';
 import { ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
 import { proLocked } from '../../components/Popup/ProSample';
-import Popup from '../../components/Popup/Popup';
 import { MigrationCard } from '../../components/Migration/MigrationCard';
 import './dashboard.scss';
 import { change as delta } from '../Reports/report';
@@ -87,11 +86,11 @@ const OFFLINE_METHODS = [ 'manual', 'bank-transfer', 'cash-on-delivery' ];
 
 /** Soft backgrounds for initials and product tiles: colour in surfaces, never in buttons. */
 const PASTELS = [
-	[ '#efe9fe', '#5007aa' ],
-	[ '#e3f4ea', '#12804a' ],
-	[ '#fdf0dc', '#b45309' ],
-	[ '#e5eefc', '#1d6fd6' ],
-	[ '#fde8ee', '#b4235a' ],
+	[ 'color-mix(in srgb, var(--color-primary) 7%, var(--background-white))', 'var(--color-primary)' ],
+	[ 'var(--color-success-soft)', 'var(--color-success)' ],
+	[ 'var(--color-warning-soft)', 'var(--color-warning)' ],
+	[ 'var(--color-info-soft)', 'var(--color-info)' ],
+	[ 'var(--color-pink-soft)', 'var(--color-pink)' ],
 ];
 
 /** Reads the chosen reporting range (in days) from localStorage, defaulting to 30. */
@@ -299,8 +298,8 @@ function Trend( { series, previous, currency, range, lastOrderAt }: { series: Po
 			>
 				<defs>
 					<linearGradient id="vcd-area" x1="0" x2="0" y1="0" y2="1">
-						<stop offset="0" stopColor="#5007aa" stopOpacity="0.12" />
-						<stop offset="1" stopColor="#5007aa" stopOpacity="0" />
+						<stop offset="0" stopColor="var(--color-primary)" stopOpacity="0.12" />
+						<stop offset="1" stopColor="var(--color-primary)" stopOpacity="0" />
 					</linearGradient>
 				</defs>
 				{ [ 1, 2, 3 ].map( ( step ) => (
@@ -639,12 +638,11 @@ function TodoCard( { items, waiting, overdue }: { items: Todo[]; waiting: number
 	}
 
 	return (
-		<section className="vcd-card vcd-todo" aria-labelledby="vcd-todo-title">
-			<header className="vcd-head is-large">
-				<h2 id="vcd-todo-title">{ __( 'To do', 'vulocart' ) }</h2>
-				{ waiting > 0 && <span className="vcd-muted">{ note }</span> }
-			</header>
-
+		<CardComponent
+			ariaLabel={ __( 'To do', 'vulocart' ) }
+			title={ __( 'To do', 'vulocart' ) }
+			action={ waiting > 0 && <span className="vcd-muted">{ note }</span> }
+		>
 			{ ! items.length && (
 				<div className="vcd-clear">
 					<i className="adminfont-check" aria-hidden="true" />
@@ -683,7 +681,7 @@ function TodoCard( { items, waiting, overdue }: { items: Todo[]; waiting: number
 								</span>
 								{ item.age && <span className="vcd-item-age">{ item.age }</span> }
 								<span className={ `vcd-item-action${ item.id === first ? ' is-kept' : '' }` }>
-									<span className={ `admin-btn is-small ${ item.id === first ? 'btn-purple-bg' : 'btn-purple' }` }>{ item.cta }</span>
+									<span className={ `admin-btn is-small ${ item.id === first ? 'btn-primary' : 'btn-secondary' }` }>{ item.cta }</span>
 								</span>
 								{ item.id !== first && <i className="adminfont-pagination-right-arrow vcd-item-chevron" aria-hidden="true" /> }
 							</a>
@@ -693,7 +691,7 @@ function TodoCard( { items, waiting, overdue }: { items: Todo[]; waiting: number
 			} ) }
 
 			{ items.length > 0 && <footer className="vcd-foot">{ __( 'Click a row to act on it. Done items leave the list.', 'vulocart' ) }</footer> }
-		</section>
+		</CardComponent>
 	);
 }
 
@@ -704,11 +702,11 @@ function ProLine() {
 	return (
 		<p className="vcd-pro">
 			{ createInterpolateElement( __( 'Conversion, lifetime value and abandoned carts are in <a>VuloCart Pro</a>.', 'vulocart' ), {
-				a: <button type="button" onClick={ () => setOpen( true ) } />,
+				a: <ButtonInput unstyled type="button" onClick={ () => setOpen( true ) } />,
 			} ) }
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
-					<Popup feature={ { title: ANALYTICS_VIEW.title, description: ANALYTICS_VIEW.description, icon: ANALYTICS_VIEW.icon } } />
+					<ProPopupComponent feature={ { title: ANALYTICS_VIEW.title, description: ANALYTICS_VIEW.description, icon: ANALYTICS_VIEW.icon } } />
 				</PopupComponent>
 			) }
 		</p>
@@ -827,7 +825,7 @@ const Dashboard = () => {
 						) }
 					</h1>
 					<p className="vcd-lede">{ lede }</p>
-					<a className="admin-btn btn-purple-bg" href="admin.php?page=products&action=add">
+					<a className="admin-btn btn-primary" href="admin.php?page=products&action=add">
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ __( 'Add product', 'vulocart' ) }
 					</a>
@@ -843,17 +841,19 @@ const Dashboard = () => {
 				{ band }
 				<div className="vcd-body">
 					{ failed ? (
-						<div className="vcd-card vcd-clear is-error">
-							<i className="adminfont-error" aria-hidden="true" />
-							<strong>{ __( 'The dashboard could not be loaded', 'vulocart' ) }</strong>
-							<span>{ __( 'Reload the page to try again.', 'vulocart' ) }</span>
-						</div>
+						<CardComponent>
+							<div className="vcd-clear is-error">
+								<i className="adminfont-error" aria-hidden="true" />
+								<strong>{ __( 'The dashboard could not be loaded', 'vulocart' ) }</strong>
+								<span>{ __( 'Reload the page to try again.', 'vulocart' ) }</span>
+							</div>
+						</CardComponent>
 					) : (
 						<div className="vcd-grid is-lifted">
-							<div className="vcd-card vcd-todo vcd-skeleton" />
+							<CardComponent isLoading />
 							<div className="vcd-side">
-								<div className="vcd-card vcd-skeleton" />
-								<div className="vcd-card vcd-skeleton is-short" />
+								<CardComponent isLoading />
+								<CardComponent isLoading />
 							</div>
 						</div>
 					) }
@@ -914,13 +914,11 @@ const Dashboard = () => {
 					<TodoCard items={ todo } waiting={ waiting } overdue={ overdue } />
 
 					<div className="vcd-side">
-						<section className="vcd-card" aria-labelledby="vcd-orders-title">
-							<header className="vcd-head">
-								<h2 id="vcd-orders-title">{ __( 'Latest orders', 'vulocart' ) }</h2>
-								<a className="vcd-head-link" href="admin.php?page=orders">
-									{ __( 'View all', 'vulocart' ) }
-								</a>
-							</header>
+						<CardComponent
+							ariaLabel={ __( 'Latest orders', 'vulocart' ) }
+							title={ __( 'Latest orders', 'vulocart' ) }
+							link={{ label: __( 'View all', 'vulocart' ), href: 'admin.php?page=orders' }}
+						>
 							{ ! summary.recent_orders.length && <p className="vcd-none">{ __( 'Orders show here as they come in.', 'vulocart' ) }</p> }
 							<ul className="vcd-rows">
 								{ summary.recent_orders.slice( 0, 5 ).map( ( order, index ) => {
@@ -946,13 +944,13 @@ const Dashboard = () => {
 									);
 								} ) }
 							</ul>
-						</section>
+						</CardComponent>
 
 						{ buyers > 0 && (
-							<section className="vcd-card vcd-customers" aria-labelledby="vcd-customers-title">
-								<header className="vcd-head">
-									<h2 id="vcd-customers-title">{ __( 'Customers', 'vulocart' ) }</h2>
-								</header>
+							<CardComponent
+								ariaLabel={ __( 'Customers', 'vulocart' ) }
+								title={ __( 'Customers', 'vulocart' ) }
+							>
 								<div className="vcd-pad">
 									<div className="vcd-big">
 										<span className="vcd-num">{ buyers }</span>
@@ -983,7 +981,7 @@ const Dashboard = () => {
 										</div>
 									</div>
 								</div>
-							</section>
+							</CardComponent>
 						) }
 					</div>
 				</div>
@@ -991,17 +989,19 @@ const Dashboard = () => {
 				{ /* Shown while WooCommerce holds a store to migrate, then until it is deactivated. */ }
 				<MigrationCard />
 
-				<section className="vcd-card vcd-perf" aria-labelledby="vcd-perf-title">
-					<header className="vcd-head">
-						<h2 id="vcd-perf-title">{ rangeTitle }</h2>
+				<CardComponent
+					ariaLabel={ rangeTitle }
+					title={ rangeTitle }
+					action={
 						<div className="vcd-seg" role="group" aria-label={ __( 'Date range', 'vulocart' ) }>
 							{ RANGES.map( ( option ) => (
-								<button key={ option.value } type="button" aria-pressed={ range === option.value } className={ range === option.value ? 'is-on' : '' } onClick={ () => setRange( option.value ) }>
+								<ButtonInput unstyled key={ option.value } type="button" aria-pressed={ range === option.value } className={ range === option.value ? 'is-on' : '' } onClick={ () => setRange( option.value ) }>
 									{ option.label }
-								</button>
+								</ButtonInput>
 							) ) }
 						</div>
-					</header>
+					}
+				>
 					<div className="vcd-kpis">
 						{ kpis.map( ( kpi ) => (
 							<div key={ kpi.label } className="vcd-kpi">
@@ -1018,14 +1018,14 @@ const Dashboard = () => {
 							: __( 'Revenue per day.', 'vulocart' ) }
 					</p>
 					{ series.length > 0 && <Trend series={ series } previous={ previousSeries } currency={ currency } range={ range } lastOrderAt={ summary.last_order_at } /> }
-				</section>
+				</CardComponent>
 
 				{ summary.top_products.length > 0 && (
-					<section className="vcd-card" aria-labelledby="vcd-best-title">
-						<header className="vcd-head">
-							<h2 id="vcd-best-title">{ __( 'Best sellers', 'vulocart' ) }</h2>
-							<span className="vcd-muted vcd-head-note">{ rangeTitle }</span>
-						</header>
+					<CardComponent
+						ariaLabel={ __( 'Best sellers', 'vulocart' ) }
+						title={ __( 'Best sellers', 'vulocart' ) }
+						action={ <span className="vcd-muted">{ rangeTitle }</span> }
+					>
 						<ol className="vcd-best">
 							{ summary.top_products.slice( 0, 6 ).map( ( product, index ) => {
 								const days = null !== product.stock && product.quantity > 0 ? Math.floor( product.stock / ( product.quantity / range ) ) : null;
@@ -1060,7 +1060,7 @@ const Dashboard = () => {
 								);
 							} ) }
 						</ol>
-					</section>
+					</CardComponent>
 				) }
 
 				{ /* vulocart-pro's Analytics module fills this through `vulocart_analytics_view` (one compact card). */ }

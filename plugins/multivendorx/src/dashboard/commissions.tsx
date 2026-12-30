@@ -4,7 +4,7 @@ import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 
 
-import { getApiLink, useModules } from '@zyra/core';
+import { onKeyActivate, getApiLink, useModules } from '@zyra/core';
 import { ListComponent, NavigatorHeaderComponent } from '@zyra/components';
 import { CategoryCount, QueryProps, TableCard, TableRow } from '@zyra/table';
 
@@ -320,6 +320,9 @@ const StoreCommission: React.FC = () => {
 				icon: 'order',
 				value: (
 					<span
+						role="button"
+						tabIndex={0}
+						onKeyDown={onKeyActivate}
 						className="link-item"
 						onClick={() =>
 							dashNavigate(navigate, [

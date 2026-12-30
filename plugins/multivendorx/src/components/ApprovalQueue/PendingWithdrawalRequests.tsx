@@ -52,6 +52,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
@@ -60,14 +61,14 @@ const PendingWithdrawal: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('approve', row),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row),
 							},
@@ -149,6 +150,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					format={multivendorxAppLocalizer.date_format}
 					currency={{
 						currencySymbol: multivendorxAppLocalizer.currency_symbol,
@@ -171,13 +173,13 @@ const PendingWithdrawal: React.FC<object> = () => {
 				actions: (
 					<>
 						<a
-							className="mvx-locked-button"
+							className="zyra-locked-button"
 							href={'#&tab=settings&subtab=payouts'}
 						>
 							{__('Payout settings', 'dc-woocommerce-multi-vendor')}
 						</a>
 						<a
-							className="mvx-locked-link"
+							className="zyra-locked-link"
 							href={'#&tab=transaction-history'}
 						>
 							{__('Transaction history', 'dc-woocommerce-multi-vendor')}
@@ -193,6 +195,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 			<TableCard
 				headers={headers}
 				variant="transparent"
+				hideHeader={false}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

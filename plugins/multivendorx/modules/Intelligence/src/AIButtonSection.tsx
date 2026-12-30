@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { getApiLink, useOutsideClick } from '@zyra/core';
+import { onKeyActivate, getApiLink, useOutsideClick } from '@zyra/core';
 import { PopupComponent, SkeletonComponent } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
@@ -337,7 +337,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 							{
 								icon: 'close',
 								text: 'Clear All',
-								color: 'red',
+								color: 'danger',
 								onClick: handleRegenerate,
 							},
 						]}
@@ -357,6 +357,9 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 								{AISuggestions.productName?.map(
 									(name: string, index: number) => (
 										<div
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											key={index}
 											className={`ai-item ${selected.name === index ? 'selected' : ''}`}
 											onClick={() =>
@@ -377,6 +380,9 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 								{AISuggestions.shortDescription?.map(
 									(text: string, index: number) => (
 										<div
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											key={index}
 											className={`ai-item ${selected.short === index ? 'selected' : ''}`}
 											onClick={() =>
@@ -410,6 +416,9 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 						{AISuggestions.productDescription?.map(
 							(text: string, index: number) => (
 								<div
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									key={index}
 									className={`ai-item ${selected.desc === index ? 'selected' : ''}`}
 									onClick={() => toggleSingle('desc', index)}
@@ -450,6 +459,9 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 							rows={5}
 						/>
 						<span
+							role="button"
+							tabIndex={0}
+							onKeyDown={onKeyActivate}
 							onClick={generateSuggestions}
 							className={`adminfont-send ${userPrompt.trim() && !loading ? 'active' : ''}`}
 							style={{

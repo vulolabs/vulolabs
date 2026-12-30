@@ -2,7 +2,7 @@
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 
 interface StoreReviewProps {
 	reviewsToShow: number;
@@ -194,6 +194,9 @@ const StoreReview: React.FC<StoreReviewProps> = ({
 													<p>{displayContent}</p>
 													{shouldTruncate && (
 														<span
+															role="button"
+															tabIndex={0}
+															onKeyDown={onKeyActivate}
 															onClick={() =>
 																toggleReview(
 																	review.review_id

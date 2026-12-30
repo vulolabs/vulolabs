@@ -3,11 +3,21 @@ import React, { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import {
+	ActivityListComponent,
+	AttentionListComponent,
+	AvatarComponent,
+	BadgeComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EmptyStateComponent,
+	SetupProgressComponent,
+	SetupStepsComponent,
+	StatComponent,
 	TrendStatComponent,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 
@@ -91,12 +101,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'moowoodle'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -129,9 +133,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -467,16 +468,6 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /**
  * One daily series (new enrollments or course revenue): thin bars, a hover tooltip, and the same figures as a table
  * for screen readers.
@@ -498,114 +489,31 @@ const DailyTrend = ({
 	/** The screen-reader table's caption and its figure column. */
 	caption: { title: string; column: string };
 	emptyText: string;
-}) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + valueOf(day), 0);
-	const max = niceMax(Math.max(0, ...daily.map(valueOf)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-
-	if (0 === total) {
-		return (
-			<div className="mw-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>{emptyText}</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="mw-insights-chart">
-			<div className="mw-insights-chart-plot" aria-hidden="true">
-				<div className="mw-insights-chart-grid">
-					<span data-value={formatAxis(max)} />
-					<span data-value={formatAxis(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="mw-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`mw-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="mw-insights-chart-bar"
-								style={{
-									height: `${(valueOf(day) / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="mw-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{formatValue(valueOf(hoveredDay))}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="mw-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'moowoodle')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{caption.title}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'moowoodle')}</th>
-							<th scope="col">{caption.column}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{formatValue(valueOf(day))}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+}) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: valueOf(day) }))}
+		formatValue={formatValue}
+		formatAxis={formatAxis}
+		caption={caption}
+		emptyText={emptyText}
+		labels={{
+			today: __('Today', 'moowoodle'),
+			date: __('Date', 'moowoodle'),
+		}}
+	/>
+);
 
 const STATUS_LABEL: Record<string, string> = {
 	enrolled: __('Enrolled', 'moowoodle'),
 	unenrolled: __('Unenrolled', 'moowoodle'),
 	expired: __('Expired', 'moowoodle'),
+};
+
+/** Each status's badge colour. */
+const STATUS_COLOR: Record<string, string> = {
+	enrolled: 'green',
+	unenrolled: 'red',
+	expired: 'gray',
 };
 
 interface InsightsProps {
@@ -650,7 +558,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const [chartMetric, setChartMetric] = useState<'enrollments' | 'revenue'>(
 		'enrollments'
 	);
-	const [showAllInsights, setShowAllInsights] = useState(false);
 
 	// Help & Support used to be its own tab; its links (`&view=help-support`) now scroll to the card once it is drawn.
 	useEffect(() => {
@@ -768,10 +675,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			? revenue.current / enrollments.new.current
 			: null;
 	const periodChoices = data.period_choices ?? [7, 30, 90];
-	// The most urgent few, so the list reads as priorities; the rest behind "Show all".
-	const visibleInsights = showAllInsights
-		? insights
-		: insights.slice(0, INSIGHTS_SHOWN);
 	const unenrolledMore =
 		enrollments.unenrolled.current - enrollments.unenrolled.previous;
 
@@ -787,102 +690,51 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				doneSteps,
 				steps.length
 			)}
-			className="mw-insights-setup"
 			action={
-				<div
-					className="mw-insights-progress"
-					role="progressbar"
-					aria-valuemin={0}
-					aria-valuemax={steps.length}
-					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'moowoodle')}
-				>
-					<span
-						style={{
-							width: `${(doneSteps / steps.length) * 100}%`,
-						}}
-					/>
-				</div>
+				<SetupProgressComponent
+					value={doneSteps}
+					max={steps.length}
+					label={__('Setup progress', 'moowoodle')}
+				/>
 			}
 		>
-			<ol className="mw-insights-steps">
-				{steps.map((step, index) => {
-					const state = step.done
-						? 'is-done'
-						: step === nextStep
-							? 'is-current'
-							: 'is-todo';
-
-					return (
-						<li
-							key={step.id}
-							className={state}
-							aria-current={
-								step === nextStep ? 'step' : undefined
-							}
-						>
-							<span
-								className="mw-insights-step-marker"
-								aria-hidden="true"
+			<SetupStepsComponent
+				doneLabel={__('(done)', 'moowoodle')}
+				steps={steps.map((step) => ({
+					...step,
+					actions: (
+						<>
+							<a
+								className="admin-btn btn-primary"
+								href={step.link}
 							>
-								{step.done ? (
-									<i className="adminfont-check" />
-								) : (
-									index + 1
-								)}
-							</span>
-							<div className="mw-insights-step-body">
-								<strong>
-									{step.done ? step.doneTitle : step.title}
-									{step.done && (
+								{step.cta}
+							</a>
+							{'connect' === step.id &&
+								!connection.configured && (
+									<a
+										className="mw-insights-more"
+										href={DOCS_URL}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{__('How to get a token', 'moowoodle')}
+										<i
+											className="adminfont-external"
+											aria-hidden="true"
+										/>
 										<span className="screen-reader-text">
-											{` ${__('(done)', 'moowoodle')}`}
+											{__(
+												'(opens in a new tab)',
+												'moowoodle'
+											)}
 										</span>
-									)}
-								</strong>
-								{/* Only the step to do now explains itself; the rest stay one quiet line. */}
-								{step === nextStep && (
-									<>
-										<p>{step.detail}</p>
-										<div className="mw-insights-step-actions">
-											<a
-												className="admin-btn btn-purple-bg"
-												href={step.link}
-											>
-												{step.cta}
-											</a>
-											{'connect' === step.id &&
-												!connection.configured && (
-													<a
-														className="mw-insights-more"
-														href={DOCS_URL}
-														target="_blank"
-														rel="noopener noreferrer"
-													>
-														{__(
-															'How to get a token',
-															'moowoodle'
-														)}
-														<i
-															className="adminfont-external"
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{__(
-																'(opens in a new tab)',
-																'moowoodle'
-															)}
-														</span>
-													</a>
-												)}
-										</div>
-									</>
+									</a>
 								)}
-							</div>
-						</li>
-					);
-				})}
-			</ol>
+						</>
+					),
+				}))}
+			/>
 		</CardComponent>
 	);
 
@@ -907,13 +759,9 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			<div className="mw-insights-toolbar">
 				<p>
 					{isConnected && (
-						<span className="mw-insights-connected">
-							<span
-								className="mw-insights-dot is-good"
-								aria-hidden="true"
-							/>
+						<BadgeComponent variant="dot" color="green">
 							{connection.site_name}
-						</span>
+						</BadgeComponent>
 					)}
 					<span>
 						{sprintf(
@@ -926,28 +774,21 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<div
-					className="mw-insights-range"
-					role="group"
-					aria-label={__('Reporting period', 'moowoodle')}
-				>
-					{periodChoices.map((choice) => (
-						<button
-							key={choice}
-							type="button"
-							aria-pressed={choice === periodDays}
-							className={choice === periodDays ? 'is-active' : ''}
-							disabled={isRefreshing}
-							onClick={() => setDays(choice)}
-						>
-							{sprintf(
-								/* translators: %s: number of days; "30d" means 30 days. */
-								__('%sd', 'moowoodle'),
-								choice
-							)}
-						</button>
-					))}
-				</div>
+				<ToggleInput
+					variant="outline"
+					ariaLabel={__('Reporting period', 'moowoodle')}
+					value={String(periodDays)}
+					disabled={isRefreshing}
+					onChange={(next) => setDays(Number(next))}
+					options={periodChoices.map((choice) => ({
+						value: String(choice),
+						label: sprintf(
+							/* translators: %s: number of days; "30d" means 30 days. */
+							__('%sd', 'moowoodle'),
+							choice
+						),
+					}))}
+				/>
 			</div>
 
 			<div className={isRefreshing ? 'mw-insights-refreshing' : ''}>
@@ -1056,497 +897,376 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 			<ContainerComponent className="mw-insights-grid">
 				<ColumnComponent grid={8}>
-					<div className="mw-insights-stack">
-						{(insights.length > 0 || setupComplete) && (
-							<CardComponent
-								title={__('Needs your attention', 'moowoodle')}
-								desc={
-									insights.length > 0
-										? sprintf(
-												/* translators: %s: number of items. */
-												_n(
-													'%s thing to look at',
-													'%s things to look at',
-													insights.length,
-													'moowoodle'
-												),
-												numberFormat.format(
-													insights.length
-												)
-											)
-										: __(
-												'Nothing waiting on you',
-												'moowoodle'
-											)
-								}
-							>
-								{insights.length > 0 ? (
-									<>
-										<ul className="mw-insights-list">
-											{visibleInsights.map((insight) => (
-												<li
-													key={insight.id}
-													className={`is-${insight.severity}`}
-												>
-													<span
-														className="mw-insights-severity"
-														title={
-															SEVERITY_LABEL[
-																insight.severity
-															]
-														}
-													>
-														<i
-															className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{
-																SEVERITY_LABEL[
-																	insight
-																		.severity
-																]
-															}
-														</span>
-													</span>
-													<span className="mw-insights-list-text">
-														<strong>
-															{insight.title}
-														</strong>
-														<span>
-															{insight.detail}
-														</span>
-													</span>
-													<a
-														className="mw-insights-action"
-														href={insight.link}
-													>
-														{insight.cta}
-														<i
-															className="adminfont-arrow-right"
-															aria-hidden="true"
-														/>
-													</a>
-												</li>
-											))}
-										</ul>
-										{insights.length > INSIGHTS_SHOWN && (
-											<button
-												type="button"
-												className="mw-insights-more mw-insights-toggle"
-												aria-expanded={showAllInsights}
-												onClick={() =>
-													setShowAllInsights(
-														!showAllInsights
-													)
-												}
-											>
-												{showAllInsights
-													? __(
-															'Show fewer',
-															'moowoodle'
-														)
-													: sprintf(
-															/* translators: %s: number of items. */
-															__(
-																'Show all %s',
-																'moowoodle'
-															),
-															insights.length
-														)}
-											</button>
-										)}
-									</>
-								) : (
-									<p className="mw-insights-clear">
-										<i
-											className="adminfont-check"
-											aria-hidden="true"
-										/>
-										{__(
-											'Your courses are connected, on sale and enrolling students.',
-											'moowoodle'
-										)}
-									</p>
-								)}
-							</CardComponent>
-						)}
-
+					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
-							title={
-								'revenue' === chartMetric
-									? __('Course revenue per day', 'moowoodle')
-									: __('New enrollments per day', 'moowoodle')
-							}
+							title={__('Needs your attention', 'moowoodle')}
 							desc={
-								'revenue' === chartMetric
+								insights.length > 0
 									? sprintf(
-											/* translators: 1: an amount, 2: number of days. */
-											__(
-												'%1$s in the last %2$s days',
-												'moowoodle'
-											),
-											money(revenue.current),
-											periodDays
-										)
-									: sprintf(
-											/* translators: 1: number of enrollments, 2: number of days. */
+											/* translators: %s: number of items. */
 											_n(
-												'%1$s in the last %2$s days',
-												'%1$s in the last %2$s days',
-												enrollments.new.current,
+												'%s thing to look at',
+												'%s things to look at',
+												insights.length,
 												'moowoodle'
 											),
-											numberFormat.format(
-												enrollments.new.current
-											),
-											periodDays
+											numberFormat.format(insights.length)
 										)
-							}
-							action={
-								<div
-									className="mw-insights-range"
-									role="group"
-									aria-label={__('Chart', 'moowoodle')}
-								>
-									{(
-										[
-											[
-												'enrollments',
-												__('Enrollments', 'moowoodle'),
-											],
-											[
-												'revenue',
-												__('Revenue', 'moowoodle'),
-											],
-										] as const
-									).map(([metric, label]) => (
-										<button
-											key={metric}
-											type="button"
-											aria-pressed={
-												metric === chartMetric
-											}
-											className={
-												metric === chartMetric
-													? 'is-active'
-													: ''
-											}
-											onClick={() =>
-												setChartMetric(metric)
-											}
-										>
-											{label}
-										</button>
-									))}
-								</div>
+									: __('Nothing waiting on you', 'moowoodle')
 							}
 						>
-							<div
-								className={
-									isRefreshing ? 'mw-insights-refreshing' : ''
-								}
-							>
-								{'revenue' === chartMetric ? (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.revenue ?? 0}
-										formatValue={(value) =>
-											formatMoney(value, currency, true)
-										}
-										formatAxis={money}
-										caption={{
-											title: __(
-												'Course revenue per day',
+							{insights.length > 0 ? (
+								<>
+									<AttentionListComponent
+										severityLabels={SEVERITY_LABEL}
+										items={insights}
+										limit={INSIGHTS_SHOWN}
+										toggleLabels={{
+											showFewer: __(
+												'Show fewer',
 												'moowoodle'
 											),
-											column: __('Revenue', 'moowoodle'),
-										}}
-										emptyText={__(
-											'No course revenue in this period yet. Sales of course products show up here.',
-											'moowoodle'
-										)}
-									/>
-								) : (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.count}
-										formatValue={(value) =>
-											sprintf(
-												/* translators: %s: number of enrollments. */
-												_n(
-													'%s enrollment',
-													'%s enrollments',
-													value,
-													'moowoodle'
+											showAll: (count) =>
+												sprintf(
+													/* translators: %s: number of items. */
+													__(
+														'Show all %s',
+														'moowoodle'
+													),
+													count
 												),
-												numberFormat.format(value)
-											)
-										}
-										formatAxis={(value) =>
-											numberFormat.format(value)
-										}
-										caption={{
-											title: __(
-												'New enrollments per day',
-												'moowoodle'
-											),
-											column: __(
-												'Enrollments',
-												'moowoodle'
-											),
 										}}
-										emptyText={__(
-											'No new enrollments in this period yet. Each purchase of a course product shows up here.',
-											'moowoodle'
-										)}
 									/>
-								)}
-							</div>
-						</CardComponent>
-
-						<CardComponent
-							title={__('Top courses', 'moowoodle')}
-							desc={sprintf(
-								/* translators: %s: number of days. */
-								__(
-									'By new enrollments, last %s days',
-									'moowoodle'
-								),
-								periodDays
+								</>
+							) : (
+								<EmptyStateComponent
+									inline
+									icon="check"
+									tone="success"
+								>
+									{__(
+										'Your courses are connected, on sale and enrolling students.',
+										'moowoodle'
+									)}
+								</EmptyStateComponent>
 							)}
-							action={
+						</CardComponent>
+					)}
+
+					<CardComponent
+						title={
+							'revenue' === chartMetric
+								? __('Course revenue per day', 'moowoodle')
+								: __('New enrollments per day', 'moowoodle')
+						}
+						desc={
+							'revenue' === chartMetric
+								? sprintf(
+										/* translators: 1: an amount, 2: number of days. */
+										__(
+											'%1$s in the last %2$s days',
+											'moowoodle'
+										),
+										money(revenue.current),
+										periodDays
+									)
+								: sprintf(
+										/* translators: 1: number of enrollments, 2: number of days. */
+										_n(
+											'%1$s in the last %2$s days',
+											'%1$s in the last %2$s days',
+											enrollments.new.current,
+											'moowoodle'
+										),
+										numberFormat.format(
+											enrollments.new.current
+										),
+										periodDays
+									)
+						}
+						action={
+							<ToggleInput
+								variant="outline"
+								ariaLabel={__('Chart', 'moowoodle')}
+								value={chartMetric}
+								onChange={(next) =>
+									setChartMetric(next as typeof chartMetric)
+								}
+								options={[
+									{
+										value: 'enrollments',
+										label: __('Enrollments', 'moowoodle'),
+									},
+									{
+										value: 'revenue',
+										label: __('Revenue', 'moowoodle'),
+									},
+								]}
+							/>
+						}
+					>
+						<div
+							className={
+								isRefreshing ? 'mw-insights-refreshing' : ''
+							}
+						>
+							{'revenue' === chartMetric ? (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.revenue ?? 0}
+									formatValue={(value) =>
+										formatMoney(value, currency, true)
+									}
+									formatAxis={money}
+									caption={{
+										title: __(
+											'Course revenue per day',
+											'moowoodle'
+										),
+										column: __('Revenue', 'moowoodle'),
+									}}
+									emptyText={__(
+										'No course revenue in this period yet. Sales of course products show up here.',
+										'moowoodle'
+									)}
+								/>
+							) : (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.count}
+									formatValue={(value) =>
+										sprintf(
+											/* translators: %s: number of enrollments. */
+											_n(
+												'%s enrollment',
+												'%s enrollments',
+												value,
+												'moowoodle'
+											),
+											numberFormat.format(value)
+										)
+									}
+									formatAxis={(value) =>
+										numberFormat.format(value)
+									}
+									caption={{
+										title: __(
+											'New enrollments per day',
+											'moowoodle'
+										),
+										column: __('Enrollments', 'moowoodle'),
+									}}
+									emptyText={__(
+										'No new enrollments in this period yet. Each purchase of a course product shows up here.',
+										'moowoodle'
+									)}
+								/>
+							)}
+						</div>
+					</CardComponent>
+
+					<CardComponent
+						title={__('Top courses', 'moowoodle')}
+						desc={sprintf(
+							/* translators: %s: number of days. */
+							__('By new enrollments, last %s days', 'moowoodle'),
+							periodDays
+						)}
+						link={{
+							label: __('All courses', 'moowoodle'),
+							href: TAB.courses,
+						}}
+					>
+						{data.top_courses.length > 0 ? (
+							<table className="mw-insights-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											{__('Course', 'moowoodle')}
+										</th>
+										<th scope="col">
+											{__('New enrollments', 'moowoodle')}
+										</th>
+										<th scope="col" className="is-number">
+											{__('Revenue', 'moowoodle')}
+										</th>
+										<th scope="col">
+											<span className="screen-reader-text">
+												{__('Product', 'moowoodle')}
+											</span>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.top_courses.map((course) => (
+										<tr key={course.course_id}>
+											<td className="mw-insights-table-title">
+												{course.name ||
+													__(
+														'Deleted course',
+														'moowoodle'
+													)}
+											</td>
+											<td>
+												<StatComponent
+													variant="meter"
+													value={course.enrollments}
+													max={topMax}
+													label={numberFormat.format(
+														course.enrollments
+													)}
+												/>
+											</td>
+											<td className="is-number">
+												{money(course.revenue ?? 0)}
+											</td>
+											<td className="mw-insights-table-action">
+												{course.product_url && (
+													<a
+														href={
+															course.product_url
+														}
+													>
+														{__(
+															'Edit product',
+															'moowoodle'
+														)}
+													</a>
+												)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'Courses with new enrollments in this period are ranked here.',
+									'moowoodle'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
+				</ColumnComponent>
+
+				<ColumnComponent grid={4}>
+					{team}
+					{setupCard}
+					<CardComponent
+						title={__('Moodle™ connection', 'moowoodle')}
+						desc={
+							isConnected
+								? connection.site_name
+								: __('Not connected', 'moowoodle')
+						}
+					>
+						<dl className="mw-insights-pulse">
+							<div>
+								<dt>{__('Status', 'moowoodle')}</dt>
+								<dd>
+									<BadgeComponent
+										variant="dot"
+										color={isConnected ? 'green' : 'gray'}
+									>
+										{isConnected
+											? __('Connected', 'moowoodle')
+											: __('Not connected', 'moowoodle')}
+									</BadgeComponent>
+								</dd>
+							</div>
+							<div>
+								<dt>{__('Courses synced', 'moowoodle')}</dt>
+								<dd>{numberFormat.format(courses.total)}</dd>
+							</div>
+							<div>
+								<dt>{__('Categories', 'moowoodle')}</dt>
+								<dd>
+									{numberFormat.format(courses.categories)}
+								</dd>
+							</div>
+							<div>
+								<dt>{__('Course sync', 'moowoodle')}</dt>
+								<dd>
+									{connection.sync_running ? (
+										<a href={TAB.syncCourses}>
+											{__('Running', 'moowoodle')}
+										</a>
+									) : (
+										__('Idle', 'moowoodle')
+									)}
+								</dd>
+							</div>
+						</dl>
+					</CardComponent>
+
+					<CardComponent
+						title={__('Latest enrollments', 'moowoodle')}
+						desc={__('Most recent first', 'moowoodle')}
+						action={
+							data.recent.length > 0 &&
+							moowoodleAppLocalizer.is_data_populated ? (
 								<a
 									className="mw-insights-more"
-									href={TAB.courses}
+									href={TAB.enrollments}
 								>
-									{__('All courses', 'moowoodle')}
+									{__('View all', 'moowoodle')}
 									<i
 										className="adminfont-arrow-right"
 										aria-hidden="true"
 									/>
 								</a>
-							}
-						>
-							{data.top_courses.length > 0 ? (
-								<table className="mw-insights-table">
-									<thead>
-										<tr>
-											<th scope="col">
-												{__('Course', 'moowoodle')}
-											</th>
-											<th scope="col">
-												{__(
-													'New enrollments',
-													'moowoodle'
-												)}
-											</th>
-											<th
-												scope="col"
-												className="is-number"
-											>
-												{__('Revenue', 'moowoodle')}
-											</th>
-											<th scope="col">
-												<span className="screen-reader-text">
-													{__('Product', 'moowoodle')}
-												</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										{data.top_courses.map((course) => (
-											<tr key={course.course_id}>
-												<td className="mw-insights-table-title">
-													{course.name ||
-														__(
-															'Deleted course',
-															'moowoodle'
-														)}
-												</td>
-												<td>
-													<span className="mw-insights-meter">
-														<span
-															className="mw-insights-meter-bar"
-															aria-hidden="true"
-														>
-															<span
-																style={{
-																	width: `${(course.enrollments / topMax) * 100}%`,
-																}}
-															/>
-														</span>
-														{numberFormat.format(
-															course.enrollments
-														)}
-													</span>
-												</td>
-												<td className="is-number">
-													{money(course.revenue ?? 0)}
-												</td>
-												<td className="mw-insights-table-action">
-													{course.product_url && (
-														<a
-															href={
-																course.product_url
-															}
-														>
-															{__(
-																'Edit product',
-																'moowoodle'
-															)}
-														</a>
-													)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
-							) : (
-								<p className="mw-insights-empty">
-									{__(
-										'Courses with new enrollments in this period are ranked here.',
-										'moowoodle'
-									)}
-								</p>
-							)}
-						</CardComponent>
-					</div>
-				</ColumnComponent>
-
-				<ColumnComponent grid={4}>
-					<div className="mw-insights-stack">
-						{team}
-						{setupCard}
-						<CardComponent
-							title={__('Moodle™ connection', 'moowoodle')}
-							desc={
-								isConnected
-									? connection.site_name
-									: __('Not connected', 'moowoodle')
-							}
-						>
-							<dl className="mw-insights-pulse">
-								<div>
-									<dt>{__('Status', 'moowoodle')}</dt>
-									<dd>
-										<span
-											className={`mw-insights-dot ${isConnected ? 'is-good' : 'is-off'}`}
-											aria-hidden="true"
+							) : undefined
+						}
+					>
+						{data.recent.length > 0 ? (
+							<ActivityListComponent
+								variant="rows"
+								items={data.recent.map((enrollment, index) => ({
+									id: `${enrollment.date}-${index}`,
+									media: (
+										<AvatarComponent
+											name={enrollment.student || '?'}
 										/>
-										{isConnected
-											? __('Connected', 'moowoodle')
-											: __('Not connected', 'moowoodle')}
-									</dd>
-								</div>
-								<div>
-									<dt>{__('Courses synced', 'moowoodle')}</dt>
-									<dd>
-										{numberFormat.format(courses.total)}
-									</dd>
-								</div>
-								<div>
-									<dt>{__('Categories', 'moowoodle')}</dt>
-									<dd>
-										{numberFormat.format(
-											courses.categories
-										)}
-									</dd>
-								</div>
-								<div>
-									<dt>{__('Course sync', 'moowoodle')}</dt>
-									<dd>
-										{connection.sync_running ? (
-											<a href={TAB.syncCourses}>
-												{__('Running', 'moowoodle')}
-											</a>
-										) : (
-											__('Idle', 'moowoodle')
-										)}
-									</dd>
-								</div>
-							</dl>
-						</CardComponent>
-
-						<CardComponent
-							title={__('Latest enrollments', 'moowoodle')}
-							desc={__('Most recent first', 'moowoodle')}
-							action={
-								data.recent.length > 0 &&
-								moowoodleAppLocalizer.is_data_populated ? (
-									<a
-										className="mw-insights-more"
-										href={TAB.enrollments}
-									>
-										{__('View all', 'moowoodle')}
-										<i
-											className="adminfont-arrow-right"
-											aria-hidden="true"
+									),
+									title: enrollment.student,
+									desc:
+										enrollment.course ||
+										__('Deleted course', 'moowoodle'),
+									badge: (
+										<BadgeComponent
+											variant="dot"
+											color={
+												STATUS_COLOR[enrollment.status]
+											}
+											text={
+												STATUS_LABEL[
+													enrollment.status
+												] ?? enrollment.status
+											}
 										/>
-									</a>
-								) : undefined
-							}
-						>
-							{data.recent.length > 0 ? (
-								<ul className="mw-insights-recent">
-									{data.recent.map((enrollment, index) => (
-										<li key={`${enrollment.date}-${index}`}>
-											<span
-												className="mw-insights-avatar"
-												aria-hidden="true"
-											>
-												{(enrollment.student || '?')
-													.charAt(0)
-													.toUpperCase()}
-											</span>
-											<span className="mw-insights-recent-text">
-												<strong>
-													{enrollment.student}
-												</strong>
-												<span>
-													{enrollment.course ||
-														__(
-															'Deleted course',
-															'moowoodle'
-														)}
-												</span>
-											</span>
-											<span className="mw-insights-recent-meta">
-												<span
-													className={`mw-insights-status-tag is-${enrollment.status}`}
-												>
-													{STATUS_LABEL[
-														enrollment.status
-													] ?? enrollment.status}
-												</span>
-												<time
-													dateTime={enrollment.date}
-												>
-													{formatAgo(enrollment.date)}
-												</time>
-											</span>
-										</li>
-									))}
-								</ul>
-							) : (
-								<p className="mw-insights-empty">
-									{nextStep
-										? sprintf(
-												/* translators: %s: name of the next setup step. */
-												__(
-													'No enrollments yet. Next step: %s.',
-													'moowoodle'
-												),
-												nextStep.title
-											)
-										: __(
-												'No enrollments yet.',
+									),
+									timestamp: (
+										<time dateTime={enrollment.date}>
+											{formatAgo(enrollment.date)}
+										</time>
+									),
+								}))}
+							/>
+						) : (
+							<EmptyStateComponent inline>
+								{nextStep
+									? sprintf(
+											/* translators: %s: name of the next setup step. */
+											__(
+												'No enrollments yet. Next step: %s.',
 												'moowoodle'
-											)}
-								</p>
-							)}
-						</CardComponent>
-					</div>
+											),
+											nextStep.title
+										)
+									: __('No enrollments yet.', 'moowoodle')}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 				</ColumnComponent>
 			</ContainerComponent>
 

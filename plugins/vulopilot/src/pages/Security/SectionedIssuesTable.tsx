@@ -3,20 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import {
-	ColumnComponent,
-	ContainerComponent,
-	ModuleGuardComponent,
-	SectionComponent,
-	TabsComponent
-} from '@zyra/components';
+import { ColumnComponent, ContainerComponent, ModuleGuardComponent, SectionComponent, TabsComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import { TableCard } from '@zyra/table';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import { CATEGORY_LABELS, formatAffected, groupKey, issueIconFor } from '../../components/Issues/issuesTypes';
 import IssuesSummaryCards, { Priority } from '../../components/Issues/IssuesSummaryCards';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import ProLockedCard from '../../components/ProLockedCard';
-import { Card, EmptyState } from '../../components/ui';
 import type { FindingsSection } from './SectionedFindingsTab';
 import './ProtectMySite.scss';
 import { columns, tableRows } from '../../services/tableColumns';
@@ -409,7 +402,7 @@ const SectionedIssuesTable = ({
 													groupKey(row as unknown as FindingGroup) ===
 														groupKey(selectedGroup)
 														? 'text-green'
-														: 'text-purple',
+														: 'text-primary',
 												icon: (row) =>
 													selectedGroup &&
 													groupKey(row as unknown as FindingGroup) ===
@@ -499,22 +492,22 @@ const SectionedIssuesTable = ({
 		return (
 			<ContainerComponent id={id}>
 				<ColumnComponent>
-					<Card
+					<CardComponent
 						title={__('Issues', 'vulopilot')}
-						icon="error"
+						titleIcon="error"
 						desc={__('Findings from your most recent scans, grouped by check.', 'vulopilot')}
 					>
-						<EmptyState
-							compact
+						<EmptyStateComponent
 							icon="check"
-							tone="green"
+							tone="success"
 							title={__('No open issues', 'vulopilot')}
-							text={__(
+						>
+							{__(
 								'Every check passed on the last scan. Anything a new scan finds will be listed here, most important first.',
 								'vulopilot'
 							)}
-						/>
-					</Card>
+						</EmptyStateComponent>
+					</CardComponent>
 				</ColumnComponent>
 			</ContainerComponent>
 		);

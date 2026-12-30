@@ -95,7 +95,7 @@ export function SearchHeader() {
 			free={moowoodleAppLocalizer.free_version}
 			pro={moowoodleAppLocalizer.pro_data?.version || undefined}
 			utilityList={utilityList}
-			// Overridden by styles/design-system.scss: the scope picker fits its chosen label instead of a fixed width.
+			// Overridden by zyra: the scope picker fits its chosen label instead of a fixed width.
 			searchSize={7}
 		/>
 	);

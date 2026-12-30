@@ -50,7 +50,10 @@ const ASSETS = {
 		minify: async (file) => {
 			const result =
 				cleanCss.minify(
-					sass.compile(file).css
+					sass.compile(file, {
+					// Lets a style file `@use` Zyra's colours from node_modules.
+					loadPaths: [path.join(pluginRoot, 'node_modules')],
+				}).css
 				);
 
 			if (result.errors.length) {

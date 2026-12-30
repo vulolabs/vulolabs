@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import type { Tone } from '../../components/ui';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export interface AccessibilityCheck {
 	/** React key, and the tab key SectionedIssuesTable.tsx uses for this check's own tab. */
@@ -23,13 +23,13 @@ const REAL_ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 	{
 		key: 'page-structure',
 		tileIcon: 'editor-list',
-		tone: 'violet',
+		tone: 'primary',
 		clearText: __('Headings and landmarks are in order.', 'vulopilot'),
 		title: __('Page Structure', 'vulopilot'),
 		description: __('Some pages harder to use.', 'vulopilot'),
 		scannerIds: ['accessibility'],
 		icon: 'editor-list purple',
-		color: '#7c3aed',
+		color: 'var(--color-primary)',
 		emptyMessage: __(
 			'No page structure findings yet - run a scan to check heading hierarchy.',
 			'vulopilot'
@@ -47,7 +47,7 @@ const REAL_ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 		),
 		scannerIds: ['images'],
 		icon: 'image green',
-		color: '#16a34a',
+		color: 'var(--color-success)',
 		emptyMessage: __(
 			'No image findings yet - run a scan to check for missing alt text.',
 			'vulopilot'
@@ -65,7 +65,7 @@ const REAL_ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 		),
 		scannerIds: ['form-labels', 'aria-attributes', 'wcag-scanner'],
 		icon: 'link yellow',
-		color: '#d97706',
+		color: 'var(--color-warning)',
 		emptyMessage: __(
 			'No link/form findings yet - run a scan to check for unlabeled fields and ambiguous link text.',
 			'vulopilot'
@@ -83,7 +83,7 @@ const REAL_ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 		),
 		scannerIds: ['keyboard-accessibility'],
 		icon: 'coding blue',
-		color: '#2563eb',
+		color: 'var(--color-info)',
 		emptyMessage: __(
 			'No keyboard accessibility findings yet - run a scan to check.',
 			'vulopilot'
@@ -123,7 +123,7 @@ export const ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 		),
 		scannerIds: ACCESSIBILITY_SCANNER_IDS,
 		icon: 'security lime',
-		color: '#65a30d',
+		color: 'var(--color-success)',
 		emptyMessage: __(
 			'No accessibility findings yet - run a scan to check everything at once.',
 			'vulopilot'

@@ -1,9 +1,10 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useMemo, useState } from 'react';
 import './EventRules.scss';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import { FormGroupWrapperComponent, FormGroupComponent, PopupComponent, ColumnComponent } from '@zyra/components';
 import {
+	ToggleInput,
 	TextInput,
 	ButtonInput,
 	TextAreaInput,
@@ -472,39 +473,15 @@ const EventRules: React.FC = () => {
 						</div>
 					))}
 				</div>
-				<div className="tabs-wrapper">
-					{(['list', 'grid'] as const).map((mode) => (
-						<div
-							key={mode}
-							role="button"
-							tabIndex={0}
-							onClick={() => setViewMode(mode)}
-							onKeyDown={(e) =>
-								e.key === 'Enter' && setViewMode(mode)
-							}
-							className="toggle-option"
-						>
-							<input
-								className="choice-toggle-form-input"
-								type="radio"
-								id={`${mode}-view`}
-								name="view-mode"
-								value={mode}
-								checked={viewMode === mode}
-								readOnly
-							/>
-							<label htmlFor={`${mode}-view`}>
-								<i
-									className={
-										mode === 'list'
-											? 'adminfont-editor-list'
-											: 'adminfont-module'
-									}
-								></i>
-							</label>
-						</div>
-					))}
-				</div>
+				<ToggleInput
+					ariaLabel={__('Choose list or grid view', 'dc-woocommerce-multi-vendor')}
+					options={[
+						{ value: 'list', icon: 'editor-list' },
+						{ value: 'grid', icon: 'module' },
+					]}
+					value={viewMode}
+					onChange={(val) => setViewMode(val as 'list' | 'grid')}
+				/>
 			</div>
 
 			{viewMode === 'list' && (
@@ -657,6 +634,9 @@ const EventRules: React.FC = () => {
 								<div className="tag-list">
 									{systemTags.map((tag, idx) => (
 										<span
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											key={idx}
 											className="tag-item"
 											onClick={() => insertAtCursor(tag)}
@@ -701,11 +681,14 @@ const EventRules: React.FC = () => {
 									return (
 										<div
 											key={channel}
-											className={`admin-badge ${enabled ? 'purple' : ''}`}
+											className={`admin-badge ${enabled ? 'zyra-primary' : ''}`}
 										>
 											<i className={cfg.icon}></i>
 											<span>{cfg.label}</span>
 											<i
+												role="button"
+												tabIndex={0}
+												onKeyDown={onKeyActivate}
 												onClick={() =>
 													toggleChannel(
 														editingNotification,
@@ -728,11 +711,14 @@ const EventRules: React.FC = () => {
 									return (
 										<div
 											key={r.id}
-											className={`admin-badge ${r.enabled ? 'purple' : ''}`}
+											className={`admin-badge ${r.enabled ? 'zyra-primary' : ''}`}
 										>
 											<i className={icon}></i>
 											<span>{r.label}</span>
 											<i
+												role="button"
+												tabIndex={0}
+												onKeyDown={onKeyActivate}
 												onClick={() =>
 													toggleRecipient(
 														editingNotification,
@@ -890,7 +876,7 @@ const EventRules: React.FC = () => {
 											{
 												icon: 'edit',
 												text: 'Manage',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () => {
 													setEditingNotification(
 														notif.id

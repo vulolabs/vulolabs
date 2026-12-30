@@ -10,13 +10,13 @@ import {
 	PopupComponent,
 	ContainerComponent,
 	FormGroupWrapperComponent,
-	FormGroupComponent
+	FormGroupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
-import ShowProPopup from '../../components/Popup/Popup';
 import { columns } from '../../services/tableColumns';
 
 /** `wp_vulopilot_not_found_logs` rows - NotFoundLogger's own real 404 visit log. */
@@ -291,7 +291,7 @@ const NotFoundLogSection = () => {
 										},
 										{
 											type: 'button',
-											color: 'purple',
+											color: 'secondary',
 											label: (row: Record<string, unknown>) => {
 												const logRow = row as unknown as NotFoundLogRow;
 
@@ -407,13 +407,15 @@ const NotFoundLogSection = () => {
 				}}
 				footer={
 					<ButtonInput
-						buttons={{
-							text: __('Save', 'vulopilot'),
-							icon: 'save',
-							onClick: handleConvertLog,
-							disabled:
-								isConverting || '' === convertTargetUrl.trim(),
-						}}
+						buttons={[
+							{
+								text: __('Save', 'vulopilot'),
+								icon: 'save',
+								onClick: handleConvertLog,
+								disabled:
+									isConverting || '' === convertTargetUrl.trim(),
+							},
+						]}
 					/>
 				}
 			>
@@ -457,10 +459,9 @@ const NotFoundLogSection = () => {
 				width={31.25}
 				height="auto"
 			>
-				<ShowProPopup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Dismiss entries', 'vulopilot')}
-					confirmMessage={sprintf(
+					message={sprintf(
 						/* translators: %d: number of selected log entries. */
 						_n(
 							'Dismiss %d selected entry? This cannot be undone.',
@@ -470,10 +471,11 @@ const NotFoundLogSection = () => {
 						),
 						bulkDismissIds?.length ?? 0
 					)}
-					confirmYesText={__('Dismiss', 'vulopilot')}
-					confirmNoText={__('Cancel', 'vulopilot')}
+					confirmText={__('Dismiss', 'vulopilot')}
+					cancelText={__('Cancel', 'vulopilot')}
 					onConfirm={handleConfirmBulkDismiss}
 					onCancel={() => setBulkDismissIds(null)}
+					confirmIcon="close"
 				/>
 			</PopupComponent>
 		</ContainerComponent>

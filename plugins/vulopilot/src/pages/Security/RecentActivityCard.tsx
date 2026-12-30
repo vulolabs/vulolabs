@@ -1,6 +1,6 @@
 /* global vulopilotAppLocalizer */
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { dayLabel, rowTime, rowTitle, toHistoryRow } from '../../services/historyTypes';
 
@@ -48,19 +48,13 @@ const RecentActivityCard = () => {
 		`${vulopilotAppLocalizer.admin_url}#&tab=reports&subtab=history${id === undefined ? '' : `&vulopilot_history_id=${id}`}`;
 
 	return (
-		<section className="vp-card vp-rail-card" id="security-recent-activity-card">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Recent activity', 'vulopilot')}</h3>
-					<p>{__('Security checks and alerts, newest first.', 'vulopilot')}</p>
-				</div>
-				<a className="vp-card-link" href={historyUrl()}>
-					{__('History', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			</header>
-
-			{isLoading && <Skeleton />}
+		<CardComponent
+			id="security-recent-activity-card"
+			title={__('Recent activity', 'vulopilot')}
+			desc={__('Security checks and alerts, newest first.', 'vulopilot')}
+			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
+		>
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('Nothing yet. Security checks and alerts show up here as they happen.', 'vulopilot')}</p>
 			)}
@@ -88,7 +82,7 @@ const RecentActivityCard = () => {
 					})}
 				</ol>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

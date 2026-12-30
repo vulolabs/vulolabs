@@ -1,40 +1,33 @@
 @use '../../components/config' as *;
-
 .gsc-site-picker {
 	margin-bottom: 1rem;
 }
-
 .gsc-site-option {
 	display: block;
 	width: 100%;
 	text-align: left;
 	background: none;
 	border: $border-light-small;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	padding: 0.5rem 0.75rem;
 	margin-bottom: 0.5rem;
 	cursor: pointer;
-
 	&:hover {
 		border-color: $theme-color;
 	}
 }
-
 .gsc-connect-hero {
 	text-align: center;
 	padding: 1.5rem 0;
-
 	.button,
 	button {
 		margin: 0 auto 1.5rem;
 	}
 }
-
 .gsc-benefits-title {
 	font-weight: 600;
 	margin: 0 0 0.75rem;
 }
-
 .gsc-benefits-list {
 	list-style: none;
 	margin: 0 0 1.25rem;
@@ -43,7 +36,6 @@
 	max-width: 28rem;
 	margin-left: auto;
 	margin-right: auto;
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -52,13 +44,11 @@
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	i {
-		color: #16a34a;
+		color: $color-success;
 		margin-top: 0.125rem;
 	}
 }
-
 .gsc-inline-action {
 	background: none;
 	border: none;
@@ -67,58 +57,48 @@
 	font-weight: 600;
 	font-size: 0.8125rem;
 	cursor: pointer;
-
 	&.is-destructive {
-		color: #dc2626;
+		color: $color-error;
 	}
-
 	&:disabled {
 		opacity: 0.6;
 		cursor: default;
 	}
 }
-
 .gsc-test-results {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-top: 0.75rem;
 }
-
 .gsc-steps {
 	margin: 0 0 0.75rem 1.25rem;
 	padding: 0;
-
 	li {
 		margin-bottom: 0.25rem;
 	}
 }
-
 .gsc-select-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.75rem;
 	margin-bottom: 0.75rem;
 }
-
 .gsc-toggle-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	margin-bottom: 0.5rem;
-
 	.desc {
 		margin: 0;
 	}
 }
-
 .gsc-sub-toggles {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 	margin-left: 1.5rem;
 }
-
 .crawler-alert-test-panel {
 	display: flex;
 	align-items: center;
@@ -126,45 +106,33 @@
 	gap: 0.75rem;
 	margin-top: 1rem;
 }
-
-.ai-provider-card-body {
-
-	box-sizing: border-box;
-}
-
 .ai-provider-field {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 	margin-bottom: 1rem;
-
 	>label {
 		font-size: 0.8125rem;
 		font-weight: 600;
 	}
-
 	.desc {
 		margin: 0;
 		font-size: 0.75rem;
 		color: $sub-text-color;
 	}
 }
-
 .ai-provider-connection-status {
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
 	font-size: 0.8125rem;
-
 	&.is-success {
-		color: #16a34a;
+		color: $color-success;
 	}
-
 	&.is-error {
-		color: #dc2626;
+		color: $color-error;
 	}
 }
-
 .ai-provider-inline-action {
 	background: none;
 	border: none;
@@ -173,12 +141,10 @@
 	font-weight: 600;
 	font-size: 0.8125rem;
 	cursor: pointer;
-
 	&.is-destructive {
-		color: #dc2626;
+		color: $color-error;
 	}
 }
-
 .gsc-service-body {
 	display: flex;
 	flex-wrap: wrap;
@@ -186,32 +152,26 @@
 	justify-content: space-between;
 	gap: 1rem;
 }
-
 .gsc-service-info {
 	font-size: 0.8125rem;
-
 	.desc {
 		margin: 0;
 		color: $sub-text-color;
 	}
 }
-
 .gsc-service-actions {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 }
-
 .gsc-service-menu {
 	position: relative;
 }
-
 .gsc-service-menu-trigger {
 	font-size: 1.125rem;
 	line-height: 1;
 	padding: 0.375rem;
 }
-
 .gsc-service-menu-dropdown {
 	position: absolute;
 	right: 0;
@@ -219,14 +179,13 @@
 	margin-top: 0.25rem;
 	background: $background-white;
 	border: $border-light-small;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	box-shadow: $box-shadow;
 	min-width: 12rem;
 	z-index: 5;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-
 	button {
 		background: none;
 		border: none;
@@ -234,110 +193,59 @@
 		padding: 0.625rem 0.875rem;
 		font-size: 0.8125rem;
 		cursor: pointer;
-
 		&:hover {
 			background: $background-color;
 		}
-
 		&.is-destructive {
-			color: #dc2626;
+			color: $color-error;
 		}
-
 		&:disabled {
 			opacity: 0.6;
 			cursor: default;
 		}
 	}
 }
-
 .gsc-service-expand {
 	background: $background-color;
 	margin: 1rem -1.25rem -1.25rem;
 	padding: 1rem 1.25rem;
 	border-radius: 0 0 0.5rem 0.5rem;
 }
-
 // Settings → Connections → Google Services.
 .gsc-panel {
-	--gsc-radius: 0.75rem;
-	--gsc-ok: #16a34a;
-	--gsc-ok-bg: #ecfdf3;
-	--gsc-warn: #b45309;
-	--gsc-warn-bg: #fff7ed;
-	--gsc-danger: #dc2626;
-
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	width: 100%;
 	box-sizing: border-box;
-
 	*,
 	*::before,
 	*::after {
 		box-sizing: border-box;
 	}
-
 	p {
 		margin: 0;
 	}
 }
-
 .gsc-skeleton {
 	height: 4.5rem;
-	border-radius: var(--gsc-radius, 0.75rem);
+	border-radius: 0.75rem;
 	background: linear-gradient(90deg, $background-color 25%, $background-white 50%, $background-color 75%);
 	background-size: 200% 100%;
 	animation: gsc-shimmer 1.4s ease-in-out infinite;
-
 	&.is-small {
 		height: 2.5rem;
 		border-radius: 0.5rem;
 	}
 }
-
 @keyframes gsc-shimmer {
 	from {
 		background-position: 200% 0;
 	}
-
 	to {
 		background-position: -200% 0;
 	}
 }
-
-// Not connected yet.
-.gsc-connect-card {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	padding: 1.5rem;
-	border: $border-light-small;
-	border-radius: var(--gsc-radius);
-	background: linear-gradient(135deg, $theme-background-color 0%, $background-white 60%);
-
-	&.is-unavailable {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1rem;
-		background: var(--gsc-warn-bg);
-		border-color: color-mix(in srgb, var(--gsc-warn) 25%, transparent);
-
-		.gsc-connect-icon {
-			color: var(--gsc-warn);
-			background: color-mix(in srgb, var(--gsc-warn) 12%, transparent);
-		}
-	}
-}
-
-.gsc-connect-head {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 1rem;
-}
-
-.gsc-connect-icon,
 .gsc-account-icon,
 .gsc-card-icon {
 	display: inline-flex;
@@ -347,42 +255,13 @@
 	color: $theme-color;
 	background: $theme-background-color;
 }
-
-.gsc-connect-icon {
-	width: 3rem;
-	height: 3rem;
-	border-radius: 0.75rem;
-	font-size: 1.5rem;
-}
-
-.gsc-connect-body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	min-width: 0;
-}
-
-.gsc-connect-title {
-	font-size: 1.0625rem;
-	font-weight: 600;
-	color: $text-color;
-}
-
-.gsc-connect-desc {
-	font-size: 0.875rem;
-	line-height: 1.5;
-	color: $sub-text-color;
-}
-
 .gsc-benefit-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 	gap: 0.625rem 1.5rem;
 	margin: 0;
-	padding: 1rem 0 0;
+	padding: 0;
 	list-style: none;
-	border-top: $border-light-small;
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -392,7 +271,6 @@
 		line-height: 1.5;
 		color: $text-color;
 	}
-
 	i {
 		display: inline-flex;
 		align-items: center;
@@ -403,11 +281,10 @@
 		margin-top: 0.0625rem;
 		border-radius: 50%;
 		font-size: 0.75rem;
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
 }
-
 // Connected: shared account bar.
 .gsc-account-bar {
 	display: grid;
@@ -416,9 +293,8 @@
 	gap: 0.75rem 1rem;
 	padding: 1rem 1.25rem;
 	border: $border-light-small;
-	border-radius: var(--gsc-radius);
+	border-radius: 0.75rem;
 	background: $background-white;
-
 	.gsc-test-results {
 		grid-column: 1 / -1;
 		margin: 0;
@@ -426,18 +302,15 @@
 		border-top: $border-light-small;
 	}
 }
-
 .gsc-account-icon {
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 50%;
 	font-size: 1.25rem;
 }
-
 .gsc-account-info {
 	min-width: 0;
 }
-
 .gsc-account-title {
 	display: flex;
 	flex-wrap: wrap;
@@ -447,7 +320,6 @@
 	font-weight: 600;
 	color: $text-color;
 }
-
 .gsc-account-count {
 	padding: 0.125rem 0.5rem;
 	border-radius: 999px;
@@ -456,20 +328,17 @@
 	color: $theme-color;
 	background: $theme-background-color;
 }
-
 .gsc-account-sub {
 	margin-top: 0.125rem;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 .gsc-account-actions {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: 0.25rem;
 }
-
 .gsc-text-button {
 	display: inline-flex;
 	align-items: center;
@@ -483,37 +352,30 @@
 	color: $text-color;
 	cursor: pointer;
 	transition: background 0.15s ease, color 0.15s ease;
-
 	i {
 		font-size: 0.875rem;
 		color: $sub-text-color;
 	}
-
 	&:hover:not(:disabled) {
 		background: $background-color;
 		color: $theme-color;
-
 		i {
 			color: inherit;
 		}
 	}
-
 	&.is-destructive:hover:not(:disabled) {
-		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
-		color: var(--gsc-danger);
+		background: color-mix(in srgb, $color-error 8%, transparent);
+		color: $color-error;
 	}
-
 	&:disabled {
 		opacity: 0.55;
 		cursor: default;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 }
-
 .gsc-test-chip {
 	display: inline-flex;
 	align-items: center;
@@ -522,43 +384,35 @@
 	border-radius: 999px;
 	font-size: 0.75rem;
 	font-weight: 500;
-
 	i {
 		font-size: 0.6875rem;
 	}
-
 	&.is-ok {
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
-
 	&.is-fail {
-		color: var(--gsc-danger);
-		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
+		color: $color-error;
+		background: color-mix(in srgb, $color-error 8%, transparent);
 	}
 }
-
 // Service list.
 .gsc-card-list {
 	border: $border-light-small;
-	border-radius: var(--gsc-radius);
+	border-radius: 0.75rem;
 	background: $background-white;
 	overflow: visible;
 }
-
 .gsc-card {
 	border-bottom: $border-light-small;
 	transition: background 0.15s ease;
-
 	&:last-child {
 		border-bottom: 0;
 	}
-
 	&.is-expanded {
 		background: color-mix(in srgb, $background-color 55%, $background-white);
 	}
 }
-
 .gsc-card-row {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
@@ -566,7 +420,6 @@
 	gap: 1rem;
 	padding: 1.125rem 1.25rem;
 }
-
 .gsc-card-icon {
 	width: 2.5rem;
 	height: 2.5rem;
@@ -574,14 +427,12 @@
 	font-size: 1.25rem;
 	align-self: flex-start;
 }
-
 .gsc-card-main {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
 	min-width: 0;
 }
-
 .gsc-card-title {
 	display: flex;
 	flex-wrap: wrap;
@@ -591,13 +442,11 @@
 	font-weight: 600;
 	color: $text-color;
 }
-
 .gsc-card-desc {
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	color: $sub-text-color;
 }
-
 .gsc-card-meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -605,17 +454,14 @@
 	margin-top: 0.25rem;
 	font-size: 0.8125rem;
 	color: $text-color;
-
 	&:empty {
 		display: none;
 	}
-
 	.desc {
 		margin: 0;
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	code {
 		padding: 0.0625rem 0.375rem;
 		border-radius: 0.25rem;
@@ -623,7 +469,6 @@
 		background: $background-color;
 	}
 }
-
 .gsc-status-pill {
 	display: inline-flex;
 	align-items: center;
@@ -633,32 +478,27 @@
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.01em;
-
 	&.is-on {
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
-
 	&.is-off {
-		color: var(--gsc-warn);
-		background: var(--gsc-warn-bg);
+		color: $color-warning;
+		background: $color-warning-soft;
 	}
 }
-
 .gsc-status-dot {
 	width: 0.375rem;
 	height: 0.375rem;
 	border-radius: 50%;
 	background: currentcolor;
 }
-
 .gsc-card-actions {
 	display: flex;
 	align-items: center;
 	gap: 0.25rem;
 	white-space: nowrap;
 }
-
 .gsc-icon-button {
 	display: inline-flex;
 	align-items: center;
@@ -671,19 +511,16 @@
 	font-size: 1.125rem;
 	color: $sub-text-color;
 	cursor: pointer;
-
 	&:hover,
 	&[aria-expanded='true'] {
 		background: $background-color;
 		color: $text-color;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 }
-
 // Expanded setup panel - always its own full-width row under the summary.
 .gsc-card-panel {
 	display: flex;
@@ -696,36 +533,30 @@
 	background: $background-white;
 	animation: gsc-reveal 0.18s ease-out;
 }
-
 @keyframes gsc-reveal {
 	from {
 		opacity: 0;
 		transform: translateY(-0.25rem);
 	}
-
 	to {
 		opacity: 1;
 		transform: none;
 	}
 }
-
 .gsc-field-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0.75rem;
-
 	&.is-two {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-
 .gsc-field {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 	min-width: 0;
 }
-
 .gsc-field-label {
 	font-size: 0.75rem;
 	font-weight: 600;
@@ -733,7 +564,6 @@
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-
 .gsc-empty {
 	display: flex;
 	align-items: flex-start;
@@ -744,34 +574,29 @@
 	line-height: 1.5;
 	color: $sub-text-color;
 	background: $background-color;
-
 	i {
 		margin-top: 0.125rem;
 		font-size: 0.9375rem;
 		color: $theme-color;
 	}
 }
-
 .gsc-toggle-block {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 	padding-top: 1rem;
 	border-top: $border-light-small;
-
 	&:first-child {
 		padding-top: 0;
 		border-top: 0;
 	}
 }
-
 .gsc-toggle-help {
 	max-width: 40rem;
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	color: $sub-text-color;
 }
-
 .gsc-panel .gsc-sub-toggles {
 	margin-left: 0;
 	padding-left: 1rem;
@@ -780,7 +605,6 @@
 	flex-direction: column;
 	gap: 0.625rem;
 }
-
 .gsc-switch-row {
 	display: inline-flex;
 	align-items: center;
@@ -788,12 +612,10 @@
 	cursor: pointer;
 	user-select: none;
 }
-
 .gsc-switch {
 	position: relative;
 	display: inline-flex;
 	flex-shrink: 0;
-
 	input {
 		position: absolute;
 		inset: 0;
@@ -802,7 +624,6 @@
 		cursor: pointer;
 	}
 }
-
 .gsc-switch-track {
 	display: inline-flex;
 	align-items: center;
@@ -813,26 +634,22 @@
 	background: color-mix(in srgb, $text-color 18%, transparent);
 	transition: background 0.15s ease;
 }
-
 .gsc-switch-thumb {
 	width: 1rem;
 	height: 1rem;
 	border-radius: 50%;
 	background: $background-white;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 25%, transparent);
 	transition: transform 0.15s ease;
 }
-
 .gsc-switch.is-on {
 	.gsc-switch-track {
 		background: $theme-color;
 	}
-
 	.gsc-switch-thumb {
 		transform: translateX(1rem);
 	}
 }
-
 .gsc-switch-label {
 	display: flex;
 	align-items: center;
@@ -841,7 +658,6 @@
 	font-weight: 500;
 	color: $text-color;
 }
-
 .gsc-switch-state {
 	font-size: 0.6875rem;
 	font-weight: 600;
@@ -849,11 +665,9 @@
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-
 .gsc-switch.is-on ~ .gsc-switch-label .gsc-switch-state {
-	color: var(--gsc-ok);
+	color: $color-success;
 }
-
 .gsc-footnote {
 	display: flex;
 	align-items: flex-start;
@@ -862,42 +676,33 @@
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	color: $sub-text-color;
-
 	i {
 		margin-top: 0.125rem;
-		color: var(--gsc-ok);
+		color: $color-success;
 	}
 }
-
 // Narrow screens: stack every row instead of squeezing columns.
 @media (max-width: 960px) {
-	.gsc-connect-head,
 	.gsc-account-bar,
 	.gsc-card-row {
 		grid-template-columns: auto minmax(0, 1fr);
 	}
-
-	.gsc-connect-cta,
 	.gsc-account-actions,
 	.gsc-card-actions {
 		grid-column: 1 / -1;
 		justify-content: flex-start;
 	}
-
 	.gsc-card-panel {
 		margin-left: 1.25rem;
 	}
-
 	.gsc-field-grid,
 	.gsc-field-grid.is-two {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .psi-usage {
 	width: 100%;
 }
-
 .psi-usage-label {
 	display: flex;
 	justify-content: space-between;
@@ -905,188 +710,35 @@
 	font-weight: 600;
 	margin-bottom: 0.375rem;
 }
-
 .psi-usage-bar {
 	height: 0.5rem;
 	border-radius: 999px;
 	background: $background-color;
 	overflow: hidden;
 }
-
 .psi-usage-bar-fill {
 	height: 100%;
 	background: $theme-color;
 	border-radius: inherit;
 }
-
 .psi-last-checked {
 	margin-top: 0.75rem;
 }
-
 .site-verification-code-field {
 	flex: 1;
 	min-width: 16rem;
 	margin-bottom: 0;
 }
-
 .site-verification-code-row {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 }
-
-.site-verification-guide-link {
-	display: inline-block;
-	margin-bottom: 0.5rem;
-	font-size: 0.875rem;
-}
-
 .send-test-report-actions {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 }
-
-.danger-zone {
-	border: 1px solid #dc2626;
-	border-radius: $border-radius-small;
-	margin-top: 1.25rem;
-
-	.danger-zone-title {
-		margin: 0;
-		padding: 0.75rem 0.75rem 0;
-		font-size: 0.95rem;
-		font-weight: 600;
-		color: #dc2626;
-	}
-
-	.common-card {
-		border-bottom: 0;
-	}
-}
-
 .psi-api-key-masked {
 	-webkit-text-security: disc;
-}
-
-
-// SaveToast (Settings.tsx): the save state, always in view.
-.vp-save-toast {
-	position: fixed;
-	z-index: 100000;
-
-	// Under the WordPress admin bar (32px) and VuloPilot's header, in line with the page's right edge.
-	top: calc(32px + 4.5rem);
-	right: 1.25rem;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.625rem 1rem;
-	border-radius: 999px;
-	background: #1c1b33;
-	box-shadow: 0 8px 24px rgb(28 27 51 / 20%);
-	font-size: 0.8125rem;
-	font-weight: 500;
-	color: #fff;
-	opacity: 0;
-	transform: translateY(-0.5rem);
-	transition:
-		opacity 0.2s ease,
-		transform 0.2s ease;
-	pointer-events: none;
-
-	&.is-visible {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	i {
-		font-size: 0.875rem;
-	}
-
-	&.is-saved i {
-		color: #4ade80;
-	}
-
-	&.is-saving i {
-		animation: vp-save-spin 1s linear infinite;
-	}
-
-	&.is-error {
-		background: #b42318;
-	}
-
-	// The admin bar is 46px tall on small screens.
-	@media (width <= 782px) {
-		top: calc(46px + 4.5rem);
-		right: 1rem;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
-
-		&.is-saving i {
-			animation: none;
-		}
-	}
-}
-
-@keyframes vp-save-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-// Every setting row built from CardHeader (Integrations and friends): the label column has one width and every
-// control starts on one line and fills one column - inputs, input + button, a lone button - so the rows line up.
-.vulopilot-settings .common-card {
-	--vp-control-width: 26rem;
-
-	display: flex;
-	align-items: center;
-	gap: 0 0.5rem;
-
-	> .common-card-header,
-	&.compact > .common-card-header {
-		flex: none;
-		width: calc(100% - var(--vp-control-width) - 2rem);
-		margin-right: 1.5rem;
-	}
-
-	> :not(.common-card-header),
-	&.compact > :not(.common-card-header) {
-		flex: 1 1 0;
-		width: auto;
-		min-width: 0;
-		max-width: none;
-		margin-left: 0;
-	}
-
-	// A button beside an input keeps its size; a lone button sits at the end of the control column.
-	> .common-card-action,
-	&.compact > .common-card-action {
-		flex: none;
-		width: auto;
-		margin-left: auto;
-	}
-
-	.vp-field {
-		max-width: none;
-		margin-left: 0;
-	}
-
-	@media (width <= 960px) {
-		flex-wrap: wrap;
-		gap: 0.75rem 0.5rem;
-
-		> .common-card-header,
-		&.compact > .common-card-header {
-			width: 100%;
-			margin-right: 0;
-		}
-
-		> :not(.common-card-header) {
-			flex-basis: 12rem;
-		}
-	}
 }

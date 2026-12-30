@@ -37,7 +37,7 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 		isLoading={isLoading}
 		onHide={onHide}
 		isCustomizing={isCustomizing}
-		className="vp-trend-card"
+		
 	>
 		<ProSample
 			feature={{
@@ -108,7 +108,7 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 											{area.today}
 											<span className="vp-shift-delta">
 												{area.change ? (
-													<span className={`vp-delta ${area.chip}`}>
+													<span className={`zyra-delta ${area.chip}`}>
 														<i className={`adminfont-arrow-${area.arrow}`} />
 														{area.change}
 													</span>

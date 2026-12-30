@@ -1,166 +1,16 @@
 @use '../../components/config' as *;
-
-.fix-first-layout {
-	display: flex;
-	gap: 2rem;
-
-	.analytics-container,
-	.item-list{
-		width: 50% !important;
-	}
-}
-
-.fix-first-severity {
-	flex: 0 1 26rem;
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1.25rem;
-}
-
-.fix-first-severity-stat {
-	text-align: center;
-
-	--fix-first-severity-color: #{$sub-text-color};
-
-	&.is-poor {
-		--fix-first-severity-color: #dc2626;
-	}
-
-	&.is-attention {
-		--fix-first-severity-color: #b45309;
-	}
-
-	&.is-medium {
-		--fix-first-severity-color: #ca8a04;
-	}
-
-	&.is-good {
-		--fix-first-severity-color: #16a34a;
-	}
-
-	&.is-info {
-		--fix-first-severity-color: #0284c7;
-	}
-
-	.fix-first-severity-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		margin: 0 auto 0.5rem;
-		border-radius: 50%;
-		background: color-mix(in srgb, var(--fix-first-severity-color) 14%, transparent);
-
-		i {
-			font-size: 1.25rem;
-			color: var(--fix-first-severity-color);
-		}
-	}
-
-	.typography-h3 {
-		margin: 0 0 0.125rem;
-
-		&.is-attention {
-			color: #b45309;
-		}
-
-		&.is-poor {
-			color: #dc2626;
-		}
-
-		&.is-good {
-			color: #16a34a;
-		}
-
-		&.is-medium {
-			color: #ca8a04;
-		}
-
-		&.is-info {
-			color: #0284c7;
-		}
-	}
-}
-
-.fix-first-ranked {
-	flex: 1 1 20rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-}
-
-.fix-first-ranked-row {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	width: 100%;
-	padding: 0.5rem 0.25rem;
-	border: none;
-	background: transparent;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-	border-radius: $border-radius-small;
-
-	&:hover {
-		background: $theme-background-color;
-
-		.fix-first-ranked-chevron {
-			color: $theme-color;
-		}
-	}
-}
-
-.fix-first-ranked-icon {
-	flex: 0 0 auto;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.5rem;
-	height: 1.5rem;
-	border-radius: 50%;
-	font-size: 0.8125rem;
-	color: #dc2626;
-	background: color-mix(in srgb, #dc2626 14%, transparent);
-}
-
-.fix-first-ranked-label {
-	flex: 1 1 auto;
-	font-size: 0.8125rem;
-}
-
-.fix-first-ranked-chevron {
-	flex: 0 0 auto;
-	font-size: 0.8125rem;
-	color: $sub-text-color;
-}
-
-.fix-first-empty {
-	padding: 0.5rem 0;
-}
-
-.fix-first-view-all {
-	margin-top: 1.5rem;
-	display: flex;
-	justify-content: center;
-}
-
 .fix-first-change {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.25rem;
 	font-weight: 600;
 	font-size: 0.8125rem;
-
 	&.is-good {
-		color: #16a34a;
+		color: $color-success;
 	}
-
 	&.is-attention {
-		color: #dc2626;
+		color: $color-error;
 	}
-
 	&.is-steady {
 		color: $sub-text-color;
 		font-weight: 400;

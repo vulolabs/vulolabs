@@ -7,8 +7,10 @@ import './components/admin.scss';
 // Registers the `vp-country` / `vp-region` settings field types before any settings screen renders.
 import './components/Settings/fields/AddressFields';
 import { syncActiveModulesWithModuleToggles } from './services/syncActiveModules';
+import { getProConfig } from './services/pro';
 
 configureZyra(vulopilotAppLocalizer);
+configureZyra({ pro: getProConfig() });
 initializeModules('vulopilot', 'free', 'modules');
 syncActiveModulesWithModuleToggles();
 

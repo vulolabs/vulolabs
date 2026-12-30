@@ -294,7 +294,7 @@ const SetupWizard = () => {
 				currentStep=""
 				title={ __( 'Setup could not be loaded', 'vulocart' ) }
 				description={ __( 'Reload the page to try again.', 'vulocart' ) }
-				actions={ <ButtonInput buttons={ { text: __( 'Go to Dashboard', 'vulocart' ), color: 'purple-bg', onClick: goToDashboard } } /> }
+				actions={ <ButtonInput buttons={ [ { text: __( 'Go to Dashboard', 'vulocart' ), color: 'primary', onClick: goToDashboard } ] } /> }
 			/>
 		);
 	}
@@ -302,10 +302,10 @@ const SetupWizard = () => {
 	const screen = screens[ step ];
 	const isDone = 'done' === step;
 	const buttons = [
-		...( position > 0 && ! isDone ? [ { text: __( 'Back', 'vulocart' ), color: 'purple', disabled: isBusy, onClick: () => move( -1 ) } ] : [] ),
-		...( isDone && shopUrl ? [ { text: __( 'View shop', 'vulocart' ), color: 'purple', onClick: () => window.open( shopUrl, '_blank', 'noopener' ) } ] : [] ),
-		{ text: isDone ? __( 'Go to Dashboard', 'vulocart' ) : __( 'Finish later', 'vulocart' ), color: 'text-purple', disabled: isBusy, onClick: goToDashboard },
-		{ text: isBusy ? __( 'Saving…', 'vulocart' ) : screen.nextLabel ?? __( 'Continue', 'vulocart' ), color: 'purple-bg', disabled: isBusy, onClick: screen.next },
+		...( position > 0 && ! isDone ? [ { text: __( 'Back', 'vulocart' ), color: 'secondary', disabled: isBusy, onClick: () => move( -1 ) } ] : [] ),
+		...( isDone && shopUrl ? [ { text: __( 'View shop', 'vulocart' ), color: 'secondary', onClick: () => window.open( shopUrl, '_blank', 'noopener' ) } ] : [] ),
+		{ text: isDone ? __( 'Go to Dashboard', 'vulocart' ) : __( 'Finish later', 'vulocart' ), color: 'text-primary', disabled: isBusy, onClick: goToDashboard },
+		{ text: isBusy ? __( 'Saving…', 'vulocart' ) : screen.nextLabel ?? __( 'Continue', 'vulocart' ), color: 'primary', disabled: isBusy, onClick: screen.next },
 	];
 
 	return (

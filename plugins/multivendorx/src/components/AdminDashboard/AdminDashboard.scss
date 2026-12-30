@@ -1,42 +1,34 @@
 @use '../config.scss' as *;
-
 // welcome section start
 .pro-banner-wrapper {
     height: 100%;
     display: flex;
     justify-content: space-between;
-
     .heading {
         font-size: 1.75rem;
         line-height: 2.313rem;
         font-weight: 600;
-        color: #000000d1;
+        color: color-mix(in srgb, $color-shadow 82%, transparent);
     }
-
     .description {
         font-size: 0.9rem;
         padding: 0.313rem 0;
         margin-bottom: 2rem;
         line-height: 1.313rem;
     }
-
     .button-wrapper {
         display: flex;
     }
-
     .image {
         display: flex;
         flex-direction: column;
         align-items: end;
-
         img {
             width: 11rem;
         }
     }
 }
-
 // welcome section end
-
 // section pro banner
 .pro-banner {
     display: flex;
@@ -46,67 +38,55 @@
     gap: 0.5rem;
     border-radius: $border-radius-small;
     margin-top: 2rem;
-
     .text {
         font-size: 1.25rem;
-        color: #000;
+        color: $text-color;
     }
-
     .des {
         padding-bottom: 0.813rem;
     }
 }
-
 // pro banner end
-
 .cards {
     .title-wrapper {
         display: flex;
         justify-content: space-between;
         padding-bottom: 2.5rem;
-
         div {
             font-size: 1rem;
             font-weight: 500;
         }
-
         span {
             font-size: 0.9rem;
             font-weight: 600;
         }
     }
-
     .card-body {
         display: flex;
         justify-content: space-between;
         align-items: end;
-
         .value {
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
-
             span {
                 font-size: 1.7rem;
                 font-weight: 600;
             }
-
             a {
                 text-decoration: underline;
                 color: $text-color;
             }
         }
-
         .icon {
             padding: 0.625rem;
             font-size: 1.8rem;
             color: $theme-color;
-            background: #5007aa26;
+            background: color-mix(in srgb, $theme-color 15%, transparent);
             border-radius: $border-radius-small;
         }
     }
 }
-
 // top items start (check product report and delete)
 .top-items {
     .items {
@@ -114,38 +94,31 @@
         width: 100%;
         justify-content: space-between;
         padding: 0.625rem 0;
-
         .left-side {
             display: flex;
             gap: 0.5rem;
             align-items: start;
-
             .icon {
                 font-size: 1.25rem;
                 margin-top: 0.313rem;
-
                 span {
                     font-size: 1rem;
                 }
             }
-
             .image {
                 img {
                     height: 2.5rem;
                 }
             }
-
             .item-title {
                 font-size: 1rem;
-                color: #000;
+                color: $text-color;
             }
-
             .sub-text {
                 font-size: 0.813rem;
                 padding-top: 0.125rem;
             }
         }
-
         .right-side {
             .price {
                 font-size: 1.125rem;
@@ -153,9 +126,7 @@
         }
     }
 }
-
 // top items end
-
 .right-pro-banner {
     .title {
         font-size: 1.45rem;
@@ -164,33 +135,27 @@
         font-weight: 600;
         margin-top: 0.5rem;
     }
-
     .des {
         font-size: 0.9rem;
         padding-top: 0.5rem;
     }
-
     .image-wrapper {
         text-align: center;
         margin: 0;
         margin-bottom: 1.5rem;
-
         img {
             height: 20rem;
         }
     }
-
     ul {
         margin: 2rem 0;
         display: flex;
         flex-wrap: wrap;
-
         li {
             width: 48%;
-            color: #000;
+            color: $text-color;
             line-height: 1rem;
             margin-bottom: 0.625rem;
-
             i {
                 color: $theme-color;
                 font-size: 1.063rem;
@@ -198,23 +163,19 @@
             }
         }
     }
-
     .button-wrapper {
         display: flex;
     }
 }
-
 //  free vs pro tabel start
 .free-vs-pro {
     .buttons-wrapper {
         margin-top: 0.5rem;
     }
-
     table {
         width: 100%;
         border-collapse: collapse;
         border: 0.063rem solid $theme-background-color;
-
         thead {
             tr {
                 background: $theme-background-color;
@@ -222,62 +183,51 @@
                 font-size: 1.25rem;
             }
         }
-
         tr {
             td {
                 padding: 0.625rem;
                 font-size: 1rem;
-
                 .close-icon {
-                    color: #f06b4f;
+                    color: $color-error;
                 }
-
                 .check-icon {
                     color: $theme-color;
                 }
             }
         }
-
         tbody {
             tr:nth-child(even) {
-                background: #f8f9fa;
+                background: $background-muted;
                 ;
             }
         }
-
         td:first-child {
             width: 70%;
         }
-
         td:nth-child(2),
         td:nth-child(3) {
             width: 15%;
         }
     }
 }
-
 // free vs pro tabel end
-
 // setting banner template (remove and move template folder)
 .multivendorx-banner {
     position: relative;
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-
     .banner-img,
     .banner-slider {
         width: 100%;
-        background: #5756560d;
+        background: color-mix(in srgb, $text-color-2 5%, transparent);
         display: flex;
         justify-content: center;
         height: 12rem;
         position: relative;
-
         img {
             max-height: 25rem;
         }
-
         .no-banner {
             position: absolute;
             content: "1500 x 900";
@@ -289,9 +239,8 @@
             justify-content: center;
             align-items: center;
             font-size: 8rem;
-            color: #0000007d;
+            color: color-mix(in srgb, $color-shadow 49%, transparent);
         }
-
         &::after {
             position: absolute;
             content: "700 X 400";
@@ -303,10 +252,9 @@
             align-items: center;
             height: 100%;
             font-size: 3rem;
-            color: #afaeae;
+            color: $text-color-faint;
         }
     }
-
     .banner-right {
         .social-profile {
             position: absolute;
@@ -314,41 +262,33 @@
             right: 1.625rem;
             display: flex;
             gap: 0.813rem;
-
             i {
                 font-size: 0.9rem;
-
                 &::before {
                     padding: 0.313rem;
-                    background: #fff;
+                    background: $background-white;
                     border-radius: 50%;
                 }
             }
         }
     }
-
     .buttons-wrapper {
         display: flex;
         gap: 0.313rem;
     }
-
     .container {
         display: flex;
         justify-content: space-between;
-
         i {
             padding-right: 0.5rem;
         }
-
         .row {
             display: flex;
             gap: 1rem;
         }
-
         .contact-details {
             width: 60%;
         }
-
         .right-section {
             display: flex;
             flex-direction: row;
@@ -356,25 +296,21 @@
             align-items: start;
         }
     }
-
     .store-details {
         .details {
             width: 100%;
         }
-
         img {
             width: 5rem;
             height: auto;
         }
-
         .buttons-wrapper {
             align-items: start;
         }
-
         .profile {
             .multivendorx-profile-img {
-                background: #fff;
-                box-shadow: 0 0.125rem 0.5rem 0 rgb(66 62 78 / 12%);
+                background: $background-white;
+                box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, $color-shadow 12%, transparent);
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -384,35 +320,29 @@
             }
         }
     }
-
     .follow-wrapper {
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
         gap: 0.5rem;
-
         .follower-count {
             font-size: 0.9rem;
         }
     }
-
     .store-name {
         font-size: 1.125rem;
         font-weight: 600;
     }
-
     &.luxe-display {
         .contact-details {
             flex-direction: column;
             padding: 0;
         }
-
         .store-name,
         .store-address {
             text-align: left;
         }
-
         .store-details {
             position: absolute;
             display: flex;
@@ -421,87 +351,70 @@
             left: 4%;
             width: 92%;
         }
-
     }
-
     &.signature-view {
         .store-address,
         .store-name {
             text-align: center;
         }
-
         .banner-img {
             display: flex;
             justify-content: center;
         }
-
         .store-details {
             text-align: center;
             margin-top: -4%;
             flex-direction: column;
-
             .profile {
                 display: flex;
                 justify-content: center;
                 margin-bottom: 0.625rem;
             }
-
             .row {
                 justify-content: center;
             }
-
             .container {
                 flex-direction: column;
                 align-items: center;
-
                 .right-section {
                     padding-top: 0.5rem;
                 }
-
                 .contact-details {
                     width: 75%;
                     flex-direction: column;
                     align-items: center;
                 }
             }
-
             .buttons-wrapper {
                 justify-content: center;
             }
         }
     }
-
     &.dynamic-showcase {
         .contact-details {
             flex-direction: column;
-
             .row{
                 flex-direction: column;
                 gap: 0;
             }
         }
-
         .store-name,
         .store-address {
             text-align: left;
         }
-
         .store-details {
             display: flex;
             gap: 1.5rem;
             padding: 0 1rem;
             margin-top: 1rem;
-
             .contact-detail {
                 padding: 0;
             }
-
             .details {
                 width: 100%;
             }
         }
     }
-
     .placeholder {
         left: 0;
         top: 0;
@@ -514,22 +427,16 @@
         width: 3.5rem;
         height: 3.5rem;
     }
-
     // end setting banner template
 }
-
-
-
 @media screen and (width <=37.5rem) {
     .pro-banner-wrapper {
         flex-direction: column;
         align-items: center;
-
         .heading,
         .description {
             text-align: center;
         }
-
         .button-wrapper {
             justify-content: center;
         }

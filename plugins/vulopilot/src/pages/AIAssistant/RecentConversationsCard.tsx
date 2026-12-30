@@ -1,9 +1,8 @@
 /* global vulopilotAppLocalizer */
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { Skeleton } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { ChatMarkdown } from '../../components/ChatMarkdown';
 import { ChatMessage } from '../../components/ChatComposerCard';
@@ -93,38 +92,31 @@ const RecentConversationsCard: React.FC<{
 	};
 
 	return (
-		<section className="vp-card vp-rail-card">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Recent chats', 'vulopilot')}</h3>
-					<p>{__('Pick up where you left off.', 'vulopilot')}</p>
-				</div>
-				<a className="vp-card-link" href="?page=vulopilot#&tab=reports&subtab=history">
-					{__('History', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			</header>
-
-			{isLoading && <Skeleton />}
+		<CardComponent
+			title={__('Recent chats', 'vulopilot')}
+			desc={__('Pick up where you left off.', 'vulopilot')}
+			link={{ label: __('History', 'vulopilot'), href: '?page=vulopilot#&tab=reports&subtab=history' }}
+		>
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && error && <p className="vp-rail-note is-bad">{error}</p>}
 			{!isLoading && !error && 0 === data.length && (
 				<p className="vp-rail-note">{__('Your conversations show up here, so you can come back to them.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ul className="vp-list vp-chats">
+				<ul className="zyra-list vp-chats">
 					{data.map((row) => (
 						<li key={row.id} className={activeId === row.id ? 'is-active' : ''}>
-							<button
+							<ButtonInput unstyled
 								type="button"
-								className="vp-list-main"
+								className="zyra-list-main"
 								onClick={() => onSelectConversation(row.id)}
 								aria-current={activeId === row.id ? 'true' : undefined}
 							>
 								<strong>{row.title}</strong>
 								<span>{activeId === row.id ? __('Open now', 'vulopilot') : timeAgo(row.updated_at)}</span>
-							</button>
-							<button
+							</ButtonInput>
+							<ButtonInput unstyled
 								type="button"
 								className="vp-icon-btn"
 								onClick={() => openPreview(row)}
@@ -135,7 +127,7 @@ const RecentConversationsCard: React.FC<{
 								)}
 							>
 								<i className="adminfont-eye" aria-hidden="true" />
-							</button>
+							</ButtonInput>
 						</li>
 					))}
 				</ul>
@@ -167,7 +159,7 @@ const RecentConversationsCard: React.FC<{
 					</div>
 				)}
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };
 

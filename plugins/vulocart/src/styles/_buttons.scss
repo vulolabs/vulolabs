@@ -1,15 +1,15 @@
+@use './config' as *;
 // Every button in the admin is zyra's: `ButtonInput`, or an element with its classes where the component cannot do the
 // job (a link, a form's submit button, a menu toggle). This file is the only place that says how they look:
-// - `btn-purple-bg` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
-// - `btn-purple`: white with a hairline, every other action.
+// - `btn-primary` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
+// - `btn-secondary`: white with a hairline, every other action.
 // - `btn-red`: soft red, for what cannot be undone.
-// - `btn-text-purple` / `btn-text-red`: only words - "+ Add …", "Show all", "Remove".
+// - `btn-text-primary` / `btn-text-red`: only words - "+ Add …", "Show all", "Remove".
 // - `is-small` (our one modifier): inside a row or beside a field.
 // VuloCart Pro's modules use these too: a module's stylesheet may place a button, not restyle it.
 //
 // `:not(#_)` matches everything and only adds weight: cards, popups and the frame around a module's page each have
 // rules for a bare `button`, and none of them may win here.
-
 @mixin button {
 	display: inline-flex;
 	flex: none;
@@ -21,11 +21,11 @@
 	min-height: 0;
 	margin: 0;
 	padding: 0 0.875rem;
-	border: 1px solid #e2e2e7;
+	border: 1px solid $border-color;
 	border-radius: 9px;
-	background: #fff;
+	background: $background-white;
 	box-shadow: none;
-	color: #3d3c47;
+	color: $text-color-2;
 	font-family: inherit;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -35,82 +35,69 @@
 	white-space: nowrap;
 	cursor: pointer;
 	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-
 	i,
 	svg {
 		flex: none;
 		margin: 0;
 		font-size: 1rem;
 		line-height: 1;
-		color: #75747f;
+		color: $sub-text-color;
 	}
-
 	&:hover:not(:disabled) {
-		border-color: #a9a8b6;
-		background: #fff;
-		color: #16151d;
+		border-color: $border-color-strong;
+		background: $background-white;
+		color: $text-color;
 		text-decoration: none;
 	}
-
 	&:focus-visible {
-		outline: 2px solid var(--color-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
-
 	&:disabled {
 		opacity: 0.55;
 		cursor: default;
 	}
 }
-
 @mixin button-primary {
 	border-color: transparent;
-	background: var(--color-primary, #5007aa);
-	color: #fff;
+	background: $theme-color;
+	color: $color-on-accent;
 	font-weight: 600;
-
 	i,
 	svg {
 		color: inherit;
 	}
-
 	&:hover:not(:disabled) {
 		border-color: transparent;
-		background: color-mix(in srgb, var(--color-primary, #5007aa) 86%, #000);
-		color: #fff;
+		background: color-mix(in srgb, $theme-color 86%, $color-shadow);
+		color: $color-on-accent;
 	}
 }
-
 @mixin button-danger {
 	border-color: transparent;
-	background: #fcefef;
-	color: #c62f2f;
+	background: $color-error-soft;
+	color: $color-error;
 	font-weight: 600;
-
 	i,
 	svg {
 		color: inherit;
 	}
-
 	&:hover:not(:disabled) {
-		border-color: #eec4c4;
-		background: #fcefef;
-		color: #a62222;
+		border-color: color-mix(in srgb, $color-error 35%, $background-white);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 }
-
 @mixin button-small {
 	height: 2rem;
 	padding: 0 0.75rem;
 	border-radius: 0.5rem;
 	font-size: 0.8125rem;
-
 	i,
 	svg {
 		font-size: 0.875rem;
 	}
 }
-
 @mixin text-link {
 	display: inline-flex;
 	flex: none;
@@ -125,7 +112,7 @@
 	border-radius: 0.25rem;
 	background: none;
 	box-shadow: none;
-	color: var(--color-primary, #5007aa);
+	color: $theme-color;
 	font-family: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
@@ -133,65 +120,52 @@
 	text-align: left;
 	text-decoration: none;
 	cursor: pointer;
-
 	i {
 		margin: 0;
 		font-size: 0.6875rem;
 		line-height: 1;
 		color: inherit;
 	}
-
 	&:hover:not(:disabled) {
 		background: none;
-		color: var(--color-primary, #5007aa);
+		color: $theme-color;
 		text-decoration: underline;
 	}
-
 	&:focus-visible {
-		outline: 2px solid var(--color-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
-
 	&:disabled {
 		opacity: 0.5;
 		cursor: default;
 	}
-
 }
-
 // The size and place of these few is their container's: a table row's actions and the page numbers (admin.scss,
 // table-card.scss) and the dark bar for ticked rows (design-system.scss).
 $elsewhere: '.table-action *, .admin-pagination *, .pagination *, .table-filter.bulk *';
-
 body:not(#_) .admin-btn:not(#{$elsewhere}) {
-	&:is(.btn-purple, .btn-border-gray) {
+	&:is(.btn-secondary, .btn-border-gray) {
 		@include button;
 	}
-
-	&.btn-purple-bg {
+	&.btn-primary {
 		@include button;
 		@include button-primary;
 	}
-
-	&:is(.btn-red, .btn-border-red) {
+	&:is(.btn-danger, .btn-border-red) {
 		@include button;
 		@include button-danger;
 	}
-
 	&.is-small {
 		@include button-small;
 	}
-
-	&:is(.btn-text-purple, .btn-text-red) {
+	&:is(.btn-text-primary, .btn-text-red) {
 		@include text-link;
 	}
-
 	&.btn-text-red,
 	&.btn-text-red:hover:not(:disabled) {
-		color: #c62f2f;
+		color: $color-error;
 	}
 }
-
 // A single `ButtonInput` in the middle of a row or a form: laid out as if its wrapper were not there.
 .buttons-wrapper.is-inline {
 	display: contents;

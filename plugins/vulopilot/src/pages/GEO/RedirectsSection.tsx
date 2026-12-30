@@ -13,12 +13,12 @@ import {
 	NoticeManager,
 	PopupComponent,
 	TypographyComponent,
-	ContainerComponent
+	ContainerComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { formatWpDate } from '../../services/formatWpDate';
-import ShowProPopup from '../../components/Popup/Popup';
 import './SeoVisibility.scss';
 import type { QueryProps } from '@zyra/table';
 import { columns } from '../../services/tableColumns';
@@ -172,9 +172,9 @@ const RedirectsSection = () => {
 	const [targetUrl, setTargetUrl] = useState('');
 	const [redirectType, setRedirectType] = useState<string>('301');
 	const [isSaving, setIsSaving] = useState(false);
-	/** Row pending deletion, shown via the `confirmMode` popup below instead of `window.confirm()`. */
+	/** Row pending deletion, shown via the confirmation popup below instead of `window.confirm()`. */
 	const [deleteTarget, setDeleteTarget] = useState<RedirectRow | null>(null);
-	/** Bulk delete pending confirmation (`confirmMode` popup, same as the single-row delete). */
+	/** Bulk delete pending confirmation (confirmation popup, same as the single-row delete). */
 	const [bulkDeleteIds, setBulkDeleteIds] = useState<(string | number)[] | null>(null);
 	const [isBulkApplying, setIsBulkApplying] = useState(false);
 
@@ -291,7 +291,7 @@ const RedirectsSection = () => {
 		});
 	};
 
-	/** Opens the `confirmMode` popup. */
+	/** Opens the confirmation popup. */
 	const handleDeleteRedirect = (row: RedirectRow) => {
 		setDeleteTarget(row);
 	};
@@ -588,11 +588,13 @@ const RedirectsSection = () => {
 
 	const headerAction = (
 		<ButtonInput
-			buttons={{
-				text: __('Add redirect', 'vulopilot'),
-				icon: 'plus',
-				onClick: openAddForm,
-			}}
+			buttons={[
+				{
+					text: __('Add redirect', 'vulopilot'),
+					icon: 'plus',
+					onClick: openAddForm,
+				},
+			]}
 		/>
 	);
 
@@ -791,7 +793,7 @@ const RedirectsSection = () => {
 							{
 								label: __('Export CSV', 'vulopilot'),
 								icon: 'export',
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: handleExportCsv,
 							},
 							{
@@ -837,12 +839,14 @@ const RedirectsSection = () => {
 					}}
 					footer={
 						<ButtonInput
-							buttons={{
-								text: isSaving ? __('Saving…', 'vulopilot') : __('Save', 'vulopilot'),
-								icon: 'save',
-								onClick: handleSaveRedirect,
-								disabled: isSaving,
-							}}
+							buttons={[
+								{
+									text: isSaving ? __('Saving…', 'vulopilot') : __('Save', 'vulopilot'),
+									icon: 'save',
+									onClick: handleSaveRedirect,
+									disabled: isSaving,
+								},
+							]}
 						/>
 					}
 				>
@@ -890,12 +894,11 @@ const RedirectsSection = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={__('Delete Redirect', 'vulopilot')}
-						confirmMessage={__('Delete this redirect? This cannot be undone.', 'vulopilot')}
-						confirmYesText={__('Delete', 'vulopilot')}
-						confirmNoText={__('Cancel', 'vulopilot')}
+						message={__('Delete this redirect? This cannot be undone.', 'vulopilot')}
+						confirmText={__('Delete', 'vulopilot')}
+						cancelText={__('Cancel', 'vulopilot')}
 						onConfirm={handleConfirmDeleteRedirect}
 						onCancel={() => setDeleteTarget(null)}
 					/>
@@ -908,16 +911,15 @@ const RedirectsSection = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={__('Delete Redirects', 'vulopilot')}
-						confirmMessage={sprintf(
+						message={sprintf(
 							/* translators: %d: number of selected redirects. */
 							__('Delete %d selected redirect(s)? This cannot be undone.', 'vulopilot'),
 							bulkDeleteIds?.length ?? 0
 						)}
-						confirmYesText={__('Delete', 'vulopilot')}
-						confirmNoText={__('Cancel', 'vulopilot')}
+						confirmText={__('Delete', 'vulopilot')}
+						cancelText={__('Cancel', 'vulopilot')}
 						onConfirm={handleConfirmBulkDelete}
 						onCancel={() => setBulkDeleteIds(null)}
 					/>

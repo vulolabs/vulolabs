@@ -457,7 +457,7 @@ const MarketplaceReport: React.FC<MarketplaceReportProps> = () => {
 											formatCurrency(value)
 										}
 										contentStyle={{
-											backgroundColor: '#fff',
+											backgroundColor: 'var(--color-on-accent)',
 											borderRadius: '0.5rem',
 											border: '0.063rem solid #ddd',
 										}}

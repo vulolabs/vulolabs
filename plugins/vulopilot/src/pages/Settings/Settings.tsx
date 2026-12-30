@@ -15,6 +15,9 @@ import {
 	type SaveStatus,
 	PopupComponent,
 	SectionComponent,
+	hideToast,
+	showToast,
+	ProPopupComponent,
 } from '@zyra/components';
 import { SettingProvider, useSetting } from '../../contexts/SettingContext';
 import getTemplateData from '../../services/templateService';
@@ -22,7 +25,6 @@ import ModulesPanel from '../../components/Settings/ModulesPanel';
 import DeveloperToolsPanel from '../../components/Settings/DeveloperToolsPanel';
 import MigrationPanel from '../../components/Settings/MigrationPanel';
 import IndexNowPanel from '../../components/Settings/SEO/IndexNowPanel';
-import ShowProPopup from '../../components/Popup/Popup';
 import { CLOUD_STORAGE_LOCKED_METHODS } from '../../components/Settings/Backups';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import type { ComponentProps, ComponentType } from 'react';
@@ -38,55 +40,40 @@ type SettingsTab = RendererProps['settings'] & {
 	groupBySections?: boolean;
 };
 
+const SAVE_TOAST = 'vulopilot-settings-save';
+
 /**
- * The save state, floating at the top right: settings save as you change them, and the header's own status is out
- * of sight once you scroll. Shown only while that header status is scrolled away, so the two never show together. Shows "Saving…", then "All changes saved" for a few seconds, or the error.
+ * The save state as a toast: settings save as you change them, and the header's own status is out of sight once you
+ * scroll. Shown only while that header status is scrolled away, so the two never show together.
  */
-const SaveToast = ({ status, changeTick }: { status: SaveStatus; changeTick: number }) => {
-	const [visible, setVisible] = useState(false);
-
+const useSaveToast = (status: SaveStatus, changeTick: number) => {
 	useEffect(() => {
-		if ('idle' === status) {
-			return undefined;
-		}
-
-		// The header shows the same status while it is in view; float a copy only once it has scrolled away.
 		const headerStatus = document.querySelector('.vulopilot-settings .save-status, .admin-settings [class*="save-status"]');
 		const headerInView = headerStatus
 			? headerStatus.getBoundingClientRect().bottom > 32
 			: window.scrollY < 120;
 
-		setVisible(!headerInView);
-
-		if ('saved' !== status) {
-			return undefined;
+		if ('idle' === status || headerInView) {
+			hideToast(SAVE_TOAST);
+		} else if ('error' === status) {
+			showToast({
+				id: SAVE_TOAST,
+				type: 'error',
+				message: __('Could not save your changes. Please try again.', 'vulopilot'),
+				duration: 'lifetime',
+				closable: true,
+				closeLabel: __('Close', 'vulopilot'),
+			});
+		} else if ('saved' === status) {
+			showToast({ id: SAVE_TOAST, message: __('All changes saved', 'vulopilot') });
+		} else {
+			showToast({ id: SAVE_TOAST, type: 'loading', message: __('Saving…', 'vulopilot') });
 		}
-
-		const timer = setTimeout(() => setVisible(false), 2500);
-		return () => clearTimeout(timer);
 		// Every change shows it again, even when the status was already "saved" and stays so.
 	}, [status, changeTick]);
 
-	let icon = 'check';
-	let text = __('All changes saved', 'vulopilot');
-	if ('saving' === status) {
-		icon = 'refresh';
-		text = __('Saving…', 'vulopilot');
-	} else if ('error' === status) {
-		icon = 'error';
-		text = __('Could not save your changes. Please try again.', 'vulopilot');
-	}
-
-	return (
-		<div
-			className={`vp-save-toast is-${status}${visible && 'idle' !== status ? ' is-visible' : ''}`}
-			role="status"
-			aria-live="polite"
-		>
-			<i className={`adminfont-${icon}`} aria-hidden="true" />
-			{text}
-		</div>
-	);
+	// "Saving…" and the error stay up until replaced, so they are taken away with the page.
+	useEffect(() => () => hideToast(SAVE_TOAST), []);
 };
 
 /** Settings page built on zyra's settings framework. */
@@ -97,6 +84,7 @@ const Settings = () => {
 	const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
 	// Bumped on every setting change, so the save toast reappears for each one.
 	const [changeTick, setChangeTick] = useState(0);
+	useSaveToast(saveStatus, changeTick);
 	const settingsRef = useRef<Record<string, unknown>>({});
 	// Remounts the navigator (via `key`) when a filter adds tabs after this page first rendered.
 	const [proTabsTick, setProTabsTick] = useState(0);
@@ -220,7 +208,7 @@ const Settings = () => {
 								settings={settingModal}
 								setting={setting as RendererProps['setting']}
 								updateSetting={guardedUpdateSetting}
-								Popup={ShowProPopup}
+								Popup={ProPopupComponent}
 								// Per-tab opt-in into InputRenderer's card-grouped layout.
 								groupBySections={settingModal.groupBySections}
 								onSaveStatusChange={setSaveStatus}
@@ -286,7 +274,7 @@ const Settings = () => {
 								height="auto"
 								position="lightbox"
 							>
-								<ShowProPopup />
+								<ProPopupComponent />
 							</PopupComponent>
 						)}
 						{/* AI Crawler Alerts' own "Send Test Alert" button * (CrawlerAlertTestPanel.tsx) is NOT appended here *. */}
@@ -342,7 +330,6 @@ const Settings = () => {
 				menuIcon
 				saveStatus={saveStatus}
 			/>
-			<SaveToast status={saveStatus} changeTick={changeTick} />
 		</SettingProvider>
 	);
 };

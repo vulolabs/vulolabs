@@ -2,6 +2,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { EngineScreen, ModuleRequired, type EngineView } from './EngineScreen';
+import { ButtonInput } from '@zyra/components';
 
 interface EngineTabsProps {
 	/** The page's own header; the tabs sit under it. */
@@ -55,9 +56,9 @@ export function EngineTabs( { header, views, filterName, view, own = {} }: Engin
 		<EngineScreen view={ header }>
 			<div className="vulocart-engine-tabs" role="tablist">
 				{ Object.entries( views ).map( ( [ key, tab ] ) => (
-					<button key={ key } type="button" role="tab" aria-selected={ active === key } className={ active === key ? 'is-active' : '' } onClick={ () => select( key ) }>
+					<ButtonInput unstyled key={ key } type="button" role="tab" aria-selected={ active === key } className={ active === key ? 'is-active' : '' } onClick={ () => select( key ) }>
 						{ tab.title }
-					</button>
+					</ButtonInput>
 				) ) }
 			</div>
 

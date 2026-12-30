@@ -3,6 +3,8 @@ import type { MediaItem } from './ImagePicker';
 import { Swatch } from './Swatch';
 import { activeOptions, combos, effectivePrice, isAvailable, isOnSale, keyOf, money, priceRange, type Combo, type Variant } from './variantsModel';
 import { setState, shapeStyle, useVariantsState } from './variantsStore';
+import { ButtonInput } from '@zyra/components';
+import { SelectInput } from '@zyra/inputs';
 
 export interface PreviewContext {
 	images: MediaItem[];
@@ -158,9 +160,9 @@ export function PreviewBody( props: PreviewContext ) {
 			{ images.length > 1 && (
 				<div className="pv-thumbs">
 					{ images.slice( 0, 5 ).map( ( image ) => (
-						<button key={ image.id } type="button" className={ image.id === s.pickImage ? 'on' : '' } aria-label={ __( 'Show this image', 'vulocart' ) } onClick={ () => setState( { pickImage: image.id } ) }>
+						<ButtonInput unstyled key={ image.id } type="button" className={ image.id === s.pickImage ? 'on' : '' } aria-label={ __( 'Show this image', 'vulocart' ) } onClick={ () => setState( { pickImage: image.id } ) }>
 							<img src={ image.url } alt="" />
-						</button>
+						</ButtonInput>
 					) ) }
 				</div>
 			) }
@@ -172,19 +174,23 @@ export function PreviewBody( props: PreviewContext ) {
 					return (
 						<div className="pv-opt" key={ o.id }>
 							<div className="pv-ol">{ o.name }</div>
-							<select className="pv-sel" aria-label={ o.name } value={ chosen?.id ?? '' } onChange={ ( event ) => choose( o.id, event.target.value ) }>
-								<option value="">{ sprintf( /* translators: %s: option name. */ __( 'Choose %s', 'vulocart' ), o.name.toLowerCase() ) }</option>
-								{ o.values.map( ( v ) => {
-									const available = isAvailable( enabled, o, v, pick );
+							<SelectInput
+								type="single-select"
+								value={ String( chosen?.id ?? '' ) }
+								options={ o.values.map( ( v ) => ( {
+									value: String( v.id ),
+									label: `${ v.label }${ isAvailable( enabled, o, v, pick ) ? '' : __( ' – unavailable', 'vulocart' ) }`,
+								} ) ) }
+								onChange={ ( value ) => {
+									// A combination that is not sold cannot be chosen.
+									const found = o.values.find( ( v ) => String( v.id ) === value );
 
-									return (
-										<option key={ v.id } value={ v.id } disabled={ ! available }>
-											{ v.label }
-											{ available ? '' : __( ' – unavailable', 'vulocart' ) }
-										</option>
-									);
-								} ) }
-							</select>
+									if ( found && isAvailable( enabled, o, found, pick ) ) {
+										choose( o.id, String( value ) );
+									}
+								} }
+								placeholder={ sprintf( /* translators: %s: option name. */ __( 'Choose %s', 'vulocart' ), o.name.toLowerCase() ) }
+							/>
 						</div>
 					);
 				}
@@ -200,13 +206,13 @@ export function PreviewBody( props: PreviewContext ) {
 								const available = isAvailable( enabled, o, v, pick );
 
 								return 'button' === o.showAs ? (
-									<button key={ v.id } type="button" className={ `pv-btn${ on ? ' on' : '' }${ available ? '' : ' na' }` } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
+									<ButtonInput unstyled key={ v.id } type="button" className={ `pv-btn${ on ? ' on' : '' }${ available ? '' : ' na' }` } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
 										{ v.label }
-									</button>
+									</ButtonInput>
 								) : (
-									<button key={ v.id } type="button" className={ `pv-sw${ on ? ' on' : '' }${ available ? '' : ' na' }` } title={ v.label } aria-label={ v.label } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
+									<ButtonInput unstyled key={ v.id } type="button" className={ `pv-sw${ on ? ' on' : '' }${ available ? '' : ' na' }` } title={ v.label } aria-label={ v.label } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
 										<Swatch option={ o } value={ v } url={ urlOf( v.imageId ) } size="lg" />
-									</button>
+									</ButtonInput>
 								);
 							} ) }
 						</div>
@@ -225,9 +231,9 @@ export function PreviewBody( props: PreviewContext ) {
 				</div>
 			) }
 			{ options.length > 0 && (
-				<button type="button" className="btn primary pv-cta" disabled={ ! canBuy } data-variant={ matchCombo ? keyOf( matchCombo ) : '' }>
+				<ButtonInput unstyled type="button" className="btn primary pv-cta" disabled={ ! canBuy } data-variant={ matchCombo ? keyOf( matchCombo ) : '' }>
 					{ cta }
-				</button>
+				</ButtonInput>
 			) }
 		</div>
 	);

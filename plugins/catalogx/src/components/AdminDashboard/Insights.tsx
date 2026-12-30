@@ -4,11 +4,21 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	ActivityListComponent,
+	AttentionListComponent,
+	AvatarComponent,
+	BadgeComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EmptyStateComponent,
+	SetupProgressComponent,
+	SetupStepsComponent,
+	StatComponent,
 	TrendStatComponent,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 
@@ -94,12 +104,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'woocommerce-catalog-enquiry'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -113,6 +117,16 @@ const STATUS_LABEL: Record<string, string> = {
 	'quote-accepted': __('Accepted', 'woocommerce-catalog-enquiry'),
 	'quote-rejected': __('Rejected', 'woocommerce-catalog-enquiry'),
 	'quote-expired': __('Expired', 'woocommerce-catalog-enquiry'),
+};
+
+/** Each status's badge colour. */
+const STATUS_COLOR: Record<string, string> = {
+	enquiry: 'purple',
+	'quote-new': 'yellow',
+	'quote-pending': 'blue',
+	'quote-accepted': 'green',
+	'quote-rejected': 'red',
+	'quote-expired': 'gray',
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -142,9 +156,6 @@ const formatMoney = (
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
 
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
-
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
 });
@@ -172,7 +183,9 @@ const formatAgo = (isoDateTime: string): string => {
 
 /** Where a quote request is handled: CatalogX Pro's Quotation Requests screen, or WooCommerce's orders screen. */
 const quotesLink = (data: DashboardData): string =>
-	catalogxAppLocalizer.is_data_populated ? TAB.quoteRequests : data.links.quotes;
+	catalogxAppLocalizer.is_data_populated
+		? TAB.quoteRequests
+		: data.links.quotes;
 
 /**
  * Turns the dashboard numbers into what needs doing, most urgent first. Switching a module on and the first request
@@ -189,7 +202,10 @@ const buildInsights = (data: DashboardData): Insight[] => {
 		insights.push({
 			id: 'quote-page',
 			severity: 'critical',
-			title: __('The request-a-quote page is missing', 'woocommerce-catalog-enquiry'),
+			title: __(
+				'The request-a-quote page is missing',
+				'woocommerce-catalog-enquiry'
+			),
 			detail: __(
 				'Customers who add products to a quote have nowhere to send it. Choose or create the page under Pages & Shortcodes.',
 				'woocommerce-catalog-enquiry'
@@ -342,8 +358,14 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'modules',
 			done: modules.includes('enquiry') || modules.includes('quote'),
-			title: __('Switch on enquiries or quotes', 'woocommerce-catalog-enquiry'),
-			doneTitle: __('Enquiries or quotes switched on', 'woocommerce-catalog-enquiry'),
+			title: __(
+				'Switch on enquiries or quotes',
+				'woocommerce-catalog-enquiry'
+			),
+			doneTitle: __(
+				'Enquiries or quotes switched on',
+				'woocommerce-catalog-enquiry'
+			),
 			detail: __(
 				'Turn on the Enquiry module, the Quotation module, or both. Their buttons show on your product pages once they are on.',
 				'woocommerce-catalog-enquiry'
@@ -356,13 +378,22 @@ const buildSetupSteps = (data: DashboardData) => {
 					{
 						id: 'quote-page',
 						done: data.features.quote_page,
-						title: __('Set the request-a-quote page', 'woocommerce-catalog-enquiry'),
-						doneTitle: __('Request-a-quote page ready', 'woocommerce-catalog-enquiry'),
+						title: __(
+							'Set the request-a-quote page',
+							'woocommerce-catalog-enquiry'
+						),
+						doneTitle: __(
+							'Request-a-quote page ready',
+							'woocommerce-catalog-enquiry'
+						),
 						detail: __(
 							'Customers review and send their quote on this page. Pick an existing page or let CatalogX create one.',
 							'woocommerce-catalog-enquiry'
 						),
-						cta: __('Choose the page', 'woocommerce-catalog-enquiry'),
+						cta: __(
+							'Choose the page',
+							'woocommerce-catalog-enquiry'
+						),
 						link: TAB.pages,
 					},
 				]
@@ -371,7 +402,10 @@ const buildSetupSteps = (data: DashboardData) => {
 			id: 'first-request',
 			done: requests > 0,
 			title: __('Get your first request', 'woocommerce-catalog-enquiry'),
-			doneTitle: __('First request received', 'woocommerce-catalog-enquiry'),
+			doneTitle: __(
+				'First request received',
+				'woocommerce-catalog-enquiry'
+			),
 			detail: __(
 				'Decide who sees the buttons and where. When a customer sends an enquiry or asks for a quote, it shows here.',
 				'woocommerce-catalog-enquiry'
@@ -408,16 +442,6 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /**
  * One daily series (new enquiries or quote requests): thin bars, a hover tooltip, and the same figures as a table for
  * screen readers.
@@ -426,6 +450,7 @@ const DailyTrend = ({
 	daily,
 	valueOf,
 	formatValue,
+	formatAxis,
 	caption,
 	emptyText,
 }: {
@@ -436,109 +461,19 @@ const DailyTrend = ({
 	/** The screen-reader table's caption and its figure column. */
 	caption: { title: string; column: string };
 	emptyText: string;
-}) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + valueOf(day), 0);
-	const max = niceMax(Math.max(0, ...daily.map(valueOf)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-
-	if (0 === total) {
-		return (
-			<div className="cx-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>{emptyText}</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="cx-insights-chart">
-			<div className="cx-insights-chart-plot" aria-hidden="true">
-				<div className="cx-insights-chart-grid">
-					<span data-value={numberFormat.format(max)} />
-					<span data-value={numberFormat.format(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="cx-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`cx-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="cx-insights-chart-bar"
-								style={{
-									height: `${(valueOf(day) / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="cx-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{formatValue(valueOf(hoveredDay))}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="cx-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'woocommerce-catalog-enquiry')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{caption.title}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'woocommerce-catalog-enquiry')}</th>
-							<th scope="col">{caption.column}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{formatValue(valueOf(day))}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+}) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: valueOf(day) }))}
+		formatValue={formatValue}
+		formatAxis={formatAxis}
+		caption={caption}
+		emptyText={emptyText}
+		labels={{
+			today: __('Today', 'woocommerce-catalog-enquiry'),
+			date: __('Date', 'woocommerce-catalog-enquiry'),
+		}}
+	/>
+);
 
 interface InsightsProps {
 	/** The "Do more with CatalogX Pro" card; null with Pro active. */
@@ -582,7 +517,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const [chartMetric, setChartMetric] = useState<'enquiries' | 'quotes'>(
 		'enquiries'
 	);
-	const [showAllInsights, setShowAllInsights] = useState(false);
 
 	// Links to Help & Support (`&view=help-support`) scroll to the card once it is drawn.
 	useEffect(() => {
@@ -638,7 +572,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			<div
 				className="cx-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'woocommerce-catalog-enquiry')}
+				aria-label={__(
+					'Loading dashboard',
+					'woocommerce-catalog-enquiry'
+				)}
 			>
 				<ContainerComponent className="cx-insights-grid">
 					<ColumnComponent grid={6} className="cx-col-60">
@@ -657,7 +594,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const steps = buildSetupSteps(data);
 	const doneSteps = steps.filter((step) => step.done).length;
 	const setupComplete = doneSteps === steps.length;
-	const nextStep = steps.find((step) => !step.done);
 	const insights = buildInsights(data);
 	// The figures start with the first request. Before it, every tile and chart would be zero, and the setup card
 	// already says what to do next, so it is the whole dashboard.
@@ -665,7 +601,9 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const isPro = !!catalogxAppLocalizer.is_data_populated;
 	const topMax = Math.max(
 		1,
-		...data.top_products.map((product) => product.enquiries + product.quotes)
+		...data.top_products.map(
+			(product) => product.enquiries + product.quotes
+		)
 	);
 	const daysBefore = (value: string) =>
 		sprintf(
@@ -680,16 +618,15 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			: undefined;
 	const currency = data.currency ?? 'USD';
 	const money = (amount: number) => formatMoney(amount, currency);
-	const quotesOff = __('Quotation module is off', 'woocommerce-catalog-enquiry');
+	const quotesOff = __(
+		'Quotation module is off',
+		'woocommerce-catalog-enquiry'
+	);
 	const acceptedShare =
 		quotes.new.current > 0
 			? Math.round((quotes.accepted / quotes.new.current) * 100)
 			: null;
 	const periodChoices = data.period_choices ?? [7, 30, 90];
-	// The most urgent few, so the list reads as priorities; the rest behind "Show all".
-	const visibleInsights = showAllInsights
-		? insights
-		: insights.slice(0, INSIGHTS_SHOWN);
 	const metric = quotes.enabled ? chartMetric : 'enquiries';
 	const isOn = (module: string) => features.modules.includes(module);
 
@@ -705,96 +642,51 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				doneSteps,
 				steps.length
 			)}
-			className="cx-insights-setup"
 			action={
-				<div
-					className="cx-insights-progress"
-					role="progressbar"
-					aria-valuemin={0}
-					aria-valuemax={steps.length}
-					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'woocommerce-catalog-enquiry')}
-				>
-					<span
-						style={{
-							width: `${(doneSteps / steps.length) * 100}%`,
-						}}
-					/>
-				</div>
+				<SetupProgressComponent
+					value={doneSteps}
+					max={steps.length}
+					label={__('Setup progress', 'woocommerce-catalog-enquiry')}
+				/>
 			}
 		>
-			<ol className="cx-insights-steps">
-				{steps.map((step, index) => {
-					const state = step.done
-						? 'is-done'
-						: step === nextStep
-							? 'is-current'
-							: 'is-todo';
-
-					return (
-						<li
-							key={step.id}
-							className={state}
-							aria-current={
-								step === nextStep ? 'step' : undefined
-							}
-						>
-							<span
-								className="cx-insights-step-marker"
-								aria-hidden="true"
+			<SetupStepsComponent
+				doneLabel={__('(done)', 'woocommerce-catalog-enquiry')}
+				steps={steps.map((step) => ({
+					...step,
+					actions: (
+						<>
+							<a
+								className="admin-btn btn-primary"
+								href={step.link}
 							>
-								{step.done ? (
-									<i className="adminfont-check" />
-								) : (
-									index + 1
+								{step.cta}
+							</a>
+							<a
+								className="cx-insights-more"
+								href={DOCS_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{__(
+									'Read the guide',
+									'woocommerce-catalog-enquiry'
 								)}
-							</span>
-							<div className="cx-insights-step-body">
-								<strong>
-									{step.done ? step.doneTitle : step.title}
-									{step.done && (
-										<span className="screen-reader-text">
-											{` ${__('(done)', 'woocommerce-catalog-enquiry')}`}
-										</span>
+								<i
+									className="adminfont-external"
+									aria-hidden="true"
+								/>
+								<span className="screen-reader-text">
+									{__(
+										'(opens in a new tab)',
+										'woocommerce-catalog-enquiry'
 									)}
-								</strong>
-								{/* Only the step to do now explains itself; the rest stay one quiet line. */}
-								{step === nextStep && (
-									<>
-										<p>{step.detail}</p>
-										<div className="cx-insights-step-actions">
-											<a
-												className="admin-btn btn-purple-bg"
-												href={step.link}
-											>
-												{step.cta}
-											</a>
-											<a
-												className="cx-insights-more"
-												href={DOCS_URL}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												{__('Read the guide', 'woocommerce-catalog-enquiry')}
-												<i
-													className="adminfont-external"
-													aria-hidden="true"
-												/>
-												<span className="screen-reader-text">
-													{__(
-														'(opens in a new tab)',
-														'woocommerce-catalog-enquiry'
-													)}
-												</span>
-											</a>
-										</div>
-									</>
-								)}
-							</div>
-						</li>
-					);
-				})}
-			</ol>
+								</span>
+							</a>
+						</>
+					),
+				}))}
+			/>
 		</CardComponent>
 	);
 
@@ -820,8 +712,14 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 		[__('Quotations', 'woocommerce-catalog-enquiry'), isOn('quote')],
 		...(isPro
 			? ([
-					[__('Wholesale', 'woocommerce-catalog-enquiry'), isOn('wholesale')],
-					[__('Pricing rules', 'woocommerce-catalog-enquiry'), isOn('rules')],
+					[
+						__('Wholesale', 'woocommerce-catalog-enquiry'),
+						isOn('wholesale'),
+					],
+					[
+						__('Pricing rules', 'woocommerce-catalog-enquiry'),
+						isOn('rules'),
+					],
 				] as Array<[string, boolean]>)
 			: []),
 	];
@@ -841,28 +739,24 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<div
-					className="cx-insights-range"
-					role="group"
-					aria-label={__('Reporting period', 'woocommerce-catalog-enquiry')}
-				>
-					{periodChoices.map((choice) => (
-						<button
-							key={choice}
-							type="button"
-							aria-pressed={choice === periodDays}
-							className={choice === periodDays ? 'is-active' : ''}
-							disabled={isRefreshing}
-							onClick={() => setDays(choice)}
-						>
-							{sprintf(
-								/* translators: %s: number of days; "30d" means 30 days. */
-								__('%sd', 'woocommerce-catalog-enquiry'),
-								choice
-							)}
-						</button>
-					))}
-				</div>
+				<ToggleInput
+					variant="outline"
+					ariaLabel={__(
+						'Reporting period',
+						'woocommerce-catalog-enquiry'
+					)}
+					value={String(periodDays)}
+					disabled={isRefreshing}
+					onChange={(next) => setDays(Number(next))}
+					options={periodChoices.map((choice) => ({
+						value: String(choice),
+						label: sprintf(
+							/* translators: %s: number of days; "30d" means 30 days. */
+							__('%sd', 'woocommerce-catalog-enquiry'),
+							choice
+						),
+					}))}
+				/>
 			</div>
 
 			<div className={isRefreshing ? 'cx-insights-refreshing' : ''}>
@@ -871,7 +765,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					items={[
 						{
 							icon: 'enquiry',
-							label: __('New enquiries', 'woocommerce-catalog-enquiry'),
+							label: __(
+								'New enquiries',
+								'woocommerce-catalog-enquiry'
+							),
 							value: numberFormat.format(enquiries.new.current),
 							caption: daysBefore(
 								numberFormat.format(enquiries.new.previous)
@@ -882,7 +779,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'quote',
-							label: __('Quote requests', 'woocommerce-catalog-enquiry'),
+							label: __(
+								'Quote requests',
+								'woocommerce-catalog-enquiry'
+							),
 							value: numberFormat.format(quotes.new.current),
 							caption: quotes.enabled
 								? daysBefore(
@@ -895,7 +795,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'revenue',
-							label: __('Quote value', 'woocommerce-catalog-enquiry'),
+							label: __(
+								'Quote value',
+								'woocommerce-catalog-enquiry'
+							),
 							value: money(quotes.value.current),
 							caption: quotes.enabled
 								? daysBefore(money(quotes.value.previous))
@@ -904,7 +807,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'check',
-							label: __('Accepted quotes', 'woocommerce-catalog-enquiry'),
+							label: __(
+								'Accepted quotes',
+								'woocommerce-catalog-enquiry'
+							),
 							value: numberFormat.format(quotes.accepted),
 							caption: !quotes.enabled
 								? quotesOff
@@ -928,414 +834,402 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 			<ContainerComponent className="cx-insights-grid">
 				<ColumnComponent grid={8}>
-					<div className="cx-insights-stack">
-						{(insights.length > 0 || setupComplete) && (
-							<CardComponent
-								title={__('Needs your attention', 'woocommerce-catalog-enquiry')}
-								desc={
-									insights.length > 0
-										? sprintf(
-												/* translators: %s: number of items. */
-												_n(
-													'%s thing to look at',
-													'%s things to look at',
-													insights.length,
-													'woocommerce-catalog-enquiry'
-												),
-												numberFormat.format(
-													insights.length
-												)
-											)
-										: __('Nothing waiting on you', 'woocommerce-catalog-enquiry')
-								}
-							>
-								{insights.length > 0 ? (
-									<>
-										<ul className="cx-insights-list">
-											{visibleInsights.map((insight) => (
-												<li
-													key={insight.id}
-													className={`is-${insight.severity}`}
-												>
-													<span
-														className="cx-insights-severity"
-														title={
-															SEVERITY_LABEL[
-																insight.severity
-															]
-														}
-													>
-														<i
-															className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{
-																SEVERITY_LABEL[
-																	insight
-																		.severity
-																]
-															}
-														</span>
-													</span>
-													<span className="cx-insights-list-text">
-														<strong>
-															{insight.title}
-														</strong>
-														<span>
-															{insight.detail}
-														</span>
-													</span>
-													<a
-														className="cx-insights-action"
-														href={insight.link}
-													>
-														{insight.cta}
-														<i
-															className="adminfont-arrow-right"
-															aria-hidden="true"
-														/>
-													</a>
-												</li>
-											))}
-										</ul>
-										{insights.length > INSIGHTS_SHOWN && (
-											<button
-												type="button"
-												className="cx-insights-more cx-insights-toggle"
-												aria-expanded={showAllInsights}
-												onClick={() =>
-													setShowAllInsights(
-														!showAllInsights
-													)
-												}
-											>
-												{showAllInsights
-													? __('Show fewer', 'woocommerce-catalog-enquiry')
-													: sprintf(
-															/* translators: %s: number of items. */
-															__(
-																'Show all %s',
-																'woocommerce-catalog-enquiry'
-															),
-															insights.length
-														)}
-											</button>
-										)}
-									</>
-								) : (
-									<p className="cx-insights-clear">
-										<i
-											className="adminfont-check"
-											aria-hidden="true"
-										/>
-										{__(
-											'Every request has an answer. Nothing is waiting on you.',
-											'woocommerce-catalog-enquiry'
-										)}
-									</p>
-								)}
-							</CardComponent>
-						)}
-
+					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
-							title={
-								'quotes' === metric
-									? __('Quote requests per day', 'woocommerce-catalog-enquiry')
-									: __('New enquiries per day', 'woocommerce-catalog-enquiry')
-							}
-							desc={sprintf(
-								/* translators: 1: number of requests, 2: number of days. */
-								__('%1$s in the last %2$s days', 'woocommerce-catalog-enquiry'),
-								numberFormat.format(
-									'quotes' === metric
-										? quotes.new.current
-										: enquiries.new.current
-								),
-								periodDays
+							title={__(
+								'Needs your attention',
+								'woocommerce-catalog-enquiry'
 							)}
-							action={
-								quotes.enabled ? (
-									<div
-										className="cx-insights-range"
-										role="group"
-										aria-label={__('Chart', 'woocommerce-catalog-enquiry')}
-									>
-										{(
-											[
-												[
-													'enquiries',
-													__('Enquiries', 'woocommerce-catalog-enquiry'),
-												],
-												[
-													'quotes',
-													__('Quotes', 'woocommerce-catalog-enquiry'),
-												],
-											] as const
-										).map(([key, label]) => (
-											<button
-												key={key}
-												type="button"
-												aria-pressed={key === metric}
-												className={
-													key === metric
-														? 'is-active'
-														: ''
-												}
-												onClick={() =>
-													setChartMetric(key)
-												}
-											>
-												{label}
-											</button>
-										))}
-									</div>
-								) : undefined
-							}
-						>
-							<div
-								className={
-									isRefreshing ? 'cx-insights-refreshing' : ''
-								}
-							>
-								{'quotes' === metric ? (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.quotes}
-										formatValue={(value) =>
-											sprintf(
-												/* translators: %s: number of quote requests. */
-												_n(
-													'%s quote request',
-													'%s quote requests',
-													value,
-													'woocommerce-catalog-enquiry'
-												),
-												numberFormat.format(value)
-											)
-										}
-										caption={{
-											title: __(
-												'Quote requests per day',
+							desc={
+								insights.length > 0
+									? sprintf(
+											/* translators: %s: number of items. */
+											_n(
+												'%s thing to look at',
+												'%s things to look at',
+												insights.length,
 												'woocommerce-catalog-enquiry'
 											),
-											column: __('Quote requests', 'woocommerce-catalog-enquiry'),
-										}}
-										emptyText={__(
-											'No quote requests in this period yet. Each quote a customer sends shows up here.',
+											numberFormat.format(insights.length)
+										)
+									: __(
+											'Nothing waiting on you',
 											'woocommerce-catalog-enquiry'
-										)}
-									/>
-								) : (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.enquiries}
-										formatValue={(value) =>
-											sprintf(
-												/* translators: %s: number of enquiries. */
-												_n(
-													'%s enquiry',
-													'%s enquiries',
-													value,
-													'woocommerce-catalog-enquiry'
-												),
-												numberFormat.format(value)
-											)
-										}
-										caption={{
-											title: __(
-												'New enquiries per day',
+										)
+							}
+						>
+							{insights.length > 0 ? (
+								<>
+									<AttentionListComponent
+										severityLabels={SEVERITY_LABEL}
+										items={insights}
+										limit={INSIGHTS_SHOWN}
+										toggleLabels={{
+											showFewer: __(
+												'Show fewer',
 												'woocommerce-catalog-enquiry'
 											),
-											column: __('Enquiries', 'woocommerce-catalog-enquiry'),
+											showAll: (count) =>
+												sprintf(
+													/* translators: %s: number of items. */
+													__(
+														'Show all %s',
+														'woocommerce-catalog-enquiry'
+													),
+													count
+												),
 										}}
-										emptyText={__(
-											'No enquiries in this period yet. Each enquiry a customer sends shows up here.',
-											'woocommerce-catalog-enquiry'
-										)}
 									/>
-								)}
-							</div>
-						</CardComponent>
-
-						<CardComponent
-							title={__('Most requested products', 'woocommerce-catalog-enquiry')}
-							desc={sprintf(
-								/* translators: %s: number of days. */
-								__(
-									'By enquiries and quote requests, last %s days',
-									'woocommerce-catalog-enquiry'
-								),
-								periodDays
-							)}
-						>
-							{data.top_products.length > 0 ? (
-								<table className="cx-insights-table">
-									<thead>
-										<tr>
-											<th scope="col">
-												{__('Product', 'woocommerce-catalog-enquiry')}
-											</th>
-											<th scope="col">
-												{__('Enquiries', 'woocommerce-catalog-enquiry')}
-											</th>
-											<th scope="col" className="is-number">
-												{__('Quotes', 'woocommerce-catalog-enquiry')}
-											</th>
-											<th scope="col">
-												<span className="screen-reader-text">
-													{__('Edit', 'woocommerce-catalog-enquiry')}
-												</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										{data.top_products.map((product) => (
-											<tr key={product.product_id}>
-												<td className="cx-insights-table-title">
-													{product.name ||
-														__(
-															'Deleted product',
-															'woocommerce-catalog-enquiry'
-														)}
-												</td>
-												<td>
-													<span className="cx-insights-meter">
-														<span
-															className="cx-insights-meter-bar"
-															aria-hidden="true"
-														>
-															<span
-																style={{
-																	width: `${((product.enquiries + product.quotes) / topMax) * 100}%`,
-																}}
-															/>
-														</span>
-														{numberFormat.format(
-															product.enquiries
-														)}
-													</span>
-												</td>
-												<td className="is-number">
-													{numberFormat.format(
-														product.quotes
-													)}
-												</td>
-												<td className="cx-insights-table-action">
-													{product.edit_url && (
-														<a href={product.edit_url}>
-															{__(
-																'Edit product',
-																'woocommerce-catalog-enquiry'
-															)}
-														</a>
-													)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+								</>
 							) : (
-								<p className="cx-insights-empty">
+								<EmptyStateComponent
+									inline
+									icon="check"
+									tone="success"
+								>
 									{__(
-										'Products customers ask about in this period are ranked here.',
+										'Every request has an answer. Nothing is waiting on you.',
 										'woocommerce-catalog-enquiry'
 									)}
-								</p>
+								</EmptyStateComponent>
 							)}
 						</CardComponent>
-					</div>
+					)}
+
+					<CardComponent
+						title={
+							'quotes' === metric
+								? __(
+										'Quote requests per day',
+										'woocommerce-catalog-enquiry'
+									)
+								: __(
+										'New enquiries per day',
+										'woocommerce-catalog-enquiry'
+									)
+						}
+						desc={sprintf(
+							/* translators: 1: number of requests, 2: number of days. */
+							__(
+								'%1$s in the last %2$s days',
+								'woocommerce-catalog-enquiry'
+							),
+							numberFormat.format(
+								'quotes' === metric
+									? quotes.new.current
+									: enquiries.new.current
+							),
+							periodDays
+						)}
+						action={
+							quotes.enabled ? (
+								<ToggleInput
+									variant="outline"
+									ariaLabel={__(
+										'Chart',
+										'woocommerce-catalog-enquiry'
+									)}
+									value={metric}
+									onChange={(next) =>
+										setChartMetric(next as typeof metric)
+									}
+									options={[
+										{
+											value: 'enquiries',
+											label: __(
+												'Enquiries',
+												'woocommerce-catalog-enquiry'
+											),
+										},
+										{
+											value: 'quotes',
+											label: __(
+												'Quotes',
+												'woocommerce-catalog-enquiry'
+											),
+										},
+									]}
+								/>
+							) : undefined
+						}
+					>
+						<div
+							className={
+								isRefreshing ? 'cx-insights-refreshing' : ''
+							}
+						>
+							{'quotes' === metric ? (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.quotes}
+									formatValue={(value) =>
+										sprintf(
+											/* translators: %s: number of quote requests. */
+											_n(
+												'%s quote request',
+												'%s quote requests',
+												value,
+												'woocommerce-catalog-enquiry'
+											),
+											numberFormat.format(value)
+										)
+									}
+									caption={{
+										title: __(
+											'Quote requests per day',
+											'woocommerce-catalog-enquiry'
+										),
+										column: __(
+											'Quote requests',
+											'woocommerce-catalog-enquiry'
+										),
+									}}
+									emptyText={__(
+										'No quote requests in this period yet. Each quote a customer sends shows up here.',
+										'woocommerce-catalog-enquiry'
+									)}
+								/>
+							) : (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.enquiries}
+									formatValue={(value) =>
+										sprintf(
+											/* translators: %s: number of enquiries. */
+											_n(
+												'%s enquiry',
+												'%s enquiries',
+												value,
+												'woocommerce-catalog-enquiry'
+											),
+											numberFormat.format(value)
+										)
+									}
+									caption={{
+										title: __(
+											'New enquiries per day',
+											'woocommerce-catalog-enquiry'
+										),
+										column: __(
+											'Enquiries',
+											'woocommerce-catalog-enquiry'
+										),
+									}}
+									emptyText={__(
+										'No enquiries in this period yet. Each enquiry a customer sends shows up here.',
+										'woocommerce-catalog-enquiry'
+									)}
+								/>
+							)}
+						</div>
+					</CardComponent>
+
+					<CardComponent
+						title={__(
+							'Most requested products',
+							'woocommerce-catalog-enquiry'
+						)}
+						desc={sprintf(
+							/* translators: %s: number of days. */
+							__(
+								'By enquiries and quote requests, last %s days',
+								'woocommerce-catalog-enquiry'
+							),
+							periodDays
+						)}
+					>
+						{data.top_products.length > 0 ? (
+							<table className="cx-insights-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											{__(
+												'Product',
+												'woocommerce-catalog-enquiry'
+											)}
+										</th>
+										<th scope="col">
+											{__(
+												'Enquiries',
+												'woocommerce-catalog-enquiry'
+											)}
+										</th>
+										<th scope="col" className="is-number">
+											{__(
+												'Quotes',
+												'woocommerce-catalog-enquiry'
+											)}
+										</th>
+										<th scope="col">
+											<span className="screen-reader-text">
+												{__(
+													'Edit',
+													'woocommerce-catalog-enquiry'
+												)}
+											</span>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.top_products.map((product) => (
+										<tr key={product.product_id}>
+											<td className="cx-insights-table-title">
+												{product.name ||
+													__(
+														'Deleted product',
+														'woocommerce-catalog-enquiry'
+													)}
+											</td>
+											<td>
+												<StatComponent
+													variant="meter"
+													value={
+														product.enquiries +
+														product.quotes
+													}
+													max={topMax}
+													label={numberFormat.format(
+														product.enquiries
+													)}
+												/>
+											</td>
+											<td className="is-number">
+												{numberFormat.format(
+													product.quotes
+												)}
+											</td>
+											<td className="cx-insights-table-action">
+												{product.edit_url && (
+													<a href={product.edit_url}>
+														{__(
+															'Edit product',
+															'woocommerce-catalog-enquiry'
+														)}
+													</a>
+												)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'Products customers ask about in this period are ranked here.',
+									'woocommerce-catalog-enquiry'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 				</ColumnComponent>
 
 				<ColumnComponent grid={4}>
-					<div className="cx-insights-stack">
-						{team}
-						{setupCard}
-						<CardComponent
-							title={__('What is switched on', 'woocommerce-catalog-enquiry')}
-							desc={
-								isPro
-									? __('CatalogX Pro is active', 'woocommerce-catalog-enquiry')
-									: __('CatalogX Free', 'woocommerce-catalog-enquiry')
-							}
-							action={
-								<a className="cx-insights-more" href={TAB.modules}>
-									{__('Modules', 'woocommerce-catalog-enquiry')}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							}
-						>
-							<dl className="cx-insights-pulse">
-								{featureRows.map(([label, on]) => (
-									<div key={label}>
-										<dt>{label}</dt>
-										<dd>
-											<span
-												className={`cx-insights-dot ${on ? 'is-good' : 'is-off'}`}
-												aria-hidden="true"
-											/>
+					{team}
+					{setupCard}
+					<CardComponent
+						title={__(
+							'What is switched on',
+							'woocommerce-catalog-enquiry'
+						)}
+						desc={
+							isPro
+								? __(
+										'CatalogX Pro is active',
+										'woocommerce-catalog-enquiry'
+									)
+								: __(
+										'CatalogX Free',
+										'woocommerce-catalog-enquiry'
+									)
+						}
+						link={{
+							label: __('Modules', 'woocommerce-catalog-enquiry'),
+							href: TAB.modules,
+						}}
+					>
+						<dl className="cx-insights-pulse">
+							{featureRows.map(([label, on]) => (
+								<div key={label}>
+									<dt>{label}</dt>
+									<dd>
+										<BadgeComponent
+											variant="dot"
+											color={on ? 'green' : 'gray'}
+										>
 											{on
-												? __('On', 'woocommerce-catalog-enquiry')
-												: __('Off', 'woocommerce-catalog-enquiry')}
-										</dd>
-									</div>
-								))}
-							</dl>
-						</CardComponent>
+												? __(
+														'On',
+														'woocommerce-catalog-enquiry'
+													)
+												: __(
+														'Off',
+														'woocommerce-catalog-enquiry'
+													)}
+										</BadgeComponent>
+									</dd>
+								</div>
+							))}
+						</dl>
+					</CardComponent>
 
-						<CardComponent
-							title={__('Latest requests', 'woocommerce-catalog-enquiry')}
-							desc={__('Most recent first', 'woocommerce-catalog-enquiry')}
-						>
-							{data.recent.length > 0 ? (
-								<ul className="cx-insights-recent">
-									{data.recent.map((request, index) => (
-										<li key={`${request.date}-${index}`}>
-											<span
-												className="cx-insights-avatar"
-												aria-hidden="true"
-											>
-												{(request.customer || '?')
-													.charAt(0)
-													.toUpperCase()}
-											</span>
-											<span className="cx-insights-recent-text">
-												<strong>
-													{request.customer ||
-														__('Guest', 'woocommerce-catalog-enquiry')}
-												</strong>
-												<span>
-													{request.item ||
-														__(
-															'Deleted product',
-															'woocommerce-catalog-enquiry'
-														)}
-												</span>
-											</span>
-											<span className="cx-insights-recent-meta">
-												<span
-													className={`cx-insights-status-tag is-${request.status}`}
-												>
-													{STATUS_LABEL[request.status] ??
-														request.status}
-												</span>
-												<time dateTime={request.date}>
-													{formatAgo(request.date)}
-												</time>
-											</span>
-										</li>
-									))}
-								</ul>
-							) : (
-								<p className="cx-insights-empty">
-									{__('No requests yet.', 'woocommerce-catalog-enquiry')}
-								</p>
-							)}
-						</CardComponent>
-					</div>
+					<CardComponent
+						title={__(
+							'Latest requests',
+							'woocommerce-catalog-enquiry'
+						)}
+						desc={__(
+							'Most recent first',
+							'woocommerce-catalog-enquiry'
+						)}
+					>
+						{data.recent.length > 0 ? (
+							<ActivityListComponent
+								variant="rows"
+								items={data.recent.map((request, index) => ({
+									id: `${request.date}-${index}`,
+									media: (
+										<AvatarComponent
+											name={request.customer || '?'}
+										/>
+									),
+									title:
+										request.customer ||
+										__(
+											'Guest',
+											'woocommerce-catalog-enquiry'
+										),
+									desc:
+										request.item ||
+										__(
+											'Deleted product',
+											'woocommerce-catalog-enquiry'
+										),
+									badge: (
+										<BadgeComponent
+											variant="dot"
+											color={STATUS_COLOR[request.status]}
+											text={
+												STATUS_LABEL[request.status] ??
+												request.status
+											}
+										/>
+									),
+									timestamp: (
+										<time dateTime={request.date}>
+											{formatAgo(request.date)}
+										</time>
+									),
+								}))}
+							/>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'No requests yet.',
+									'woocommerce-catalog-enquiry'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 				</ColumnComponent>
 			</ContainerComponent>
 

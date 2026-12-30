@@ -49,10 +49,10 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 	let action;
 
 	if ( needsPro && ( ! hasPro || ! licensed ) ) {
-		action = <UpgradeToPro className="admin-btn btn-purple" feature={ { title, description } } />;
+		action = <UpgradeToPro className="admin-btn btn-secondary" feature={ { title, description } } />;
 	} else {
 		action = (
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ), color: 'purple', onClick: activate, disabled: busy } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activate, disabled: busy } ] } />
 		);
 	}
 

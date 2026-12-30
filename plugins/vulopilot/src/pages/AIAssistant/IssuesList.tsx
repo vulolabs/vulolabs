@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ButtonInput } from '@zyra/inputs';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
+import { CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
 	CATEGORY_LABELS,
@@ -288,51 +288,54 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	if (error) {
 		body = (
 			<div className="vp-steps-body">
-				<EmptyState
+				<EmptyStateComponent
 					icon="error"
-					tone="red"
 					title={__('Could not load issues', 'vulopilot')}
-					text={error}
-					action={<ButtonInput buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: refetch }} />}
-				/>
+					action={<ButtonInput buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }]} />}
+				>
+					{error}
+				</EmptyStateComponent>
 			</div>
 		);
 	} else if (loading && 0 === rows.length) {
 		body = (
 			<div className="vp-steps-body">
-				<Skeleton />
-				<Skeleton />
-				<Skeleton />
-				<Skeleton />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
 			</div>
 		);
 	} else if (0 === rows.length) {
 		body = (
 			<div className="vp-steps-body">
-				<EmptyState
+				<EmptyStateComponent
 					icon="check"
-					tone="green"
+					tone="success"
 					title={isFiltered ? __('Nothing matches this filter', 'vulopilot') : __("You're all caught up", 'vulopilot')}
-					text={
+					action={
+						isFiltered && (
+							<ButtonInput
+								buttons={[
+									{
+										text: __('Show all issues', 'vulopilot'),
+										color: 'secondary',
+										onClick: () => {
+											changeTab('all');
+											changePriority('all');
+										},
+									},
+								]}
+							/>
+						)
+					}
+				>
+					{
 						isFiltered
 							? __('No open issues in this view. Other areas may still have some.', 'vulopilot')
 							: __('Issues appear here once a scan finds something worth fixing.', 'vulopilot')
 					}
-					action={
-						isFiltered && (
-							<ButtonInput
-								buttons={{
-									text: __('Show all issues', 'vulopilot'),
-									color: 'purple',
-									onClick: () => {
-										changeTab('all');
-										changePriority('all');
-									},
-								}}
-							/>
-						)
-					}
-				/>
+				</EmptyStateComponent>
 			</div>
 		);
 	} else {
@@ -345,7 +348,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 					return (
 						<li key={key}>
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className={`vp-issue-row is-${group.severity}${isActive ? ' is-active' : ''}`}
 								aria-pressed={isActive}
@@ -371,7 +374,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								</span>
 								<span className="vp-issue-count">{formatAffected(group.count, group.object_type)}</span>
 								<i className="adminfont-arrow-right vp-issue-go" aria-hidden="true" />
-							</button>
+							</ButtonInput>
 						</li>
 					);
 				})}
@@ -381,7 +384,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 	return (
 		<section className="vp-issues" id={id} aria-label={title}>
-			<div className="vp-section-head">
+			<div className="zyra-section-head">
 				<div>
 					<h2>{title}</h2>
 					<p>{description}</p>
@@ -389,11 +392,11 @@ const IssuesList: React.FC<IssuesListProps> = ({
 			</div>
 
 			<div className={`vp-issues-layout${showDetail ? '' : ' is-single'}`}>
-				<section className="vp-card vp-issue-browser">
+				<CardComponent className="vp-issue-browser">
 					<header className="vp-issue-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 							{tabs.map((tab) => (
-								<button
+								<ButtonInput unstyled
 									key={tab.id}
 									type="button"
 									className={tab.id === currentTabId ? 'is-active' : ''}
@@ -402,11 +405,13 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								>
 									{tab.label}
 									<b>{tab.count}</b>
-								</button>
+								</ButtonInput>
 							))}
 						</div>
-						<Segmented
-							label={__('Priority', 'vulopilot')}
+						<ToggleInput
+							wrapperClass="zyra-seg"
+							variant="filled"
+							ariaLabel={__('Priority', 'vulopilot')}
 							size="sm"
 							value={activePriority}
 							onChange={(next) => changePriority(next as Priority)}
@@ -434,14 +439,14 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								)}
 							</span>
 							<span className="vp-pager-nav">
-								<button
+								<ButtonInput unstyled
 									type="button"
 									disabled={paged <= 1 || loading}
 									onClick={() => setPaged((page) => page - 1)}
 									aria-label={__('Previous page', 'vulopilot')}
 								>
 									<i className="adminfont-arrow-left" aria-hidden="true" />
-								</button>
+								</ButtonInput>
 								<span>
 									{sprintf(
 										/* translators: 1: current page, 2: number of pages. */
@@ -450,18 +455,18 @@ const IssuesList: React.FC<IssuesListProps> = ({
 										pages
 									)}
 								</span>
-								<button
+								<ButtonInput unstyled
 									type="button"
 									disabled={paged >= pages || loading}
 									onClick={() => setPaged((page) => page + 1)}
 									aria-label={__('Next page', 'vulopilot')}
 								>
 									<i className="adminfont-arrow-right" aria-hidden="true" />
-								</button>
+								</ButtonInput>
 							</span>
 						</footer>
 					)}
-				</section>
+				</CardComponent>
 
 				{showDetail && (
 					<aside id={detailId} className="vp-issues-detail">

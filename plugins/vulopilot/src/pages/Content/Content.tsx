@@ -26,9 +26,9 @@ const Content = () => (
 		/>
 		<ContainerComponent general>
 			<ColumnComponent>
-				<div className="vp-page vp-content">
+				<div className="zyra-page vp-content">
 					<InsufficientCreditsNotice />
-					<div className="vp-row is-side vp-content-top">
+					<div className="zyra-row is-side vp-content-top">
 						<ContentAssistant />
 						<aside className="vp-rail">
 							<ContentStatsCard />

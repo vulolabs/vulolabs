@@ -4,10 +4,12 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
 	BadgeComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import {
 	TextInput,
@@ -17,7 +19,6 @@ import {
 } from '@zyra/inputs';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 
-import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	formatLocalDate,
@@ -156,7 +157,12 @@ const Queries: React.FC = () => {
 				setAnswer('');
 			})
 			.catch(() => {
-				alert('Failed to save answer');
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to save answer',
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -351,10 +357,9 @@ const Queries: React.FC = () => {
 				onClose={() => setConfirmOpen(false)}
 				width={31.25}
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Question', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={
+					message={
 						selectedQn
 							? __(
 									'Are you sure you want to delete Question?',
@@ -362,8 +367,8 @@ const Queries: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);
@@ -405,7 +410,7 @@ const Queries: React.FC = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product`}
 							>
 								{__('View products', 'dc-woocommerce-multi-vendor')}
@@ -451,7 +456,7 @@ const Queries: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedQueries(null),
 								},
 								{

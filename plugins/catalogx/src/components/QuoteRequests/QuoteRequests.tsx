@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import {
-    ColumnComponent,
-    ContainerComponent,
-    InformationItemComponent,
-    NavigatorHeaderComponent,
+	ColumnComponent,
+	ContainerComponent,
+	InformationItemComponent,
+	NavigatorHeaderComponent,
+	ProPopupDialog,
+	type ProFeature,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
-import { type ProFeature, ProPopupDialog } from '../Popup/Popup';
 import ListGate from '../Popup/ListGate';
 import useNoRecordsYet from '../Popup/useNoRecordsYet';
 import { __ } from '@wordpress/i18n';
@@ -165,7 +166,7 @@ const QuoteRequests = () => {
     return (
         <>
             {openPopup && (
-                <ProPopupDialog onClose={() => setopenPopup(false)} feature={FEATURE} moduleName="quote" />
+                <ProPopupDialog onClose={() => setopenPopup(false)} feature={FEATURE} moduleName={catalogxAppLocalizer.is_data_populated ? 'quote' : undefined} />
             )}
             <NavigatorHeaderComponent
                 headerIcon="quote"
@@ -209,13 +210,13 @@ const QuoteRequests = () => {
                             actions: (
                                 <>
                                     <a
-                                        className="cx-locked-button"
+                                        className="zyra-locked-button"
                                         href="#&tab=settings&subtab=customer-engagement"
                                     >
                                         {__('Review the quote button', 'woocommerce-catalog-enquiry')}
                                     </a>
                                     <a
-                                        className="cx-locked-link"
+                                        className="zyra-locked-link"
                                         href="admin-ajax.php?action=add_quote_from_adminend"
                                     >
                                         {__('Create a quote yourself', 'woocommerce-catalog-enquiry')}

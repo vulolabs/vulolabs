@@ -1,10 +1,9 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
 import ProSample from '../../components/ProSample/ProSample';
-import { Card, EmptyState } from '../../components/ui';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './Accessibility.scss';
 import SectionedIssuesTable from '../Security/SectionedIssuesTable';
@@ -39,26 +38,26 @@ const AccessibilityHistorySample = () => {
 	// Pro is active but this module is off: point to the switch, nothing to sell.
 	if (vulopilotAppLocalizer.is_data_populated) {
 		return (
-			<Card title={__('Score history', 'vulopilot')} icon="analytics">
-				<EmptyState
+			<CardComponent title={__('Score history', 'vulopilot')} titleIcon="analytics">
+				<EmptyStateComponent
 					icon="module"
 					title={__('Turn on Accessibility Checks', 'vulopilot')}
-					text={__('Your daily score history appears here once the module is on.', 'vulopilot')}
 					action={
 						<a className="vp-a11y-btn" href="?page=vulopilot#&tab=settings&subtab=modules">
 							{__('Open modules', 'vulopilot')}
 						</a>
 					}
-				/>
-			</Card>
+				>
+					{__('Your daily score history appears here once the module is on.', 'vulopilot')}
+				</EmptyStateComponent>
+			</CardComponent>
 		);
 	}
 
 	return (
-		<Card
-			className="vp-a11y-history"
+		<CardComponent
 			title={__('Score history', 'vulopilot')}
-			icon="analytics"
+			titleIcon="analytics"
 			desc={__('See whether your fixes are moving the score.', 'vulopilot')}
 		>
 			<ProSample
@@ -83,8 +82,8 @@ const AccessibilityHistorySample = () => {
 					<svg viewBox="0 0 300 100" preserveAspectRatio="none" className="vp-a11y-trend-chart">
 						<defs>
 							<linearGradient id="vp-a11y-trend-fill" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" stopColor="#079455" stopOpacity="0.18" />
-								<stop offset="1" stopColor="#079455" stopOpacity="0" />
+								<stop offset="0" stopColor="var(--color-success)" stopOpacity="0.18" />
+								<stop offset="1" stopColor="var(--color-success)" stopOpacity="0" />
 							</linearGradient>
 						</defs>
 						{[25, 50, 75].map((y) => (
@@ -99,7 +98,7 @@ const AccessibilityHistorySample = () => {
 					</div>
 				</div>
 			</ProSample>
-		</Card>
+		</CardComponent>
 	);
 };
 

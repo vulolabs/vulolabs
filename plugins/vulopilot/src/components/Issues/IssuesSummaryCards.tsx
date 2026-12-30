@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Segmented } from '../ui';
+import { ToggleInput } from '@zyra/inputs';
 
 // `'all'` has no tile of its own; it's kept only as a state value.
 export type Priority = 'all' | 'high' | 'medium' | 'low';
@@ -14,8 +14,10 @@ interface IssuesSummaryCardsProps {
 /** Same "Any priority / High / Medium / Low" pill filter IssuesList.tsx's own Segmented control already uses. */
 const IssuesSummaryCards: React.FC<IssuesSummaryCardsProps> = ({ activePriority, onSelectPriority }) => (
 	<div className="issues-summary-cards">
-		<Segmented
-			label={__('Priority', 'vulopilot')}
+		<ToggleInput
+			wrapperClass="zyra-seg"
+			variant="filled"
+			ariaLabel={__('Priority', 'vulopilot')}
 			size="sm"
 			value={activePriority}
 			onChange={(next) => onSelectPriority(next as Priority)}

@@ -1,24 +1,18 @@
-// ---- History (HistoryTab, HistoryTimeline): the dashboard's cards; the filter pills are AI Copilot's `vp-tabs`
-// (copilot.scss). ----
-.vp-history {
-	overflow: hidden;
-}
-
+@use '../../components/config.scss' as *;
+// ---- History (HistoryTab, HistoryTimeline): the filter pills are AI Copilot's `vp-tabs` (copilot.scss). ----
 .vp-history-toolbar {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-	padding: 0 1.5rem 1rem;
-	border-bottom: 1px solid var(--ui-line);
+	padding: 0 0 1rem;
+	border-bottom: 1px solid $border-color-soft;
 }
-
 .vp-history-filters {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.625rem;
 }
-
 .vp-history-search {
 	display: flex;
 	flex: 1 1 14rem;
@@ -26,15 +20,13 @@
 	gap: 0.5rem;
 	min-width: 0;
 	padding: 0 0.75rem;
-	border: 1px solid var(--ui-border);
-	border-radius: 0.5rem;
-	background: #fff;
-
+	border: 1px solid $border-color;
+	border-radius: $border-radius-md;
+	background: $background-white;
 	i {
 		font-size: 0.8125rem;
-		color: var(--ui-faint);
+		color: $text-color-faint;
 	}
-
 	input {
 		flex: 1;
 		min-width: 0;
@@ -44,34 +36,25 @@
 		background: none;
 		box-shadow: none;
 		font-size: 0.8125rem;
-
 		&:focus {
 			outline: none;
 			box-shadow: none;
 		}
 	}
-
 	&:focus-within {
-		border-color: var(--ui-accent);
+		border-color: $theme-color;
 	}
 }
-
-.vp-history-body {
-	padding: 1rem 1.5rem 1.25rem;
-}
-
 .vp-history-detail {
 	position: sticky;
 	top: 2.5rem;
 }
-
 // ---- The timeline ----
 .vp-hist {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .vp-hist-day {
 	h4 {
 		margin: 0 0 0.5rem;
@@ -79,9 +62,8 @@
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: var(--ui-muted);
+		color: $sub-text-color;
 	}
-
 	> ul {
 		display: flex;
 		flex-direction: column;
@@ -90,12 +72,10 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
 	}
 }
-
 .vp-hist-row {
 	display: flex;
 	align-items: center;
@@ -103,81 +83,70 @@
 	width: 100%;
 	margin: 0;
 	padding: 0.75rem 0.875rem;
-	border: 1px solid var(--ui-line);
+	border: 1px solid $border-color-soft;
 	border-radius: 0.625rem;
-	background: #fff;
+	background: $background-white;
 	font: inherit;
 	text-align: left;
 	color: inherit;
-
 	&:is(button) {
 		cursor: pointer;
 		transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
-
 		&:hover,
 		&:focus-visible {
-			border-color: var(--ui-accent);
-			box-shadow: var(--ui-shadow-hover);
+			border-color: $theme-color;
+			box-shadow: $shadow-hover;
 		}
 	}
-
 	&.is-selected {
-		border-color: var(--ui-accent);
-		background: #f6f2ff;
-		box-shadow: inset 3px 0 0 var(--ui-accent);
+		border-color: $theme-color;
+		background: color-mix(in srgb, $theme-color 4%, $background-white);
+		box-shadow: inset 3px 0 0 $theme-color;
 	}
 }
-
 .vp-hist-time {
 	flex: none;
 	width: 2.75rem;
 	font-size: 0.75rem;
 	font-variant-numeric: tabular-nums;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 }
-
 .vp-hist-main {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
-
 	strong {
 		overflow: hidden;
 		font-size: 0.875rem;
 		font-weight: 600;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
-
 	> span {
 		overflow: hidden;
 		font-size: 0.75rem;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--ui-muted);
+		color: $sub-text-color;
 	}
 }
-
 .vp-hist-result {
 	flex: none;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--ui-good);
-
+	color: $color-success;
 	&.is-found {
-		color: var(--ui-warn);
+		color: $color-warning;
 	}
 }
-
 .vp-hist-go {
 	flex: none;
 	font-size: 0.625rem;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 }
-
 // A scan: the checks that found something as chips; opens to every check.
 .vp-hist-chips {
 	display: flex;
@@ -185,27 +154,23 @@
 	gap: 0.3125rem;
 	margin-top: 0.375rem;
 	white-space: normal;
-
 	em {
 		padding: 0.0625rem 0.5rem;
 		border-radius: 999px;
-		background: var(--ui-warn-bg);
+		background: $color-warning-soft;
 		font-size: 0.6875rem;
 		font-style: normal;
 		font-weight: 500;
-		color: var(--ui-warn);
-
+		color: $color-warning;
 		&.is-more {
-			background: var(--ui-sunken);
-			color: var(--ui-muted);
+			background: $background-muted;
+			color: $sub-text-color;
 		}
 	}
-
 	b {
 		font-weight: 700;
 	}
 }
-
 .vp-hist-toggle {
 	display: inline-flex;
 	flex: none;
@@ -213,47 +178,40 @@
 	gap: 0.25rem;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--ui-accent);
-
+	color: $theme-color;
 	.vp-hist-caret {
 		font-size: 0.875rem;
 		transition: transform 0.15s;
 	}
-
 	.is-open & .vp-hist-caret {
 		transform: rotate(180deg);
 	}
 }
-
 .vp-hist-run {
 	&.is-open > .vp-hist-row,
 	&.has-selected > .vp-hist-row {
-		border-color: #d9ccf6;
+		border-color: color-mix(in srgb, $theme-color 18%, $background-white);
 	}
-
 	&.is-open > .vp-hist-row {
 		border-bottom-right-radius: 0;
 		border-bottom-left-radius: 0;
 	}
 }
-
 .vp-hist-checks {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.25rem 0.75rem;
 	margin: 0;
 	padding: 0.625rem 0.875rem 0.75rem 4.375rem;
-	border: 1px solid #d9ccf6;
+	border: 1px solid color-mix(in srgb, $theme-color 18%, $background-white);
 	border-top: 0;
 	border-radius: 0 0 0.625rem 0.625rem;
-	background: #fcfbff;
+	background: $background-muted;
 	list-style: none;
-
 	@media (width <= 900px) {
 		grid-template-columns: minmax(0, 1fr);
 		padding-left: 0.875rem;
 	}
-
 	button {
 		display: flex;
 		align-items: center;
@@ -262,19 +220,17 @@
 		margin: 0;
 		padding: 0.375rem 0.5rem;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		background: none;
 		font: inherit;
 		font-size: 0.8125rem;
 		text-align: left;
-		color: var(--ui-text);
+		color: $text-color-2;
 		cursor: pointer;
-
 		> i {
 			font-size: 0.6875rem;
-			color: var(--ui-good);
+			color: $color-success;
 		}
-
 		span {
 			flex: 1;
 			min-width: 0;
@@ -282,48 +238,29 @@
 			text-overflow: ellipsis;
 			white-space: nowrap;
 		}
-
 		em {
 			font-size: 0.75rem;
 			font-style: normal;
-			color: var(--ui-faint);
-
+			color: $text-color-faint;
 			&.is-found {
 				font-weight: 600;
-				color: var(--ui-warn);
+				color: $color-warning;
 			}
 		}
-
 		&:hover,
 		&.is-selected {
-			background: #f1ecff;
-			color: var(--ui-ink);
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
+			color: $text-color;
 		}
 	}
-
 	button:has(em.is-found) > i {
-		color: var(--ui-warn);
+		color: $color-warning;
 	}
 }
-
 .vp-hist-more {
 	align-self: center;
 	margin: 0;
-	padding: 0.5rem 1.25rem;
-	border: 1px solid var(--ui-border);
-	border-radius: 999px;
-	background: #fff;
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--ui-accent);
-	cursor: pointer;
-
-	&:hover:not(:disabled) {
-		border-color: var(--ui-accent);
-	}
 }
-
 .vp-hist-sample {
 	display: flex;
 	flex-direction: column;
@@ -331,18 +268,15 @@
 	margin: 0;
 	padding: 1.25rem 0 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
 }
-
 .vp-hist-checks .vp-hist-checks-more {
 	grid-column: 1 / -1;
-
 	button {
 		justify-content: center;
 		font-weight: 600;
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 }

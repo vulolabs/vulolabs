@@ -3,11 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import DashboardWidget from './DashboardWidget';
-import { scoreTone } from '../components/ui';
 import { useGeoScore } from '../pages/GEO/useGeoScore';
 import type { GeoSignalScore } from '../pages/GEO/useGeoScore';
 import type { EntitiesResponse } from '../pages/GEO/SchemaKnowledge/KnowledgeGraphSection';
 import { WidgetProps } from './types';
+import { scoreTone } from '@zyra/components';
 
 /** Same gate BusinessProfileCard.tsx uses. */
 const isKnowledgeGraphActive = () => vulopilotAppLocalizer.active_modules?.includes('knowledge-graph') ?? false;
@@ -140,12 +140,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 			isLoading={isLoading}
 			onHide={onHide}
 			isCustomizing={isCustomizing}
-			headerAction={
-				<a className="vp-card-link" href={BUSINESS_SETTINGS}>
-					{__('Edit business details', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			headerLink={{ label: __('Edit business details', 'vulopilot'), href: BUSINESS_SETTINGS }}
 		>
 			<div className="vp-profile">
 				{/* Who you are */}
@@ -200,7 +195,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 					<header>
 						<h4>{__('How AI engines read your site', 'vulopilot')}</h4>
 						{geo && (
-							<a className="vp-card-link" href={GEO_PAGE}>
+							<a className="zyra-card-link" href={GEO_PAGE}>
 								{sprintf(/* translators: %d: GEO score out of 100. */ __('GEO score %d/100', 'vulopilot'), geo.geo_score)}
 								<i className="adminfont-arrow-right" aria-hidden="true" />
 							</a>

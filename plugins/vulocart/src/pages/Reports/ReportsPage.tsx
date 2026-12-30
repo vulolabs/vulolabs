@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
 import { DatesMenu, rangeText, type Range } from './DatesMenu';
@@ -87,7 +87,7 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 	const was = ( value: string ) => ( compared ? sprintf( /* translators: %s: the figure in the period before. */ __( 'was %s', 'vulocart' ), value ) : null );
 
 	return (
-		<CardComponent className="vcr-flush">
+		<CardComponent>
 			<div className="vcr-verdict">
 				<div>
 					<h2 className={ verdict.tone ? `is-${ verdict.tone }` : undefined }>{ verdict.title }</h2>
@@ -114,11 +114,16 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 				) }
 				<label>
 					<span>{ __( 'Show by', 'vulocart' ) }</span>
-					<select value={ report.interval } onChange={ ( event ) => onInterval( event.target.value as Interval ) }>
-						<option value="day">{ __( 'Day', 'vulocart' ) }</option>
-						<option value="week">{ __( 'Week', 'vulocart' ) }</option>
-						<option value="month">{ __( 'Month', 'vulocart' ) }</option>
-					</select>
+					<SelectInput
+						type="single-select"
+						value={ report.interval }
+						options={ [
+							{ value: 'day', label: __( 'Day', 'vulocart' ) },
+							{ value: 'week', label: __( 'Week', 'vulocart' ) },
+							{ value: 'month', label: __( 'Month', 'vulocart' ) },
+						] }
+						onChange={ ( value ) => onInterval( String( value ) as Interval ) }
+					/>
 				</label>
 			</div>
 			<SalesChart series={ report.series } interval={ report.interval } currency={ currency } compared={ compared } />
@@ -131,7 +136,7 @@ function Actions( { report }: { report: Report } ) {
 	const actions = useMemo( () => actionsFor( report ), [ report ] );
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Worth acting on', 'vulocart' ) }>
+		<CardComponent title={ __( 'Worth acting on', 'vulocart' ) }>
 			{ actions.length ? (
 				<ul className="vcr-actions">
 					{ actions.map( ( action ) => (
@@ -176,14 +181,13 @@ function Products( { report }: { report: Report } ) {
 
 	return (
 		<CardComponent
-			className="vcr-flush"
 			title={ __( 'Products', 'vulocart' ) }
 			action={ products.length > PRODUCTS_SHOWN ? (
 				<ButtonInput
 					wrapperClass="is-inline"
 					buttons={ [ {
 						text: all ? __( 'Show fewer', 'vulocart' ) : sprintf( /* translators: %d: number of products. */ __( 'Show all %d', 'vulocart' ), products.length ),
-						color: 'text-purple',
+						color: 'text-primary',
 						onClick: () => setAll( ! all ),
 					} ] }
 				/>
@@ -226,7 +230,7 @@ function Customers( { report }: { report: Report } ) {
 	}
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Returning customers', 'vulocart' ) }>
+		<CardComponent title={ __( 'Returning customers', 'vulocart' ) }>
 			<div className="vcr-returning">
 				<strong className="vcr-num">{ `${ share( returning, buyers ) }%` }</strong>
 				<p>
@@ -253,7 +257,7 @@ function NetSales( { report }: { report: Report } ) {
 	];
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'How net sales add up', 'vulocart' ) }>
+		<CardComponent title={ __( 'How net sales add up', 'vulocart' ) }>
 			<dl className="vcr-summary">
 				<div><dt>{ __( 'Product sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.gross, currency ) }</dd></div>
 				{ lines.filter( ( { amount } ) => amount ).map( ( { label, amount } ) => (
@@ -270,7 +274,7 @@ function Coupons( { report }: { report: Report } ) {
 	const { coupons, currency } = report;
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Coupons', 'vulocart' ) }>
+		<CardComponent title={ __( 'Coupons', 'vulocart' ) }>
 			<div className="vcr-scroll">
 				<table className="vcr-table">
 					<thead>
@@ -302,7 +306,7 @@ function Payments( { report }: { report: Report } ) {
 	const { payment_methods: methods, totals, currency } = report;
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Payment methods', 'vulocart' ) }>
+		<CardComponent title={ __( 'Payment methods', 'vulocart' ) }>
 			<div className="vcr-scroll">
 				<table className="vcr-table">
 					<thead>
@@ -334,44 +338,47 @@ function AllFigures( { report }: { report: Report } ) {
 	const { currency } = report;
 
 	return (
-		<details className="vcr-card vcr-all">
-			<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
-			<div className="vcr-scroll">
-				<table className="vcr-table">
-					<thead>
-						<tr>
-							<th>{ __( 'Period', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ [ ...report.series ].reverse().map( ( row ) => (
-							<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
-								<td>{ periodLabel( row.date, report.interval ) }</td>
-								<td className="is-num">{ row.orders }</td>
-								<td className="is-num">{ row.items }</td>
-								<td className="is-num">{ money( row.gross, currency ) }</td>
-								<td className="is-num">{ money( row.discounts, currency ) }</td>
-								<td className="is-num">{ money( row.shipping, currency ) }</td>
-								<td className="is-num">{ money( row.tax, currency ) }</td>
-								<td className="is-num">{ money( row.refunds, currency ) }</td>
-								<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
+		<CardComponent className="vcr-all">
+			{ /* A <details>, not the card's own toggle icon: it opens from the keyboard too. */ }
+			<details>
+				<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
+				<div className="vcr-scroll">
+					<table className="vcr-table">
+						<thead>
+							<tr>
+								<th>{ __( 'Period', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
 							</tr>
-						) ) }
-					</tbody>
-				</table>
-			</div>
-			<p className="vcr-foot">
-				{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
-			</p>
-		</details>
+						</thead>
+						<tbody>
+							{ [ ...report.series ].reverse().map( ( row ) => (
+								<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
+									<td>{ periodLabel( row.date, report.interval ) }</td>
+									<td className="is-num">{ row.orders }</td>
+									<td className="is-num">{ row.items }</td>
+									<td className="is-num">{ money( row.gross, currency ) }</td>
+									<td className="is-num">{ money( row.discounts, currency ) }</td>
+									<td className="is-num">{ money( row.shipping, currency ) }</td>
+									<td className="is-num">{ money( row.tax, currency ) }</td>
+									<td className="is-num">{ money( row.refunds, currency ) }</td>
+									<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
+								</tr>
+							) ) }
+						</tbody>
+					</table>
+				</div>
+				<p className="vcr-foot">
+					{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
+				</p>
+			</details>
+		</CardComponent>
 	);
 }
 
@@ -382,7 +389,7 @@ function NoSales( { report, onRange }: { report: Report; onRange: ( from: string
 	const days = daysIn( report );
 
 	return (
-		<CardComponent className="vcr-flush">
+		<CardComponent>
 			<div className="vcr-verdict is-empty">
 				<h2>{ sprintf( /* translators: 1: first day, 2: last day. */ __( 'No paid orders from %1$s to %2$s', 'vulocart' ), shortDate( report.from ), shortDate( report.to ) ) }</h2>
 				<p>
@@ -421,9 +428,9 @@ function ViewSwitch( { views, current, onChange }: { views: ReportView[]; curren
 	return (
 		<div className="vulocart-engine-tabs" role="tablist">
 			{ [ { id: '', label: __( 'Sales', 'vulocart' ) }, ...views ].map( ( view ) => (
-				<button key={ view.id } type="button" role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }>
+				<ButtonInput unstyled key={ view.id } type="button" role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }>
 					{ view.label }
-				</button>
+				</ButtonInput>
 			) ) }
 		</div>
 	);
@@ -531,14 +538,18 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 					headerCustomContent={ report ? (
 						<div className="vcr-head-actions">
 							<DatesMenu value={ range ?? report } today={ report.today } onChange={ show } />
-							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> }
+							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportCsv } ] } /> }
 						</div>
 					) : undefined }
 				/>
 
 				<div className={ `vcr${ loading ? ' is-loading' : '' }` } aria-busy={ loading }>
 					{ viewSwitch }
-					{ error && <div className="vcr-card vcr-error" role="alert">{ error }</div> }
+					{ error && (
+						<CardComponent>
+							<div role="alert">{ error }</div>
+						</CardComponent>
+					) }
 
 					{ report && ! sold && <NoSales report={ report } onRange={ ( from, to ) => show( { from, to } ) } /> }
 

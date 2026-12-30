@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
@@ -228,6 +228,9 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 							>
 								{commissionData?.order_id ? (
 									<span
+										role="button"
+										tabIndex={0}
+										onKeyDown={onKeyActivate}
 										className="link-item"
 										onClick={() =>
 											dashNavigate(navigate, [

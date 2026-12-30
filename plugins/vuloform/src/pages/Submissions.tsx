@@ -3,17 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import {
-	BadgeComponent,
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	NoticeComponent,
-	PopupComponent,
-} from '@zyra/components';
+import { DummyDataComponent, BadgeComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, ConfirmPopupComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
-import { Card, EmptyState, Pill, SamplePreview } from '../components/ui';
+import { TableCard } from '@zyra/table';
 import { goToTab } from '../services/types';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -77,7 +69,7 @@ interface TableQuery {
 	};
 }
 
-/** Made-up submissions for the empty list's preview (SamplePreview). */
+/** Made-up submissions for the empty list's preview (DummyDataComponent). */
 const SAMPLE_ROWS: Row[] = [
 	{
 		id: 128,
@@ -429,7 +421,7 @@ const Submissions = () => {
 				const isNew = 'unread' === row.status;
 
 				return (
-					<button
+					<ButtonInput unstyled
 						type="button"
 						className={`vuloform-sub${isNew ? ' is-new' : ''}`}
 						onClick={() => openDetail(row.id)}
@@ -468,7 +460,7 @@ const Submissions = () => {
 								#{row.id}
 							</span>
 						</span>
-					</button>
+					</ButtonInput>
 				);
 			},
 		},
@@ -482,11 +474,11 @@ const Submissions = () => {
 						{row.created_at_display}
 					</span>
 					{'spam' === row.status ? (
-						<Pill status="bad">{__('Spam', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="bad">{__('Spam', 'vuloform')}</BadgeComponent>
 					) : 'unread' === row.status ? (
-						<Pill status="info">{__('New', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="info">{__('New', 'vuloform')}</BadgeComponent>
 					) : (
-						<Pill status="off">{__('Read', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="off">{__('Read', 'vuloform')}</BadgeComponent>
 					)}
 				</div>
 			),
@@ -561,25 +553,27 @@ const Submissions = () => {
 					forms && forms.length > 0 ? (
 						<div className="vuloform-inline">
 							<ButtonInput
-								buttons={{
-									text: __('Export CSV', 'vuloform'),
-									icon: 'export',
-									color: 'purple',
-									disabled: 0 === list.total,
-									tooltip:
-										0 === list.total
-											? __(
-													'There is nothing to export.',
-													'vuloform'
-												)
-											: undefined,
-									onClick: () =>
-										download(
-											'submissions/export',
-											filters,
-											'submissions.csv'
-										),
-								}}
+								buttons={[
+									{
+										text: __('Export CSV', 'vuloform'),
+										icon: 'export',
+										color: 'secondary',
+										disabled: 0 === list.total,
+										tooltip:
+											0 === list.total
+												? __(
+														'There is nothing to export.',
+														'vuloform'
+													)
+												: undefined,
+										onClick: () =>
+											download(
+												'submissions/export',
+												filters,
+												'submissions.csv'
+											),
+									},
+								]}
 							/>
 						</div>
 					) : undefined
@@ -587,25 +581,24 @@ const Submissions = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vf-page">
+					<div className="zyra-page">
 						{error && (
-							<Card>
-								<EmptyState
+							<CardComponent>
+								<EmptyStateComponent
 									icon="error"
-									tone="red"
 									title={__(
 										'Could not load submissions',
 										'vuloform'
 									)}
-									text={error}
-								/>
-							</Card>
+								>
+									{error}
+								</EmptyStateComponent>
+							</CardComponent>
 						)}
 						{!error && forms && isEmpty && (
-							<SamplePreview
-								icon={0 === forms.length ? 'form' : 'mail'}
-								title={
-									0 === forms.length
+							<DummyDataComponent
+								variant="card"
+								feature={{ title: 0 === forms.length
 										? __('No forms yet', 'vuloform')
 										: hasLiveForm
 											? __(
@@ -615,10 +608,19 @@ const Submissions = () => {
 											: __(
 													'Publish a form to start collecting',
 													'vuloform'
+												), description: '', icon: 0 === forms.length ? 'form' : 'mail' }}
+								heading={0 === forms.length
+										? __('No forms yet', 'vuloform')
+										: hasLiveForm
+											? __(
+													'No submissions yet',
+													'vuloform'
 												)
-								}
-								text={
-									0 === forms.length
+											: __(
+													'Publish a form to start collecting',
+													'vuloform'
+												)}
+								description={0 === forms.length
 										? __(
 												'Create a form and add it to a page. What people send you shows up here, like this.',
 												'vuloform'
@@ -631,37 +633,38 @@ const Submissions = () => {
 											: __(
 													'Your forms are drafts, so nobody can fill them in yet. Publish one and add it to a page.',
 													'vuloform'
-												)
-								}
-								action={
-									<ButtonInput
+												)}
+								actions={<ButtonInput
 										buttons={
 											0 === forms.length
-												? {
-														text: __(
-															'Create a form',
-															'vuloform'
-														),
-														icon: 'plus',
-														color: 'purple-bg',
-														onClick: () =>
-															goToTab(
-																'forms&new=1'
+												? [
+														{
+															text: __(
+																'Create a form',
+																'vuloform'
 															),
-													}
-												: {
-														text: __(
-															'Go to forms',
-															'vuloform'
-														),
-														icon: 'form',
-														color: 'purple-bg',
-														onClick: () =>
-															goToTab('forms'),
-													}
+															icon: 'plus',
+															color: 'primary',
+															onClick: () =>
+																goToTab(
+																	'forms&new=1'
+																),
+														},
+													]
+												: [
+														{
+															text: __(
+																'Go to forms',
+																'vuloform'
+															),
+															icon: 'form',
+															color: 'primary',
+															onClick: () =>
+																goToTab('forms'),
+														},
+													]
 										}
-									/>
-								}
+									/>}
 								note={__(
 									'A preview with sample data. Real submissions show here as they arrive.',
 									'vuloform'
@@ -704,7 +707,7 @@ const Submissions = () => {
 									]}
 									isLoading={false}
 								/>
-							</SamplePreview>
+							</DummyDataComponent>
 						)}
 						{!error && forms && !isEmpty && (
 							<TableCard
@@ -853,7 +856,7 @@ const Submissions = () => {
 										<span className="vuloform-answer-value">
 											{field.files.length > 0 &&
 												field.files.map((file) => (
-													<button
+													<ButtonInput unstyled
 														type="button"
 														key={file.index}
 														className="vuloform-answer-file"
@@ -876,7 +879,7 @@ const Submissions = () => {
 														<small>
 															{file.size}
 														</small>
-													</button>
+													</ButtonInput>
 												))}
 											{0 === field.files.length &&
 												answer(field.type, field.text)}
@@ -948,7 +951,7 @@ const Submissions = () => {
 													'vuloform'
 												),
 												icon: 'undo',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () =>
 													setStatus(
 														[detail.id],
@@ -961,7 +964,7 @@ const Submissions = () => {
 													'vuloform'
 												),
 												icon: 'ban-spam-mail',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () =>
 													setStatus(
 														[detail.id],
@@ -977,7 +980,7 @@ const Submissions = () => {
 														'vuloform'
 													),
 													icon: 'unread',
-													color: 'purple',
+													color: 'secondary',
 													onClick: () =>
 														setStatus(
 															[detail.id],
@@ -998,10 +1001,8 @@ const Submissions = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{sprintf(
+				<ConfirmPopupComponent
+					title={sprintf(
 							/* translators: %d: number of submissions. */
 							_n(
 								'Delete %d submission?',
@@ -1011,30 +1012,15 @@ const Submissions = () => {
 							),
 							toDelete?.length ?? 0
 						)}
-					</div>
-					<div className="desc">
-						{__(
+					message={__(
 							'Any files uploaded with them are deleted too. This cannot be undone.',
 							'vuloform'
 						)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vuloform'),
-								color: 'red',
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: __('Delete', 'vuloform'),
-								onClick: remove,
-							},
-						]}
-					/>
-				</div>
+					confirmText={ __('Delete', 'vuloform') }
+					cancelText={ __('Cancel', 'vuloform') }
+					onConfirm={ remove }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);

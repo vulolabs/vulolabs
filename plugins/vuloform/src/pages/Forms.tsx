@@ -2,22 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import {
-	BadgeComponent,
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	PopupComponent,
-} from '@zyra/components';
+import { DummyDataComponent, BadgeComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, ConfirmPopupComponent, CardComponent, IconComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
-import {
-	Card,
-	EmptyState,
-	IconTile,
-	Pill,
-	SamplePreview,
-} from '../components/ui';
+import { TableCard } from '@zyra/table';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { goToTab, tabUrl } from '../services/types';
@@ -63,7 +50,7 @@ interface MigrationResult {
 	references_updated?: number;
 }
 
-/** Made-up forms for the empty list's preview (SamplePreview). */
+/** Made-up forms for the empty list's preview (DummyDataComponent). */
 const SAMPLE_FORMS: FormRow[] = [
 	{
 		id: 1,
@@ -445,13 +432,13 @@ const Forms = () => {
 								{row.title || __('(no name)', 'vuloform')}
 							</a>
 							{'published' === row.status ? (
-								<Pill status="good">
+								<BadgeComponent variant="pill" color="good">
 									{__('Published', 'vuloform')}
-								</Pill>
+								</BadgeComponent>
 							) : (
-								<Pill status="off">
+								<BadgeComponent variant="pill" color="off">
 									{__('Draft', 'vuloform')}
-								</Pill>
+								</BadgeComponent>
 							)}
 						</span>
 						<span className="vuloform-cell-secondary">
@@ -481,13 +468,13 @@ const Forms = () => {
 					>
 						{row.submissions.toLocaleString()}
 						{row.unread > 0 && (
-							<Pill status="info">
+							<BadgeComponent variant="pill" color="info">
 								{sprintf(
 									/* translators: %d: number of unread submissions. */
 									__('%d new', 'vuloform'),
 									row.unread
 								)}
-							</Pill>
+							</BadgeComponent>
 						)}
 					</a>
 				),
@@ -498,14 +485,14 @@ const Forms = () => {
 			render: (row: FormRow) => (
 				<span className="vf-shortcode">
 					<code>{`[vuloform id="${row.id}"]`}</code>
-					<button
+					<ButtonInput unstyled
 						type="button"
 						onClick={() => copyShortcode(row.id)}
 						aria-label={__('Copy shortcode', 'vuloform')}
 						title={__('Copy', 'vuloform')}
 					>
 						<i className="adminfont-copy" aria-hidden="true" />
-					</button>
+					</ButtonInput>
 				</span>
 			),
 		},
@@ -568,36 +555,38 @@ const Forms = () => {
 				)}
 				headerCustomContent={
 					<ButtonInput
-						buttons={{
-							text: __('New form', 'vuloform'),
-							icon: 'plus',
-							color: 'purple-bg',
-							onClick: () => setIsChoosing(true),
-						}}
+						buttons={[
+							{
+								text: __('New form', 'vuloform'),
+								icon: 'plus',
+								color: 'primary',
+								onClick: () => setIsChoosing(true),
+							},
+						]}
 					/>
 				}
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vf-page">
+					<div className="zyra-page">
 						{error && (
-							<Card>
-								<EmptyState
+							<CardComponent>
+								<EmptyStateComponent
 									icon="error"
-									tone="red"
 									title={__(
 										'Could not load your forms',
 										'vuloform'
 									)}
-									text={error}
-								/>
-							</Card>
+								>
+									{error}
+								</EmptyStateComponent>
+							</CardComponent>
 						)}
 
 						{/* Forms another plugin still holds: an opportunity, so it reads as one. */}
 						{!error && detectedSources.length > 0 && (
 							<section className="vf-banner">
-								<IconTile icon="import" tone="violet" />
+								<IconComponent variant="tile" name="import" tone="primary" />
 								<div>
 									<strong>
 										{sprintf(
@@ -624,21 +613,23 @@ const Forms = () => {
 									</span>
 								</div>
 								<ButtonInput
-									buttons={{
-										text: isMigrating
-											? __('Migrating…', 'vuloform')
-											: __('Migrate now', 'vuloform'),
-										icon: 'import',
-										color: 'purple-bg',
-										disabled: isMigrating,
-										onClick: migrateDetected,
-									}}
+									buttons={[
+										{
+											text: isMigrating
+												? __('Migrating…', 'vuloform')
+												: __('Migrate now', 'vuloform'),
+											icon: 'import',
+											color: 'primary',
+											disabled: isMigrating,
+											onClick: migrateDetected,
+										},
+									]}
 								/>
 							</section>
 						)}
 						{!error && migratedSources.length > 0 && (
 							<section className="vf-banner is-good">
-								<IconTile icon="check" tone="green" />
+								<IconComponent variant="tile" name="check" tone="green" />
 								<div>
 									<strong>
 										{__('Migration successful', 'vuloform')}
@@ -657,36 +648,39 @@ const Forms = () => {
 									</span>
 								</div>
 								<ButtonInput
-									buttons={{
-										text: isDeactivating
-											? __('Deactivating…', 'vuloform')
-											: __('Deactivate it', 'vuloform'),
-										color: 'purple',
-										disabled: isDeactivating,
-										onClick: deactivateMigratedSources,
-									}}
+									buttons={[
+										{
+											text: isDeactivating
+												? __('Deactivating…', 'vuloform')
+												: __('Deactivate it', 'vuloform'),
+											color: 'secondary',
+											disabled: isDeactivating,
+											onClick: deactivateMigratedSources,
+										},
+									]}
 								/>
 							</section>
 						)}
 
 						{!error && isEmpty && (
-							<SamplePreview
-								icon="form"
-								title={__('Create your first form', 'vuloform')}
-								text={__(
+							<DummyDataComponent
+								variant="card"
+								feature={{ title: __('Create your first form', 'vuloform'), description: '', icon: 'form' }}
+								heading={__('Create your first form', 'vuloform')}
+								description={__(
 									'Start from a template such as a contact form, or from a blank form. Your forms show up here, like this.',
 									'vuloform'
 								)}
-								action={
-									<ButtonInput
-										buttons={{
-											text: __('New form', 'vuloform'),
-											icon: 'plus',
-											color: 'purple-bg',
-											onClick: () => setIsChoosing(true),
-										}}
-									/>
-								}
+								actions={<ButtonInput
+										buttons={[
+											{
+												text: __('New form', 'vuloform'),
+												icon: 'plus',
+												color: 'primary',
+												onClick: () => setIsChoosing(true),
+											},
+										]}
+									/>}
 								note={__(
 									'A preview with sample data. Your own forms show here once you create one.',
 									'vuloform'
@@ -724,7 +718,7 @@ const Forms = () => {
 									totalRows={SAMPLE_FORMS.length}
 									isLoading={false}
 								/>
-							</SamplePreview>
+							</DummyDataComponent>
 						)}
 
 						{!error && !isEmpty && (
@@ -818,7 +812,7 @@ const Forms = () => {
 				<div className="vuloform-popup-body">
 					<div className="vuloform-template-picker">
 						<div className="vuloform-template-categories">
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className={
 									'all' === templateCategory
@@ -831,9 +825,9 @@ const Forms = () => {
 								<span>
 									{vuloformAppLocalizer.templates.length}
 								</span>
-							</button>
+							</ButtonInput>
 							{templateCategories.map((category) => (
-								<button
+								<ButtonInput unstyled
 									type="button"
 									key={category.id}
 									className={
@@ -847,11 +841,11 @@ const Forms = () => {
 								>
 									{category.label}
 									<span>{category.count}</span>
-								</button>
+								</ButtonInput>
 							))}
 						</div>
 						<div className="vuloform-templates">
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className="vuloform-template"
 								disabled={isBusy}
@@ -868,9 +862,9 @@ const Forms = () => {
 										'vuloform'
 									)}
 								</span>
-							</button>
+							</ButtonInput>
 							{visibleTemplates.map((template) => (
-								<button
+								<ButtonInput unstyled
 									type="button"
 									className="vuloform-template"
 									key={template.id}
@@ -886,12 +880,12 @@ const Forms = () => {
 									<strong>{template.title}</strong>
 									{template.plugin && (
 										<BadgeComponent
-											color="purple"
+											color="primary"
 											text={template.plugin}
 										/>
 									)}
 									<span>{template.desc}</span>
-								</button>
+								</ButtonInput>
 							))}
 						</div>
 					</div>
@@ -906,13 +900,15 @@ const Forms = () => {
 							}
 						/>
 						<ButtonInput
-							buttons={{
-								text: __('Import a form (.json)', 'vuloform'),
-								icon: 'import',
-								color: 'purple',
-								disabled: isBusy,
-								onClick: () => fileInput.current?.click(),
-							}}
+							buttons={[
+								{
+									text: __('Import a form (.json)', 'vuloform'),
+									icon: 'import',
+									color: 'secondary',
+									disabled: isBusy,
+									onClick: () => fileInput.current?.click(),
+								},
+							]}
 						/>
 					</div>
 				</div>
@@ -924,19 +920,15 @@ const Forms = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{1 === toDelete?.length
+				<ConfirmPopupComponent
+					title={ 1 === toDelete?.length
 							? __('Delete this form?', 'vuloform')
 							: sprintf(
 									/* translators: %d: number of forms. */
 									__('Delete %d forms?', 'vuloform'),
 									toDelete?.length ?? 0
-								)}
-					</div>
-					<div className="desc">
-						{1 === toDelete?.length
+								) }
+					message={ 1 === toDelete?.length
 							? sprintf(
 									/* translators: 1: form title, 2: number of submissions. */
 									_n(
@@ -951,29 +943,17 @@ const Forms = () => {
 							: __(
 									'The selected forms and all their submissions, including uploaded files, will be permanently deleted.',
 									'vuloform'
-								)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vuloform'),
-								color: 'red',
-								disabled: isBusy,
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: isBusy
-									? __('Deleting…', 'vuloform')
-									: __('Delete', 'vuloform'),
-								disabled: isBusy,
-								onClick: confirmDelete,
-							},
-						]}
-					/>
-				</div>
+								) }
+					confirmText={
+						isBusy
+							? __('Deleting…', 'vuloform')
+							: __('Delete', 'vuloform')
+					}
+					cancelText={ __('Cancel', 'vuloform') }
+					disabled={ isBusy }
+					onConfirm={ confirmDelete }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);

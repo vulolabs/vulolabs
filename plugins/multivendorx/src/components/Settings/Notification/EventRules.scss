@@ -1,21 +1,17 @@
 @use '../../config.scss' as *;
-
 .notification-container {
     position: relative;
     width: 100%;
     padding: 0 1rem 1rem;
     box-sizing: border-box;
-
     .admin-badge.disable {
         filter: grayscale(1);
         opacity: 0.8;
     }
-
     .notification-details {
         display: flex;
         gap: 0.5rem;
         align-items: start;
-
         .title {
             display: flex;
             gap: 0.5rem;
@@ -23,7 +19,6 @@
             white-space: nowrap;
             flex-wrap: wrap;
         }
-
         .notification-icon {
             padding: 0.5rem;
             background: $theme-background-color;
@@ -32,38 +27,32 @@
             font-size: 1.125rem;
         }
     }
-
     .recipients-list {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
-
         .admin-badge {
             align-items: center;
         }
-
         .recipient-item {
             display: flex;
             align-items: center;
             gap: 0.25rem;
             padding: 0.25rem 0.5rem;
-            border-radius: 0.5rem;
-            border: 1px solid rgb(255 255 255 / 10%);
+            border-radius: $border-radius-md;
+            border: 1px solid color-mix(in srgb, $color-on-accent 10%, transparent);
             font-size: 0.75rem;
             opacity: 0.5;
             transition: all 0.3s;
-            background-color: rgb(255 255 255 / 5%);
-
-
+            background-color: color-mix(in srgb, $color-on-accent 5%, transparent);
             .toggle-recipient {
                 width: 1rem;
                 height: 0.5rem;
                 border-radius: 1rem;
-                background-color: rgb(255 255 255 / 20%);
+                background-color: color-mix(in srgb, $color-on-accent 20%, transparent);
                 position: relative;
                 border: none;
                 cursor: pointer;
-
                 &::after {
                     content: '';
                     position: absolute;
@@ -74,53 +63,45 @@
                     border-radius: 50%;
                     transition: transform 0.3s;
                 }
-
                 .recipient-item.enabled &::after {
                     transform: translateX(0.5rem);
                 }
             }
-
             .delete-recipient {
                 font-size: 0.7rem;
                 background: none;
                 border: none;
                 cursor: pointer;
-                color: #f87171;
+                color: color-mix(in srgb, $color-error 55%, $background-white);
             }
         }
-
         .add-recipient {
             display: flex;
             gap: 0.25rem;
-
             input {
                 padding: 0.25rem 0.5rem;
-                border-radius: 0.5rem;
-                border: 1px solid rgb(255 255 255 / 20%);
-                background-color: rgb(255 255 255 / 5%);
+                border-radius: $border-radius-md;
+                border: 1px solid color-mix(in srgb, $color-on-accent 20%, transparent);
+                background-color: color-mix(in srgb, $color-on-accent 5%, transparent);
                 outline: none;
             }
         }
-
         .add-recipient-button {
             padding: 0.25rem 0.5rem;
-            border-radius: 0.5rem;
-            border: 1px dashed rgb(255 255 255 / 20%);
+            border-radius: $border-radius-md;
+            border: 1px dashed color-mix(in srgb, $color-on-accent 20%, transparent);
             background: none;
             cursor: pointer;
             font-size: 0.75rem;
-
             &:hover {
-                border-color: #8b5cf6;
-                color: #8b5cf6;
+                border-color: $theme-color;
+                color: $theme-color;
             }
         }
     }
-
     .system-column {
         display: flex;
         gap: 0.5rem;
-
         i {
             font-size: 1.125rem;
             width: 1rem;
@@ -129,284 +110,218 @@
             align-items: center;
         }
     }
-
     .view-toggle {
         display: flex;
         justify-content: space-between;
         margin: 1.5rem 0;
         align-items: center;
-
         .tabs-wrapper{
             display: flex;
         }
     }
-
     .tabs-wrapper {
         margin: 0 !important;
     }
 }
-
 .drawer-add-recipient {
     display: flex;
     gap: 0.5rem;
 }
-
 .email-badges-container {
     display: flex;
     gap: 0.625rem;
     margin-bottom: 0.625rem;
-
     .admin-badge {
         align-items: center;
     }
 }
-
 .delete-btn {
     font-size: 1.063rem;
     color: $accent-color;
     cursor: pointer;
 }
-
 .buttons-wrapper.left {
     justify-content: start !important;
-
     .icon{
         cursor: pointer;
     }
-
     .admin-badge{
         font-size: 0.95rem;
         padding: 0.5rem;
     }
 }
-
 .buttons-wrapper.view-toggle {
     width: 100%;
     justify-content: space-between;
-
     .tabs-wrapper {
         padding: 0 !important;
     }
 }
-
 .tag-list {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
     margin-bottom: 0.5rem;
-
     .delete-icon {
         color: $accent-color;
         cursor: pointer;
     }
 }
-
 // icon set
 .notification-container {
     .store-pending-approval::before {
         content: "\ef5f";
     }
-
     .store-activated::before {
         content: "\e954";
     }
-
     .store-rejected::before {
         content: "\e953";
     }
-
     .store-rejected::before {
         content: "\e953";
     }
-
     .store-suspended::before {
         content: "\e962";
     }
-
     .order-completed::before{
        content: "\e959";
     }
-
     .order-cancelled::before{
         content: "\e927"; 
     }
-
     .order-delivered-alt::before{
         content: "\e944";
     }
-
     .product-approved::before{
         content: "\e941";
     }
-
     .payout-received::before{
         content: "\e940";
     }
-
     .withdrawal-requested::before{
         content: "\e913";
     }
-
     .withdrawal-requested::before{
         content: "\e913";
     }
-
     .wholesale-buyer-approved::before {
         content: "\e965";
     }
-
     .wholesale-buyer-rejected::before {
         content: "\e966";
     }
-
     .product-rejected::before {
         content: "\e964";
     }
-
     .store-permanently-rejected::before{
         content: "\e912";
     }
-
     .store-account-created-by-admin::before{
         content: "\e520";
     }
-
     .store-under-review::before{
         content: "\e964";
     }
-
     .store-deactivation-request-rejected::before{
         content: "\e955";
     }
-
     .new-order-store::before{
         content: "\efff";
     }
-
     .order-processing::before{
         content: "\e953";
     }
-
      .order-processing::before{
         content: "\e953";
     }
-
     .order-refunded::before{
         content: "\e957";
     }
-
     .shipment-tracking-added::before{
         content: "\ef91";
     }
-
     .order-delivered::before{
         content: "\e945";
     }
-
     .refund-requested::before{
         content: "\ef4f";
     }
-
     .refund-accepted::before{
         content: "\e941";
     }
-
     .refund-rejected::before{
         content: "\e810";
     }
-
     .new-store-review::before{
         content: "\ef44";
     }
-
     .review-reply::before{
         content: "\efe2";
     }
-
     .review-reply::before{
         content: "\efe2";
     }
-
     .product-submitted::before{
         content: "\ef8a";
     } 
-
     .product-rejected::before{
         content: "\e928";
     } 
-
     .product-rejected::before{
         content: "\e928";
     } 
-
     .product-out-of-stock::before{
         content: "\e951";
     } 
-
     .product-low-stock::before{
         content: "\ef45";
     } 
-
     .product-question-submitted::before{
         content: "\e92f";
     }
-
     .product-question-reply::before{
         content: "\e93f";
     }
-
     .payout-failed::before{
         content: "\ef53";
     }
-
     .payout-failed::before{
         content: "\ef53";
     }
-
     .withdrawal-released::before{
         content: "\ef80";
     }
-
     .withdrawl-rejected::before{
         content: "\e927";
     }
-
     .report-abuse-submitted::before{
         content: "\ef58";
     }
-
     .system-announcement::before{
         content: "\ef37";
     }
-
     .store-followed::before{
         content: "\ef43";
     }
-
     .store-followed::before{
         content: "\ef43";
     }
-
     .store-new-product-to-followers::before{
         content: "\ef8e";
     }
-
     .store-new-coupon-to-followers::before{
         content: "\e92c";
     }
-
     .store-vacation-alert-to-followers::before{
         content: "\ef67";
     }
-
     .store-permanently-deactivated::before{
         content: "\e928";
     }
-
     .store-permanently-deactivated::before{
         content: "\e928";
     }
-
     .store-account-deactivation-request::before{
         content: "\ef76";
     }

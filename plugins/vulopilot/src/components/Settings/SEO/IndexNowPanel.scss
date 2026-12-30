@@ -1,5 +1,4 @@
 @use '../../config' as *;
-
 .indexnow-verification-row {
 	display: flex;
 	align-items: flex-start;
@@ -8,16 +7,13 @@
 	padding-top: 0.875rem;
 	margin-top: 0.875rem;
 	border-top: $border-light-small;
-
 	strong {
 		display: block;
 		margin-bottom: 0.25rem;
 	}
-
 	.desc {
 		margin: 0;
 	}
-
 	.admin-badge {
 		flex-shrink: 0;
 	}

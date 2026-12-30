@@ -1,3 +1,7 @@
+// The vendor dashboard's Sass theme: zyra's variables (@multivendorx/zyra/scss/variables) with the few values it changes.
+@forward '@multivendorx/zyra/scss/variables' hide $border-radius-small;
+// The one value this dashboard draws differently from zyra (0.313rem).
+$border-radius-small: 0.25rem;
 .orchid_bloom {
     --color-primary: #FF5959;
     --color-secondary: #FADD3A;
@@ -10,7 +14,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --color-primary: #ff5959b2;
         --color-secondary: #fadd3ac5;
@@ -27,7 +30,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .emerald_edge {
     --color-primary: #e6b924;
     --color-secondary: #d888c1;
@@ -40,7 +42,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -53,7 +54,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .solar_ember {
     --color-primary: #fe900d;
     --color-secondary: #6030db;
@@ -66,7 +66,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -79,7 +78,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .crimson_blaze {
     --color-primary: #04e762;
     --color-secondary: #f5b700;
@@ -92,7 +90,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -105,7 +102,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .golden_ray {
     --color-primary: #0E117A;
     --color-secondary: #399169;
@@ -118,7 +114,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --color-primary: #0e127a98;
         --color-secondary: #399169;
@@ -135,7 +130,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .obsidian_night {
     --color-primary: #00eed0;
     --color-secondary: #0197af;
@@ -148,7 +142,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -161,7 +154,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .obsidian {
     --color-primary: #7ccc63;
     --color-secondary: #f39c12;
@@ -174,7 +166,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -187,7 +178,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .black {
     --color-primary: #2c3e50;
     --color-secondary: #2c3e50;
@@ -200,7 +190,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --text-color: #fff;
         --sub-text-color: #b6c6e3;
@@ -213,7 +202,6 @@
         --box-shadow: #1010106e;
     }
 }
-
 .custom {
     --color-primary: unset;
     --color-secondary: unset;
@@ -226,7 +214,6 @@
     --background-white: #fff;
     --background-primary: color-mix(in srgb, var(--color-primary) 10%, transparent);
     --border-color: #dbdbdb;
-
     &.dark {
         --color-primary: unset;
         --color-secondary: unset;
@@ -243,20 +230,3 @@
         --box-shadow: #1010106e;
     }
 }
-
-$theme-color: var(--color-primary);
-$color-white: var(--color-white);
-$color-black: #181819;
-$color-active: var(--color-primary);
-$text-color: var(--text-color);
-$sub-text-color: var(--sub-text-color);
-$background-color: var(--background-color);
-$background-white: var(--background-white);
-$theme-background-color: var(--background-primary);
-$border-light-small: 0.063rem solid var(--border-color);
-$border-light-medium: 0.120rem solid var(--border-color);
-$border-black-small: 0.063rem solid var(--border-color);
-$border-theme-small: 0.063rem solid var(--color-primary);
-$border-theme-medium: 0.115rem solid var(--color-primary);
-$border-radius-small: 0.25rem;
-$accent-color: #e35047;

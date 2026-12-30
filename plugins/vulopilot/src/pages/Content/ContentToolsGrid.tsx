@@ -2,16 +2,16 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, IconComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
+import { VuloCloudInlineNotice, VuloCloudPopup } from '../../components/VuloCloud';
 import ContentToolPopup from './ContentToolPopup';
 import ProSample from '../../components/ProSample/ProSample';
-import ShowProPopup, { VuloCloudInlineNotice } from '../../components/Popup/Popup';
-import { IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+
 import { useFilterSlot, useIsRouteRegistered } from '../../services/useFilterSlot';
 import { useAiCredits } from '../../services/useAiCredits';
 import { useContentToolsEnabled } from '../../services/useContentToolsEnabled';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export type ToolFieldType = 'post-picker' | 'text' | 'textarea' | 'media-picker' | 'duplicate-finding-picker' | 'select';
 
@@ -93,19 +93,19 @@ const SAMPLE_PRO_TOOLS: { icon: string; tone: Tone; title: string }[] = [
 	{ icon: 'web-page-website', tone: 'blue', title: __('Landing Pages', 'vulopilot') },
 	{ icon: 'cart', tone: 'amber', title: __('Product Descriptions', 'vulopilot') },
 	{ icon: 'question', tone: 'red', title: __('FAQ Generator', 'vulopilot') },
-	{ icon: 'shortcode', tone: 'violet', title: __('Schema Generator', 'vulopilot') },
+	{ icon: 'shortcode', tone: 'primary', title: __('Schema Generator', 'vulopilot') },
 	{ icon: 'image', tone: 'green', title: __('Image Alt Text', 'vulopilot') },
 	{ icon: 'price', tone: 'amber', title: __('Meta Generator', 'vulopilot') },
 	{ icon: 'bar-chart', tone: 'green', title: __('Content Optimizer', 'vulopilot') },
 	{ icon: 'refresh', tone: 'blue', title: __('Content Refresh', 'vulopilot') },
-	{ icon: 'search', tone: 'violet', title: __('Keyword Research', 'vulopilot') },
+	{ icon: 'search', tone: 'primary', title: __('Keyword Research', 'vulopilot') },
 	{ icon: 'calendar', tone: 'blue', title: __('Content Planner', 'vulopilot') },
 ];
 
 const TONE: Record<string, Tone> = {
-	purple: 'violet',
-	indigo: 'violet',
-	pink: 'violet',
+	purple: 'primary',
+	indigo: 'primary',
+	pink: 'primary',
 	green: 'green',
 	teal: 'green',
 	blue: 'blue',
@@ -118,15 +118,15 @@ const TONE: Record<string, Tone> = {
 const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; title: string; onClick?: () => void }) => {
 	const inner = (
 		<>
-			<IconTile icon={icon} tone={tone} size="sm" />
+			<IconComponent variant="tile" name={icon} tone={tone} tileSize="sm" />
 			<strong>{title}</strong>
 		</>
 	);
 
 	return onClick ? (
-		<button type="button" className="vp-wtool" onClick={onClick}>
+		<ButtonInput unstyled type="button" className="vp-wtool" onClick={onClick}>
 			{inner}
-		</button>
+		</ButtonInput>
 	) : (
 		<div className="vp-wtool">{inner}</div>
 	);
@@ -149,7 +149,7 @@ const useToolOpener = () => {
 
 	const connectPopup = (
 		<PopupComponent open={isConnectOpen} onClose={() => setIsConnectOpen(false)} width={22} height="auto" position="lightbox">
-			<ShowProPopup vulocloud />
+			<VuloCloudPopup />
 		</PopupComponent>
 	);
 
@@ -161,30 +161,28 @@ export const QuickStartCard = () => {
 	const { activeTool, setActiveTool, open, connectPopup } = useToolOpener();
 
 	return (
-		<section className="vp-card vp-rail-card" id="content-tools-grid">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Quick start', 'vulopilot')}</h3>
-					<p>{__('Free AI tools that work on your site.', 'vulopilot')}</p>
-				</div>
-			</header>
+		<CardComponent
+			id="content-tools-grid"
+			title={__('Quick start', 'vulopilot')}
+			desc={__('Free AI tools that work on your site.', 'vulopilot')}
+		>
 			<ul className="vp-quick">
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
-						<button type="button" onClick={() => open(tool)}>
-							<IconTile icon={tool.icon} tone={TONE[tool.color] ?? 'neutral'} size="sm" />
+						<ButtonInput unstyled type="button" onClick={() => open(tool)}>
+							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
 							<span className="vp-quick-text">
 								<strong>{tool.title}</strong>
 								<span>{tool.desc}</span>
 							</span>
 							<i className="adminfont-arrow-right" aria-hidden="true" />
-						</button>
+						</ButtonInput>
 					</li>
 				))}
 			</ul>
 			<ContentToolPopup tool={activeTool} onClose={() => setActiveTool(null)} />
 			{connectPopup}
-		</section>
+		</CardComponent>
 	);
 };
 
@@ -232,7 +230,7 @@ export const MoreToolsCard = () => {
 						SAMPLE_PRO_TOOLS.length
 					)}
 				</span>
-				<ButtonInput buttons={{ text: __('Turn on', 'vulopilot'), color: 'purple-bg', onClick: () => setIsModuleOffOpen(true) }} />
+				<ButtonInput buttons={[{ text: __('Turn on', 'vulopilot'), color: 'primary', onClick: () => setIsModuleOffOpen(true) }]} />
 			</div>
 		);
 	} else {
@@ -256,19 +254,12 @@ export const MoreToolsCard = () => {
 	}
 
 	return (
-		<section className="vp-card vp-more-tools">
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-tools" />
-					</span>
-					<div>
-						<h3>{__('More AI tools', 'vulopilot')}</h3>
-						<p>{__('Create pages and product copy, and improve what is already published.', 'vulopilot')}</p>
-					</div>
-				</div>
-			</header>
-			<div className="vp-card-body">{body}</div>
+		<CardComponent
+			title={__('More AI tools', 'vulopilot')}
+			titleIcon="tools"
+			desc={__('Create pages and product copy, and improve what is already published.', 'vulopilot')}
+		>
+			{body}
 
 			{activeTool && proSlot && (
 				<proSlot.Popup
@@ -280,8 +271,8 @@ export const MoreToolsCard = () => {
 			)}
 			{connectPopup}
 			<PopupComponent open={isModuleOffOpen} onClose={() => setIsModuleOffOpen(false)} width={31.25} height="auto" position="lightbox">
-				<ShowProPopup moduleName="content-optimization" />
+				<ProPopupComponent moduleName="content-optimization" />
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };

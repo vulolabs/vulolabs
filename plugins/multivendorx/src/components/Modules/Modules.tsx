@@ -4,9 +4,9 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	ModuleGridComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { getModuleData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import './modules.scss';
 
 /** ModuleGridComponent's texts, shared by Settings → Modules and the dashboard's Modules card. */
@@ -42,7 +42,7 @@ export const MODULE_GRID_LABELS = {
 /**
  * Settings → Modules, laid out like VuloCart's: category pills, an All / Active / Inactive switch with search, then a
  * compact card per module (icon, name, category, settings link and switch, two lines of description, what is
- * included free and what Pro adds). The cards are zyra's `ModuleGridComponent`; modules.scss restyles it.
+ * included free and what Pro adds). The cards are zyra's `ModuleGridComponent`.
  *
  * zyra reads the active state from its `useModules()` store and POSTs `{ id, action }` to `multivendorx/v1/modules` when a
  * switch is flipped. A locked Pro module opens the Pro popup instead.
@@ -62,7 +62,7 @@ const PluginModules: React.FC = () => (
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="multivendorx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				freeBadgeText={__('Included', 'dc-woocommerce-multi-vendor')}
 				proBadgeText={__('With Pro', 'dc-woocommerce-multi-vendor')}
 				labels={MODULE_GRID_LABELS}

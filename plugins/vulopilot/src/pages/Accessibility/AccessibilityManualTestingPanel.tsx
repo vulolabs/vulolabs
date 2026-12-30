@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
-import { Card, IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { CardComponent, IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
+
 
 interface ManualCheck {
 	key: string;
@@ -24,7 +25,7 @@ const MANUAL_CHECKS: ManualCheck[] = [
 	{
 		key: 'screen-reader',
 		icon: 'person',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('Screen-reader experience', 'vulopilot'),
 		question: __('Does the content make sense when read aloud?', 'vulopilot'),
 		howTo: __('Turn on VoiceOver (Mac) or NVDA (Windows) and listen to your home page and a form.', 'vulopilot'),
@@ -41,11 +42,11 @@ const MANUAL_CHECKS: ManualCheck[] = [
 
 /** The checks no scanner can make for you, each with a quick way to try it. */
 const AccessibilityManualTestingPanel = () => (
-	<Card
-		id="accessibility-manual-testing-card"
+	<CardComponent
 		className="vp-a11y-manual"
+		id="accessibility-manual-testing-card"
 		title={__('Checks that need a person', 'vulopilot')}
-		icon="person"
+		titleIcon="person"
 		desc={__('Scans catch technical problems. These three take a few minutes by hand.', 'vulopilot')}
 		link={{
 			label: __('WCAG quick reference', 'vulopilot'),
@@ -55,7 +56,7 @@ const AccessibilityManualTestingPanel = () => (
 		<ol className="vp-a11y-manual-list">
 			{MANUAL_CHECKS.map((check) => (
 				<li key={check.key}>
-					<IconTile icon={check.icon} tone={check.tone} />
+					<IconComponent variant="tile" name={check.icon} tone={check.tone} />
 					<div>
 						<strong>{check.title}</strong>
 						<span className="vp-a11y-manual-q">{check.question}</span>
@@ -66,7 +67,7 @@ const AccessibilityManualTestingPanel = () => (
 				</li>
 			))}
 		</ol>
-	</Card>
+	</CardComponent>
 );
 
 export default AccessibilityManualTestingPanel;

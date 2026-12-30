@@ -93,15 +93,17 @@ const SiteHealth = () => {
 				'backups' === activeTab ? (
 					// "Create Backup Now" replaces "Run scan" entirely while the Backups tab is active.
 					<ButtonInput
-						buttons={{
-							text: isCreatingBackup
-								? __('Starting…', 'vulopilot')
-								: __('Create Backup Now', 'vulopilot'),
-							icon: isCreatingBackup ? 'update' : 'cloud-upload',
-							color: 'purple-bg',
-							disabled: isCreatingBackup,
-							onClick: () => backupsTabRef.current?.createBackup(),
-						}}
+						buttons={[
+							{
+								text: isCreatingBackup
+									? __('Starting…', 'vulopilot')
+									: __('Create Backup Now', 'vulopilot'),
+								icon: isCreatingBackup ? 'update' : 'cloud-upload',
+								color: 'primary',
+								disabled: isCreatingBackup,
+								onClick: () => backupsTabRef.current?.createBackup(),
+							},
+						]}
 					/>
 				) : (
 					// Real category ids of every scanner SiteHealthTab.tsx's own SECTIONS cover.

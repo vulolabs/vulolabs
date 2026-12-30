@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent } from '@zyra/components';
+import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent, SettingRowComponent, SettingToggle, SettingsFieldComponent, SettingsSectionComponent, SettingsPanelComponent, SettingsWideComponent } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import JobBanner from '../components/JobBanner';
-import { Row, Section, Sections, Wide } from '../components/Section';
-import Switch from '../components/Switch';
 import { apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { useJob } from '../services/JobContext';
@@ -123,9 +121,9 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 					message={__('This backup has not been verified on this server yet. Its checksums are checked as the first step of the restore, and nothing is changed if they do not match.', 'vulobackup')}
 				/>
 			)}
-			<Sections>
-				<Section icon="database" title={__('The backup', 'vulobackup')} desc={__('What you are about to restore.', 'vulobackup')}>
-					<Wide>
+			<SettingsPanelComponent>
+				<SettingsSectionComponent icon="database" title={__('The backup', 'vulobackup')} desc={__('What you are about to restore.', 'vulobackup')}>
+					<SettingsWideComponent>
 						<dl className="vulobackup-detail">
 							<dt>{__('Name', 'vulobackup')}</dt>
 							<dd>{preview.backup.name}</dd>
@@ -146,10 +144,10 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 								WordPress {preview.site.wp_version} · PHP {preview.site.php}
 							</dd>
 						</dl>
-					</Wide>
-				</Section>
-				<Section icon="check" title={__('What to restore', 'vulobackup')} desc={__('Only what you tick is replaced. Everything else on the site is left as it is.', 'vulobackup')}>
-					<Wide>
+					</SettingsWideComponent>
+				</SettingsSectionComponent>
+				<SettingsSectionComponent icon="check" title={__('What to restore', 'vulobackup')} desc={__('Only what you tick is replaced. Everything else on the site is left as it is.', 'vulobackup')}>
+					<SettingsWideComponent>
 						<div className="vulobackup-checks">
 							{preview.database && (
 								<label htmlFor="vulobackup-restore-database">
@@ -193,45 +191,50 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 								</label>
 							))}
 						</div>
-					</Wide>
-				</Section>
+					</SettingsWideComponent>
+				</SettingsSectionComponent>
 				{preview.needs_password && (
-					<Section icon="lock" title={__('Password', 'vulobackup')} desc={__('This backup is encrypted. It can only be opened with the password it was made with.', 'vulobackup')}>
-						<Row label={__('Backup password', 'vulobackup')} desc={__('Used for this restore only and not kept afterwards.', 'vulobackup')}>
+					<SettingsSectionComponent icon="lock" title={__('Password', 'vulobackup')} desc={__('This backup is encrypted. It can only be opened with the password it was made with.', 'vulobackup')}>
+						<SettingsFieldComponent label={__('Backup password', 'vulobackup')} desc={__('Used for this restore only and not kept afterwards.', 'vulobackup')}>
 							<TextInput name="restore-password" type="password" value={password} onChange={(value) => setPassword(String(value))} />
-						</Row>
-					</Section>
+						</SettingsFieldComponent>
+					</SettingsSectionComponent>
 				)}
-				<Section
+				<SettingsSectionComponent
 					icon="security"
 					title={__('Safety backup', 'vulobackup')}
 					desc={__('A backup of the site as it is now, made before anything is replaced, so the restore itself can be undone.', 'vulobackup')}
 				>
-					<Wide>
-						<Switch
-							name="restore-safety"
-							label={__('Back up the current site first', 'vulobackup')}
+					<SettingsWideComponent>
+						<SettingRowComponent
+							title={__('Back up the current site first', 'vulobackup')}
 							desc={
 								safety
 									? __('Kept on this server under Backups. The restore does not start if this backup fails.', 'vulobackup')
 									: __('Off: there will be no way back to how the site is now.', 'vulobackup')
 							}
-							checked={safety}
-							onChange={setSafety}
+							control={
+								<SettingToggle
+									label={false}
+									ariaLabel={__('Back up the current site first', 'vulobackup')}
+									checked={safety}
+									onChange={setSafety}
+								/>
+							}
 						/>
-					</Wide>
-				</Section>
-				<Section icon="error" title={__('Confirm', 'vulobackup')} desc={__('A restore replaces live data. Read what will happen before you start.', 'vulobackup')}>
-					<Wide>
+					</SettingsWideComponent>
+				</SettingsSectionComponent>
+				<SettingsSectionComponent icon="error" title={__('Confirm', 'vulobackup')} desc={__('A restore replaces live data. Read what will happen before you start.', 'vulobackup')}>
+					<SettingsWideComponent>
 						<NoticeComponent
 							displayPosition="inline-notice"
 							type="warning"
 							title={__('This will replace', 'vulobackup')}
 							message={nothing ? __('Nothing is ticked above.', 'vulobackup') : replaced.join(' ')}
 						/>
-					</Wide>
+					</SettingsWideComponent>
 					{overlay.length > 0 && (
-						<Wide>
+						<SettingsWideComponent>
 							<NoticeComponent
 								displayPosition="inline-notice"
 								type="error"
@@ -241,14 +244,14 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 									overlay.map((area) => AREA_LABELS[area.id]?.name ?? area.id).join(', ')
 								)}
 							/>
-						</Wide>
+						</SettingsWideComponent>
 					)}
-					<Wide>
+					<SettingsWideComponent>
 						<span className="vulobackup-control-desc">
 							{__('The site may be unavailable for a moment while it is switched, and you may be signed out: the restored database has the users and passwords of the backup. Keep this page open until the restore has finished.', 'vulobackup')}
 						</span>
-					</Wide>
-					<Row
+					</SettingsWideComponent>
+					<SettingsFieldComponent
 						label={sprintf(
 							/* translators: %s: the word to type. */
 							__('Type %s to confirm', 'vulobackup'),
@@ -258,23 +261,23 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 						<div className="vulobackup-confirm">
 							<TextInput name="restore-confirm" value={confirm} placeholder={preview.confirmation} onChange={(value) => setConfirm(String(value))} />
 						</div>
-					</Row>
-					<Wide>
+					</SettingsFieldComponent>
+					<SettingsWideComponent>
 						<ButtonInput
 							buttons={[
-								{ text: __('Back to backups', 'vulobackup'), color: 'purple', onClick: () => go('&tab=backups') },
+								{ text: __('Back to backups', 'vulobackup'), color: 'secondary', onClick: () => go('&tab=backups') },
 								{
 									text: isBusy ? __('Starting…', 'vulobackup') : __('Restore this backup', 'vulobackup'),
 									icon: 'refresh',
-									color: 'red',
+									color: 'danger',
 									disabled: isBusy || blocked || nothing || Boolean(job) || confirm.trim() !== preview.confirmation || (preview.needs_password && '' === password),
 									onClick: start,
 								},
 							]}
 						/>
-					</Wide>
-				</Section>
-			</Sections>
+					</SettingsWideComponent>
+				</SettingsSectionComponent>
+			</SettingsPanelComponent>
 		</>
 	);
 };
@@ -344,13 +347,15 @@ const Restore = () => {
 											<div className="vulobackup-inline">
 												{backup.verified ? <BadgeComponent color="green" text={__('Verified', 'vulobackup')} /> : <BadgeComponent color="yellow" text={__('Not verified', 'vulobackup')} />}
 												<ButtonInput
-													buttons={{
-														text: __('Restore', 'vulobackup'),
-														icon: 'refresh',
-														color: 'purple',
-														disabled: Boolean(job),
-														onClick: () => go(`&tab=restore&backup=${backup.id}`),
-													}}
+													buttons={[
+														{
+															text: __('Restore', 'vulobackup'),
+															icon: 'refresh',
+															color: 'secondary',
+															disabled: Boolean(job),
+															onClick: () => go(`&tab=restore&backup=${backup.id}`),
+														},
+													]}
 												/>
 											</div>
 										</li>

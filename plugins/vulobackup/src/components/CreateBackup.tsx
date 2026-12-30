@@ -102,7 +102,7 @@ const CreateBackup = ({ open, onClose }: { open: boolean; onClose: () => void })
 				<div className="vulobackup-form-footer">
 					<ButtonInput
 						buttons={[
-							{ text: __('Cancel', 'vulobackup'), color: 'purple', onClick: onClose },
+							{ text: __('Cancel', 'vulobackup'), color: 'secondary', onClick: onClose },
 							{
 								text: isBusy ? __('Starting…', 'vulobackup') : __('Start backup', 'vulobackup'),
 								icon: 'database',

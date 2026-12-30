@@ -2,7 +2,7 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { ToggleInput, ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
+import { TextAreaInput, ToggleInput, ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { getApiLink, useModules } from '@zyra/core';
 import {
 	CardComponent,
@@ -356,23 +356,23 @@ const EditStore = () => {
 						: __('None', 'dc-woocommerce-multi-vendor')}
 				</span>
 				<span className="mvx-upload-actions">
-					<button
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-purple"
+						color="secondary"
 						onClick={() => runUploader(key)}
 					>
 						{data?.[key]
 							? __('Replace', 'dc-woocommerce-multi-vendor')
 							: __('Upload', 'dc-woocommerce-multi-vendor')}
-					</button>
+					</ButtonInput>
 					{data?.[key] && (
-						<button
+						<ButtonInput unstyled
 							type="button"
 							className="mvx-store-more is-danger"
 							onClick={() => removeImage(key)}
 						>
 							{__('Remove', 'dc-woocommerce-multi-vendor')}
-						</button>
+						</ButtonInput>
 					)}
 				</span>
 			</div>
@@ -410,13 +410,12 @@ const EditStore = () => {
 					)}
 					htmlFor="store-description"
 				>
-					<textarea
+					<TextAreaInput
 						id="store-description"
-						className="textarea-input"
-						rows={3}
+						rowNumber={3}
 						value={data?.description || ''}
-						onChange={(event) =>
-							updateProfileText('description', event.target.value)
+						onChange={(value) =>
+							updateProfileText('description', value)
 						}
 					/>
 				</FormGroupComponent>
@@ -678,7 +677,7 @@ const EditStore = () => {
 										: undefined
 								}
 							>
-								<button
+								<ButtonInput unstyled
 									type="button"
 									className="mvx-store-cover-edit"
 									onClick={() => runUploader('banner')}
@@ -690,7 +689,7 @@ const EditStore = () => {
 									{data?.banner
 										? __('Change cover', 'dc-woocommerce-multi-vendor')
 										: __('Add cover', 'dc-woocommerce-multi-vendor')}
-								</button>
+								</ButtonInput>
 							</div>
 							<div className="mvx-store-hero-main">
 								<span className="mvx-store-hero-logo">
@@ -703,7 +702,7 @@ const EditStore = () => {
 												.toUpperCase()}
 										</span>
 									)}
-									<button
+									<ButtonInput unstyled
 										type="button"
 										className="mvx-store-logo-edit"
 										onClick={() => runUploader('image')}
@@ -728,7 +727,7 @@ const EditStore = () => {
 											className="adminfont-edit"
 											aria-hidden="true"
 										/>
-									</button>
+									</ButtonInput>
 								</span>
 								<div className="mvx-store-hero-text">
 									<div className="mvx-store-hero-title">
@@ -806,7 +805,7 @@ const EditStore = () => {
 														'Owned by',
 														'dc-woocommerce-multi-vendor'
 													)}{' '}
-													<button
+													<ButtonInput unstyled
 														type="button"
 														className="mvx-store-hero-link"
 														onClick={() =>
@@ -822,7 +821,7 @@ const EditStore = () => {
 																.primary_owner_info
 																.display_name
 														}
-													</button>
+													</ButtonInput>
 												</span>
 											</li>
 										)}
@@ -856,7 +855,7 @@ const EditStore = () => {
 										{data?.status === 'active' &&
 											data?.slug && (
 												<a
-													className="admin-btn btn-purple"
+													className="admin-btn btn-secondary"
 													href={`${multivendorxAppLocalizer.store_page_url}${data.slug}`}
 													target="_blank"
 													rel="noopener noreferrer"
@@ -916,7 +915,7 @@ const EditStore = () => {
 													)}
 													{!figure.href &&
 														figure.onClick && (
-															<button
+															<ButtonInput unstyled
 																type="button"
 																className="mvx-figure is-link"
 																onClick={
@@ -924,7 +923,7 @@ const EditStore = () => {
 																}
 															>
 																{inner}
-															</button>
+															</ButtonInput>
 														)}
 													{!figure.href &&
 														!figure.onClick && (
@@ -964,13 +963,13 @@ const EditStore = () => {
 							{
 								icon: 'close',
 								text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () => setDeleteModal(false),
 							},
 							{
 								icon: 'delete',
 								text: __('Delete', 'dc-woocommerce-multi-vendor'),
-								color: 'red-bg',
+								color: 'danger-bg',
 								onClick: () => {
 									if (deleteOption) {
 										deleteStoreApiCall(deleteOption);

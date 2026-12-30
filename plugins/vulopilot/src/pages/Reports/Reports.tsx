@@ -62,6 +62,7 @@ const Reports = () => {
 		<>
 			<NavigatorComponent
 				className="reports-tabs"
+				variant="tab"
 				settingContent={settingContent}
 				currentSetting={activeTab}
 				getForm={getForm}

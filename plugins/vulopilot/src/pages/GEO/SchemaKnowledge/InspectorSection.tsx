@@ -7,7 +7,7 @@ import {
 	ModuleGuardComponent,
 	NoticeComponent,
 	FormGroupWrapperComponent,
-	FormGroupComponent
+	FormGroupComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -233,7 +233,7 @@ const InspectorSection = ({
 											(row as unknown as InspectablePage).url ===
 												selectedUrl
 												? 'text-green'
-												: 'text-purple',
+												: 'text-primary',
 										icon: (row) =>
 											(row as unknown as InspectablePage).url ===
 												selectedUrl
@@ -320,15 +320,17 @@ const InspectorSection = ({
 								</span>
 								<ButtonInput
 									position="left"
-									buttons={{
-										text: __(
-											'Validate homepage with Google ',
-											'vulopilot'
-										),
-										icon: 'external',
-										color: 'text-purple',
-										onClick: openRichResultsTest,
-									}}
+									buttons={[
+										{
+											text: __(
+												'Validate homepage with Google ',
+												'vulopilot'
+											),
+											icon: 'external',
+											color: 'text-primary',
+											onClick: openRichResultsTest,
+										},
+									]}
 								/>
 							</div>
 						)}
@@ -381,14 +383,14 @@ const InspectorSection = ({
 									)}
 
 									{result.problems.length > 0 && (
-										<button
+										<ButtonInput unstyled
 											type="button"
 											className="schema-view-pages-link schema-inspector-view-problems"
 											onClick={() => scrollToId('schema-knowledge-issues')}
 										>
 											{__('View problems', 'vulopilot')}
 											<i className="adminfont-arrow-right" />
-										</button>
+										</ButtonInput>
 									)}
 								</FormGroupComponent>
 
@@ -495,11 +497,13 @@ const InspectorSection = ({
 												}
 											/>
 											<ButtonInput
-												buttons={{
-													text: __('Export', 'vulopilot'),
-													icon: 'export',
-													onClick: handleExport,
-												}}
+												buttons={[
+													{
+														text: __('Export', 'vulopilot'),
+														icon: 'export',
+														onClick: handleExport,
+													},
+												]}
 											/>
 										</div>
 
@@ -525,14 +529,14 @@ const InspectorSection = ({
 										{
 											text: __('Open page', 'vulopilot'),
 											icon: 'external',
-											color: 'border-purple',
+											color: 'border-primary',
 											onClick: () =>
 												window.open(result.url, '_blank', 'noreferrer'),
 										},
 										{
 											text: __('Validate with Google', 'vulopilot'),
 											icon: 'external',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: openRichResultsTest,
 										},
 									]}

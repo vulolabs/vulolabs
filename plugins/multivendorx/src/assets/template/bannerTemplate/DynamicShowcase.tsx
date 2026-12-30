@@ -57,7 +57,7 @@ const DynamicShowcase = () => {
 							
 							<div className="follow-wrapper">
 								{' '}
-								<button className="follow-btn admin-btn btn-purple">
+								<button className="follow-btn admin-btn btn-secondary">
 									Unfollow
 								</button>{' '}
 								<div

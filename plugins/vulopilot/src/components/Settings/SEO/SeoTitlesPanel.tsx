@@ -373,7 +373,7 @@ const SeoTitlesPanel = () => {
 				{VARIABLES.map((item) => (
 					<BadgeComponent
 						key={item.token}
-						color="purple"
+						color="primary"
 						text={sprintf(
 							/* translators: %s: a real template variable's own short label, e.g. "Post title". */
 							__('+ %s', 'vulopilot'),
@@ -490,7 +490,7 @@ const SeoTitlesPanel = () => {
 											color: (row) =>
 												(row as unknown as PreviewRow).key === editingKey
 													? 'text-green'
-													: 'text-purple',
+													: 'text-primary',
 											icon: (row) =>
 												(row as unknown as PreviewRow).key === editingKey
 													? 'eye'

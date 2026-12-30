@@ -1,54 +1,49 @@
+@use '../../storefront-config.scss' as *;
 // popup styele
 .catalogx-modal {
     width: 100%;
     margin-top: 0.5rem;
     top: 100%;
-
     .form-wrapper {
         position: relative;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-
         .woocommerce-form{
             margin: 0; // for overwrite woocommerce form style
             padding: 0; // for overwrite woocommerce form style
             border: none; // for overwrite woocommerce form style
         }
     }
-
     &.popup-enable {
         margin: 0;
         position: fixed;
         top: 0;
         left: 0;
-        background: rgba($color: #000, $alpha: 50%);
+        background: color-mix(in srgb, $color-shadow 50%, transparent);
         width: 100vw;
         height: 100vh;
-        z-index: 123570;
+        z-index: $z-modal;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow-y: auto;
         gap: 1rem;
         max-width: 100% !important;
-
         .form-wrapper {
             overflow-y: auto;
-            background-color: #fff;
+            background-color: $background-white;
             width: 40%;
             max-height: 80vh;
             padding: 1rem;
         }
     }
-
     .close-icon {
         position: absolute;
         right: 1rem;
-        color: #cd2020;
+        color: $color-error;
     }
 }
-
 // single product page buttons
 .single-product-page-action-btn-catalogx {
     position: relative;

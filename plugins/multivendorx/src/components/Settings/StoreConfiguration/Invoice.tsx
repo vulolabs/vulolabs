@@ -8,6 +8,7 @@ import {
 	NoticeManager,
 	PopupComponent,
 	TabsComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import {
 	TextInput,
@@ -19,7 +20,6 @@ import {
 	TextAreaInput,
 } from '@zyra/inputs';
 import { getApiLink, useModules } from '@zyra/core';
-import ShowProPopup from '../../Popup/Popup';
 import { __ } from '@wordpress/i18n';
 import { useState } from 'react';
 import orderInvoiceDefault from '../../../assets/template/orderInvoice/Default';
@@ -906,7 +906,7 @@ const Invoice: React.FC = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 			{showModulePopup && (
@@ -917,7 +917,7 @@ const Invoice: React.FC = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup
+					<ProPopupComponent
 						moduleName='invoice'
 					/>
 				</PopupComponent>

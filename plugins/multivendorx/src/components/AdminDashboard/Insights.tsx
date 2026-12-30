@@ -4,11 +4,21 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	ActivityListComponent,
+	AttentionListComponent,
+	AvatarComponent,
+	BadgeComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EmptyStateComponent,
+	SetupProgressComponent,
+	SetupStepsComponent,
+	StatComponent,
 	TrendStatComponent,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 import { getModuleData } from '../../services/templateService';
@@ -96,12 +106,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'dc-woocommerce-multi-vendor'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -116,6 +120,17 @@ const STORE_STATUS_LABEL: Record<string, string> = {
 	under_review: __('In review', 'dc-woocommerce-multi-vendor'),
 	suspended: __('Suspended', 'dc-woocommerce-multi-vendor'),
 	deactivated: __('Deactivated', 'dc-woocommerce-multi-vendor'),
+};
+
+/** Each store status's badge colour. */
+const STORE_STATUS_COLOR: Record<string, string> = {
+	active: 'green',
+	pending: 'yellow',
+	under_review: 'yellow',
+	rejected: 'red',
+	permanently_rejected: 'red',
+	suspended: 'red',
+	deactivated: 'gray',
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -147,9 +162,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -382,7 +394,10 @@ const buildSetupSteps = (data: DashboardData) => [
 	{
 		id: 'first-sale',
 		done: data.totals.orders > 0,
-		title: __('Make your first marketplace sale', 'dc-woocommerce-multi-vendor'),
+		title: __(
+			'Make your first marketplace sale',
+			'dc-woocommerce-multi-vendor'
+		),
 		doneTitle: __('First sale made', 'dc-woocommerce-multi-vendor'),
 		detail: __(
 			'Set what the marketplace keeps from each sale. When a customer buys from a store, the order and its commission show up here.',
@@ -418,16 +433,6 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /** One daily series (sales or orders): thin bars, a hover tooltip, and the same figures as a table for screen readers. */
 const DailyTrend = ({
 	daily,
@@ -446,109 +451,19 @@ const DailyTrend = ({
 	/** The screen-reader table's caption and its figure column. */
 	caption: { title: string; column: string };
 	emptyText: string;
-}) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + valueOf(day), 0);
-	const max = niceMax(Math.max(0, ...daily.map(valueOf)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-
-	if (0 === total) {
-		return (
-			<div className="mvx-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>{emptyText}</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="mvx-insights-chart">
-			<div className="mvx-insights-chart-plot" aria-hidden="true">
-				<div className="mvx-insights-chart-grid">
-					<span data-value={formatAxis(max)} />
-					<span data-value={formatAxis(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="mvx-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`mvx-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="mvx-insights-chart-bar"
-								style={{
-									height: `${(valueOf(day) / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="mvx-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{formatValue(valueOf(hoveredDay))}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="mvx-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'dc-woocommerce-multi-vendor')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{caption.title}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'dc-woocommerce-multi-vendor')}</th>
-							<th scope="col">{caption.column}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{formatValue(valueOf(day))}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+}) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: valueOf(day) }))}
+		formatValue={formatValue}
+		formatAxis={formatAxis}
+		caption={caption}
+		emptyText={emptyText}
+		labels={{
+			today: __('Today', 'dc-woocommerce-multi-vendor'),
+			date: __('Date', 'dc-woocommerce-multi-vendor'),
+		}}
+	/>
+);
 
 /** Where the marketplace is, for the welcome block above the tabs: still setting up, or running. */
 export interface MarketplaceStage {
@@ -603,7 +518,6 @@ const Insights: React.FC<InsightsProps> = ({
 	// ones arrive, so the layout doesn't jump.
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const [chartMetric, setChartMetric] = useState<'sales' | 'orders'>('sales');
-	const [showAllInsights, setShowAllInsights] = useState(false);
 
 	// The welcome block above the tabs words its line and picks its main button from this.
 	useEffect(() => {
@@ -675,7 +589,10 @@ const Insights: React.FC<InsightsProps> = ({
 			<div
 				className="mvx-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'dc-woocommerce-multi-vendor')}
+				aria-label={__(
+					'Loading dashboard',
+					'dc-woocommerce-multi-vendor'
+				)}
 			>
 				<ContainerComponent className="mvx-insights-grid">
 					<ColumnComponent grid={6} className="mvx-col-60">
@@ -694,7 +611,6 @@ const Insights: React.FC<InsightsProps> = ({
 	const steps = buildSetupSteps(data);
 	const doneSteps = steps.filter((step) => step.done).length;
 	const setupComplete = doneSteps === steps.length;
-	const nextStep = steps.find((step) => !step.done);
 	const insights = buildInsights(data);
 	// The figures start with the first sale. Before it every tile and chart would be zero, and the setup card already
 	// says what to do next, so it is the whole dashboard (with anything already waiting in the queue).
@@ -713,10 +629,6 @@ const Insights: React.FC<InsightsProps> = ({
 	// Every tile gets its daily line, a flat one when the period had none, so the four tiles keep one shape.
 	const sparklineOf = (key: 'sales' | 'orders' | 'earnings' | 'new_stores') =>
 		data.daily.map((day) => ({ value: day[key] ?? 0 }));
-	// The most urgent few, so the list reads as priorities; the rest behind "Show all".
-	const visibleInsights = showAllInsights
-		? insights
-		: insights.slice(0, INSIGHTS_SHOWN);
 	const moduleNames: Record<string, string> = Object.fromEntries(
 		(getModuleData()?.modules ?? [])
 			.filter(
@@ -735,7 +647,10 @@ const Insights: React.FC<InsightsProps> = ({
 	const attentionCard =
 		insights.length > 0 ? (
 			<CardComponent
-				title={__('Needs your attention', 'dc-woocommerce-multi-vendor')}
+				title={__(
+					'Needs your attention',
+					'dc-woocommerce-multi-vendor'
+				)}
 				desc={sprintf(
 					/* translators: %s: number of items. */
 					_n(
@@ -748,77 +663,51 @@ const Insights: React.FC<InsightsProps> = ({
 				)}
 			>
 				<>
-					<ul className="mvx-insights-list">
-						{visibleInsights.map((insight) => (
-							<li
-								key={insight.id}
-								className={`is-${insight.severity}`}
-							>
-								<span
-									className="mvx-insights-severity"
-									title={SEVERITY_LABEL[insight.severity]}
-								>
-									<i
-										className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-										aria-hidden="true"
-									/>
-									<span className="screen-reader-text">
-										{SEVERITY_LABEL[insight.severity]}
-									</span>
-								</span>
-								<span className="mvx-insights-list-text">
-									<strong>{insight.title}</strong>
-									<span>{insight.detail}</span>
-								</span>
-								<a
-									className="mvx-insights-action"
-									href={insight.link}
-								>
-									{insight.cta}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							</li>
-						))}
-					</ul>
-					{insights.length > INSIGHTS_SHOWN && (
-						<button
-							type="button"
-							className="mvx-insights-more mvx-insights-toggle"
-							aria-expanded={showAllInsights}
-							onClick={() => setShowAllInsights(!showAllInsights)}
-						>
-							{showAllInsights
-								? __('Show fewer', 'dc-woocommerce-multi-vendor')
-								: sprintf(
-										/* translators: %s: number of items. */
-										__('Show all %s', 'dc-woocommerce-multi-vendor'),
-										insights.length
-									)}
-						</button>
-					)}
+					<AttentionListComponent
+						severityLabels={SEVERITY_LABEL}
+						items={insights}
+						limit={INSIGHTS_SHOWN}
+						toggleLabels={{
+							showFewer: __(
+								'Show fewer',
+								'dc-woocommerce-multi-vendor'
+							),
+							showAll: (count) =>
+								sprintf(
+									/* translators: %s: number of items. */
+									__(
+										'Show all %s',
+										'dc-woocommerce-multi-vendor'
+									),
+									count
+								),
+						}}
+					/>
 				</>
 			</CardComponent>
 		) : (
 			setupComplete && (
-				<p className="mvx-insights-allclear">
-					<i className="adminfont-check" aria-hidden="true" />
-					<span>
-						<strong>{__('All clear.', 'dc-woocommerce-multi-vendor')}</strong>{' '}
-						{__(
-							'No store, product or payout is waiting for you.',
-							'dc-woocommerce-multi-vendor'
-						)}
-					</span>
-				</p>
+				<EmptyStateComponent
+					inline
+					boxed
+					icon="check"
+					tone="success"
+					title={__('All clear.', 'dc-woocommerce-multi-vendor')}
+				>
+					{__(
+						'No store, product or payout is waiting for you.',
+						'dc-woocommerce-multi-vendor'
+					)}
+				</EmptyStateComponent>
 			)
 		);
 
 	const setupCard = setupComplete ? null : (
 		<CardComponent
-			title={__('Get your marketplace selling', 'dc-woocommerce-multi-vendor')}
+			title={__(
+				'Get your marketplace selling',
+				'dc-woocommerce-multi-vendor'
+			)}
 			desc={sprintf(
 				/* translators: 1: steps done, 2: total steps. */
 				__(
@@ -828,99 +717,51 @@ const Insights: React.FC<InsightsProps> = ({
 				doneSteps,
 				steps.length
 			)}
-			className="mvx-insights-setup"
 			action={
-				<div
-					className="mvx-insights-progress"
-					role="progressbar"
-					aria-valuemin={0}
-					aria-valuemax={steps.length}
-					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'dc-woocommerce-multi-vendor')}
-				>
-					<span
-						style={{
-							width: `${(doneSteps / steps.length) * 100}%`,
-						}}
-					/>
-				</div>
+				<SetupProgressComponent
+					value={doneSteps}
+					max={steps.length}
+					label={__('Setup progress', 'dc-woocommerce-multi-vendor')}
+				/>
 			}
 		>
-			<ol className="mvx-insights-steps">
-				{steps.map((step, index) => {
-					const state = step.done
-						? 'is-done'
-						: step === nextStep
-							? 'is-current'
-							: 'is-todo';
-
-					return (
-						<li
-							key={step.id}
-							className={state}
-							aria-current={
-								step === nextStep ? 'step' : undefined
-							}
-						>
-							<span
-								className="mvx-insights-step-marker"
-								aria-hidden="true"
+			<SetupStepsComponent
+				doneLabel={__('(done)', 'dc-woocommerce-multi-vendor')}
+				steps={steps.map((step) => ({
+					...step,
+					actions: (
+						<>
+							<a
+								className="admin-btn btn-primary"
+								href={step.link}
 							>
-								{step.done ? (
-									<i className="adminfont-check" />
-								) : (
-									index + 1
+								{step.cta}
+							</a>
+							<a
+								className="mvx-insights-more"
+								href={DOCS_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{__(
+									'Read the guide',
+									'dc-woocommerce-multi-vendor'
 								)}
-							</span>
-							<div className="mvx-insights-step-body">
-								<strong>
-									{step.done ? step.doneTitle : step.title}
-									{step.done && (
-										<span className="screen-reader-text">
-											{` ${__('(done)', 'dc-woocommerce-multi-vendor')}`}
-										</span>
+								<i
+									className="adminfont-external"
+									aria-hidden="true"
+								/>
+								<span className="screen-reader-text">
+									{__(
+										'(opens in a new tab)',
+										'dc-woocommerce-multi-vendor'
 									)}
-								</strong>
-								{/* Only the step to do now explains itself; the rest stay one quiet line. */}
-								{step === nextStep && (
-									<>
-										<p>{step.detail}</p>
-										<div className="mvx-insights-step-actions">
-											<a
-												className="admin-btn btn-purple-bg"
-												href={step.link}
-											>
-												{step.cta}
-											</a>
-											<a
-												className="mvx-insights-more"
-												href={DOCS_URL}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												{__(
-													'Read the guide',
-													'dc-woocommerce-multi-vendor'
-												)}
-												<i
-													className="adminfont-external"
-													aria-hidden="true"
-												/>
-												<span className="screen-reader-text">
-													{__(
-														'(opens in a new tab)',
-														'dc-woocommerce-multi-vendor'
-													)}
-												</span>
-											</a>
-										</div>
-									</>
-								)}
-							</div>
-						</li>
-					);
-				})}
-			</ol>
+								</span>
+							</a>
+						</>
+					),
+				}))}
+			/>
 		</CardComponent>
 	);
 
@@ -929,11 +770,9 @@ const Insights: React.FC<InsightsProps> = ({
 			<div className="mvx-insights">
 				<ContainerComponent className="mvx-insights-grid">
 					<ColumnComponent grid={6} className="mvx-col-60">
-						<div className="mvx-insights-stack">
-							{setupCard}
-							{insights.length > 0 && attentionCard}
-							{modules}
-						</div>
+						{setupCard}
+						{insights.length > 0 && attentionCard}
+						{modules}
 					</ColumnComponent>
 					<ColumnComponent grid={6} className="mvx-col-40">
 						{team}
@@ -961,7 +800,10 @@ const Insights: React.FC<InsightsProps> = ({
 						},
 						{
 							icon: 'commission',
-							label: __('Marketplace earnings', 'dc-woocommerce-multi-vendor'),
+							label: __(
+								'Marketplace earnings',
+								'dc-woocommerce-multi-vendor'
+							),
 							value: money(sales.earnings.current),
 							caption: daysBefore(money(sales.earnings.previous)),
 							badge: changeBadge(sales.earnings),
@@ -981,7 +823,10 @@ const Insights: React.FC<InsightsProps> = ({
 						},
 						{
 							icon: 'storefront',
-							label: __('New stores', 'dc-woocommerce-multi-vendor'),
+							label: __(
+								'New stores',
+								'dc-woocommerce-multi-vendor'
+							),
 							value: numberFormat.format(data.new_stores.current),
 							caption: daysBefore(
 								numberFormat.format(data.new_stores.previous)
@@ -996,343 +841,349 @@ const Insights: React.FC<InsightsProps> = ({
 
 			<ContainerComponent className="mvx-insights-grid">
 				<ColumnComponent grid={8}>
-					<div className="mvx-insights-stack">
-						{attentionCard}
+					{attentionCard}
 
-						<CardComponent
-							title={
-								'orders' === chartMetric
-									? __('Orders per day', 'dc-woocommerce-multi-vendor')
-									: __('Sales per day', 'dc-woocommerce-multi-vendor')
-							}
-							desc={sprintf(
-								/* translators: 1: total sales or number of orders, 2: number of days. */
-								__(
-									'%1$s in the last %2$s days',
+					<CardComponent
+						title={
+							'orders' === chartMetric
+								? __(
+										'Orders per day',
+										'dc-woocommerce-multi-vendor'
+									)
+								: __(
+										'Sales per day',
+										'dc-woocommerce-multi-vendor'
+									)
+						}
+						desc={sprintf(
+							/* translators: 1: total sales or number of orders, 2: number of days. */
+							__(
+								'%1$s in the last %2$s days',
+								'dc-woocommerce-multi-vendor'
+							),
+							'orders' === chartMetric
+								? numberFormat.format(sales.orders.current)
+								: money(sales.sales.current),
+							periodDays
+						)}
+						action={
+							<ToggleInput
+								variant="outline"
+								ariaLabel={__(
+									'Chart',
 									'dc-woocommerce-multi-vendor'
-								),
-								'orders' === chartMetric
-									? numberFormat.format(sales.orders.current)
-									: money(sales.sales.current),
-								periodDays
-							)}
-							action={
-								<div
-									className="mvx-insights-range"
-									role="group"
-									aria-label={__('Chart', 'dc-woocommerce-multi-vendor')}
-								>
-									{(
-										[
-											[
-												'sales',
-												__('Sales', 'dc-woocommerce-multi-vendor'),
-											],
-											[
-												'orders',
-												__('Orders', 'dc-woocommerce-multi-vendor'),
-											],
-										] as const
-									).map(([key, label]) => (
-										<button
-											key={key}
-											type="button"
-											aria-pressed={key === chartMetric}
-											className={
-												key === chartMetric
-													? 'is-active'
-													: ''
-											}
-											onClick={() => setChartMetric(key)}
-										>
-											{label}
-										</button>
-									))}
-								</div>
+								)}
+								value={chartMetric}
+								onChange={(next) =>
+									setChartMetric(next as typeof chartMetric)
+								}
+								options={[
+									{
+										value: 'sales',
+										label: __(
+											'Sales',
+											'dc-woocommerce-multi-vendor'
+										),
+									},
+									{
+										value: 'orders',
+										label: __(
+											'Orders',
+											'dc-woocommerce-multi-vendor'
+										),
+									},
+								]}
+							/>
+						}
+					>
+						<div
+							className={
+								isRefreshing ? 'mvx-insights-refreshing' : ''
 							}
 						>
-							<div
-								className={
-									isRefreshing
-										? 'mvx-insights-refreshing'
-										: ''
-								}
-							>
-								{'orders' === chartMetric ? (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.orders}
-										formatValue={(value) =>
-											sprintf(
-												/* translators: %s: number of orders. */
-												_n(
-													'%s order',
-													'%s orders',
-													value,
-													'dc-woocommerce-multi-vendor'
-												),
-												numberFormat.format(value)
-											)
-										}
-										formatAxis={(value) =>
+							{'orders' === chartMetric ? (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.orders}
+									formatValue={(value) =>
+										sprintf(
+											/* translators: %s: number of orders. */
+											_n(
+												'%s order',
+												'%s orders',
+												value,
+												'dc-woocommerce-multi-vendor'
+											),
 											numberFormat.format(value)
-										}
-										caption={{
-											title: __(
-												'Orders per day',
-												'dc-woocommerce-multi-vendor'
-											),
-											column: __(
-												'Orders',
-												'dc-woocommerce-multi-vendor'
-											),
-										}}
-										emptyText={__(
-											'No orders in this period yet. Each order a store receives shows up here.',
+										)
+									}
+									formatAxis={(value) =>
+										numberFormat.format(value)
+									}
+									caption={{
+										title: __(
+											'Orders per day',
 											'dc-woocommerce-multi-vendor'
-										)}
-									/>
-								) : (
-									<DailyTrend
-										daily={data.daily}
-										valueOf={(day) => day.sales}
-										formatValue={(value) =>
-											formatMoney(value, currency, true)
-										}
-										formatAxis={money}
-										caption={{
-											title: __(
-												'Sales per day',
-												'dc-woocommerce-multi-vendor'
-											),
-											column: __('Sales', 'dc-woocommerce-multi-vendor'),
-										}}
-										emptyText={__(
-											'No sales in this period yet. Each order a store receives shows up here.',
+										),
+										column: __(
+											'Orders',
 											'dc-woocommerce-multi-vendor'
-										)}
-									/>
-								)}
-							</div>
-						</CardComponent>
-
-						<CardComponent
-							title={__('Top stores', 'dc-woocommerce-multi-vendor')}
-							desc={sprintf(
-								/* translators: %s: number of days. */
-								__('By sales, last %s days', 'dc-woocommerce-multi-vendor'),
-								periodDays
-							)}
-						>
-							{data.top_stores.length > 0 ? (
-								<table className="mvx-insights-table">
-									<thead>
-										<tr>
-											<th scope="col">
-												{__('Store', 'dc-woocommerce-multi-vendor')}
-											</th>
-											<th scope="col">
-												{__('Sales', 'dc-woocommerce-multi-vendor')}
-											</th>
-											<th
-												scope="col"
-												className="is-number"
-											>
-												{__('Orders', 'dc-woocommerce-multi-vendor')}
-											</th>
-											<th scope="col">
-												<span className="screen-reader-text">
-													{__('View', 'dc-woocommerce-multi-vendor')}
-												</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										{data.top_stores.map((store) => (
-											<tr key={store.id}>
-												<td className="mvx-insights-table-title">
-													{store.name ||
-														__(
-															'Deleted store',
-															'dc-woocommerce-multi-vendor'
-														)}
-												</td>
-												<td>
-													<span className="mvx-insights-meter">
-														<span
-															className="mvx-insights-meter-bar"
-															aria-hidden="true"
-														>
-															<span
-																style={{
-																	width: `${(store.sales / topMax) * 100}%`,
-																}}
-															/>
-														</span>
-														{money(store.sales)}
-													</span>
-												</td>
-												<td className="is-number">
-													{numberFormat.format(
-														store.orders
-													)}
-												</td>
-												<td className="mvx-insights-table-action">
-													{store.name && (
-														<a
-															href={TAB.store(
-																store.id
-															)}
-														>
-															{__(
-																'View store',
-																'dc-woocommerce-multi-vendor'
-															)}
-														</a>
-													)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
-							) : (
-								<p className="mvx-insights-empty">
-									{__(
-										'Stores that sell in this period are ranked here.',
+										),
+									}}
+									emptyText={__(
+										'No orders in this period yet. Each order a store receives shows up here.',
 										'dc-woocommerce-multi-vendor'
 									)}
-								</p>
+								/>
+							) : (
+								<DailyTrend
+									daily={data.daily}
+									valueOf={(day) => day.sales}
+									formatValue={(value) =>
+										formatMoney(value, currency, true)
+									}
+									formatAxis={money}
+									caption={{
+										title: __(
+											'Sales per day',
+											'dc-woocommerce-multi-vendor'
+										),
+										column: __(
+											'Sales',
+											'dc-woocommerce-multi-vendor'
+										),
+									}}
+									emptyText={__(
+										'No sales in this period yet. Each order a store receives shows up here.',
+										'dc-woocommerce-multi-vendor'
+									)}
+								/>
 							)}
-						</CardComponent>
+						</div>
+					</CardComponent>
 
-						{modules}
-					</div>
-				</ColumnComponent>
-
-				<ColumnComponent grid={4}>
-					<div className="mvx-insights-stack">
-						{setupCard}
-						<CardComponent
-							title={__('Newest stores', 'dc-woocommerce-multi-vendor')}
-							desc={__('Most recent first', 'dc-woocommerce-multi-vendor')}
-						>
-							{data.newest_stores.length > 0 ? (
-								<ul className="mvx-insights-recent">
-									{data.newest_stores.map((store) => (
-										<li key={store.id}>
-											<span
-												className="mvx-insights-avatar"
-												aria-hidden="true"
-											>
-												{(store.name || '?')
-													.charAt(0)
-													.toUpperCase()}
+					<CardComponent
+						title={__('Top stores', 'dc-woocommerce-multi-vendor')}
+						desc={sprintf(
+							/* translators: %s: number of days. */
+							__(
+								'By sales, last %s days',
+								'dc-woocommerce-multi-vendor'
+							),
+							periodDays
+						)}
+					>
+						{data.top_stores.length > 0 ? (
+							<table className="mvx-insights-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											{__(
+												'Store',
+												'dc-woocommerce-multi-vendor'
+											)}
+										</th>
+										<th scope="col">
+											{__(
+												'Sales',
+												'dc-woocommerce-multi-vendor'
+											)}
+										</th>
+										<th scope="col" className="is-number">
+											{__(
+												'Orders',
+												'dc-woocommerce-multi-vendor'
+											)}
+										</th>
+										<th scope="col">
+											<span className="screen-reader-text">
+												{__(
+													'View',
+													'dc-woocommerce-multi-vendor'
+												)}
 											</span>
-											<span className="mvx-insights-recent-text">
-												<strong>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.top_stores.map((store) => (
+										<tr key={store.id}>
+											<td className="mvx-insights-table-title">
+												{store.name ||
+													__(
+														'Deleted store',
+														'dc-woocommerce-multi-vendor'
+													)}
+											</td>
+											<td>
+												<StatComponent
+													variant="meter"
+													value={store.sales}
+													max={topMax}
+													label={money(store.sales)}
+												/>
+											</td>
+											<td className="is-number">
+												{numberFormat.format(
+													store.orders
+												)}
+											</td>
+											<td className="mvx-insights-table-action">
+												{store.name && (
 													<a
 														href={TAB.store(
 															store.id
 														)}
 													>
-														{store.name}
+														{__(
+															'View store',
+															'dc-woocommerce-multi-vendor'
+														)}
 													</a>
-												</strong>
-											</span>
-											<span className="mvx-insights-recent-meta">
-												<span
-													className={`mvx-insights-status-tag is-${store.status}`}
-												>
-													{STORE_STATUS_LABEL[
-														store.status
-													] ?? store.status}
-												</span>
-												<time dateTime={store.date}>
-													{formatAgo(store.date)}
-												</time>
-											</span>
-										</li>
-									))}
-								</ul>
-							) : (
-								<p className="mvx-insights-empty">
-									{__('No stores yet.', 'dc-woocommerce-multi-vendor')}
-								</p>
-							)}
-						</CardComponent>
-						<CardComponent
-							title={__('What is switched on', 'dc-woocommerce-multi-vendor')}
-							desc={sprintf(
-								/* translators: 1: "MultiVendorX Pro" or "MultiVendorX Free", 2: number of modules. */
-								_n(
-									'%1$s · %2$s module on',
-									'%1$s · %2$s modules on',
-									activeModules.length,
-									'dc-woocommerce-multi-vendor'
-								),
-								isPro
-									? 'MultiVendorX Pro'
-									: 'MultiVendorX Free',
-								numberFormat.format(activeModules.length)
-							)}
-							action={
-								<a
-									className="mvx-insights-more"
-									href={TAB.modules}
-								>
-									{__('Modules', 'dc-woocommerce-multi-vendor')}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							}
-						>
-							{activeModules.length > 0 ? (
-								<dl className="mvx-insights-pulse">
-									{activeModules
-										.slice(0, MODULES_SHOWN)
-										.map((id) => (
-											<div key={id}>
-												<dt>{moduleNames[id]}</dt>
-												<dd>
-													<span
-														className="mvx-insights-dot is-good"
-														aria-hidden="true"
-													/>
-													{__('On', 'dc-woocommerce-multi-vendor')}
-												</dd>
-											</div>
-										))}
-									{activeModules.length > MODULES_SHOWN && (
-										<div>
-											<dt>
-												{sprintf(
-													/* translators: %s: number of modules. */
-													__(
-														'+%s more',
-														'dc-woocommerce-multi-vendor'
-													),
-													activeModules.length -
-														MODULES_SHOWN
 												)}
-											</dt>
-											<dd />
-										</div>
-									)}
-								</dl>
-							) : (
-								<p className="mvx-insights-empty">
-									{__(
-										'No modules are on yet.',
-										'dc-woocommerce-multi-vendor'
-									)}
-								</p>
-							)}
-						</CardComponent>
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'Stores that sell in this period are ranked here.',
+									'dc-woocommerce-multi-vendor'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 
-						{team}
-					</div>
+					{modules}
+				</ColumnComponent>
+
+				<ColumnComponent grid={4}>
+					{setupCard}
+					<CardComponent
+						title={__(
+							'Newest stores',
+							'dc-woocommerce-multi-vendor'
+						)}
+						desc={__(
+							'Most recent first',
+							'dc-woocommerce-multi-vendor'
+						)}
+					>
+						{data.newest_stores.length > 0 ? (
+							<ActivityListComponent
+								variant="rows"
+								items={data.newest_stores.map((store) => ({
+									id: String(store.id),
+									media: (
+										<AvatarComponent
+											name={store.name || '?'}
+										/>
+									),
+									title: (
+										<a href={TAB.store(store.id)}>
+											{store.name}
+										</a>
+									),
+									badge: (
+										<BadgeComponent
+											variant="dot"
+											color={
+												STORE_STATUS_COLOR[store.status]
+											}
+											text={
+												STORE_STATUS_LABEL[
+													store.status
+												] ?? store.status
+											}
+										/>
+									),
+									timestamp: (
+										<time dateTime={store.date}>
+											{formatAgo(store.date)}
+										</time>
+									),
+								}))}
+							/>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'No stores yet.',
+									'dc-woocommerce-multi-vendor'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
+					<CardComponent
+						title={__(
+							'What is switched on',
+							'dc-woocommerce-multi-vendor'
+						)}
+						desc={sprintf(
+							/* translators: 1: "MultiVendorX Pro" or "MultiVendorX Free", 2: number of modules. */
+							_n(
+								'%1$s · %2$s module on',
+								'%1$s · %2$s modules on',
+								activeModules.length,
+								'dc-woocommerce-multi-vendor'
+							),
+							isPro ? 'MultiVendorX Pro' : 'MultiVendorX Free',
+							numberFormat.format(activeModules.length)
+						)}
+						link={{
+							label: __('Modules', 'dc-woocommerce-multi-vendor'),
+							href: TAB.modules,
+						}}
+					>
+						{activeModules.length > 0 ? (
+							<dl className="mvx-insights-pulse">
+								{activeModules
+									.slice(0, MODULES_SHOWN)
+									.map((id) => (
+										<div key={id}>
+											<dt>{moduleNames[id]}</dt>
+											<dd>
+												<BadgeComponent
+													variant="dot"
+													color="green"
+												>
+													{__(
+														'On',
+														'dc-woocommerce-multi-vendor'
+													)}
+												</BadgeComponent>
+											</dd>
+										</div>
+									))}
+								{activeModules.length > MODULES_SHOWN && (
+									<div>
+										<dt>
+											{sprintf(
+												/* translators: %s: number of modules. */
+												__(
+													'+%s more',
+													'dc-woocommerce-multi-vendor'
+												),
+												activeModules.length -
+													MODULES_SHOWN
+											)}
+										</dt>
+										<dd />
+									</div>
+								)}
+							</dl>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'No modules are on yet.',
+									'dc-woocommerce-multi-vendor'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
+
+					{team}
 				</ColumnComponent>
 			</ContainerComponent>
 

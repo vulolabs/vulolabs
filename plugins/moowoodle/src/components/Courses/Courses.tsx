@@ -1,7 +1,6 @@
 /* global moowoodleAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
-import ShowProPopup from '../Popup/Popup';
 import LockedPreview from '../Popup/LockedPreview';
 import { sampleCourses } from './CourseUtil';
 import { applyFilters } from '@wordpress/hooks';
@@ -13,6 +12,7 @@ import {
 	ContainerComponent,
 	ColumnComponent,
 	NavigatorHeaderComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { TableCard, QueryProps } from '@zyra/table';
 
@@ -274,7 +274,7 @@ const Course: React.FC = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 			<NavigatorHeaderComponent
@@ -308,13 +308,13 @@ const Course: React.FC = () => {
 							actions={
 								<>
 									<a
-										className="mw-locked-button"
+										className="zyra-locked-button"
 										href="#&tab=synchronization&subtab=synchronize-course"
 									>
 										{__('Sync courses', 'moowoodle')}
 									</a>
 									<a
-										className="mw-locked-link"
+										className="zyra-locked-link"
 										href="#&tab=settings&subtab=connection-access"
 									>
 										{__('Connect Moodle™', 'moowoodle')}

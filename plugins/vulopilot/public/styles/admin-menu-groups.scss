@@ -1,41 +1,35 @@
+@use '../../src/storefront-config.scss' as *;
 #adminmenu .wp-submenu li > a {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-item-icon {
-	font-size: 16px;
-	width: 16px;
-	height: 16px;
+	font-size: 1rem;
+	width: 1rem;
+	height: 1rem;
 	flex-shrink: 0;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-group-label {
 	flex: 1;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-group-chevron {
-	font-size: 16px;
-	width: 16px;
-	height: 16px;
+	font-size: 1rem;
+	width: 1rem;
+	height: 1rem;
 	transition: transform 0.15s ease;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-group-toggle[aria-expanded="true"] .vulopilot-menu-group-chevron {
 	transform: rotate(180deg);
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-group-child > a {
-	padding-left: 28px;
+	padding-left: 1.75rem;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-group-child.vulopilot-menu-group-collapsed {
 	display: none;
 }
-
 #adminmenu .wp-submenu .vulopilot-menu-divider-before {
 	margin-top: 8px;
-	border-top: 1px solid rgba(240, 246, 252, 0.15);
+	border-top: 1px solid color-mix(in srgb, $color-on-accent 15%, transparent);
 	padding-top: 8px;
 }

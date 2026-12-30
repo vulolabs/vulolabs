@@ -1,5 +1,6 @@
+@use '../../src/storefront-config.scss' as *;
 a:has(.upgrade-to-pro) {
-	background: linear-gradient(-28deg, #c4a9e8, #7848b9, #852aff) !important;
-	color: white !important;
+	background: linear-gradient(-28deg, color-mix(in srgb, $theme-color 35%, $background-white), $theme-color, $theme-color) !important;
+	color: $color-on-accent !important;
 	padding: 5px 0;
 }

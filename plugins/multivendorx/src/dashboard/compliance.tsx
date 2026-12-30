@@ -360,7 +360,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -449,7 +449,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -587,7 +587,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -635,7 +635,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -693,7 +693,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -725,7 +725,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -757,7 +757,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -835,7 +835,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>
@@ -864,7 +864,7 @@ const Compliance = (React.FC = () => {
 																	'Replace',
 																	'dc-woocommerce-multi-vendor'
 																),
-																color: 'red',
+																color: 'danger',
 															},
 														]}
 													/>

@@ -27,7 +27,7 @@ export function SavedViewName( { description, onClose, onSave }: SavedViewNamePr
 			footer={
 				<ButtonInput
 					buttons={ [
-						{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+						{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 						{ text: __( 'Save view', 'vulocart' ), icon: 'check', onClick: () => onSave( trimmed ), disabled: ! trimmed },
 					] }
 				/>

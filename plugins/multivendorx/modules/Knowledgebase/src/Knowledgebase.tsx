@@ -17,9 +17,9 @@ import {
 	FormGroupComponent,
 	PopupComponent,
 	NavigatorHeaderComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
-import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	formatLocalDate,
@@ -349,10 +349,9 @@ export const KnowledgeBase: React.FC = () => {
 				width={31.25}
 				height="auto"
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Knowledge Base', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={
+					message={
 						selectedKb
 							? __(
 									'Are you sure you want to delete this knowledge base?',
@@ -360,8 +359,8 @@ export const KnowledgeBase: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);
@@ -413,7 +412,7 @@ export const KnowledgeBase: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: handleCloseForm,
 								},
 								{
@@ -552,16 +551,16 @@ export const KnowledgeBase: React.FC = () => {
 							),
 							actions: (
 								<>
-									<button
+									<ButtonInput unstyled
 										type="button"
-										className="mvx-locked-button"
+										className="zyra-locked-button"
 										onClick={() => {
 											setValidationErrors({});
 											setAddEntry(true);
 										}}
 									>
 										{__('Add an article', 'dc-woocommerce-multi-vendor')}
-									</button>
+									</ButtonInput>
 								</>
 							),
 							note: __(

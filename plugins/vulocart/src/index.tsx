@@ -14,6 +14,8 @@ import AiEngine from './pages/AiEngine/AiEngine';
 import WorkflowsEngine from './pages/WorkflowsEngine/WorkflowsEngine';
 import { registerRestErrorToasts } from './services/rest-errors';
 import { adminKit, type AdminKit } from './components/adminKit';
+import { getProConfig } from './services/pro';
+import './components/Popup/Popup.scss';
 
 /**
  * Entry point of the admin app.
@@ -43,6 +45,7 @@ import { adminKit, type AdminKit } from './components/adminKit';
 localStorage.setItem( 'force_vulocart_context_reload', 'true' );
 
 configureZyra( vulocartLocalizer );
+configureZyra( { pro: getProConfig() } );
 registerRestErrorToasts();
 
 // For Pro's screens; set when the script runs, before Pro's bundle loads.

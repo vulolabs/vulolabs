@@ -6,6 +6,7 @@ import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import { useDashboardWidgets } from './registry';
 import { DashboardSummary, WidgetDefinition, WidgetLayoutEntry } from './types';
 import './DashboardGrid.scss';
+import { ButtonInput } from '@zyra/components';
 
 interface DashboardGridProps {
 	summary: DashboardSummary;
@@ -193,15 +194,15 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 							return null;
 						}
 						return (
-							<button
+							<ButtonInput unstyled
 								key={widget.id}
 								type="button"
-								className="vp-chip-link"
+								className="zyra-chip-link"
 								onClick={() => handleRestore(widget.id)}
 							>
 								<i className="adminfont-plus" aria-hidden="true" />
 								{widget.title}
-							</button>
+							</ButtonInput>
 						);
 					})}
 				</div>

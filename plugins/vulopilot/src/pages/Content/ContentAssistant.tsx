@@ -4,11 +4,11 @@ import type { KeyboardEvent } from 'react';
 import axios from 'axios';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent } from '@zyra/components';
-import { SelectInput } from '@zyra/inputs';
+import { NoticeManager, PopupComponent, CardComponent, ButtonInput, IconComponent } from '@zyra/components';
+import { TextAreaInput, SelectInput } from '@zyra/inputs';
+import { VuloCloudPopup } from '../../components/VuloCloud';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
-import ShowProPopup from '../../components/Popup/Popup';
-import { IconTile } from '../../components/ui';
+
 import { useAiCredits } from '../../services/useAiCredits';
 
 interface WpRestPost {
@@ -95,7 +95,6 @@ const ContentAssistant = () => {
 	const [isLoadingPages, setIsLoadingPages] = useState(false);
 	const { status: creditsStatus } = useAiCredits();
 	const streamRef = useRef<HTMLDivElement>(null);
-	const inputRef = useRef<HTMLTextAreaElement>(null);
 
 	const isEmpty = 0 === turns.length && !isSending;
 	const notConnected = Boolean(creditsStatus && !creditsStatus.connected);
@@ -134,7 +133,9 @@ const ContentAssistant = () => {
 	}, [turns.length, isSending]);
 
 	useLayoutEffect(() => {
-		const input = inputRef.current;
+		const input = document.getElementById(
+			'vp-writer-message'
+		) as HTMLTextAreaElement | null;
 
 		if (input) {
 			input.style.height = 'auto';
@@ -227,29 +228,25 @@ const ContentAssistant = () => {
 	};
 
 	return (
-		<section className="vp-card vp-chat vp-writer" aria-label={__('Writing assistant', 'vulopilot')}>
-			<header className="vp-chat-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-edit" />
-					</span>
-					<div>
-						<h3>{__('Writing assistant', 'vulopilot')}</h3>
-						<p>{__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}</p>
-					</div>
-				</div>
-				{(turns.length > 0 || isSending) && (
-					<button type="button" className="vp-widget-tool" onClick={startOver}>
+		<CardComponent
+			className="vp-chat vp-writer"
+			ariaLabel={__('Writing assistant', 'vulopilot')}
+			title={__('Writing assistant', 'vulopilot')}
+			titleIcon="edit"
+			desc={__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}
+			action={
+				(turns.length > 0 || isSending) && (
+					<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={startOver}>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
-					</button>
-				)}
-			</header>
-
+					</ButtonInput>
+				)
+			}
+		>
 			<div className="vp-chat-stream" ref={streamRef} aria-live="polite">
 				{isEmpty ? (
 					<div className="vp-chat-welcome">
-						<IconTile icon="edit" tone="violet" size="lg" />
+						<IconComponent variant="tile" name="edit" tone="primary" tileSize="lg" />
 						<h4>
 							{sprintf(
 								/* translators: %s: the user's display name. */
@@ -260,10 +257,10 @@ const ContentAssistant = () => {
 						<p>{__('Pick a starting point, or describe what you need.', 'vulopilot')}</p>
 						<div className="vp-prompts">
 							{PROMPT_CHIPS.map((chip) => (
-								<button key={chip.id} type="button" onClick={() => pickChip(chip)}>
+								<ButtonInput unstyled key={chip.id} type="button" onClick={() => pickChip(chip)}>
 									<i className={`adminfont-${chip.icon}`} aria-hidden="true" />
 									<span>{chip.title}</span>
-								</button>
+								</ButtonInput>
 							))}
 						</div>
 					</div>
@@ -311,21 +308,22 @@ const ContentAssistant = () => {
 							placeholder={isLoadingPages ? __('Loading pages…', 'vulopilot') : __('Search for a page…', 'vulopilot')}
 							disabled={isSending || isLoadingPages}
 						/>
-						<button type="button" className="vp-chat-cancel" onClick={startOver}>
+						<ButtonInput unstyled type="button" className="vp-chat-cancel" onClick={startOver}>
 							{__('Cancel', 'vulopilot')}
-						</button>
+						</ButtonInput>
 					</div>
 				) : (
 					<div className={`vp-composer-box${isSending ? ' is-locked' : ''}`}>
-						<textarea
-							ref={inputRef}
-							rows={1}
+						<TextAreaInput
+							id="vp-writer-message"
+							rowNumber={1}
 							value={message}
 							disabled={isSending}
-							onChange={(event) => setMessage(event.target.value)}
+							onChange={(value) => setMessage(value)}
 							onKeyDown={handleKeyDown}
-							placeholder={pendingChip ? __('Type your answer…', 'vulopilot') : __('Describe what you want to write…', 'vulopilot')}
-							aria-label={__('Message the writing assistant', 'vulopilot')}
+							placeholder={
+								pendingChip ? __('Type your answer…', 'vulopilot') : __('Describe what you want to write…', 'vulopilot')
+							}
 						/>
 						<div className="vp-composer-bar">
 							<a className="vp-composer-tool" href="#&tab=reports&subtab=history">
@@ -333,7 +331,7 @@ const ContentAssistant = () => {
 								{__('History', 'vulopilot')}
 							</a>
 							<span className="vp-composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className="vp-composer-send"
 								disabled={isSending || '' === message.trim()}
@@ -341,15 +339,15 @@ const ContentAssistant = () => {
 								aria-label={__('Send', 'vulopilot')}
 							>
 								<i className="adminfont-send" aria-hidden="true" />
-							</button>
+							</ButtonInput>
 						</div>
 					</div>
 				)}
 			</footer>
 			<PopupComponent open={isConnectOpen} onClose={() => setIsConnectOpen(false)} width={22} height="auto" position="lightbox">
-				<ShowProPopup vulocloud />
+				<VuloCloudPopup />
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };
 

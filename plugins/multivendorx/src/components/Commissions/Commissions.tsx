@@ -530,7 +530,7 @@ const Commission: React.FC = () => {
 							actions: (
 								<>
 									<a
-										className="mvx-locked-button"
+										className="zyra-locked-button"
 										href="#&tab=settings&subtab=commissions"
 									>
 										{__(
@@ -539,7 +539,7 @@ const Commission: React.FC = () => {
 										)}
 									</a>
 									<a
-										className="mvx-locked-link"
+										className="zyra-locked-link"
 										href="#&tab=stores"
 									>
 										{__('View stores', 'dc-woocommerce-multi-vendor')}

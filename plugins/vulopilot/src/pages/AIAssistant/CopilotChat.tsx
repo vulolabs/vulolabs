@@ -1,12 +1,25 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { NoticeManager, TooltipComponent } from '@zyra/components';
-import { FileInput } from '@zyra/inputs';
+import {
+	NoticeManager,
+	TooltipComponent,
+	SettingToggle,
+	CardComponent,
+	ButtonInput,
+	IconComponent,
+} from '@zyra/components';
+import { TextAreaInput, FileInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
-import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
-import { IconTile, Switch } from '../../components/ui';
-import type { CopilotAttachment, useCopilotChat } from '../../services/useCopilotChat';
+import {
+	ChatMessage,
+	CopilotTurnBubble,
+} from '../../components/ChatComposerCard';
+
+import type {
+	CopilotAttachment,
+	useCopilotChat,
+} from '../../services/useCopilotChat';
 import type { useGuidedCopilotFlow } from '../../services/useGuidedCopilotFlow';
 
 /** Mirrors Copilot.php's MAX_ATTACHMENTS. */
@@ -58,11 +71,20 @@ const CopilotChat = ({
 	const [isAttachOpen, setIsAttachOpen] = useState(false);
 	const [otherAnswer, setOtherAnswer] = useState('');
 	const streamRef = useRef<HTMLDivElement>(null);
-	const inputRef = useRef<HTMLTextAreaElement>(null);
 
 	const { turns, isSending, send, isLoadingConversation } = chat;
-	const { activeFlow, activeStep, turns: guidedTurns, findings, isLoadingFindings } = guided;
-	const isEmpty = 0 === turns.length && !isSending && !activeFlow && !isLoadingConversation;
+	const {
+		activeFlow,
+		activeStep,
+		turns: guidedTurns,
+		findings,
+		isLoadingFindings,
+	} = guided;
+	const isEmpty =
+		0 === turns.length &&
+		!isSending &&
+		!activeFlow &&
+		!isLoadingConversation;
 	const isLocked = isSending || Boolean(activeFlow);
 	const canSend = !isLocked && '' !== message.trim();
 
@@ -73,11 +95,19 @@ const CopilotChat = ({
 		if (stream && !isEmpty) {
 			stream.scrollTo({ top: stream.scrollHeight, behavior: 'smooth' });
 		}
-	}, [turns.length, isSending, guidedTurns.length, activeStep, findings.length]);
+	}, [
+		turns.length,
+		isSending,
+		guidedTurns.length,
+		activeStep,
+		findings.length,
+	]);
 
 	// Grow the composer with its text.
 	useLayoutEffect(() => {
-		const input = inputRef.current;
+		const input = document.getElementById(
+			'vp-copilot-message'
+		) as HTMLTextAreaElement | null;
 
 		if (input) {
 			input.style.height = 'auto';
@@ -107,15 +137,25 @@ const CopilotChat = ({
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
 		// Enter sends, Shift+Enter breaks the line; never mid-composition (IME input).
-		if ('Enter' === event.key && !event.shiftKey && !event.nativeEvent.isComposing) {
+		if (
+			'Enter' === event.key &&
+			!event.shiftKey &&
+			!event.nativeEvent.isComposing
+		) {
 			event.preventDefault();
 			handleSend();
 		}
 	};
 
-	const handleFiles = (value: { id?: number; url: string } | { id?: number; url: string }[] | '') => {
+	const handleFiles = (
+		value:
+			{ id?: number; url: string } | { id?: number; url: string }[] | ''
+	) => {
 		const raw = Array.isArray(value) ? value : value ? [value] : [];
-		const uploaded = raw.filter((file): file is { id: number; url: string } => 'number' === typeof file.id);
+		const uploaded = raw.filter(
+			(file): file is { id: number; url: string } =>
+				'number' === typeof file.id
+		);
 
 		if (uploaded.length < raw.length) {
 			NoticeManager.add({
@@ -145,22 +185,36 @@ const CopilotChat = ({
 
 		if (activeStep && 'findings' === activeStep.kind) {
 			if (isLoadingFindings) {
-				choices = <p className="vp-chat-note">{__('Checking your site data…', 'vulopilot')}</p>;
+				choices = (
+					<p className="vp-chat-note">
+						{__('Checking your site data…', 'vulopilot')}
+					</p>
+				);
 			} else if (findings.length > 0) {
 				choices = (
 					<div className="vp-chat-choices">
 						{findings.map((group) => (
-							<button key={group.scanner_id} type="button" onClick={() => guided.answerFinding(group)}>
-								<i className="adminfont-error" aria-hidden="true" />
+							<ButtonInput unstyled
+								key={group.scanner_id}
+								type="button"
+								onClick={() => guided.answerFinding(group)}
+							>
+								<i
+									className="adminfont-error"
+									aria-hidden="true"
+								/>
 								{group.label}
-							</button>
+							</ButtonInput>
 						))}
 					</div>
 				);
 			} else {
 				choices = (
 					<p className="vp-chat-note">
-						{__('No open findings here right now - moving to the next question.', 'vulopilot')}
+						{__(
+							'No open findings here right now - moving to the next question.',
+							'vulopilot'
+						)}
 					</p>
 				);
 			}
@@ -170,13 +224,19 @@ const CopilotChat = ({
 
 			choices = (
 				<>
-					{activeStep.prefillHint && <p className="vp-chat-note">{activeStep.prefillHint}</p>}
+					{activeStep.prefillHint && (
+						<p className="vp-chat-note">{activeStep.prefillHint}</p>
+					)}
 					{options.length > 0 && (
 						<div className="vp-chat-choices">
 							{options.map((option) => (
-								<button key={option.value} type="button" onClick={() => guided.answerStep(option)}>
+								<ButtonInput unstyled
+									key={option.value}
+									type="button"
+									onClick={() => guided.answerStep(option)}
+								>
 									{option.label}
-								</button>
+								</ButtonInput>
 							))}
 						</div>
 					)}
@@ -187,7 +247,10 @@ const CopilotChat = ({
 								event.preventDefault();
 
 								if ('' !== otherAnswer.trim()) {
-									guided.answerStep({ value: 'other', label: otherAnswer.trim() });
+									guided.answerStep({
+										value: 'other',
+										label: otherAnswer.trim(),
+									});
 									setOtherAnswer('');
 								}
 							}}
@@ -195,13 +258,21 @@ const CopilotChat = ({
 							<input
 								type="text"
 								value={otherAnswer}
-								onChange={(event) => setOtherAnswer(event.target.value)}
-								placeholder={__('Or type your own answer…', 'vulopilot')}
+								onChange={(event) =>
+									setOtherAnswer(event.target.value)
+								}
+								placeholder={__(
+									'Or type your own answer…',
+									'vulopilot'
+								)}
 								aria-label={__('Your answer', 'vulopilot')}
 							/>
-							<button type="submit" disabled={'' === otherAnswer.trim()}>
+							<ButtonInput unstyled
+								type="submit"
+								disabled={'' === otherAnswer.trim()}
+							>
 								{__('Answer', 'vulopilot')}
-							</button>
+							</ButtonInput>
 						</form>
 					)}
 				</>
@@ -221,54 +292,81 @@ const CopilotChat = ({
 				))}
 				<div className="vp-chat-guided-actions">
 					{choices}
-					<button type="button" className="vp-chat-cancel" onClick={guided.cancelFlow}>
+					<ButtonInput unstyled
+						type="button"
+						className="vp-chat-cancel"
+						onClick={guided.cancelFlow}
+					>
 						{__('Cancel', 'vulopilot')}
-					</button>
+					</ButtonInput>
 				</div>
 			</div>
 		);
 	}
 
 	return (
-		<section className="vp-card vp-chat" aria-label={__('Chat with VuloPilot', 'vulopilot')}>
-			<header className="vp-chat-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-ai" />
-					</span>
-					<div>
-						<h3>{__('Chat with VuloPilot', 'vulopilot')}</h3>
-						<p>{__('Answers come from your live site data - scans, traffic, security and store health.', 'vulopilot')}</p>
-					</div>
-				</div>
-				{(turns.length > 0 || isSending) && (
-					<button type="button" className="vp-widget-tool" onClick={chat.startNewConversation}>
+		<CardComponent
+			className="vp-chat"
+			ariaLabel={__('Chat with VuloPilot', 'vulopilot')}
+			title={__('Chat with VuloPilot', 'vulopilot')}
+			titleIcon="ai"
+			desc={__(
+				'Answers come from your live site data - scans, traffic, security and store health.',
+				'vulopilot'
+			)}
+			action={
+				(turns.length > 0 || isSending) && (
+					<ButtonInput unstyled
+						type="button"
+						className="vp-widget-tool"
+						onClick={chat.startNewConversation}
+					>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
-					</button>
-				)}
-			</header>
-
+					</ButtonInput>
+				)
+			}
+		>
 			<AiCopilotGuard>
-				<div className="vp-chat-stream" ref={streamRef} aria-live="polite">
+				<div
+					className="vp-chat-stream"
+					ref={streamRef}
+					aria-live="polite"
+				>
 					{isEmpty ? (
 						<div className="vp-chat-welcome">
-							<IconTile icon="ai" tone="violet" size="lg" />
-							<h4>{__('How can I help you today?', 'vulopilot')}</h4>
-							<p>{__('Ask about your website, or start with one of these.', 'vulopilot')}</p>
+							<IconComponent variant="tile" name="ai" tone="primary" tileSize="lg" />
+							<h4>
+								{__('How can I help you today?', 'vulopilot')}
+							</h4>
+							<p>
+								{__(
+									'Ask about your website, or start with one of these.',
+									'vulopilot'
+								)}
+							</p>
 							<div className="vp-prompts">
 								{prompts.map((prompt) => (
-									<button key={prompt.id} type="button" onClick={() => onSelectPrompt(prompt)}>
-										<i className={`adminfont-${prompt.icon}`} aria-hidden="true" />
+									<ButtonInput unstyled
+										key={prompt.id}
+										type="button"
+										onClick={() => onSelectPrompt(prompt)}
+									>
+										<i
+											className={`adminfont-${prompt.icon}`}
+											aria-hidden="true"
+										/>
 										<span>{prompt.title}</span>
-									</button>
+									</ButtonInput>
 								))}
 							</div>
 						</div>
 					) : (
 						<div className="vp-chat-turns">
 							{isLoadingConversation && 0 === turns.length && (
-								<p className="vp-chat-note">{__('Opening conversation…', 'vulopilot')}</p>
+								<p className="vp-chat-note">
+									{__('Opening conversation…', 'vulopilot')}
+								</p>
 							)}
 							{turns.map((turn, index) => (
 								<CopilotTurnBubble
@@ -278,7 +376,9 @@ const CopilotChat = ({
 									onUndo={onUndo}
 									aiAvatarIcon="ai"
 									quickReplies={
-										!isSending && index === turns.length - 1 ? turn.options : undefined
+										!isSending && index === turns.length - 1
+											? turn.options
+											: undefined
 									}
 									onQuickReply={handleQuickReply}
 								/>
@@ -286,7 +386,10 @@ const CopilotChat = ({
 							{isSending && (
 								<ChatMessage sender="ai" avatarIcon="ai">
 									<span className="vp-chat-thinking">
-										<span className="vp-dots" aria-hidden="true">
+										<span
+											className="vp-dots"
+											aria-hidden="true"
+										>
 											<i />
 											<i />
 											<i />
@@ -305,15 +408,32 @@ const CopilotChat = ({
 						<ul className="vp-composer-files">
 							{attachments.map((attachment) => (
 								<li key={attachment.id}>
-									<i className="adminfont-attachment" aria-hidden="true" />
+									<i
+										className="adminfont-attachment"
+										aria-hidden="true"
+									/>
 									<span>{attachment.name}</span>
-									<button
+									<ButtonInput unstyled
 										type="button"
-										aria-label={__('Remove attachment', 'vulopilot')}
-										onClick={() => setAttachments((current) => current.filter((file) => file.id !== attachment.id))}
+										aria-label={__(
+											'Remove attachment',
+											'vulopilot'
+										)}
+										onClick={() =>
+											setAttachments((current) =>
+												current.filter(
+													(file) =>
+														file.id !==
+														attachment.id
+												)
+											)
+										}
 									>
-										<i className="adminfont-close" aria-hidden="true" />
-									</button>
+										<i
+											className="adminfont-close"
+											aria-hidden="true"
+										/>
+									</ButtonInput>
 								</li>
 							))}
 						</ul>
@@ -333,69 +453,99 @@ const CopilotChat = ({
 								openUploader={__('Upload File', 'vulopilot')}
 								wrapperClass="chat-composer-fileinput"
 								// zyra's FileInput takes { url } objects as well as URL strings (it turns strings into them).
-								imageSrc={attachments.map((attachment) => ({ id: attachment.id, url: attachment.url })) as unknown as string[]}
+								imageSrc={
+									attachments.map((attachment) => ({
+										id: attachment.id,
+										url: attachment.url,
+									})) as unknown as string[]
+								}
 								onChange={handleFiles}
 							/>
 						</div>
 					)}
 
-					<div className={`vp-composer-box${isLocked ? ' is-locked' : ''}`}>
-						<textarea
-							ref={inputRef}
-							rows={1}
+					<div
+						className={`vp-composer-box${isLocked ? ' is-locked' : ''}`}
+					>
+						<TextAreaInput
+							id="vp-copilot-message"
+							rowNumber={1}
 							value={message}
 							disabled={isLocked}
-							onChange={(event) => setMessage(event.target.value)}
+							onChange={(value) => setMessage(value)}
 							onKeyDown={handleKeyDown}
 							placeholder={
 								activeFlow
 									? __('Answer the question above to continue…', 'vulopilot')
 									: __('Ask VuloPilot anything about your website…', 'vulopilot')
 							}
-							aria-label={__('Message VuloPilot', 'vulopilot')}
 						/>
 						<div className="vp-composer-bar">
-							<button
+							<ButtonInput unstyled
 								type="button"
 								className={`vp-composer-tool${isAttachOpen ? ' is-active' : ''}`}
 								aria-pressed={isAttachOpen}
 								onClick={() => setIsAttachOpen((open) => !open)}
 							>
-								<i className="adminfont-attachment" aria-hidden="true" />
-								{__('Attach', 'vulopilot')}
-								{attachments.length > 0 && <b>{attachments.length}</b>}
-							</button>
-							<span className="vp-composer-auto">
-								<Switch
-									checked={autoApply}
-									onChange={() => onAutoApplyChange(!autoApply)}
-									label={__('Auto-apply fixes', 'vulopilot')}
+								<i
+									className="adminfont-attachment"
+									aria-hidden="true"
 								/>
-								<span aria-hidden="true">{__('Auto-apply fixes', 'vulopilot')}</span>
+								{__('Attach', 'vulopilot')}
+								{attachments.length > 0 && (
+									<b>{attachments.length}</b>
+								)}
+							</ButtonInput>
+							<span className="vp-composer-auto">
+								<SettingToggle
+									label={false}
+									checked={autoApply}
+									onChange={() =>
+										onAutoApplyChange(!autoApply)
+									}
+									ariaLabel={__(
+										'Auto-apply fixes',
+										'vulopilot'
+									)}
+								/>
+								<span aria-hidden="true">
+									{__('Auto-apply fixes', 'vulopilot')}
+								</span>
 								<TooltipComponent
 									text={__(
 										'When on, VuloPilot applies a fix itself and still asks you to approve it before it goes live - nothing changes on your site without your say.',
 										'vulopilot'
 									)}
 								>
-									<i className="adminfont-info" aria-hidden="true" />
+									<i
+										className="adminfont-info"
+										aria-hidden="true"
+									/>
 								</TooltipComponent>
 							</span>
-							<span className="vp-composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
-							<button
+							<span className="vp-composer-hint">
+								{__(
+									'Enter to send · Shift+Enter for a new line',
+									'vulopilot'
+								)}
+							</span>
+							<ButtonInput unstyled
 								type="button"
 								className="vp-composer-send"
 								disabled={!canSend}
 								onClick={handleSend}
 								aria-label={__('Send', 'vulopilot')}
 							>
-								<i className="adminfont-send" aria-hidden="true" />
-							</button>
+								<i
+									className="adminfont-send"
+									aria-hidden="true"
+								/>
+							</ButtonInput>
 						</div>
 					</div>
 				</footer>
 			</AiCopilotGuard>
-		</section>
+		</CardComponent>
 	);
 };
 

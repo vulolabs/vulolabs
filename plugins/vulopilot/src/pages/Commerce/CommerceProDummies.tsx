@@ -7,9 +7,9 @@ import {
 	ChartComponent,
 	ColumnComponent,
 	ListComponent,
+	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 
 interface CommerceProDummiesProps {
@@ -54,7 +54,7 @@ const DummyCard = ({
 		>
 			{children}
 		</BlurredProContent>
-		<DummyDataNotice />
+		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 
@@ -94,7 +94,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				<div className="commerce-dummy-field">{__('Search products by name…', 'vulopilot')}</div>
 				<ButtonInput
 					position="left"
-					buttons={{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }}
+					buttons={[{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>
@@ -201,7 +201,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				</div>
 				<ButtonInput
 					position="left"
-					buttons={{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }}
+					buttons={[{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>

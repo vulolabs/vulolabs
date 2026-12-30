@@ -1,9 +1,9 @@
+@use '../../styles/config.scss' as *;
 .vulocart-views-menu {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
 }
-
 // The header's custom-content slot: no extra width or padding around the dots.
 .title-custom-section:has(> .vulocart-views-menu) {
 	flex: none;
@@ -11,26 +11,23 @@
 	margin: 0;
 	padding: 0;
 }
-
 .vulocart-views-menu-button {
 	display: grid;
 	place-items: center;
 	width: 1.75rem;
 	height: 1.75rem;
 	padding: 0;
-	border: 1px solid #e3e6ef;
+	border: 1px solid $border-color;
 	border-radius: 50%;
-	background: #fff;
-	color: #6b7280;
+	background: $background-white;
+	color: $sub-text-color;
 	cursor: pointer;
-
 	&:hover,
 	&[aria-expanded='true'] {
-		border-color: var(--color-primary, #5007aa);
-		color: var(--color-primary, #5007aa);
+		border-color: $theme-color;
+		color: $theme-color;
 	}
 }
-
 .vulocart-views-menu-panel {
 	position: absolute;
 	top: calc(100% + 0.375rem);
@@ -38,44 +35,38 @@
 	z-index: 40;
 	min-width: 13rem;
 	padding: 0.375rem;
-	border: 1px solid #e3e6f0;
-	border-radius: 0.75rem;
-	background: #fff;
-	box-shadow: 0 12px 32px rgba(31, 27, 62, 0.16), 0 2px 6px rgba(31, 27, 62, 0.06);
+	border: 1px solid $color-info-soft;
+	border-radius: $border-radius-medium;
+	background: $background-white;
+	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 16%, transparent), 0 2px 6px color-mix(in srgb, $color-shadow 6%, transparent);
 }
-
 .vulocart-views-menu-label {
 	padding: 0.5rem 0.5rem 0.125rem;
 	font-size: 0.625rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: #9ca3af;
+	color: $text-color-faint;
 }
-
 .vulocart-views-menu-row {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.3125rem 0.5rem;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	font-size: 0.8125rem;
 	cursor: pointer;
-
 	&:hover {
-		background: #f7f8fc;
+		background: $background-muted;
 	}
-
 	&.is-main {
 		font-weight: 600;
 	}
-
 	&.is-disabled {
 		opacity: 0.5;
 		cursor: default;
 	}
 }
-
 .vulocart-views-menu-restore {
 	display: flex;
 	align-items: center;
@@ -84,15 +75,14 @@
 	margin-top: 0.375rem;
 	padding: 0.4375rem 0.5rem;
 	border: 0;
-	border-top: 1px solid #f0f1f6;
+	border-top: 1px solid $border-color-soft;
 	background: transparent;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--color-primary, #5007aa);
+	color: $theme-color;
 	cursor: pointer;
-
 	&:disabled {
-		color: #9ca3af;
+		color: $text-color-faint;
 		cursor: default;
 	}
 }

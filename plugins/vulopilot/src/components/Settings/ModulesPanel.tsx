@@ -1,10 +1,8 @@
 import { __ } from '@wordpress/i18n';
-import { ModuleGridComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import { ModuleGridComponent, FormGroupComponent, FormGroupWrapperComponent, ProPopupComponent } from '@zyra/components';
 import { getModuleData } from '../../services/templateService';
 import { isModuleCatalogEntry } from '../Modules';
 import type { ModuleCatalogItem } from '../Modules';
-import proPopupContent from '../Popup/Popup';
-import './ModulesPanel.scss';
 
 /**
  * zyra prints a card's category from its id, upper-casing the first letter of each `_`-separated word
@@ -50,7 +48,7 @@ const ModulesPanel = () => {
 					modulesArray={modulesArray}
 					apiLink="modules"
 					pluginName="vulopilot"
-					proPopupContent={proPopupContent}
+					proPopupContent={ProPopupComponent}
 					labels={LABELS}
 				/>
 			</FormGroupComponent>

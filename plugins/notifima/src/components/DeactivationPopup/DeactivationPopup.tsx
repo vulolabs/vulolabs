@@ -80,7 +80,7 @@ const DeactivationPopup: React.FC = () => {
                 buttons={ [
                     {
                         text: __( 'Cancel', 'woocommerce-product-stock-alert' ),
-                        color: 'red',
+                        color: 'danger',
                         onClick: () => setOpen( false ),
                     },
                     {

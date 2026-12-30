@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { NoticeComponent } from '@zyra/components';
-import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
+import { NoticeComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, EmptyStateComponent } from '@zyra/components';
+import { ButtonInput, SelectInput, TextInput, ToggleInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
 import { errorNoticeHtml } from '../services/errorHelp';
 import { errorMessage } from '../services/notify';
@@ -14,15 +14,7 @@ import type {
 	ConnectionsPayload,
 	TestResult,
 } from '../services/types';
-import {
-	Card,
-	EmptyState,
-	IconTile,
-	Pill,
-	Segmented,
-	Skeleton,
-} from '../components/ui';
-import type { Status, Tone } from '../components/ui';
+import type { UiKitStatus as Status, UiKitTone as Tone } from '@zyra/components';
 
 interface Check {
 	id: string;
@@ -111,30 +103,27 @@ const CheckRow = ({ check }: { check: Check }) => (
 		open={'error' === check.status}
 	>
 		<summary>
-			<IconTile
-				icon={STATUS[check.status].icon}
-				tone={STATUS[check.status].tone}
-			/>
+			<IconComponent variant="tile" name={STATUS[check.status].icon} tone={STATUS[check.status].tone} />
 			<span className="vm-check-head">
 				<span className="vm-check-title">
 					<strong>{escapeHtml(check.label)}</strong>
-					<Pill status={STATUS[check.status].pill}>
+					<BadgeComponent variant="pill" color={STATUS[check.status].pill}>
 						{STATUS[check.status].text}
-					</Pill>
+					</BadgeComponent>
 				</span>
 				<span className="vm-check-line">{check.message}</span>
 			</span>
 			{check.action && (
-				<button
+				<ButtonInput unstyled
 					type="button"
-					className="vm-chip-link"
+					className="zyra-chip-link"
 					onClick={(event) => {
 						event.preventDefault();
 						follow(check.action);
 					}}
 				>
 					{check.action.label}
-				</button>
+				</ButtonInput>
 			)}
 			<span className="vm-check-chevron" aria-hidden="true" />
 		</summary>
@@ -232,19 +221,22 @@ const TestPanel = ({
 		: [];
 
 	return (
-		<Card
+		<CardComponent
+			className="vm-tools-test"
+			highlight={isHighlighted}
 			id="tools-test-card"
-			className={`vm-tools-test${isHighlighted ? ' vulomail-highlight' : ''}`}
-			icon="send"
+			titleIcon="send"
 			title={__('Send a test', 'vulomail')}
 			desc={__(
 				'The quickest way to know it works: send one and check it arrives.',
 				'vulomail'
 			)}
 		>
-			<Segmented
+			<ToggleInput
+				wrapperClass="zyra-seg"
+				variant="filled"
 				stretch
-				label={__('Channel', 'vulomail')}
+				ariaLabel={__('Channel', 'vulomail')}
 				value={channel}
 				onChange={(next) => pick(next as Channel)}
 				options={[
@@ -336,17 +328,19 @@ const TestPanel = ({
 
 			<div className="vm-tools-send-row">
 				<ButtonInput
-					buttons={{
-						text: isSending
-							? __('Sending…', 'vulomail')
-							: isEmail
-								? __('Send test email', 'vulomail')
-								: __('Send test SMS', 'vulomail'),
-						icon: 'send',
-						color: 'purple-bg',
-						disabled: isSending || '' === to[channel].trim(),
-						onClick: send,
-					}}
+					buttons={[
+						{
+							text: isSending
+								? __('Sending…', 'vulomail')
+								: isEmail
+									? __('Send test email', 'vulomail')
+									: __('Send test SMS', 'vulomail'),
+							icon: 'send',
+							color: 'primary',
+							disabled: isSending || '' === to[channel].trim(),
+							onClick: send,
+						},
+					]}
 				/>
 			</div>
 
@@ -386,7 +380,7 @@ const TestPanel = ({
 					}
 				/>
 			)}
-		</Card>
+		</CardComponent>
 	);
 };
 
@@ -526,9 +520,7 @@ const Tools = () => {
 			aria-labelledby="vm-tools-hero"
 		>
 			<div className="vm-set-hero-main">
-				<IconTile
-					icon="security"
-					tone={
+				<IconComponent variant="tile" name="security" tone={
 						'good' === tone
 							? 'green'
 							: 'warn' === tone
@@ -536,15 +528,13 @@ const Tools = () => {
 								: 'bad' === tone
 									? 'red'
 									: 'neutral'
-					}
-					size="lg"
-				/>
+					} tileSize="lg" />
 				<div className="vm-set-hero-text">
 					<div className="vm-set-hero-title">
 						<h3 id="vm-tools-hero">
 							{__('Delivery health', 'vulomail')}
 						</h3>
-						<Pill status={tone}>{toneWord}</Pill>
+						<BadgeComponent variant="pill" color={tone}>{toneWord}</BadgeComponent>
 					</div>
 					<p>
 						{checks
@@ -580,15 +570,17 @@ const Tools = () => {
 				</div>
 				<div className="vm-set-hero-actions">
 					<ButtonInput
-						buttons={{
-							text: checks
-								? __('Check again', 'vulomail')
-								: __('Checking…', 'vulomail'),
-							icon: 'refresh',
-							color: 'purple',
-							disabled: !checks && !error,
-							onClick: runDiagnostics,
-						}}
+						buttons={[
+							{
+								text: checks
+									? __('Check again', 'vulomail')
+									: __('Checking…', 'vulomail'),
+								icon: 'refresh',
+								color: 'secondary',
+								disabled: !checks && !error,
+								onClick: runDiagnostics,
+							},
+						]}
 					/>
 				</div>
 			</div>
@@ -596,14 +588,14 @@ const Tools = () => {
 	);
 
 	return (
-		<div className="vm-page vm-set vm-tools">
+		<div className="zyra-page vm-set vm-tools">
 			{header}
 
 			{/* The checks, with the test sender beside them: it stays in view while you work down the list. */}
-			<div className="vm-row is-side">
-				<Card
+			<div className="zyra-row is-side">
+				<CardComponent
 					id="tools-diagnostics-card"
-					icon="security"
+					titleIcon="security"
 					title={__('Checks', 'vulomail')}
 					desc={__(
 						'What was looked at on this site, most urgent first. Running them never changes a setting.',
@@ -611,18 +603,27 @@ const Tools = () => {
 					)}
 				>
 					{error && (
-						<EmptyState
+						<EmptyStateComponent
 							icon="error"
-							tone="red"
 							title={__('Could not run the checks', 'vulomail')}
-							text={error}
-						/>
+						>
+							{error}
+						</EmptyStateComponent>
 					)}
 					{!checks && !error && (
 						<>
-							<Skeleton />
-							<Skeleton />
-							<Skeleton />
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
 						</>
 					)}
 					{checks && (
@@ -636,7 +637,7 @@ const Tools = () => {
 									open={0 === toReview.length}
 								>
 									<summary>
-										<IconTile icon="check" tone="green" />
+										<IconComponent variant="tile" name="check" tone="green" />
 										<span className="vm-check-head">
 											<span className="vm-check-title">
 												<strong>
@@ -687,7 +688,7 @@ const Tools = () => {
 							)}
 						</div>
 					)}
-				</Card>
+				</CardComponent>
 
 				<div className="vm-tools-side">
 					{connections ? (
@@ -697,7 +698,7 @@ const Tools = () => {
 							initialChannel={initialChannel}
 						/>
 					) : (
-						<Skeleton size="tall" />
+						<SkeletonComponent variant="rectangular" height={22} />
 					)}
 				</div>
 			</div>

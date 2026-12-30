@@ -1,14 +1,6 @@
+@use '../../styles/config' as *;
 // Products list (ProductsList.tsx): one row of pills with counts, the List/Grid switch, product cells with a
 // photo, and the grid of cards. The table itself is components/TableCard's card.
-
-$ink: #16151d;
-$muted: #75747f;
-$faint: #8e8d98;
-$line: #ebebef;
-$hair: #f0f0f3;
-$accent: #5007aa;
-$quiet: #f1f1f4;
-
 .admin-main-wrapper.admin-main-wrapper {
 	// ---- Pills: statuses and views, each with its count ----
 	.vc-pills-row {
@@ -17,7 +9,6 @@ $quiet: #f1f1f4;
 		gap: 1rem;
 		margin: 0 0 1rem;
 	}
-
 	.vc-pills {
 		display: flex;
 		flex: 1;
@@ -25,19 +16,16 @@ $quiet: #f1f1f4;
 		gap: 0.5rem;
 		min-width: 0;
 	}
-
 	.vc-pill {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 999px;
-		background: #fff;
+		background: $background-white;
 		transition: border-color 0.15s, background 0.15s;
-
 		&:hover {
-			border-color: #d4d4db;
+			border-color: $border-color-strong;
 		}
-
 		> button:first-child {
 			display: inline-flex;
 			align-items: center;
@@ -50,49 +38,40 @@ $quiet: #f1f1f4;
 			font: inherit;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
 		}
-
 		&.is-active {
-			border-color: $ink;
-			background: $ink;
-
+			border-color: $text-color;
+			background: $text-color;
 			> button {
-				color: #fff;
+				color: $color-on-accent;
 			}
-
 			.vc-pill-count {
-				color: rgba(255, 255, 255, 0.7);
+				color: color-mix(in srgb, $color-on-accent 70%, transparent);
 			}
 		}
-
 		button:focus-visible {
-			outline: 2px solid $accent;
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 	}
-
 	.vc-pill-count {
 		font-weight: 500;
-		color: $faint;
+		color: $text-color-faint;
 		font-variant-numeric: tabular-nums;
 	}
-
 	.vc-pill-dot {
 		width: 0.375rem;
 		height: 0.375rem;
 		border-radius: 50%;
-
 		&.is-bad {
-			background: #c62f2f;
+			background: $color-error;
 		}
-
 		&.is-warn {
-			background: #b45309;
+			background: $color-warning;
 		}
 	}
-
 	.vc-pill-remove {
 		display: inline-grid;
 		place-items: center;
@@ -103,45 +82,23 @@ $quiet: #f1f1f4;
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: $faint;
+		color: $text-color-faint;
 		cursor: pointer;
-
 		i {
 			font-size: 0.5rem;
 		}
-
 		&:hover {
-			background: $quiet;
-			color: $ink;
+			background: $background-color;
+			color: $text-color;
 		}
 	}
-
 	.vc-pill.is-active .vc-pill-remove {
-		color: rgba(255, 255, 255, 0.7);
-
+		color: color-mix(in srgb, $color-on-accent 70%, transparent);
 		&:hover {
-			background: rgba(255, 255, 255, 0.15);
-			color: #fff;
+			background: color-mix(in srgb, $color-on-accent 15%, transparent);
+			color: $color-on-accent;
 		}
 	}
-
-	.vc-pill-save {
-		height: 2.125rem;
-		padding: 0 0.875rem;
-		border: 1px dashed #cdbff3;
-		border-radius: 999px;
-		background: transparent;
-		font: inherit;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $accent;
-		cursor: pointer;
-
-		&:hover {
-			background: #f6f2ff;
-		}
-	}
-
 	// ---- List / Grid ----
 	.vc-layout-toggle {
 		display: inline-flex;
@@ -149,8 +106,7 @@ $quiet: #f1f1f4;
 		gap: 2px;
 		padding: 3px;
 		border-radius: 999px;
-		background: #ececf0;
-
+		background: $background-color;
 		button {
 			height: 1.75rem;
 			padding: 0 0.875rem;
@@ -160,31 +116,26 @@ $quiet: #f1f1f4;
 			font: inherit;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $muted;
+			color: $sub-text-color;
 			cursor: pointer;
-
 			&.is-on {
-				background: $ink;
-				color: #fff;
+				background: $text-color;
+				color: $color-on-accent;
 			}
 		}
 	}
-
 	// ---- Cells ----
-
 	.vc-prod {
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
 		min-width: 0;
-		color: $ink;
+		color: $text-color;
 		text-decoration: none;
-
 		&:hover .vc-prod-title {
-			color: $accent;
+			color: $theme-color;
 		}
 	}
-
 	.vc-prod-thumb {
 		display: inline-grid;
 		flex: none;
@@ -195,14 +146,12 @@ $quiet: #f1f1f4;
 		border-radius: 0.5625rem;
 		font-size: 1rem;
 		font-weight: 600;
-		color: rgba(22, 21, 29, 0.35);
-
+		color: color-mix(in srgb, $color-shadow 35%, transparent);
 		img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
 		}
-
 		&.is-large {
 			width: 100%;
 			height: auto;
@@ -211,33 +160,28 @@ $quiet: #f1f1f4;
 			font-size: 2.5rem;
 		}
 	}
-
 	.vc-prod-text {
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
 	}
-
 	.vc-prod-title {
 		overflow: hidden;
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		transition: color 0.12s;
 	}
-
 	.vc-prod-star {
 		margin-inline-start: 0.375rem;
-		color: #c2680a;
+		color: $color-orange;
 	}
-
 	.vc-prod-sub {
 		font-size: 0.8125rem;
-		color: $faint;
+		color: $text-color-faint;
 	}
-
 	.vc-status {
 		display: inline-flex;
 		align-items: center;
@@ -245,7 +189,6 @@ $quiet: #f1f1f4;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		white-space: nowrap;
-
 		&::before {
 			width: 0.375rem;
 			height: 0.375rem;
@@ -253,32 +196,26 @@ $quiet: #f1f1f4;
 			background: currentColor;
 			content: "";
 		}
-
 		&.is-published {
-			color: #12804a;
+			color: $color-success;
 		}
-
 		&.is-draft {
-			color: #b45309;
-
+			color: $color-warning;
 			&::before {
 				box-sizing: border-box;
 				border: 1.5px solid currentColor;
 				background: transparent;
 			}
 		}
-
 		&.is-archived {
-			color: $faint;
+			color: $text-color-faint;
 		}
 	}
-
 	.vc-stock {
 		font-size: 0.875rem;
 		font-variant-numeric: tabular-nums;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
-
 		&.is-low,
 		&.is-out {
 			padding: 0.125rem 0.5rem;
@@ -286,32 +223,26 @@ $quiet: #f1f1f4;
 			font-size: 0.75rem;
 			font-weight: 600;
 		}
-
 		&.is-low {
-			background: #fdf0d5;
-			color: #a15c00;
+			background: $color-warning-soft;
+			color: $color-warning;
 		}
-
 		&.is-out {
-			background: #fdeaea;
-			color: #c62f2f;
+			background: $color-error-soft;
+			color: $color-error;
 		}
-
 		&.is-muted {
-			color: $faint;
+			color: $text-color-faint;
 		}
 	}
-
 	.vc-muted-cell {
-		color: $muted;
+		color: $sub-text-color;
 	}
-
 	.vc-price {
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		font-variant-numeric: tabular-nums;
 	}
-
 	// ---- Grid ----
 	.vc-prod-grid {
 		display: grid;
@@ -321,41 +252,35 @@ $quiet: #f1f1f4;
 		padding: 0;
 		list-style: none;
 		transition: opacity 0.15s;
-
 		&.is-loading {
 			opacity: 0.6;
 		}
 	}
-
 	.vc-prod-card {
 		position: relative;
 		margin: 0;
 		overflow: hidden;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.875rem;
-		background: #fff;
+		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
-
 		&:hover {
-			border-color: #cdbff3;
-			box-shadow: 0 8px 24px rgba(22, 21, 29, 0.06);
+			border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+			box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 6%, transparent);
 		}
-
 		.vc-status.is-badge {
 			position: absolute;
 			top: 0.625rem;
 			left: 0.625rem;
 			padding: 0.125rem 0.5rem;
 			border-radius: 999px;
-			background: rgba(255, 255, 255, 0.92);
+			background: color-mix(in srgb, $color-on-accent 92%, transparent);
 			font-size: 0.6875rem;
 		}
-
 		&.is-add {
 			display: grid;
 			border-style: dashed;
-			background: #fafafc;
-
+			background: $background-muted;
 			a {
 				display: flex;
 				flex-direction: column;
@@ -365,58 +290,51 @@ $quiet: #f1f1f4;
 				min-height: 15rem;
 				font-size: 0.9375rem;
 				font-weight: 600;
-				color: $accent;
+				color: $theme-color;
 				text-decoration: none;
-
 				span {
 					display: grid;
 					place-items: center;
 					width: 2.75rem;
 					height: 2.75rem;
 					border-radius: 50%;
-					background: #efe9fe;
+					background: color-mix(in srgb, $theme-color 7%, $background-white);
 					font-size: 1.25rem;
 				}
 			}
 		}
 	}
-
 	.vc-prod-card-link {
 		display: block;
-		color: $ink;
+		color: $text-color;
 		text-decoration: none;
 	}
-
 	.vc-prod-featured {
 		position: absolute;
 		top: 0.625rem;
 		right: 0.625rem;
 		padding: 0.125rem 0.5rem;
 		border-radius: 999px;
-		background: #fdf0d5;
+		background: $color-warning-soft;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: #a15c00;
+		color: $color-warning;
 	}
-
 	.vc-prod-card-body {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
 		padding: 0.75rem 0.875rem 0.875rem;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 	}
-
 	.vc-prod-card-line {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem;
-
 		.vc-stock {
 			font-size: 0.75rem;
-			color: $muted;
-
+			color: $sub-text-color;
 			&.is-low,
 			&.is-out {
 				padding: 0;
@@ -424,7 +342,6 @@ $quiet: #f1f1f4;
 			}
 		}
 	}
-
 	// The card's actions float over the photo while the card is hovered or focused.
 	.vc-prod-card-actions {
 		position: absolute;
@@ -433,14 +350,13 @@ $quiet: #f1f1f4;
 		display: flex;
 		gap: 0.125rem;
 		padding: 0.25rem;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: #fff;
-		box-shadow: 0 6px 18px rgba(22, 21, 29, 0.12);
+		background: $background-white;
+		box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 12%, transparent);
 		opacity: 0;
 		transform: translateX(-50%);
 		transition: opacity 0.15s;
-
 		button {
 			display: inline-grid;
 			place-items: center;
@@ -450,29 +366,25 @@ $quiet: #f1f1f4;
 			border: 0;
 			border-radius: 0.4375rem;
 			background: transparent;
-			color: #5c5b66;
+			color: $text-color-2;
 			cursor: pointer;
-
 			&:hover {
-				background: $quiet;
-				color: $ink;
+				background: $background-color;
+				color: $text-color;
 			}
 		}
 	}
-
 	.vc-prod-card:hover .vc-prod-card-actions,
 	.vc-prod-card:focus-within .vc-prod-card-actions {
 		opacity: 1;
 	}
-
 	.vc-prod-grid-more {
 		margin: 1rem 0 0;
 		font-size: 0.8125rem;
-		color: $muted;
+		color: $sub-text-color;
 		text-align: center;
 	}
 }
-
 // The product cell (thumb, title, SKU) gets a double share of zyra's equal flex columns, in the header and the rows.
 // Same chain as design-system.scss's Orders/Customers rule, so it outranks zyra without !important.
 body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vc-prod) {
@@ -481,7 +393,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		flex: 2.25 1 0;
 	}
 }
-
 // Grid layout's search box: the same field as the table card's, on its own above the cards.
 .admin-main-wrapper.admin-main-wrapper .vc-grid-search {
 	display: flex;
@@ -492,16 +403,14 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	height: 2.375rem;
 	margin: 0 0 1rem;
 	padding: 0 0.75rem;
-	border: 1px solid #ebebef;
+	border: 1px solid $border-color;
 	border-radius: 9px;
-	background: #fff;
-	color: #8e8d98;
-
+	background: $background-white;
+	color: $sub-text-color;
 	&:focus-within {
-		border-color: #5007aa;
-		box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.1);
+		border-color: $theme-color;
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
 	}
-
 	input {
 		flex: 1;
 		min-width: 0;
@@ -512,8 +421,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		background: none;
 		box-shadow: none;
 		font-size: 0.8125rem;
-		color: #16151d;
-
+		color: $text-color;
 		&:focus {
 			outline: none;
 			box-shadow: none;

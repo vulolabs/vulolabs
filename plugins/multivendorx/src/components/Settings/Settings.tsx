@@ -4,8 +4,9 @@ import { applyFilters } from '@wordpress/hooks';
 import { SettingProvider } from '../../contexts/SettingContext';
 import { getTemplateData } from '../../services/templateService';
 
+import { __ } from '@wordpress/i18n';
 import { getAvailableSettings } from '@zyra/core';
-import { NavigatorComponent } from '@zyra/components';
+import { NavigatorComponent, useCollapsibleMenu } from '@zyra/components';
 import { useLocation, Link } from 'react-router-dom';
 import EventRules from './Notification/EventRules.tsx';
 import StoreStatus from './StoreConfiguration/StoreStatus.tsx';
@@ -15,7 +16,6 @@ import ProductCompliance from './Privacy & Compliance/ProductCompliance.tsx';
 import PluginModules from '../Modules/Modules.tsx';
 import LicensePanel from '../License/LicensePanel';
 import SettingsForm from './SettingsForm';
-import useCollapsibleMenu from './useCollapsibleMenu';
 
 interface SettingsProps {
 	id: string;
@@ -41,7 +41,11 @@ const PANELS: Record<string, React.ComponentType> = applyFilters(
 const Settings: React.FC<SettingsProps> = () => {
 	const settingsArray = getAvailableSettings(getTemplateData('settings'), []);
 	const location = new URLSearchParams(useLocation().hash.substring(1));
-	const { menuClassName, menuToggle } = useCollapsibleMenu();
+	const { menuClassName, menuToggle } = useCollapsibleMenu({
+		storageKey: 'multivendorx_settings_menu_collapsed',
+		collapseLabel: __('Collapse menu', 'dc-woocommerce-multi-vendor'),
+		expandLabel: __('Expand menu', 'dc-woocommerce-multi-vendor'),
+	});
 	const subTab = location.get('subtab');
 
 	// A section with more sub-tabs than fit (Store Configuration has nine) scrolls them sideways; bring the open one into
@@ -87,8 +91,8 @@ const Settings: React.FC<SettingsProps> = () => {
 				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				Link={Link}
 				settingName={'Settings'}
-				// `admin-settings` is the class zyra scopes its settings spacing under; `multivendorx-settings` is the one
-				// styles/design-system.scss draws the section menu and cards with.
+				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
+				// `multivendorx-settings` scopes this plugin's own settings tweaks in styles/design-system.scss.
 				className={`admin-settings multivendorx-settings ${menuClassName}`}
 				customContent={menuToggle}
 				menuIcon

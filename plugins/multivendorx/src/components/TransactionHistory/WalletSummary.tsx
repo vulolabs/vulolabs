@@ -1,6 +1,6 @@
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
 import { formatCurrency, formatDate } from '../../services/commonFunction';
 import './wallet-summary.scss';
 
@@ -146,7 +146,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 	];
 
 	return (
-		<CardComponent className="mvx-wallet">
+		<CardComponent>
 			<div className="mvx-wallet-hero">
 				<span className="mvx-wallet-hero-icon" aria-hidden="true">
 					<i className="adminfont-wallet" />
@@ -166,15 +166,15 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 						{isLoading ? <SkeletonComponent width={14} /> : balanceHint}
 					</p>
 				</div>
-				<button
+				<ButtonInput
 					type="button"
-					className="admin-btn btn-purple mvx-wallet-payout"
+					color="secondary" className="mvx-wallet-payout"
 					onClick={onPayOut}
 					disabled={isLoading || available <= 0}
 				>
 					<i className="adminfont-wallet" aria-hidden="true" />
 					{__('Pay out store', 'dc-woocommerce-multi-vendor')}
-				</button>
+				</ButtonInput>
 			</div>
 
 			<dl className="mvx-wallet-stats">

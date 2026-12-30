@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
@@ -81,7 +81,7 @@ function CustomerQuickEdit( { customer, onClose, onSaved }: { customer: Customer
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -146,7 +146,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 					<span />
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Adding…', 'vulocart' ) : __( 'Add customer', 'vulocart' ), icon: 'plus', onClick: save, disabled: isSaving || ! email.trim() },
 						] }
 					/>
@@ -182,7 +182,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 						{ existingId && <a href={ `admin.php?page=customers&action=view&id=${ existingId }` }>{ __( 'Open their profile', 'vulocart' ) }</a> }
 					</p>
 				) }
-				<button type="submit" hidden />
+				<ButtonInput unstyled type="submit" hidden />
 			</form>
 		</PopupComponent>
 	);
@@ -446,7 +446,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 									{
 										text: __( 'Export', 'vulocart' ),
 										icon: 'download',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => downloadAllCSV( lastQuery.current ),
 									},
 									{
@@ -468,16 +468,16 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						<>
 					{ savedViews.map( ( view ) => (
 						<span key={ view.name } className={ `vulocart-saved-view-chip${ activeSaved === view.name ? ' is-active' : '' }` }>
-							<button type="button" onClick={ () => chooseView( view.params.view, view ) }>
+							<ButtonInput unstyled type="button" onClick={ () => chooseView( view.params.view, view ) }>
 								{ view.name }
-							</button>
-							<i className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
+							</ButtonInput>
+							<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
 						</span>
 					) ) }
 					{ hasCriteria && ! activeSaved && (
-						<button type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
+						<ButtonInput type="button" color="dashed" className="pill" onClick={ () => setIsNamingView( true ) }>
 							+ { __( 'Save current filters as a view', 'vulocart' ) }
-						</button>
+						</ButtonInput>
 					) }
 					{ null !== searchOverride && searchOverride && (
 						<span className="vulocart-saved-views-label">{ sprintf( /* translators: %s: search text. */ __( 'Searching "%s"', 'vulocart' ), searchOverride ) }</span>

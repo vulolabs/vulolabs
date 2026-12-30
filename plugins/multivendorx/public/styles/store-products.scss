@@ -1,10 +1,8 @@
+@use '../../src/storefront-config.scss' as *;
 //  @import url(https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css);
-
 // Variables
 @use './config.scss' as *;
-
-$star-color: #d49c00;
-
+$star-color: $color-warning;
 // common style 
 .store-card,
 .store-list {
@@ -15,26 +13,20 @@ $star-color: #d49c00;
         margin: 0;
     }
 }
-
 .richtext-content {
     padding-left: 0.5rem;
 }
-
 .multivendorx-store-wrapper {
     display: flex;
     gap: 3rem;
-
     .woocommerce {
         width: 70%;
     }
-
     .multivendorx-store-sidebar {
         width: 30%;
-
         .store-list {
             .store {
                 width: 100% !important;
-
                 .store-header {
                     margin: 0;
                     padding: 0;
@@ -42,7 +34,6 @@ $star-color: #d49c00;
                 }
             }
         }
-
         // .view-tabs-wrapper,
         // .store-products,
         // .store-footer {
@@ -50,13 +41,12 @@ $star-color: #d49c00;
         // }
     }
 }
-
 // multivendorx-popup start
 .multivendorx-popup {
     width: 100%;
     position: fixed;
     top: 0;
-    background: #00000014;
+    background: color-mix(in srgb, $color-shadow 8%, transparent);
     z-index: 999;
     left: 0;
     margin: auto;
@@ -64,55 +54,47 @@ $star-color: #d49c00;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #000;
-
+    color: $text-color;
     .multivendorx-popup-content {
         width: 50%;
-        background: #fff;
+        background: $background-white;
         max-height: 70%;
         overflow: auto;
         position: relative;
         padding: 2rem;
     }
-
     &.store-support-popup {
         .multivendorx-popup-content {
             width: 30%;
         }
     }
-
     .popup-close {
         position: absolute;
         top: 0.5rem;
         right: 0.5rem;
-        color: #ff0000cb;
+        color: color-mix(in srgb, $color-error 80%, transparent);
         cursor: pointer;
     }
 }
-
 // store template start
 .multivendorx-banner {
     position: relative;
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-
     .banner {
         min-height: 25rem;
-        background: #5756560d;
+        background: color-mix(in srgb, $text-color-2 5%, transparent);
     }
-
     .banner-img,
     .banner-slider {
         width: 100%;
         display: flex;
         justify-content: center;
         position: relative;
-
         img {
             max-height: 25rem;
         }
-
         .no-banner {
             position: absolute;
             content: "1500 x 900";
@@ -124,10 +106,9 @@ $star-color: #d49c00;
             justify-content: center;
             align-items: center;
             font-size: 8rem;
-            color: #0000007d;
+            color: color-mix(in srgb, $color-shadow 49%, transparent);
         }
     }
-
     .banner-right {
         .social-profile {
             position: absolute;
@@ -135,71 +116,58 @@ $star-color: #d49c00;
             right: 1.625rem;
             display: flex;
             gap: 0.813rem;
-
             i {
                 font-size: 0.9rem;
-
                 &::before {
                     padding: 0.313rem;
-                    background: #fff;
+                    background: $background-white;
                     border-radius: 50%;
                 }
             }
         }
     }
-
     .buttons-wrapper {
         display: flex;
         gap: 0.313rem;
     }
-
     .container {
         display: flex;
         justify-content: space-between;
-
         i {
             padding-right: 0.5rem;
         }
-
         .row {
             display: flex;
             gap: 1rem;
         }
-
         .contact-details {
             width: 60%;
         }
-
         .right-section {
             display: flex;
             flex-direction: column;
             align-items: end;
         }
     }
-
     .store-details {
         .details {
             width: 100%;
-
             h2,
             .store-address {
                 text-align: left;
             }
         }
-
         img {
             width: 5rem;
             height: auto;
         }
-
         .buttons-wrapper {
             align-items: start;
         }
-
         .profile {
             .multivendorx-profile-img {
-                background: #fff;
-                box-shadow: 0 0.125rem 0.5rem 0 rgb(66 62 78 / 12%);
+                background: $background-white;
+                box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, $color-shadow 12%, transparent);
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -209,96 +177,78 @@ $star-color: #d49c00;
             }
         }
     }
-
     .follow-wrapper {
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
         gap: 0.5rem;
-
         .follower-count {
             font-size: 0.9rem;
         }
     }
-
     &.luxe-display {
         .contact-details {
             margin-top: 0.5rem;
         }
-
         .store-details {
             position: absolute;
             bottom: 5%;
             left: 4%;
             width: 92%;
         }
-
     }
-
     &.signature-view {
         h2,
         .store-address {
             text-align: center;
         }
-
         .banner-img {
             display: flex;
             justify-content: center;
         }
-
         .store-details {
             text-align: center;
             margin-top: -4%;
             flex-direction: column;
-
             .profile {
                 display: flex;
                 justify-content: center;
                 margin-bottom: 0.625rem;
             }
-
             .row {
                 justify-content: center;
             }
-
             .container {
                 flex-direction: column;
                 align-items: center;
-
                 .right-section {
                     align-items: center;
                 }
-
                 .contact-details {
                     width: 75%;
                 }
             }
-
             .buttons-wrapper {
                 justify-content: center;
             }
         }
     }
-
     &.dynamic-showcase {
         .store-details {
             display: flex;
             gap: 1.5rem;
             padding: 0 4rem;
             margin-top: 1rem;
-
             .contact-detail {
                 padding: 0;
             }
-
             .details {
                 width: 100%;
             }
         }
     }
 }
-
 .placeholder {
     left: 0;
     top: 0;
@@ -310,10 +260,8 @@ $star-color: #d49c00;
     font-size: 3rem;
     width: 5rem;
     height: 5rem;
-    box-shadow: 0 0.125rem 0.5rem 0 rgb(66 62 78 / 12%);
+    box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, $color-shadow 12%, transparent);
 }
-
-
 //  single product customer-queries start
 #product-customer-queries {
     .header {
@@ -321,10 +269,8 @@ $star-color: #d49c00;
         justify-content: space-between;
         flex-direction: column;
     }
-
     .comment-text {
         position: relative;
-
         .customer-queries-votes {
             position: absolute;
             right: 0;
@@ -332,103 +278,82 @@ $star-color: #d49c00;
             gap: 0.75rem;
             align-items: end;
         }
-
         .comment-text {
             margin: 0;
         }
     }
-
     .login-wrapper {
         padding: 1rem;
-        border: 0.063rem solid #00000029;
+        border: 0.063rem solid color-mix(in srgb, $color-shadow 16%, transparent);
         border-radius: 0.313rem;
-
         .description {
             font-size: 1.813rem;
             margin-bottom: 0.5rem;
         }
-
         span {
             font-size: 1.125rem;
         }
     }
 }
-
 //  single product customer-queries end
-
-
 //  single product store info start
 .product-store-info {
     width: fit-content;
     padding: 1.313rem;
-    border: 0.063rem solid #e0e4e9;
-    background: #f9f9f9;
-
+    border: 0.063rem solid $border-color;
+    background: $background-muted;
     .header {
         display: flex;
         align-items: start;
         gap: 0.5rem;
         margin-bottom: 0.813rem;
-
         img {
             width: 4rem;
         }
-
         .heading-wrapper {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
             align-items: start;
-
             .follower-count {
                 font-size: 0.813rem;
                 margin-top: 0.5rem;
             }
-
             .admin-badge {
                 span {
-                    color: #000000a8;
+                    color: color-mix(in srgb, $color-shadow 66%, transparent);
                     font-size: 0.75rem;
                 }
             }
-
             .heading {
                 font-weight: 600;
                 margin: 0;
             }
         }
     }
-
     .store-info {
         i {
             margin-right: 0.5rem;
         }
     }
-
     a {
         margin-top: 1rem;
     }
 }
-
 //  single product store info end
-
-
-
 //  store page policy tabs start
 .multivendorx-policies-accordion {
     .accordion-item {
-        border: 0.063rem solid #ddd;
+        border: 0.063rem solid $border-color-strong;
         border-radius: 0.313rem;
         margin-bottom: 0.625rem;
         overflow: hidden;
-
         .accordion-header {
             padding: 0.938rem;
-            background: #f7f7f7;
+            background: $background-color;
             cursor: pointer;
             font-weight: bold;
             position: relative;
-
             &::after {
                 content: '+';
                 position: absolute;
@@ -436,23 +361,18 @@ $star-color: #d49c00;
                 font-size: 1.125rem;
                 transition: transform 0.2s;
             }
-
             &.active::after {
                 content: '-';
             }
         }
-
         .accordion-body {
             display: none;
             padding: 0.938rem;
-            background: #fff;
+            background: $background-white;
         }
     }
 }
-
 //  store page policy tabs end
-
-
 //  review page start
 #multivendorx-store-reviews {
     .avg-rating-summary {
@@ -460,41 +380,34 @@ $star-color: #d49c00;
             margin-bottom: 1rem;
             display: flex;
             gap: 2rem;
-
             .overall-rating {
                 width: 12rem;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                border-right: 0.063rem solid #d3d0d0;
-
+                border-right: 0.063rem solid $border-color-strong;
                 .total {
                     font-size: 2.5rem;
                     font-weight: 700;
-                    color: #000;
+                    color: $text-color;
                     line-height: 1;
                 }
-
                 .total-number {
                     font-size: 0.95rem;
-                    color: #00000091;
+                    color: color-mix(in srgb, $color-shadow 57%, transparent);
                 }
             }
-
             .stars {
                 display: flex;
                 gap: 0.313rem;
                 padding: 0.125rem;
-
                 i {
                     color: $star-color;
                 }
             }
-
             .rating-count {
                 width: 100%;
-
                 .rating {
                     font-size: 1rem;
                     font-weight: 500;
@@ -503,18 +416,15 @@ $star-color: #d49c00;
                     gap: 0.45rem;
                     white-space: nowrap;
                     margin-bottom: 0.625rem;
-
                     // i {
                     //     color: $star-color;
                     // }
-
                     .bar {
                         width: 100%;
                         height: 0.625rem;
                         background: color-mix(in srgb, var(--theme-primary-color) 20%, transparent);
                         border-radius: 0.5rem;
                         position: relative;
-
                         span {
                             position: absolute;
                             content: "";
@@ -525,7 +435,6 @@ $star-color: #d49c00;
                             border-bottom-left-radius: 0.313rem;
                         }
                     }
-
                     span {
                         font-size: 0.9rem;
                         font-weight: 400;
@@ -533,95 +442,76 @@ $star-color: #d49c00;
                 }
             }
         }
-
         ul {
             display: flex;
             margin: 0;
             list-style-type: none;
             gap: 0.625rem;
-
             li {
                 padding: .625rem;
-                border: .063rem solid #d3d0d0;
+                border: .063rem solid $border-color-strong;
                 line-height: 1;
                 border-radius: .25rem;
-                background: #0080000d;
-
+                background: color-mix(in srgb, color-mix(in srgb, $color-success 75%, $color-shadow) 5%, transparent);
                 span {
-                    color: rgb(0 128 0 / 97.3%);
+                    color: color-mix(in srgb, color-mix(in srgb, $color-success 75%, $color-black) 97%, transparent);
                     font-weight: 600;
                     font-size: 1.125rem;
                 }
             }
         }
     }
-
     #review-form-wrapper {
         margin-top: 1rem;
-
         .comment-form {
             margin-top: 1rem;
-
             .form-wrapper {
                 margin: 0.5rem 0;
             }
         }
     }
-
     // .rating {
     //     display: flex;
     //     align-items: center;
     //     gap: 0.313rem;
     //     margin-bottom: 0.5rem;
     // }
-
     // .rating i {
     //     cursor: pointer;
     //     font-size: 1.25rem;
     //     transition: color 0.2s;
     // }
-
     // .rating .title {
     //     margin-left: 0.5rem;
     //     font-size: 0.875rem;
     // }
-
 }
-
 .review-images {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-
     img {
         width: 5rem;
     }
 }
-
 //  review page end
-
 .order-refund-product-list {
     display: flex;
     gap: 0.125rem;
     padding: 0.625rem 0;
-
     label {
         display: flex;
         gap: 0.625rem;
     }
-
     img {
         width: 3rem;
     }
 }
-
 //  store product list blocks
-
 #multivendorx-store-shop-products .products.columns-4 {
     display: flex;
     flex-wrap: wrap;
 }
-
 //  map style 
 // #location-map {
 //     height: 18.75rem;
@@ -629,40 +519,32 @@ $star-color: #d49c00;
 //     border-radius: 0.25rem;
 //     margin-top: 0.5rem;
 //     position: relative;
-
 // }
-
-
 // my account view order tab start
 // top notice
 #confirm-section {
     display: flex;
     justify-content: space-between;
 }
-
 // refund reason section
 .multivendorx-refund-reason {
     .category-name {
         display: flex;
         gap: 0.313rem;
-
         .multivendorx-badge {
             // color: var(--theme-primary-color);
             // background: var(--theme-background);
             padding: 0.063rem 0.625rem;
         }
     }
-
     .refund-reason-image {
         display: flex;
         gap: 0.625rem;
-
         img {
             width: 4rem;
         }
     }
 }
-
 .suborder-label {
     white-space: nowrap;
     border: 0.063rem solid;
@@ -670,37 +552,32 @@ $star-color: #d49c00;
     border-radius: 0.313rem;
     margin-top: 0.125rem;
 }
-
 // Request timeline section
 .multivendorx-timeline {
     .multivendorx-timeline-item {
         display: flex;
         gap: 1.5rem;
-        border-left: 0.125rem dashed #d0c7c7;
+        border-left: 0.125rem dashed $border-color-strong;
         margin-left: 1rem;
         align-items: start;
         padding-bottom: 2.5rem;
-
         .timeline-icon {
-            background: #efebeb;
+            background: $border-color;
             display: flex;
             padding: 0.313rem;
             border-radius: 50%;
             margin-left: -1rem;
         }
     }
-
     .multivendorx-timeline-item:last-child {
         border: none;
     }
 }
-
 // order table 
 .multivendorx-store-suborder {
     li {
         display: flex;
         gap: 0.45rem;
-
         .suborder-buttons {
             display: flex;
             flex-direction: column;
@@ -708,15 +585,11 @@ $star-color: #d49c00;
         }
     }
 }
-
 // my account view order tab end
-
-
 // elementor banner 
 .elementor-element:has(.multivendorx-store-banner) {
     width: 100%;
 }
-
 .multivendorx-store-banner {
     min-width: 100%;
     background-repeat: no-repeat;
@@ -724,7 +597,6 @@ $star-color: #d49c00;
     background-size: cover;
     background-position: center center;
 }
-
 // my account dashboard
 .wholesale-popup {
     opacity: 0;
@@ -734,70 +606,56 @@ $star-color: #d49c00;
     top: 0;
     left: 0;
     height: 100%;
-    background: #0000003b;
+    background: color-mix(in srgb, $color-shadow 23%, transparent);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 9999;
-
+    z-index: $z-overlay;
     &.active {
         opacity: 1;
         visibility: visible;
     }
-
     .popup-content {
         padding: 2rem;
         width: 40%;
         max-height: 80%;
-        background: #fff;
+        background: $background-white;
         overflow: auto;
         position: relative;
     }
-
     .popup-close {
         position: absolute;
         right: 2rem;
-        color: red;
+        color: $color-error;
         cursor: pointer;
         font-size: 1.5rem;
-
     }
 }
-
 // store page for astra theme
 .multivendorx-store-page {
     width: 100%;
 }
-
 .wp-block-multivendorx-store-social-icons,
 .elementor-widget-multivendorx_store_info .elementor-icon-list-items {
     list-style-type: none;
 }
-
 // registration form start
 #multivendorx-registration-form {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     .buttons-wrapper {
         text-align: right;
     }
-
-    
 }
-
 .multivendorxstep-wizard {
         margin: 1rem 0 2rem;
         width: 100%;
-
-
         .multivendorxprogress-bar {
             height: 0.125rem;
-            background: #d0c7c7;
+            background: $border-color-strong;
             position: relative;
             margin-top: 1rem;
-
             .multivendorxprogress-fill {
                 position: absolute;
                 top: 0;
@@ -807,12 +665,10 @@ $star-color: #d49c00;
                 transition: width 0.3s ease;
             }
         }
-
         .multivendorxsteps-container {
             display: flex;
             justify-content: space-evenly;
             align-items: center;
-
             .multivendorxstep-item {
                 display: flex;
                 align-items: center;
@@ -820,17 +676,14 @@ $star-color: #d49c00;
                 width: 100%;
                 justify-content: center;
                 gap: 0.625rem;
-
                 .multivendorxstep-label {
                     margin: 0;
                 }
-
                 .multivendorxstep-info {
                     display: flex;
                     flex-direction: column;
                     align-items: center;
                 }
-
                 .multivendorxstep-number {
                     width: 2.313rem;
                     height: 2.313rem;
@@ -843,51 +696,42 @@ $star-color: #d49c00;
                     z-index: 999;
                     padding: 0;
                 }
-
                 &.active {
                     .multivendorxstep-number {
                         background: var(--theme-primary-color);
                         border-color: transparent;
                     }
                 }
-
                 &.active.completed,
                 &.completed {
                     .multivendorxstep-number {
-                        background: #61b161;
+                        background: $color-success;
                         border-color: transparent;
-
                         svg {
-                            color: #fff;
+                            color: $color-on-accent;
                         }
                     }
                 }
             }
-
             .multivendorx-step-divider {
                 width: 30%;
                 height: 0.125rem;
-                background: #d0c7c7;
+                background: $border-color-strong;
             }
-
             .multivendorxstep-actions {
                 display: flex;
                 justify-content: end;
             }
         }
     }
-
 .multivendorxstep-wizard {
     margin: 1rem 0 2rem;
     width: 50%;
-
-
     .multivendorxprogress-bar {
         height: 0.125rem;
-        background: #d0c7c7;
+        background: $border-color-strong;
         position: relative;
         margin-top: 1rem;
-
         .multivendorxprogress-fill {
             position: absolute;
             top: 0;
@@ -897,12 +741,10 @@ $star-color: #d49c00;
             transition: width 0.3s ease;
         }
     }
-
     .multivendorxsteps-container {
         display: flex;
         justify-content: space-evenly;
         align-items: center;
-
         .multivendorxstep-item {
             display: flex;
             align-items: center;
@@ -910,17 +752,14 @@ $star-color: #d49c00;
             width: 100%;
             justify-content: center;
             gap: 0.625rem;
-
             .multivendorxstep-label {
                 margin: 0;
             }
-
             .multivendorxstep-info {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
             }
-
             .multivendorxstep-number {
                 width: 2.313rem;
                 height: 2.313rem;
@@ -933,86 +772,70 @@ $star-color: #d49c00;
                 z-index: 999;
                 padding: 0;
             }
-
             &.active {
                 .multivendorxstep-number {
                     background: var(--theme-primary-color);
                     border-color: transparent;
                 }
             }
-
             &.active.completed,
             &.completed {
                 .multivendorxstep-number {
-                    background: #61b161;
+                    background: $color-success;
                     border-color: transparent;
-
                     svg {
-                        color: #fff;
+                        color: $color-on-accent;
                     }
                 }
             }
         }
-
         .multivendorx-step-divider {
             width: 30%;
             height: 0.125rem;
-            background: #d0c7c7;
+            background: $border-color-strong;
         }
-
         .multivendorxstep-actions {
             display: flex;
             justify-content: end;
         }
     }
 }
-
 .multivendorx-registration {
     // width: 50%;
-
     .u-column1,
     .u-column2 {
         width: 100% !important;
     }
-
     .multivendorx-tabs {
         display: flex;
         gap: 1rem;
         margin-bottom: 1rem;
-
         .multivendorx-tab {
             padding: .45rem .5rem;
             cursor: pointer;
-            border-bottom: 0.063rem solid #d9d3d3;
-
+            border-bottom: 0.063rem solid $border-color-strong;
             &.active {
                 border-color: var(--theme-primary-color);
                 color: var(--theme-primary-color);
             }
         }
     }
-
     #customer_login .u-column2 {
         display: none;
     }
-
     #customer_login.show-register .u-column2 {
         display: block !important; // for overwrite OceanWP
     }
-
     #customer_login.show-register .u-column1 {
         display: none;
     }
 }
-
 .multivendorxstep-content {
     width: 100%;
 }
-
 .multivendorx-registration:not(:has(.u-columns)) .multivendorx-tabs {
     display: none;
 }
-
 // printfull
 .multivendorx-upload-field {
     margin-bottom: 1rem;
@@ -1020,49 +843,40 @@ $star-color: #d49c00;
     align-items: center;
     gap: 2rem;
 }
-
 .multivendorx-printful-button {
     margin-left: 0.625rem;
 }
-
-
 /* Loader Styles */
 .skeleton {
     display: inline-block;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(90deg, var(#dbdbdb) 25%, var(#fff) 37%, var(#dbdbdb) 63%);
+    background: linear-gradient(90deg, var($border-color-strong) 25%, var($background-white) 37%, var($border-color-strong) 63%);
     background-size: 400% 100%;
     animation: skeleton-loading 1.4s ease infinite;
     font-size: inherit;
     line-height: inherit;
-
     &-text {
         height: 1em;
         border-radius: 0.313rem;
     }
-
     &-rectangular {
         border-radius: 0.313rem;
     }
-
     &-circular {
         border-radius: 50%;
     }
 }
-
 @keyframes skeleton-loading {
     0% {
         background-position: 100% 0;
     }
-
     100% {
         background-position: -100% 0;
     }
 }
-
 // for error text
 .error-text{
     font-size: 0.875rem;
-    color: #ff0000d6;
+    color: color-mix(in srgb, $color-error 84%, transparent);
 }

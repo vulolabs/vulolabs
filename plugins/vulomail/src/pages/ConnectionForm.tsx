@@ -180,7 +180,7 @@ const ConnectionForm = ({ channel, connection, onSaved, onCancel }: ConnectionFo
 		if ('select' === field.type && 'cards' === field.display) {
 			return (
 				<ToggleInput
-					variant="compact"
+					variant="radio"
 					fieldkey={field.key}
 					options={(field.options ?? []).map((option) => ({ ...option, key: option.value }))}
 					value={String(value ?? '')}
@@ -336,7 +336,7 @@ const ConnectionForm = ({ channel, connection, onSaved, onCancel }: ConnectionFo
 					buttons={[
 						{
 							text: __('Cancel', 'vulomail'),
-							color: 'purple',
+							color: 'secondary',
 							onClick: onCancel,
 							disabled: isSaving,
 						},

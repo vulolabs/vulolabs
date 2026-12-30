@@ -1,9 +1,11 @@
+import { onKeyActivate } from '@zyra/core';
 /* global multivendorxAppLocalizer */
 import { applyFilters, addFilter } from '@wordpress/hooks';
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { CardComponent, FormGroupWrapperComponent } from '@zyra/components';
 import { __ } from '@wordpress/i18n';
+import { MultiCheckboxInput, ButtonInput } from '@zyra/inputs';
 
 const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 	const [categories, setCategories] = useState([]);
@@ -68,7 +70,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 		return (
 			<>
 				{cat && (
-					<span onClick={() => handlePathClick('category')}>
+					<span role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={() => handlePathClick('category')}>
 						{cat.name}
 					</span>
 				)}
@@ -76,7 +78,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 				{sub && (
 					<>
 						{' / '}
-						<span onClick={() => handlePathClick('sub')}>
+						<span role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={() => handlePathClick('sub')}>
 							{sub.name}
 						</span>
 					</>
@@ -244,12 +246,22 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 	const CategoryItem = ({ category, selectedCats, toggleCategory }) => {
 		return (
 			<li className={category.parent === 0 ? 'category' : 'sub-category'}>
-				<input
-					type="checkbox"
-					checked={selectedCats.includes(category.id)}
+				<MultiCheckboxInput
+					options={[
+						{
+							key: `category-${category.id}`,
+							value: String(category.id),
+							label: category.name,
+						},
+					]}
+					value={
+						selectedCats.includes(category.id)
+							? [String(category.id)]
+							: []
+					}
 					onChange={() => toggleCategory(category.id)}
+					modules={[]}
 				/>
-				<span className="category-name">{category.name}</span>
 
 				{category.children?.length > 0 && (
 					<ul>
@@ -304,12 +316,12 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 						<div className="category-breadcrumb">{printPath()}</div>
 
 						{(selectedCat || selectedSub || selectedChild) && (
-							<button
+							<ButtonInput type="button"
 								onClick={resetSelection}
-								className="admin-btn btn-red"
+								color="danger"
 							>
 								{__('Reset', 'dc-woocommerce-multi-vendor')}
-							</button>
+							</ButtonInput>
 						)}
 					</div>
 
@@ -322,6 +334,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 								{treeData.map((cat) => (
 									<React.Fragment key={cat.id}>
 										<li
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											className={`category ${
 												selectedCat === cat.id
 													? 'radio-select-active'
@@ -348,6 +363,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 															key={sub.id}
 														>
 															<li
+																role="button"
+																tabIndex={0}
+																onKeyDown={onKeyActivate}
 																className={`sub-category ${
 																	selectedSub ===
 																	sub.id
@@ -384,6 +402,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 																				child
 																			) => (
 																				<li
+																					role="button"
+																					tabIndex={0}
+																					onKeyDown={onKeyActivate}
 																					key={
 																						child.id
 																					}

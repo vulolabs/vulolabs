@@ -4,11 +4,21 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	ActivityListComponent,
+	AttentionListComponent,
+	AvatarComponent,
+	BadgeComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EmptyStateComponent,
+	SetupProgressComponent,
+	SetupStepsComponent,
+	StatComponent,
 	TrendStatComponent,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 
 /** GET notifima/v1/dashboard (classes/RestAPI/Controllers/Dashboard.php). */
@@ -65,10 +75,7 @@ interface DashboardData {
 }
 
 type SubscriptionStatus =
-	| 'subscribed'
-	| 'unsubscribed'
-	| 'notification_sent'
-	| 'notification_failed';
+	'subscribed' | 'unsubscribed' | 'notification_sent' | 'notification_failed';
 
 interface PeriodCount {
 	current: number;
@@ -99,12 +106,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'woocommerce-product-stock-alert'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -118,10 +119,25 @@ const STATUS_LABEL: Record<SubscriptionStatus, string> = {
 	notification_failed: __('Failed', 'woocommerce-product-stock-alert'),
 };
 
+/** Each status's badge colour. */
+const STATUS_COLOR: Record<string, string> = {
+	subscribed: 'green',
+	notification_sent: 'blue',
+	notification_failed: 'red',
+	unsubscribed: 'gray',
+};
+
 const STOCK_LABEL: Record<string, string> = {
 	instock: __('In stock', 'woocommerce-product-stock-alert'),
 	outofstock: __('Out of stock', 'woocommerce-product-stock-alert'),
 	onbackorder: __('On backorder', 'woocommerce-product-stock-alert'),
+};
+
+/** Each stock's badge colour. */
+const STOCK_COLOR: Record<string, string> = {
+	instock: 'green',
+	outofstock: 'red',
+	onbackorder: 'gray',
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -153,9 +169,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -227,7 +240,10 @@ const buildInsights = (data: DashboardData): Insight[] => {
 		insights.push({
 			id: 'email-off',
 			severity: 'critical',
-			title: __('The back-in-stock email is turned off', 'woocommerce-product-stock-alert'),
+			title: __(
+				'The back-in-stock email is turned off',
+				'woocommerce-product-stock-alert'
+			),
 			detail: sprintf(
 				/* translators: %s: number of shoppers. */
 				_n(
@@ -319,7 +335,11 @@ const buildInsights = (data: DashboardData): Insight[] => {
 						'woocommerce-product-stock-alert'
 					),
 					numberFormat.format(product.waiting),
-					product.name || __('a deleted product', 'woocommerce-product-stock-alert')
+					product.name ||
+						__(
+							'a deleted product',
+							'woocommerce-product-stock-alert'
+						)
 				),
 				detail:
 					product.price > 0
@@ -359,8 +379,14 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'email',
 			done: setup.email_enabled,
-			title: __('Turn on the back-in-stock email', 'woocommerce-product-stock-alert'),
-			doneTitle: __('Back-in-stock email is on', 'woocommerce-product-stock-alert'),
+			title: __(
+				'Turn on the back-in-stock email',
+				'woocommerce-product-stock-alert'
+			),
+			doneTitle: __(
+				'Back-in-stock email is on',
+				'woocommerce-product-stock-alert'
+			),
 			detail: __(
 				'WooCommerce sends it when a product someone is waiting for is back. While it is off, no one is told.',
 				'woocommerce-product-stock-alert'
@@ -372,7 +398,10 @@ const buildSetupSteps = (data: DashboardData) => {
 			id: 'form',
 			done: setup.form_customized,
 			title: __('Make the form yours', 'woocommerce-product-stock-alert'),
-			doneTitle: __('Subscription form customized', 'woocommerce-product-stock-alert'),
+			doneTitle: __(
+				'Subscription form customized',
+				'woocommerce-product-stock-alert'
+			),
 			detail: __(
 				'Set the text, button and fields shoppers see on out-of-stock products.',
 				'woocommerce-product-stock-alert'
@@ -383,7 +412,10 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'subscriber',
 			done: subscriptions.total > 0,
-			title: __('Get your first subscriber', 'woocommerce-product-stock-alert'),
+			title: __(
+				'Get your first subscriber',
+				'woocommerce-product-stock-alert'
+			),
 			doneTitle: sprintf(
 				/* translators: %s: number of subscriptions. */
 				_n(
@@ -398,14 +430,23 @@ const buildSetupSteps = (data: DashboardData) => {
 				'The form shows on every out-of-stock product. Open one to see it as shoppers do.',
 				'woocommerce-product-stock-alert'
 			),
-			cta: __('See out-of-stock products', 'woocommerce-product-stock-alert'),
+			cta: __(
+				'See out-of-stock products',
+				'woocommerce-product-stock-alert'
+			),
 			link: setup.products_url,
 		},
 		{
 			id: 'notify',
 			done: (subscriptions.by_status.notification_sent ?? 0) > 0,
-			title: __('Send your first back-in-stock email', 'woocommerce-product-stock-alert'),
-			doneTitle: __('First back-in-stock email sent', 'woocommerce-product-stock-alert'),
+			title: __(
+				'Send your first back-in-stock email',
+				'woocommerce-product-stock-alert'
+			),
+			doneTitle: __(
+				'First back-in-stock email sent',
+				'woocommerce-product-stock-alert'
+			),
 			detail: __(
 				'Restock a product someone is waiting for, and Notifima emails them on its own.',
 				'woocommerce-product-stock-alert'
@@ -427,7 +468,10 @@ const changeBadge = (
 
 	if (null === change) {
 		return period.current > 0
-			? { text: __('New', 'woocommerce-product-stock-alert'), color: 'gray' }
+			? {
+					text: __('New', 'woocommerce-product-stock-alert'),
+					color: 'gray',
+				}
 			: undefined;
 	}
 
@@ -441,131 +485,39 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /** New subscriptions per day: thin bars, a hover tooltip, and the same figures as a table for screen readers. */
-const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + day.count, 0);
-	const max = niceMax(Math.max(0, ...daily.map((day) => day.count)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-	const describe = (count: number) =>
-		sprintf(
-			/* translators: %s: number of subscriptions. */
-			_n('%s subscription', '%s subscriptions', count, 'woocommerce-product-stock-alert'),
-			numberFormat.format(count)
-		);
-
-	if (0 === total) {
-		return (
-			<div className="nf-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>
-					{__(
-						'No new subscriptions in this period yet. Each signup from an out-of-stock product shows up here.',
-						'woocommerce-product-stock-alert'
-					)}
-				</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="nf-insights-chart">
-			<div className="nf-insights-chart-plot" aria-hidden="true">
-				<div className="nf-insights-chart-grid">
-					<span data-value={numberFormat.format(max)} />
-					<span data-value={numberFormat.format(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="nf-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`nf-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="nf-insights-chart-bar"
-								style={{
-									height: `${(day.count / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="nf-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{describe(hoveredDay.count)}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="nf-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'woocommerce-product-stock-alert')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{__('New subscriptions per day', 'woocommerce-product-stock-alert')}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'woocommerce-product-stock-alert')}</th>
-							<th scope="col">{__('Subscriptions', 'woocommerce-product-stock-alert')}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{describe(day.count)}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: day.count }))}
+		formatValue={(count) =>
+			sprintf(
+				/* translators: %s: number of subscriptions. */
+				_n(
+					'%s subscription',
+					'%s subscriptions',
+					count,
+					'woocommerce-product-stock-alert'
+				),
+				numberFormat.format(count)
+			)
+		}
+		caption={{
+			title: __(
+				'New subscriptions per day',
+				'woocommerce-product-stock-alert'
+			),
+			column: __('Subscriptions', 'woocommerce-product-stock-alert'),
+		}}
+		emptyText={__(
+			'No new subscriptions in this period yet. Each signup from an out-of-stock product shows up here.',
+			'woocommerce-product-stock-alert'
+		)}
+		labels={{
+			today: __('Today', 'woocommerce-product-stock-alert'),
+			date: __('Date', 'woocommerce-product-stock-alert'),
+		}}
+	/>
+);
 
 interface InsightsProps {
 	/** The "Do more with Notifima Pro" card; null with Pro active. */
@@ -606,7 +558,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	// ones arrive, so the layout doesn't jump.
 	const [days, setDays] = useState(30);
 	const [isRefreshing, setIsRefreshing] = useState(false);
-	const [showAllInsights, setShowAllInsights] = useState(false);
 
 	// Help & Support links (`&view=help-support`) scroll to the card once it is drawn.
 	useEffect(() => {
@@ -662,7 +613,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			<div
 				className="nf-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'woocommerce-product-stock-alert')}
+				aria-label={__(
+					'Loading dashboard',
+					'woocommerce-product-stock-alert'
+				)}
 			>
 				<ContainerComponent className="nf-insights-grid">
 					<ColumnComponent grid={6} className="nf-col-60">
@@ -681,7 +635,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const steps = buildSetupSteps(data);
 	const doneSteps = steps.filter((step) => step.done).length;
 	const setupComplete = doneSteps === steps.length;
-	const nextStep = steps.find((step) => !step.done);
 	const insights = buildInsights(data);
 	// The figures start with the first subscriber. Before it, every tile and chart would be zero, and the setup card
 	// already says what to do next, so it is the whole dashboard.
@@ -697,92 +650,46 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 		? data.daily.map((day) => ({ value: day.count }))
 		: undefined;
 	const periodChoices = data.period_choices ?? [7, 30, 90];
-	// The most urgent few, so the list reads as priorities; the rest behind "Show all".
-	const visibleInsights = showAllInsights
-		? insights
-		: insights.slice(0, INSIGHTS_SHOWN);
 
 	const setupCard = setupComplete ? null : (
 		<CardComponent
 			title={__('Get Notifima ready', 'woocommerce-product-stock-alert')}
 			desc={sprintf(
 				/* translators: 1: steps done, 2: total steps. */
-				__('%1$s of %2$s steps done.', 'woocommerce-product-stock-alert'),
+				__(
+					'%1$s of %2$s steps done.',
+					'woocommerce-product-stock-alert'
+				),
 				doneSteps,
 				steps.length
 			)}
-			className="nf-insights-setup"
 			action={
-				<div
-					className="nf-insights-progress"
-					role="progressbar"
-					aria-valuemin={0}
-					aria-valuemax={steps.length}
-					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'woocommerce-product-stock-alert')}
-				>
-					<span
-						style={{
-							width: `${(doneSteps / steps.length) * 100}%`,
-						}}
-					/>
-				</div>
+				<SetupProgressComponent
+					value={doneSteps}
+					max={steps.length}
+					label={__(
+						'Setup progress',
+						'woocommerce-product-stock-alert'
+					)}
+				/>
 			}
 		>
-			<ol className="nf-insights-steps">
-				{steps.map((step, index) => {
-					const state = step.done
-						? 'is-done'
-						: step === nextStep
-							? 'is-current'
-							: 'is-todo';
-
-					return (
-						<li
-							key={step.id}
-							className={state}
-							aria-current={
-								step === nextStep ? 'step' : undefined
-							}
-						>
-							<span
-								className="nf-insights-step-marker"
-								aria-hidden="true"
+			<SetupStepsComponent
+				doneLabel={__('(done)', 'woocommerce-product-stock-alert')}
+				steps={steps.map((step) => ({
+					...step,
+					actions: (
+						<>
+							<a
+								className="admin-btn btn-primary"
+								href={step.link}
 							>
-								{step.done ? (
-									<i className="adminfont-check" />
-								) : (
-									index + 1
-								)}
-							</span>
-							<div className="nf-insights-step-body">
-								<strong>
-									{step.done ? step.doneTitle : step.title}
-									{step.done && (
-										<span className="screen-reader-text">
-											{` ${__('(done)', 'woocommerce-product-stock-alert')}`}
-										</span>
-									)}
-								</strong>
-								{/* Only the step to do now explains itself; the rest stay one quiet line. */}
-								{step === nextStep && (
-									<>
-										<p>{step.detail}</p>
-										<div className="nf-insights-step-actions">
-											<a
-												className="admin-btn btn-purple-bg"
-												href={step.link}
-											>
-												{step.cta}
-											</a>
-										</div>
-									</>
-								)}
-							</div>
-						</li>
-					);
-				})}
-			</ol>
+								{step.cta}
+							</a>
+						</>
+					),
+				}))}
+			/>
 		</CardComponent>
 	);
 
@@ -817,28 +724,24 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<div
-					className="nf-insights-range"
-					role="group"
-					aria-label={__('Reporting period', 'woocommerce-product-stock-alert')}
-				>
-					{periodChoices.map((choice) => (
-						<button
-							key={choice}
-							type="button"
-							aria-pressed={choice === periodDays}
-							className={choice === periodDays ? 'is-active' : ''}
-							disabled={isRefreshing}
-							onClick={() => setDays(choice)}
-						>
-							{sprintf(
-								/* translators: %s: number of days; "30d" means 30 days. */
-								__('%sd', 'woocommerce-product-stock-alert'),
-								choice
-							)}
-						</button>
-					))}
-				</div>
+				<ToggleInput
+					variant="outline"
+					ariaLabel={__(
+						'Reporting period',
+						'woocommerce-product-stock-alert'
+					)}
+					value={String(periodDays)}
+					disabled={isRefreshing}
+					onChange={(next) => setDays(Number(next))}
+					options={periodChoices.map((choice) => ({
+						value: String(choice),
+						label: sprintf(
+							/* translators: %s: number of days; "30d" means 30 days. */
+							__('%sd', 'woocommerce-product-stock-alert'),
+							choice
+						),
+					}))}
+				/>
 			</div>
 
 			<div className={isRefreshing ? 'nf-insights-refreshing' : ''}>
@@ -847,13 +750,19 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					items={[
 						{
 							icon: 'subscriber',
-							label: __('New subscriptions', 'woocommerce-product-stock-alert'),
+							label: __(
+								'New subscriptions',
+								'woocommerce-product-stock-alert'
+							),
 							value: numberFormat.format(
 								subscriptions.new.current
 							),
 							caption: sprintf(
 								/* translators: 1: a number, 2: number of days. */
-								__('%1$s the %2$s days before', 'woocommerce-product-stock-alert'),
+								__(
+									'%1$s the %2$s days before',
+									'woocommerce-product-stock-alert'
+								),
 								numberFormat.format(subscriptions.new.previous),
 								periodDays
 							),
@@ -863,7 +772,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'person',
-							label: __('Shoppers waiting', 'woocommerce-product-stock-alert'),
+							label: __(
+								'Shoppers waiting',
+								'woocommerce-product-stock-alert'
+							),
 							value: numberFormat.format(waiting),
 							caption: sprintf(
 								/* translators: %s: number of products. */
@@ -878,7 +790,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'revenue',
-							label: __('Demand waiting', 'woocommerce-product-stock-alert'),
+							label: __(
+								'Demand waiting',
+								'woocommerce-product-stock-alert'
+							),
 							value: formatMoney(
 								products.demand_value,
 								data.currency
@@ -896,17 +811,26 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'mail',
-							label: __('Back-in-stock emails sent', 'woocommerce-product-stock-alert'),
+							label: __(
+								'Back-in-stock emails sent',
+								'woocommerce-product-stock-alert'
+							),
 							value: numberFormat.format(
 								byStatus.notification_sent ?? 0
 							),
-							caption: __('Since Notifima was installed', 'woocommerce-product-stock-alert'),
+							caption: __(
+								'Since Notifima was installed',
+								'woocommerce-product-stock-alert'
+							),
 							badge:
 								failedEmails > 0
 									? {
 											text: sprintf(
 												/* translators: %s: number of failed emails. */
-												__('%s failed', 'woocommerce-product-stock-alert'),
+												__(
+													'%s failed',
+													'woocommerce-product-stock-alert'
+												),
 												numberFormat.format(
 													failedEmails
 												)
@@ -921,386 +845,391 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 			<ContainerComponent className="nf-insights-grid">
 				<ColumnComponent grid={8}>
-					<div className="nf-insights-stack">
-						{(insights.length > 0 || setupComplete) && (
-							<CardComponent
-								title={__('Needs your attention', 'woocommerce-product-stock-alert')}
-								desc={
-									insights.length > 0
-										? sprintf(
-												/* translators: %s: number of items. */
-												_n(
-													'%s thing to look at',
-													'%s things to look at',
-													insights.length,
-													'woocommerce-product-stock-alert'
-												),
-												numberFormat.format(
-													insights.length
-												)
-											)
-										: __(
-												'Nothing waiting on you',
-												'woocommerce-product-stock-alert'
-											)
-								}
-							>
-								{insights.length > 0 ? (
-									<>
-										<ul className="nf-insights-list">
-											{visibleInsights.map((insight) => (
-												<li
-													key={insight.id}
-													className={`is-${insight.severity}`}
-												>
-													<span
-														className="nf-insights-severity"
-														title={
-															SEVERITY_LABEL[
-																insight.severity
-															]
-														}
-													>
-														<i
-															className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{
-																SEVERITY_LABEL[
-																	insight
-																		.severity
-																]
-															}
-														</span>
-													</span>
-													<span className="nf-insights-list-text">
-														<strong>
-															{insight.title}
-														</strong>
-														<span>
-															{insight.detail}
-														</span>
-													</span>
-													<a
-														className="nf-insights-action"
-														href={insight.link}
-													>
-														{insight.cta}
-														<i
-															className="adminfont-arrow-right"
-															aria-hidden="true"
-														/>
-													</a>
-												</li>
-											))}
-										</ul>
-										{insights.length > INSIGHTS_SHOWN && (
-											<button
-												type="button"
-												className="nf-insights-more nf-insights-toggle"
-												aria-expanded={showAllInsights}
-												onClick={() =>
-													setShowAllInsights(
-														!showAllInsights
-													)
-												}
-											>
-												{showAllInsights
-													? __(
-															'Show fewer',
-															'woocommerce-product-stock-alert'
-														)
-													: sprintf(
-															/* translators: %s: number of items. */
-															__(
-																'Show all %s',
-																'woocommerce-product-stock-alert'
-															),
-															insights.length
-														)}
-											</button>
-										)}
-									</>
-								) : (
-									<p className="nf-insights-clear">
-										<i
-											className="adminfont-check"
-											aria-hidden="true"
-										/>
-										{__(
-											'Shoppers are subscribing and being told when their products are back.',
-											'woocommerce-product-stock-alert'
-										)}
-									</p>
-								)}
-							</CardComponent>
-						)}
-
+					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
-							title={__('New subscriptions per day', 'woocommerce-product-stock-alert')}
-							desc={sprintf(
-								/* translators: 1: number of subscriptions, 2: number of days. */
-								_n(
-									'%1$s in the last %2$s days',
-									'%1$s in the last %2$s days',
-									subscriptions.new.current,
-									'woocommerce-product-stock-alert'
-								),
-								numberFormat.format(subscriptions.new.current),
-								periodDays
+							title={__(
+								'Needs your attention',
+								'woocommerce-product-stock-alert'
 							)}
-						>
-							<div
-								className={
-									isRefreshing ? 'nf-insights-refreshing' : ''
-								}
-							>
-								<DailyTrend daily={data.daily} />
-							</div>
-						</CardComponent>
-
-						<CardComponent
-							title={__('Most-wanted products', 'woocommerce-product-stock-alert')}
-							desc={__('By shoppers waiting now', 'woocommerce-product-stock-alert')}
-							action={
-								notifimaAppLocalizer.is_data_populated ? (
-									<a
-										className="nf-insights-more"
-										href={TAB.inventory}
-									>
-										{__('All products', 'woocommerce-product-stock-alert')}
-										<i
-											className="adminfont-arrow-right"
-											aria-hidden="true"
-										/>
-									</a>
-								) : undefined
+							desc={
+								insights.length > 0
+									? sprintf(
+											/* translators: %s: number of items. */
+											_n(
+												'%s thing to look at',
+												'%s things to look at',
+												insights.length,
+												'woocommerce-product-stock-alert'
+											),
+											numberFormat.format(insights.length)
+										)
+									: __(
+											'Nothing waiting on you',
+											'woocommerce-product-stock-alert'
+										)
 							}
 						>
-							{data.top_products.length > 0 ? (
-								<table className="nf-insights-table">
-									<thead>
-										<tr>
-											<th scope="col">
-												{__('Product', 'woocommerce-product-stock-alert')}
-											</th>
-											<th scope="col">
-												{__('Waiting', 'woocommerce-product-stock-alert')}
-											</th>
-											<th
-												scope="col"
-												className="is-number"
-											>
-												{sprintf(
-													/* translators: %s: number of days. */
-													__('New, %sd', 'woocommerce-product-stock-alert'),
-													periodDays
-												)}
-											</th>
-											<th scope="col">
-												{__('Stock', 'woocommerce-product-stock-alert')}
-											</th>
-											<th scope="col">
-												<span className="screen-reader-text">
-													{__(
-														'Edit product',
+							{insights.length > 0 ? (
+								<>
+									<AttentionListComponent
+										severityLabels={SEVERITY_LABEL}
+										items={insights}
+										limit={INSIGHTS_SHOWN}
+										toggleLabels={{
+											showFewer: __(
+												'Show fewer',
+												'woocommerce-product-stock-alert'
+											),
+											showAll: (count) =>
+												sprintf(
+													/* translators: %s: number of items. */
+													__(
+														'Show all %s',
 														'woocommerce-product-stock-alert'
-													)}
-												</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										{data.top_products.map((product) => (
-											<tr key={product.product_id}>
-												<td className="nf-insights-table-title">
-													{product.name ||
-														__(
-															'Deleted product',
-															'woocommerce-product-stock-alert'
-														)}
-												</td>
-												<td>
-													<span className="nf-insights-meter">
-														<span
-															className="nf-insights-meter-bar"
-															aria-hidden="true"
-														>
-															<span
-																style={{
-																	width: `${(product.waiting / topMax) * 100}%`,
-																}}
-															/>
-														</span>
-														{numberFormat.format(
-															product.waiting
-														)}
-													</span>
-												</td>
-												<td className="is-number">
-													{numberFormat.format(
-														product.new
-													)}
-												</td>
-												<td>
-													<span
-														className={`nf-insights-status-tag is-${product.stock_status || 'unknown'}`}
-													>
-														{STOCK_LABEL[
-															product.stock_status
-														] ?? '—'}
-													</span>
-												</td>
-												<td className="nf-insights-table-action">
-													{product.edit_url && (
-														<a
-															href={
-																product.edit_url
-															}
-														>
-															{__(
-																'Edit product',
-																'woocommerce-product-stock-alert'
-															)}
-														</a>
-													)}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+													),
+													count
+												),
+										}}
+									/>
+								</>
 							) : (
-								<p className="nf-insights-empty">
+								<EmptyStateComponent
+									inline
+									icon="check"
+									tone="success"
+								>
 									{__(
-										'No one is waiting for a product right now. Products with shoppers waiting are ranked here.',
+										'Shoppers are subscribing and being told when their products are back.',
 										'woocommerce-product-stock-alert'
 									)}
-								</p>
+								</EmptyStateComponent>
 							)}
 						</CardComponent>
-					</div>
+					)}
+
+					<CardComponent
+						title={__(
+							'New subscriptions per day',
+							'woocommerce-product-stock-alert'
+						)}
+						desc={sprintf(
+							/* translators: 1: number of subscriptions, 2: number of days. */
+							_n(
+								'%1$s in the last %2$s days',
+								'%1$s in the last %2$s days',
+								subscriptions.new.current,
+								'woocommerce-product-stock-alert'
+							),
+							numberFormat.format(subscriptions.new.current),
+							periodDays
+						)}
+					>
+						<div
+							className={
+								isRefreshing ? 'nf-insights-refreshing' : ''
+							}
+						>
+							<DailyTrend daily={data.daily} />
+						</div>
+					</CardComponent>
+
+					<CardComponent
+						title={__(
+							'Most-wanted products',
+							'woocommerce-product-stock-alert'
+						)}
+						desc={__(
+							'By shoppers waiting now',
+							'woocommerce-product-stock-alert'
+						)}
+						action={
+							notifimaAppLocalizer.is_data_populated ? (
+								<a
+									className="nf-insights-more"
+									href={TAB.inventory}
+								>
+									{__(
+										'All products',
+										'woocommerce-product-stock-alert'
+									)}
+									<i
+										className="adminfont-arrow-right"
+										aria-hidden="true"
+									/>
+								</a>
+							) : undefined
+						}
+					>
+						{data.top_products.length > 0 ? (
+							<table className="nf-insights-table">
+								<thead>
+									<tr>
+										<th scope="col">
+											{__(
+												'Product',
+												'woocommerce-product-stock-alert'
+											)}
+										</th>
+										<th scope="col">
+											{__(
+												'Waiting',
+												'woocommerce-product-stock-alert'
+											)}
+										</th>
+										<th scope="col" className="is-number">
+											{sprintf(
+												/* translators: %s: number of days. */
+												__(
+													'New, %sd',
+													'woocommerce-product-stock-alert'
+												),
+												periodDays
+											)}
+										</th>
+										<th scope="col">
+											{__(
+												'Stock',
+												'woocommerce-product-stock-alert'
+											)}
+										</th>
+										<th scope="col">
+											<span className="screen-reader-text">
+												{__(
+													'Edit product',
+													'woocommerce-product-stock-alert'
+												)}
+											</span>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.top_products.map((product) => (
+										<tr key={product.product_id}>
+											<td className="nf-insights-table-title">
+												{product.name ||
+													__(
+														'Deleted product',
+														'woocommerce-product-stock-alert'
+													)}
+											</td>
+											<td>
+												<StatComponent
+													variant="meter"
+													value={product.waiting}
+													max={topMax}
+													label={numberFormat.format(
+														product.waiting
+													)}
+												/>
+											</td>
+											<td className="is-number">
+												{numberFormat.format(
+													product.new
+												)}
+											</td>
+											<td>
+												<BadgeComponent
+													variant="dot"
+													color={
+														STOCK_COLOR[
+															product.stock_status
+														] ?? 'gray'
+													}
+													text={
+														STOCK_LABEL[
+															product.stock_status
+														] ?? '—'
+													}
+												/>
+											</td>
+											<td className="nf-insights-table-action">
+												{product.edit_url && (
+													<a href={product.edit_url}>
+														{__(
+															'Edit product',
+															'woocommerce-product-stock-alert'
+														)}
+													</a>
+												)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'No one is waiting for a product right now. Products with shoppers waiting are ranked here.',
+									'woocommerce-product-stock-alert'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 				</ColumnComponent>
 
 				<ColumnComponent grid={4}>
-					<div className="nf-insights-stack">
-						{team}
-						{setupCard}
-						<CardComponent
-							title={__('Notification health', 'woocommerce-product-stock-alert')}
-							desc={
-								setup.email_enabled
-									? __(
-											'Back-in-stock emails are going out',
-											'woocommerce-product-stock-alert'
-										)
-									: __(
-											'The back-in-stock email is off',
-											'woocommerce-product-stock-alert'
-										)
-							}
-						>
-							<dl className="nf-insights-pulse">
-								<div>
-									<dt>{__('Back-in-stock email', 'woocommerce-product-stock-alert')}</dt>
-									<dd>
-										<span
-											className={`nf-insights-dot ${setup.email_enabled ? 'is-good' : 'is-off'}`}
-											aria-hidden="true"
-										/>
+					{team}
+					{setupCard}
+					<CardComponent
+						title={__(
+							'Notification health',
+							'woocommerce-product-stock-alert'
+						)}
+						desc={
+							setup.email_enabled
+								? __(
+										'Back-in-stock emails are going out',
+										'woocommerce-product-stock-alert'
+									)
+								: __(
+										'The back-in-stock email is off',
+										'woocommerce-product-stock-alert'
+									)
+						}
+					>
+						<dl className="nf-insights-pulse">
+							<div>
+								<dt>
+									{__(
+										'Back-in-stock email',
+										'woocommerce-product-stock-alert'
+									)}
+								</dt>
+								<dd>
+									<BadgeComponent
+										variant="dot"
+										color={
+											setup.email_enabled
+												? 'green'
+												: 'gray'
+										}
+									>
 										<a href={setup.email_url}>
 											{setup.email_enabled
-												? __('On', 'woocommerce-product-stock-alert')
-												: __('Off', 'woocommerce-product-stock-alert')}
+												? __(
+														'On',
+														'woocommerce-product-stock-alert'
+													)
+												: __(
+														'Off',
+														'woocommerce-product-stock-alert'
+													)}
 										</a>
-									</dd>
-								</div>
-								<div>
-									<dt>{__('Emails sent', 'woocommerce-product-stock-alert')}</dt>
-									<dd>
-										{numberFormat.format(
-											byStatus.notification_sent ?? 0
-										)}
-									</dd>
-								</div>
-								<div>
-									<dt>{__('Failed', 'woocommerce-product-stock-alert')}</dt>
-									<dd>{numberFormat.format(failedEmails)}</dd>
-								</div>
-								<div>
-									<dt>{__('Unsubscribed', 'woocommerce-product-stock-alert')}</dt>
-									<dd>
-										{numberFormat.format(
-											byStatus.unsubscribed ?? 0
-										)}
-									</dd>
-								</div>
-							</dl>
-						</CardComponent>
+									</BadgeComponent>
+								</dd>
+							</div>
+							<div>
+								<dt>
+									{__(
+										'Emails sent',
+										'woocommerce-product-stock-alert'
+									)}
+								</dt>
+								<dd>
+									{numberFormat.format(
+										byStatus.notification_sent ?? 0
+									)}
+								</dd>
+							</div>
+							<div>
+								<dt>
+									{__(
+										'Failed',
+										'woocommerce-product-stock-alert'
+									)}
+								</dt>
+								<dd>{numberFormat.format(failedEmails)}</dd>
+							</div>
+							<div>
+								<dt>
+									{__(
+										'Unsubscribed',
+										'woocommerce-product-stock-alert'
+									)}
+								</dt>
+								<dd>
+									{numberFormat.format(
+										byStatus.unsubscribed ?? 0
+									)}
+								</dd>
+							</div>
+						</dl>
+					</CardComponent>
 
-						<CardComponent
-							title={__('Latest subscribers', 'woocommerce-product-stock-alert')}
-							desc={__('Most recent first', 'woocommerce-product-stock-alert')}
-							action={
-								data.recent.length > 0 &&
-								notifimaAppLocalizer.is_data_populated ? (
-									<a
-										className="nf-insights-more"
-										href={TAB.subscribers}
-									>
-										{__('View all', 'woocommerce-product-stock-alert')}
-										<i
-											className="adminfont-arrow-right"
-											aria-hidden="true"
+					<CardComponent
+						title={__(
+							'Latest subscribers',
+							'woocommerce-product-stock-alert'
+						)}
+						desc={__(
+							'Most recent first',
+							'woocommerce-product-stock-alert'
+						)}
+						action={
+							data.recent.length > 0 &&
+							notifimaAppLocalizer.is_data_populated ? (
+								<a
+									className="nf-insights-more"
+									href={TAB.subscribers}
+								>
+									{__(
+										'View all',
+										'woocommerce-product-stock-alert'
+									)}
+									<i
+										className="adminfont-arrow-right"
+										aria-hidden="true"
+									/>
+								</a>
+							) : undefined
+						}
+					>
+						{data.recent.length > 0 ? (
+							<ActivityListComponent
+								variant="rows"
+								items={data.recent.map((subscriber, index) => ({
+									id: `${subscriber.date}-${index}`,
+									media: (
+										<AvatarComponent
+											name={subscriber.email || '?'}
 										/>
-									</a>
-								) : undefined
-							}
-						>
-							{data.recent.length > 0 ? (
-								<ul className="nf-insights-recent">
-									{data.recent.map((subscriber, index) => (
-										<li key={`${subscriber.date}-${index}`}>
-											<span
-												className="nf-insights-avatar"
-												aria-hidden="true"
-											>
-												{(subscriber.email || '?')
-													.charAt(0)
-													.toUpperCase()}
-											</span>
-											<span className="nf-insights-recent-text">
-												<strong>{subscriber.email}</strong>
-												<span>
-													{subscriber.product ||
-														__(
-															'Deleted product',
-															'woocommerce-product-stock-alert'
-														)}
-												</span>
-											</span>
-											<span className="nf-insights-recent-meta">
-												<span
-													className={`nf-insights-status-tag is-${subscriber.status}`}
-												>
-													{STATUS_LABEL[
-														subscriber.status
-													] ?? subscriber.status}
-												</span>
-												<time dateTime={subscriber.date}>
-													{formatAgo(subscriber.date)}
-												</time>
-											</span>
-										</li>
-									))}
-								</ul>
-							) : (
-								<p className="nf-insights-empty">
-									{__('No subscribers yet.', 'woocommerce-product-stock-alert')}
-								</p>
-							)}
-						</CardComponent>
-					</div>
+									),
+									title: subscriber.email,
+									desc:
+										subscriber.product ||
+										__(
+											'Deleted product',
+											'woocommerce-product-stock-alert'
+										),
+									badge: (
+										<BadgeComponent
+											variant="dot"
+											color={
+												STATUS_COLOR[subscriber.status]
+											}
+											text={
+												STATUS_LABEL[
+													subscriber.status
+												] ?? subscriber.status
+											}
+										/>
+									),
+									timestamp: (
+										<time dateTime={subscriber.date}>
+											{formatAgo(subscriber.date)}
+										</time>
+									),
+								}))}
+							/>
+						) : (
+							<EmptyStateComponent inline>
+								{__(
+									'No subscribers yet.',
+									'woocommerce-product-stock-alert'
+								)}
+							</EmptyStateComponent>
+						)}
+					</CardComponent>
 				</ColumnComponent>
 			</ContainerComponent>
 

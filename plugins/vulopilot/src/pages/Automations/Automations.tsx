@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent, ProPopupComponent, TypographyComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../../components/Popup/Popup';
-import { SectionHead } from '../../components/ui';
+
 import { DOCS_URL } from '../../services/links';
 import BuiltinAutomations from './BuiltinAutomations';
 import AutomationsProPreview, { CUSTOM_AUTOMATIONS } from './AutomationsProPreview';
@@ -26,43 +25,38 @@ const Automations = () => {
 				headerDescription={__('Routine work VuloPilot runs for you on a schedule, so you never have to remember it.', 'vulopilot')}
 				headerCustomContent={
 					<ButtonInput
-						buttons={{
-							text: __('Create automation', 'vulopilot'),
-							icon: 'pro-tag',
-							color: 'purple',
-							onClick: openPro,
-						}}
+						buttons={[
+							{
+								text: __('Create automation', 'vulopilot'),
+								icon: 'pro-tag',
+								color: 'secondary',
+								onClick: openPro,
+							},
+						]}
 					/>
 				}
 			/>
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-automations">
-						<SectionHead title={__('Included with VuloPilot', 'vulopilot')} />
+					<div className="zyra-page vp-automations">
+						<div className="zyra-section-head"><TypographyComponent variant="h4" as="h2">{__('Included with VuloPilot', 'vulopilot')}</TypographyComponent></div>
 						<BuiltinAutomations />
 
 						<AutomationsProPreview onLearnMore={openPro} />
 
-						<section className="vp-card vp-auto-learn">
-							<div className="vp-card-body">
-								<i className="adminfont-document" aria-hidden="true" />
-								<span>
-									<strong>{__('New to automations?', 'vulopilot')}</strong>
-									{__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
-								</span>
-								<a className="vp-card-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
-									{__('Read the guide', 'vulopilot')}
-									<i className="adminfont-external" aria-hidden="true" />
-								</a>
-							</div>
-						</section>
+						<CardComponent
+							titleIcon="document"
+							title={__('New to automations?', 'vulopilot')}
+							desc={__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
+							link={{ label: __('Read the guide', 'vulopilot'), href: DOCS_URL, target: '_blank' }}
+						/>
 					</div>
 				</ColumnComponent>
 			</ContainerComponent>
 
 			<PopupComponent open={isProPopupOpen} onClose={() => setIsProPopupOpen(false)} width={46} height="auto" position="lightbox">
-				<ShowProPopup feature={CUSTOM_AUTOMATIONS} />
+				<ProPopupComponent feature={CUSTOM_AUTOMATIONS} />
 			</PopupComponent>
 		</>
 	);

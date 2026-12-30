@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
 import ProSample from '../../components/ProSample/ProSample';
 
 /** Made-up incidents in the shape of Pro's Incident reports table. */
@@ -38,41 +39,32 @@ const SAMPLE_INCIDENTS = [
  * ships no incident code; with Pro, its own panel takes this place.
  */
 const IncidentReportsSample = () => (
-	<section className="vp-card vp-sec-incidents">
-		<header className="vp-card-head">
-			<div className="vp-card-title">
-				<span className="vp-card-icon" aria-hidden="true">
-					<i className="adminfont-report" />
-				</span>
-				<div>
-					<h3>{__('Incident reports', 'vulopilot')}</h3>
-					<p>{__('Every security event on one timeline: what happened, how serious, what caught it.', 'vulopilot')}</p>
-				</div>
-			</div>
-		</header>
-		<div className="vp-card-body">
-			<ProSample
-				feature={{
-					title: __('Incident reports', 'vulopilot'),
-					description: __('A log of every security incident with its severity, the check that caught it and when.', 'vulopilot'),
-					icon: 'report',
-				}}
-				text={__('Keep a record of every incident, from first sign to fix.', 'vulopilot')}
-				cta={__('Unlock incident reports', 'vulopilot')}
-			>
-				<ul className="vp-incidents">
-					{SAMPLE_INCIDENTS.map((incident) => (
-						<li key={incident.title}>
-							<span className={`vp-incident-sev is-${incident.severity}`}>{incident.label}</span>
-							<strong>{incident.title}</strong>
-							<span className="vp-incident-by">{incident.by}</span>
-							<span className="vp-incident-when">{incident.when}</span>
-						</li>
-					))}
-				</ul>
-			</ProSample>
-		</div>
-	</section>
+	<CardComponent
+		title={__('Incident reports', 'vulopilot')}
+		titleIcon="report"
+		desc={__('Every security event on one timeline: what happened, how serious, what caught it.', 'vulopilot')}
+	>
+		<ProSample
+			feature={{
+				title: __('Incident reports', 'vulopilot'),
+				description: __('A log of every security incident with its severity, the check that caught it and when.', 'vulopilot'),
+				icon: 'report',
+			}}
+			text={__('Keep a record of every incident, from first sign to fix.', 'vulopilot')}
+			cta={__('Unlock incident reports', 'vulopilot')}
+		>
+			<ul className="vp-incidents">
+				{SAMPLE_INCIDENTS.map((incident) => (
+					<li key={incident.title}>
+						<span className={`vp-incident-sev is-${incident.severity}`}>{incident.label}</span>
+						<strong>{incident.title}</strong>
+						<span className="vp-incident-by">{incident.by}</span>
+						<span className="vp-incident-when">{incident.when}</span>
+					</li>
+				))}
+			</ul>
+		</ProSample>
+	</CardComponent>
 );
 
 export default IncidentReportsSample;

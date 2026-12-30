@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { Skeleton } from '../../components/ui';
+import { SkeletonComponent, ButtonInput } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_SCANNER_IDS } from './accessibilityChecks';
 import AccessibilityChecksGrid from './AccessibilityChecksGrid';
@@ -105,14 +105,14 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 								: __("You're all caught up - no open accessibility issues right now.", 'vulopilot')}
 						</p>
 						{total > 0 && (
-							<button type="button" className="vp-a11y-btn" onClick={() => onReviewIssues('important')}>
+							<ButtonInput unstyled type="button" className="vp-a11y-btn" onClick={() => onReviewIssues('important')}>
 								{__('Review important issues', 'vulopilot')}
 								<i className="adminfont-pagination-right-arrow" aria-hidden="true" />
-							</button>
+							</ButtonInput>
 						)}
 					</>
 				) : (
-					<Skeleton size="hero" />
+					<SkeletonComponent variant="rectangular" height={5.5} />
 				)}
 			</div>
 			<AccessibilityChecksGrid onReview={onReviewIssues} />

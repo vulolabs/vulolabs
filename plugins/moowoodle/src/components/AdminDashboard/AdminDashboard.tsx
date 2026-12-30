@@ -5,11 +5,12 @@ import {
 	NavigatorHeaderComponent,
 	PopupComponent,
 	TabsComponent,
+	ProPopupComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ShowProPopup from '../Popup/Popup';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 
@@ -79,19 +80,19 @@ const AdminDashboard = () => {
 	// page's one prominent button, Upgrade to Pro, which opens the Pro popup (features, plans, buy) like every other
 	// upgrade button in MooWoodle.
 	const actions = isPro ? (
-		<a className="admin-btn btn-purple" href="#&tab=courses">
+		<a className="admin-btn btn-secondary" href="#&tab=courses">
 			<i className="adminfont-catalog" aria-hidden="true"></i>
 			{__('View courses', 'moowoodle')}
 		</a>
 	) : (
-		<button
+		<ButtonInput unstyled
 			type="button"
 			className="admin-btn mw-upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
 			{__('Upgrade to Pro', 'moowoodle')}
-		</button>
+		</ButtonInput>
 	);
 
 	return (
@@ -140,7 +141,7 @@ const AdminDashboard = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</>

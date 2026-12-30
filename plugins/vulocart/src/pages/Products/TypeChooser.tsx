@@ -7,8 +7,7 @@ import { getApiLink } from '@zyra/core';
 import { showToast } from '../../services/rest-errors';
 import { TYPE_PROFILES, lockedSubtypeModule, type TypeProfile } from './typeProfiles';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
-import Popup from '../../components/Popup/Popup';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import './type-chooser.scss';
 
@@ -218,7 +217,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		return (
 			<li key={ key }>
 				{ isPro ? (
-					<button
+					<ButtonInput unstyled
 						type="button"
 						className="vc-type-tile"
 						aria-label={ sprintf( /* translators: 1: product type, 2: what it is. */ __( '%1$s is in VuloCart Pro. %2$s', 'vulocart' ), profile.label, profile.hint ) }
@@ -228,7 +227,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						<span className="vc-type-tip" role="tooltip">
 							<b>{ sprintf( /* translators: %s: product type. */ __( '%s is in Pro.', 'vulocart' ), profile.label ) }</b> { profile.hint } <em>{ __( 'See plans →', 'vulocart' ) }</em>
 						</span>
-					</button>
+					</ButtonInput>
 				) : (
 					<div className="vc-type-tile is-static" title={ profile.hint }>
 						{ body }
@@ -255,7 +254,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				<ul className={ `vc-type-big${ available.length > 2 ? ' is-many' : '' }` }>
 					{ available.map( ( { key, kind: startKind, profile } ) => (
 						<li key={ key }>
-							<button type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
+							<ButtonInput unstyled type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
 								<span className="vc-type-card-icon" aria-hidden="true">
 									<i className={ `adminfont-${ profile.icon }` } />
 								</span>
@@ -270,7 +269,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 								<span className="vc-type-card-go" aria-hidden="true">
 									<i className="adminfont-arrow-right" />
 								</span>
-							</button>
+							</ButtonInput>
 						</li>
 					) ) }
 				</ul>
@@ -294,9 +293,11 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 								tile(
 									card,
 									card.needs ? (
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: activating === card.needs.module
-												? __( 'Turning on…', 'vulocart' )
-												: __( 'Turn on', 'vulocart' ), color: 'purple', className: 'is-small vc-type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [
+													{ text: activating === card.needs.module
+													? __( 'Turning on…', 'vulocart' )
+													: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small vc-type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating },
+												] } />
 									) : undefined
 								)
 							) }
@@ -333,7 +334,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 
 			{ proType && (
 				<PopupComponent position="lightbox" open onClose={ () => setProType( null ) } width={ 46 } height="auto">
-					<Popup feature={ { title: proType.label, description: proType.hint, icon: proType.icon } } />
+					<ProPopupComponent feature={ { title: proType.label, description: proType.hint, icon: proType.icon } } />
 				</PopupComponent>
 			) }
 		</div>

@@ -14,8 +14,6 @@ export interface AiChatCardPrompt {
 export interface AiChatCardProps<TTurn> {
 	guarded?: boolean;
 	sendingAvatarIcon?: string;
-	/** Passed straight through to ChatComposerCard's own `cardClassName`. */
-	cardClassName?: string;
 	cardTitle?: ReactNode;
 	cardTitleIcon?: string;
 	cardDesc?: ReactNode;
@@ -49,7 +47,6 @@ export interface AiChatCardProps<TTurn> {
 const AiChatCard = <TTurn,>({
 	guarded = true,
 	sendingAvatarIcon = 'person',
-	cardClassName = 'ai-copilot-main-chat',
 	cardTitle = 'Chat with VuloPilot',
 	cardTitleIcon = 'ai',
 	cardDesc = 'Ask anything about your website, performance, security, content and more.',
@@ -72,7 +69,6 @@ const AiChatCard = <TTurn,>({
 	<ChatComposerCard<TTurn>
 		guarded={guarded}
 		sendingAvatarIcon={sendingAvatarIcon}
-		cardClassName={cardClassName}
 		cardTitle={cardTitle}
 		cardTitleIcon={cardTitleIcon}
 		cardDesc={cardDesc}
@@ -87,22 +83,26 @@ const AiChatCard = <TTurn,>({
 					)}
 					{onNewChat && (
 						<ButtonInput
-							buttons={{
-								text: __('New Chat', 'vulopilot'),
-								leftIcon: 'plus',
-								color: 'text-purple',
-								onClick: onNewChat,
-							}}
+							buttons={[
+								{
+									text: __('New Chat', 'vulopilot'),
+									leftIcon: 'plus',
+									color: 'text-primary',
+									onClick: onNewChat,
+								},
+							]}
 						/>
 					)}
 					{onOpenHistoryPopup && (
 						<ButtonInput
-							buttons={{
-								text: __('Chat History', 'vulopilot'),
-								leftIcon: 'clock',
-								color: 'purple',
-								onClick: onOpenHistoryPopup,
-							}}
+							buttons={[
+								{
+									text: __('Chat History', 'vulopilot'),
+									leftIcon: 'clock',
+									color: 'secondary',
+									onClick: onOpenHistoryPopup,
+								},
+							]}
 						/>
 					)}
 				</>

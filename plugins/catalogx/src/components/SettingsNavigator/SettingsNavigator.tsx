@@ -10,11 +10,14 @@ import {
 	useModules,
 	useSetting,
 } from '@zyra/core';
-import { NavigatorComponent, type SaveStatus } from '@zyra/components';
+import {
+	NavigatorComponent,
+	useCollapsibleMenu,
+	type SaveStatus,
+	ProPopupComponent,
+} from '@zyra/components';
 import { getTemplateData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import PluginModules from '../Modules/Modules';
-import useCollapsibleMenu from './useCollapsibleMenu';
 
 type NavigatorType = 'settings';
 
@@ -213,7 +216,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			setting={setting}
 			updateSetting={updateSetting}
 			modules={modules}
-			Popup={ShowProPopup}
+			Popup={ProPopupComponent}
 			// A tab opts in to the card-per-section layout with `groupBySections: true`.
 			groupBySections={settingModal?.groupBySections}
 			onSaveStatusChange={onSaveStatusChange}
@@ -237,7 +240,11 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 	title,
 }) => {
 	const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
-	const { menuClassName, menuToggle } = useCollapsibleMenu();
+	const { menuClassName, menuToggle } = useCollapsibleMenu({
+		storageKey: 'catalogx_settings_menu_collapsed',
+		collapseLabel: __('Collapse menu', 'woocommerce-catalog-enquiry'),
+		expandLabel: __('Expand menu', 'woocommerce-catalog-enquiry'),
+	});
 	const settingsArray = expandSubTabs(
 		getAvailableSettings(
 			getTemplateData(type),
@@ -279,8 +286,8 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 				}
 				Link={Link}
 				settingName={title}
-				// `admin-settings` is the class zyra scopes its settings spacing under; `catalogx-settings` is the
-				// one styles/design-system.scss draws the section menu and cards with.
+				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
+				// `catalogx-settings` scopes this plugin's own settings tweaks in styles/design-system.scss.
 				className={`admin-settings catalogx-settings ${menuClassName}`}
 				customContent={menuToggle}
 				menuIcon

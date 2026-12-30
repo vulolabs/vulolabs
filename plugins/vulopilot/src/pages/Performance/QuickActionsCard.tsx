@@ -2,12 +2,11 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
-import { IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
+
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 type Impact = 'high' | 'medium' | 'low';
 
@@ -67,7 +66,7 @@ const GROUPS: FixGroup[] = [
 				id: 'preload-resources',
 				scanners: ['fonts'],
 				icon: 'cloud-upload',
-				tone: 'violet',
+				tone: 'primary',
 				title: __('Preload key files', 'vulopilot'),
 				desc: __('Your logo and main stylesheet start loading first, so pages appear sooner.', 'vulopilot'),
 				impact: 'medium',
@@ -93,7 +92,7 @@ const GROUPS: FixGroup[] = [
 				id: 'minify-css-js',
 				scanners: ['css-optimization', 'javascript-optimization'],
 				icon: 'coding',
-				tone: 'violet',
+				tone: 'primary',
 				title: __('Minify CSS & JS', 'vulopilot'),
 				desc: __('Rebuilds smaller style and script files through your optimization plugin.', 'vulopilot'),
 				impact: 'medium',
@@ -232,7 +231,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	const others = ALL_FIXES.filter((fix) => !recommended.some((item) => item.fix.id === fix.id));
 
 	const button = (fix: Fix, result?: Result) => (
-		<button
+		<ButtonInput unstyled
 			type="button"
 			className={`vp-fix-btn${fix.confirm ? ' is-careful' : ''}`}
 			disabled={Boolean(runningId)}
@@ -248,7 +247,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 			) : (
 				fix.button
 			)}
-		</button>
+		</ButtonInput>
 	);
 
 	/** One fix as a row: icon, name with its tags, what it does (or just did), why it is recommended, its button. */
@@ -261,7 +260,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 				key={fix.id}
 				className={`vp-action${reason ? ' is-recommended' : ''}${result ? (result.ok ? ' is-done' : ' is-info') : ''}`}
 			>
-				<IconTile icon={result?.ok ? 'check' : fix.icon} tone={result?.ok ? 'green' : fix.tone} size="sm" />
+				<IconComponent variant="tile" name={result?.ok ? 'check' : fix.icon} tone={result?.ok ? 'green' : fix.tone} tileSize="sm" />
 				<div className="vp-action-main">
 					<div className="vp-action-name">
 						<strong className="vp-action-title">{fix.title}</strong>
@@ -290,28 +289,21 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	};
 
 	return (
-		<section className="vp-card vp-fixes" id="performance-quick-actions-card">
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-speed" />
-					</span>
-					<div>
-						<h3>{__('What to do next', 'vulopilot')}</h3>
-						<p>
-							{__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}
-						</p>
-					</div>
-				</div>
-			</header>
-
-			<div className="vp-card-body vp-fixes-body">
+		<CardComponent
+			className="vp-fixes"
+			id="performance-quick-actions-card"
+			title={__('What to do next', 'vulopilot')}
+			titleIcon="speed"
+			desc={__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}
+		>
+			<div className="vp-fixes-body">
 				{recommended.length > 0 ? (
 					<section className="vp-fixes-group is-recommended">
 						<div className="vp-fixes-group-head">
 							<h4>{__('Recommended for your site', 'vulopilot')}</h4>
 							<p>{__('Your last scan found an issue each of these fixes solves.', 'vulopilot')}</p>
-						</div>
+						
+			</div>
 						<ul className="vp-actions">{recommended.map(({ fix, reason }) => tile(fix, reason))}</ul>
 					</section>
 				) : (
@@ -336,23 +328,23 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 
 			<PopupComponent open={Boolean(confirming)} onClose={() => setConfirming(null)} width={28} height="auto" position="lightbox">
 				{confirming && (
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={confirming.title}
-						confirmMessage={
+						message={
 							<>
 								{confirming.confirm}{' '}
 								<a href="#&tab=site-health&subtab=backups">{__('Make a backup first', 'vulopilot')}</a>
 							</>
 						}
-						confirmYesText={confirming.button}
-						confirmNoText={__('Cancel', 'vulopilot')}
+						confirmText={confirming.button}
+						cancelText={__('Cancel', 'vulopilot')}
 						onConfirm={() => run(confirming)}
 						onCancel={() => setConfirming(null)}
+						confirmIcon="check"
 					/>
 				)}
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };
 

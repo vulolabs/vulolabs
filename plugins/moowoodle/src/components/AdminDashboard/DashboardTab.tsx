@@ -1,11 +1,19 @@
 /* global moowoodleAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import {
+	CardComponent,
+	NoticeManager,
+	PopupComponent,
+	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+	ProPopupComponent,
+	ButtonInput,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiResponse } from '@zyra/core';
 import catalogx from '../../assets/images/catalogx.png';
 import notifima from '../../assets/images/notifima.png';
-import ShowProPopup from '../Popup/Popup';
 import Insights from './Insights';
 import { ACCOUNT_URL, CONTACT_URL, DOCS_URL, UTM } from '../../services/links';
 
@@ -186,38 +194,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => !link.startsWith('#');
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="mw-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="mw-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="mw-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`mw-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'moowoodle')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -294,36 +270,31 @@ const DashboardTab: React.FC<object> = () => {
 				'Group and classroom sales, single sign-on, gifting and subscriptions, in the admin you already use.',
 				'moowoodle'
 			)}
-			className="mw-dash-pro"
 			action={
 				<span className="mw-dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'moowoodle')}
 					</span>
-					<button
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-purple-bg"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'moowoodle')}
-					</button>
+					</ButtonInput>
 				</span>
 			}
 		>
-			<ul className="mw-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="mw-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="mw-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<PopupComponent
 					position="lightbox"
@@ -332,7 +303,7 @@ const DashboardTab: React.FC<object> = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</CardComponent>
@@ -343,11 +314,10 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn MooWoodle', 'moowoodle')}
 			desc={__('Guides, videos and the community', 'moowoodle')}
 		>
-			<ul className="mw-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+				items={LEARN}
+				externalLabel={__('(opens in a new tab)', 'moowoodle')}
+			/>
 		</CardComponent>
 	);
 
@@ -364,19 +334,17 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="mw-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'moowoodle')}</h3>
-					<ul className="mw-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+						items={TROUBLESHOOT}
+						externalLabel={__('(opens in a new tab)', 'moowoodle')}
+					/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'moowoodle')}</h3>
-					<ul className="mw-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+						items={CONTACT}
+						externalLabel={__('(opens in a new tab)', 'moowoodle')}
+					/>
 				</section>
 			</div>
 		</CardComponent>
@@ -387,64 +355,25 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the MooWoodle team', 'moowoodle')}
 			desc={__('Free plugins for your WooCommerce store', 'moowoodle')}
 		>
-			<ul className="mw-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-
-					return (
-						<li key={companion.slug} className="mw-dash-row">
-							<img
-								className="mw-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="mw-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`mw-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'moowoodle')
-											: __('Free', 'moowoodle')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="mw-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'moowoodle'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__(
-											'(opens in a new tab)',
-											'moowoodle'
-										)}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="mw-dash-action"
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{__('Install', 'moowoodle')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'moowoodle'),
+						free: __('Free', 'moowoodle'),
+						install: __('Install', 'moowoodle'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'moowoodle'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'moowoodle'),
+					}}
+				/>
 		</CardComponent>
 	);
 

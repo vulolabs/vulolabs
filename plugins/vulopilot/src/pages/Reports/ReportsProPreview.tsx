@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
-import { Card, IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
+
 import './ReportsProPreview.scss';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export const REPORTS_FEATURE = {
 	title: __('Reports', 'vulopilot'),
@@ -19,7 +18,7 @@ export const REPORTS_FEATURE = {
 const REPORT_TYPES: { icon: string; tone: Tone; title: string; desc: string; includes: string[] }[] = [
 	{
 		icon: 'global-community',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('Full website report', 'vulopilot'),
 		desc: __('The whole picture, for owners and clients.', 'vulopilot'),
 		includes: [
@@ -137,10 +136,10 @@ const ReportsProPreview = () => {
 						))}
 					</ul>
 					<div className="vp-rp-actions">
-						<button type="button" className="vp-rp-btn is-primary" onClick={openPro}>
+						<ButtonInput unstyled type="button" className="vp-rp-btn is-primary" onClick={openPro}>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Unlock reports', 'vulopilot')}
-						</button>
+						</ButtonInput>
 						<a className="vp-rp-btn" href="?page=vulopilot#&tab=reports&subtab=history">
 							<i className="adminfont-clock" aria-hidden="true" />
 							{__('See your activity history', 'vulopilot')}
@@ -150,16 +149,16 @@ const ReportsProPreview = () => {
 				<SampleReport />
 			</section>
 
-			<Card
+			<CardComponent
 				title={__('Three reports, one click each', 'vulopilot')}
-				icon="document"
+				titleIcon="document"
 				desc={__('Pick one, choose the period, then download it or put it on a schedule.', 'vulopilot')}
 			>
 				<div className="vp-rp-types">
 					{REPORT_TYPES.map((type) => (
-						<button type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
+						<ButtonInput unstyled type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
 							<span className="vp-rp-type-head">
-								<IconTile icon={type.icon} tone={type.tone} />
+								<IconComponent variant="tile" name={type.icon} tone={type.tone} />
 								<span className="vp-rp-lock">
 									<i className="adminfont-lock" aria-hidden="true" />
 									{__('Pro', 'vulopilot')}
@@ -172,10 +171,10 @@ const ReportsProPreview = () => {
 									<li key={line}>{line}</li>
 								))}
 							</ul>
-						</button>
+						</ButtonInput>
 					))}
 				</div>
-			</Card>
+			</CardComponent>
 
 			<PopupComponent
 				open={isProPopupOpen}
@@ -184,7 +183,7 @@ const ReportsProPreview = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup feature={REPORTS_FEATURE} />
+				<ProPopupComponent feature={REPORTS_FEATURE} />
 			</PopupComponent>
 		</div>
 	);

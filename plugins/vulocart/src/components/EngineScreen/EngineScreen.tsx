@@ -184,15 +184,15 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 		<div>
 			<UpgradeToPro feature={ { title: view.title, description: view.description, icon: view.icon } } />
 			{ preview && (
-				<a className="admin-btn btn-text-purple" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
+				<a className="admin-btn btn-text-primary" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
 					{ __( 'See pricing', 'vulocart' ) }
 				</a>
 			) }
 		</div>
 	) : (
 		<div>
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } } />
-			<a className="admin-btn btn-text-purple" href={ `${ settingsUrl }modules` }>
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } ] } />
+			<a className="admin-btn btn-text-primary" href={ `${ settingsUrl }modules` }>
 				{ __( 'Manage modules', 'vulocart' ) }
 			</a>
 		</div>
@@ -201,7 +201,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	const card = (
 		<div className={ `vulocart-engine-required${ compact ? ' is-compact' : '' }${ preview ? ' is-floating' : '' }` }>
 			{ preview && needsUpgrade ? (
-				<span className="vulocart-engine-pro-tag">
+				<span className="vulocart-engine-pro-tag zyra-pro-tag">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
 					{ __( 'Pro', 'vulocart' ) }
 				</span>

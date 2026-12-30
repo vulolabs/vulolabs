@@ -163,13 +163,13 @@ const WholesaleUser = () => {
 							actions: (
 								<>
 									<a
-										className="cx-locked-button"
+										className="zyra-locked-button"
 										href="#&tab=settings&subtab=wholesale"
 									>
 										{__('Wholesale settings', 'woocommerce-catalog-enquiry')}
 									</a>
 									<a
-										className="cx-locked-link"
+										className="zyra-locked-link"
 										href="#&tab=settings&subtab=pages-shortcodes"
 									>
 										{__('Registration page', 'woocommerce-catalog-enquiry')}

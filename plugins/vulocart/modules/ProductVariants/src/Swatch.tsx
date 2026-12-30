@@ -3,7 +3,7 @@ import type { Option, OptionValue } from './variantsModel';
 /** A value's colour dot or picture dot (shape from `--shape`); nothing for Button and Dropdown options. */
 export function Swatch( { option, value, url, size = '' }: { option: Option; value: OptionValue; url: string | null; size?: '' | 'xs' | 'lg' } ) {
 	if ( 'color' === option.showAs ) {
-		return <span className={ `sw sw-color ${ size }` } style={ { background: value.color ?? '#ddd' } } />;
+		return <span className={ `sw sw-color ${ size }` } style={ { background: value.color ?? 'var(--border-color-strong)' } } />;
 	}
 
 	if ( 'image' === option.showAs ) {

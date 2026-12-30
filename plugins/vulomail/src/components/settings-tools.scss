@@ -1,80 +1,68 @@
+@use './config.scss' as *;
 // Settings → Email / SMS (pages/ChannelSettings.tsx) and Tools (pages/Tools.tsx).
 // Both screens use the UI kit (ui.scss) for their cards, pills, empty states and type sizes, like the Dashboard and
 // Logs. This file adds what only they draw: the status card, the delivery order, fields, the connection list, and
 // the check rows.
-
 // =============================================================================================================
 // Settings → Email / SMS
 // =============================================================================================================
-
 // ---- Status card: is the channel working, which way does it go, and the main switch ----
 // A white card like every other. The state shows in the icon tile and the pill (no alert stripe), the route as a
 // row of chips, the next action as the one solid button, and the on/off switch in its own strip underneath.
 .vm-set-hero {
 	overflow: hidden;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
-	background: #fff;
-	box-shadow: var(--ui-shadow);
+	border: 1px solid $border-color;
+	border-radius: $border-radius-lg;
+	background: $background-white;
+	box-shadow: $shadow-small;
 }
-
 .vm-set-hero-main {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	gap: 1rem 1.25rem;
 	align-items: start;
 	padding: 1.375rem 1.5rem 1.25rem;
-
 	@media (width <= 900px) {
 		grid-template-columns: auto minmax(0, 1fr);
-
 		.vm-set-hero-actions {
 			grid-column: 1 / -1;
 		}
 	}
 }
-
 .vm-set-hero-title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.375rem 0.75rem;
-
 	h3 {
 		margin: 0;
 		font-size: 1.0625rem;
 		font-weight: 650;
 		line-height: 1.35;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
 }
-
 .vm-set-hero-text {
 	min-width: 0;
-
 	> p {
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: var(--ui-muted);
+		color: $sub-text-color;
 	}
 }
-
 .vm-set-hero-actions {
 	align-self: center;
-
 	.buttons-wrapper {
 		flex-wrap: wrap;
 		gap: 0.5rem;
 		margin: 0;
 	}
-
 	.admin-btn {
 		height: 2.25rem;
 		min-height: 2.25rem;
 	}
 }
-
 // "Sends through  [Brevo] → [Office 365 SMTP · backup] → [WordPress mailer · last resort]"
 .vm-set-path {
 	display: flex;
@@ -82,7 +70,6 @@
 	align-items: center;
 	gap: 0.5rem 0.75rem;
 	margin-top: 0.875rem;
-
 	ol {
 		display: flex;
 		flex-wrap: wrap;
@@ -92,7 +79,6 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		display: inline-flex;
 		align-items: center;
@@ -100,56 +86,49 @@
 		margin: 0;
 	}
 }
-
 .vm-set-path-label {
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 }
-
 .vm-set-path-chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	padding: 0.25rem 0.625rem;
-	border: 1px solid var(--ui-border);
+	border: 1px solid $border-color;
 	border-radius: 999px;
-	background: #fff;
+	background: $background-white;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-ink);
+	color: $text-color;
 	white-space: nowrap;
-
 	em {
 		font-size: 0.75rem;
 		font-style: normal;
 		font-weight: 400;
-		color: var(--ui-muted);
-
+		color: $sub-text-color;
 		&::before {
 			content: '· ';
 		}
 	}
-
 	.is-fallback & {
 		border-style: dashed;
-		background: var(--ui-sunken);
-		color: var(--ui-text);
+		background: $background-muted;
+		color: $text-color-2;
 	}
 }
-
 // A small chevron between two steps.
 .vm-set-path-arrow {
 	width: 0.375rem;
 	height: 0.375rem;
 	margin: 0 0.25rem 0 0.125rem;
-	border-top: 1.5px solid var(--ui-faint);
-	border-right: 1.5px solid var(--ui-faint);
+	border-top: 1.5px solid $text-color-faint;
+	border-right: 1.5px solid $text-color-faint;
 	transform: rotate(45deg);
 }
-
 // The main switch, in a quiet strip of its own.
 .vm-set-hero-foot {
 	display: flex;
@@ -157,154 +136,128 @@
 	justify-content: space-between;
 	gap: 1.5rem;
 	padding: 0.875rem 1.5rem;
-	border-top: 1px solid var(--ui-line);
-	background: #fafafc;
-
+	border-top: 1px solid $border-color-soft;
+	background: $background-muted;
 	> div {
 		display: flex;
 		flex-direction: column;
 		gap: 0.125rem;
 		min-width: 0;
 	}
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
-
 	span {
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: var(--ui-muted);
-	}
-
-	.vulomail-switch {
-		flex: none;
+		color: $sub-text-color;
 	}
 }
-
 // Switched off: the card goes quiet, so the switch is what stands out.
 .vm-set-hero.is-off .vm-set-hero-main {
 	opacity: 0.8;
 }
-
 // ---- Fields: label and help on the left, the control on the right (VuloCart's settings rows) ----
 .vm-set-field {
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	gap: 0.5rem 2rem;
 	padding: 1rem 0;
-	border-top: 1px solid var(--ui-line);
-
+	border-top: 1px solid $border-color-soft;
 	&:first-child {
 		border-top: 0;
 		padding-top: 0.25rem;
 	}
-
 	&:last-child {
 		padding-bottom: 0.25rem;
 	}
-
 	@media (width <= 782px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vm-set-field-label {
 	label {
 		display: block;
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
-
 	p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-muted);
+		color: $sub-text-color;
 	}
 }
-
 .vm-set-field-main {
 	display: flex;
 	flex-direction: column;
 	gap: 0.625rem;
 	min-width: 0;
 }
-
 .vm-set-check {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
 	font-size: 0.8125rem;
-	color: var(--ui-text);
+	color: $text-color-2;
 	cursor: pointer;
-
 	input[type='checkbox'] {
 		margin: 0;
 	}
 }
-
 // "SMS alerts →": a whole card that is one link.
 .vm-set-link-card {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
 	padding: 1rem 1.5rem;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
-	background: #fff;
-	box-shadow: var(--ui-shadow);
+	border: 1px solid $border-color;
+	border-radius: $border-radius-lg;
+	background: $background-white;
+	box-shadow: $shadow-small;
 	color: inherit;
 	text-decoration: none;
 	transition: border-color 0.15s, box-shadow 0.15s;
-
-	> span:not(.vm-icon) {
+	> span:not(.zyra-icon) {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 		gap: 0.125rem;
-
 		strong {
 			font-size: 0.9375rem;
 			font-weight: 600;
-			color: var(--ui-ink);
+			color: $text-color;
 		}
-
 		span {
 			font-size: 0.8125rem;
-			color: var(--ui-muted);
+			color: $sub-text-color;
 		}
 	}
-
 	> i {
 		font-size: 0.75rem;
-		color: var(--ui-muted);
+		color: $sub-text-color;
 		transition: transform 0.15s;
 	}
-
 	&:hover,
 	&:focus-visible {
-		border-color: #d9dbe5;
-		box-shadow: var(--ui-shadow-hover);
-
+		border-color: $border-color;
+		box-shadow: $shadow-hover;
 		> i {
-			color: var(--ui-accent);
+			color: $theme-color;
 			transform: translateX(2px);
 		}
 	}
 }
-
 // What is wrong with a field's value, under it.
 .vm-set-field-error {
 	margin: 0;
 	font-size: 0.8125rem;
 	line-height: 1.5;
-	color: #dc2626;
+	color: $color-error;
 }
-
 // ---- Connections, in the order a message tries them ----
 // A numbered step on the left (1 primary, 2 backup, then the last resort), the connection, the buttons that change
 // its role, and its own tools. Connections not in the order sit below, under "Not in use".
@@ -312,113 +265,94 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	> li {
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
 		margin: 0;
 		padding: 0.875rem 0;
-		border-top: 1px solid var(--ui-line);
-
+		border-top: 1px solid $border-color-soft;
 		&:first-child {
 			border-top: 0;
 			padding-top: 0.25rem;
 		}
-
 		&:last-child {
 			padding-bottom: 0.25rem;
 		}
-
 		&.is-off .vm-set-conn-main {
 			opacity: 0.55;
 		}
-
 		// Not in the order: no step number, but the same indent so the names still line up.
 		&.is-spare .vm-set-step {
 			visibility: hidden;
 		}
-
 		// WordPress's own mailer and the "add a backup" prompt are not connections: a sunken step marks them.
 		&.is-wp .vm-set-step,
 		&.is-add .vm-set-step {
-			background: var(--ui-sunken);
-			color: var(--ui-muted);
+			background: $background-muted;
+			color: $sub-text-color;
 		}
-
 		&.is-add .vm-set-step {
 			border-style: dashed;
 		}
 	}
-
 	&.is-muted > li {
 		opacity: 0.6;
 	}
-
 	@media (width <= 782px) {
 		> li {
 			flex-wrap: wrap;
 		}
-
 		.vm-set-conn-main {
 			flex-basis: calc(100% - 2.75rem);
 		}
-
 		.vm-set-conn-roles {
 			margin-left: 2.625rem;
 		}
-
 		.vm-set-conn-actions {
 			margin-left: auto;
 		}
 	}
 }
-
 .vm-set-step {
 	display: grid;
 	flex: none;
 	place-items: center;
 	width: 1.75rem;
 	height: 1.75rem;
-	border: 1px solid var(--ui-border);
+	border: 1px solid $border-color;
 	border-radius: 50%;
-	background: #fff;
+	background: $background-white;
 	font-size: 0.75rem;
 	font-weight: 700;
-	color: var(--ui-accent);
+	color: $theme-color;
 }
-
 // Buttons that change a connection's place in the order.
 .vm-set-conn-roles {
 	display: flex;
 	flex: none;
 	flex-wrap: wrap;
 	gap: 0.375rem;
-
 	&:empty {
 		display: none;
 	}
-
-	button.vm-chip-link {
+	button.zyra-chip-link {
 		font-family: inherit;
 		line-height: 1.5;
 		cursor: pointer;
 	}
-
-	.vm-chip-link.is-accent {
-		border-color: var(--ui-accent);
-		background: var(--ui-accent);
-		color: #fff;
-
+	.zyra-chip-link.is-accent {
+		border-color: $theme-color;
+		background: $theme-color;
+		color: $color-on-accent;
 		&:hover,
 		&:focus-visible {
-			border-color: #3f0587;
-			background: #3f0587;
-			color: #fff;
+			border-color: color-mix(in srgb, $theme-color 75%, $color-shadow);
+			background: color-mix(in srgb, $theme-color 75%, $color-shadow);
+			color: $color-on-accent;
 		}
 	}
 }
-
 .vm-set-conn-main {
 	display: flex;
 	flex: 1;
@@ -426,63 +360,50 @@
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vm-set-conn-title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: #1f1b3e;
+		color: $text-color;
 		overflow-wrap: anywhere;
 	}
 }
-
 .vm-set-conn-sub {
 	font-size: 0.8125rem;
-	color: #6b7280;
+	color: $sub-text-color;
 	overflow-wrap: anywhere;
-
 	&.is-bad {
 		font-weight: 500;
-		color: #c42b2b;
+		color: $color-error;
 	}
 }
-
 .vm-set-tag {
 	padding: 0.0625rem 0.5rem;
 	border-radius: 999px;
-	background: #f0f0f4;
+	background: $background-color;
 	font-size: 0.6875rem;
 	font-weight: 600;
-	color: #4b4a57;
-
+	color: $text-color-2;
 	&.is-primary {
-		background: #ecf7f0;
-		color: #15803d;
+		background: $background-color;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
-
 	&.is-warn {
-		background: var(--ui-warn-bg);
-		color: #8a3d06;
+		background: $color-warning-soft;
+		color: color-mix(in srgb, $color-orange 75%, $color-black);
 	}
 }
-
 .vm-set-conn-actions {
 	display: flex;
 	flex: none;
 	align-items: center;
 	gap: 0.125rem;
-
-	.vulomail-switch {
-		margin-left: 0.625rem;
-	}
 }
-
-// The table row-action look (design-system.scss): a 32px icon, tinted on hover.
+// The table row-action look (zyra): a 32px icon, tinted on hover.
 .vm-set-icon-btn {
 	display: inline-grid;
 	place-items: center;
@@ -490,135 +411,96 @@
 	height: 2rem;
 	padding: 0;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: transparent;
 	font-size: 1.0625rem;
-	color: #6b6f80;
+	color: $sub-text-color;
 	text-decoration: none;
 	cursor: pointer;
 	transition: background-color 0.12s ease, color 0.12s ease;
-
 	&:hover,
 	&:focus-visible {
-		background: #f1effd;
-		color: var(--color-primary, #5007aa);
+		background: color-mix(in srgb, $theme-color 5%, $background-white);
+		color: $theme-color;
 	}
-
 	&:focus-visible {
-		outline: 2px solid var(--color-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
-
 	&.is-danger:hover {
-		background: #fef2f2;
-		color: #dc2626;
+		background: $color-error-soft;
+		color: $color-error;
 	}
-
 	&.is-disabled {
 		opacity: 0.4;
 		pointer-events: none;
 	}
 }
-
-// ---- The on/off switch (also used on Email Templates) ----
-.vulomail-switch.is-disabled {
-	opacity: 0.45;
-
-	.vulomail-switch-track {
-		cursor: not-allowed;
-	}
-}
-
-.vulomail-switch input:focus-visible + .vulomail-switch-track {
-	outline: 2px solid var(--color-primary, #5007aa);
-	outline-offset: 2px;
-}
-
 // =============================================================================================================
 // Tools
 // =============================================================================================================
-
 // ---- Status card's result counts, in the tone of what they count ----
 .vm-tools-count {
 	&.is-bad {
-		border-color: color-mix(in srgb, var(--ui-bad) 25%, transparent);
-		background: var(--ui-bad-bg);
-		color: var(--ui-bad);
+		border-color: color-mix(in srgb, $color-error 25%, transparent);
+		background: $color-error-soft;
+		color: $color-error;
 	}
-
 	&.is-warn {
-		border-color: color-mix(in srgb, var(--ui-warn) 25%, transparent);
-		background: var(--ui-warn-bg);
-		color: var(--ui-warn);
+		border-color: color-mix(in srgb, $color-warning 25%, transparent);
+		background: $color-warning-soft;
+		color: $color-warning;
 	}
-
 	&.is-good {
-		border-color: color-mix(in srgb, var(--ui-good) 25%, transparent);
-		background: var(--ui-good-bg);
-		color: var(--ui-good);
+		border-color: color-mix(in srgb, $color-success 25%, transparent);
+		background: $color-success-soft;
+		color: $color-success;
 	}
 }
-
 .vm-tools-stamp {
 	font-size: 0.8125rem;
-	color: #6b7280;
+	color: $sub-text-color;
 }
-
 // ---- Send a test: a column beside the checks, kept in view while scrolling ----
 .vm-tools-side {
 	position: sticky;
 	top: 3rem;
 	min-width: 0;
-
 	@media (width <= 1100px) {
 		position: static;
 		order: -1; // Narrow screens: the test sender first, the checks under it.
 	}
 }
-
 // The column is too narrow for label-beside-control rows: each field stacks, label over control.
 .vm-tools-test {
-	.vm-card-body {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
 	.vm-set-field {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.375rem;
 		padding: 0;
 		border-top: 0;
 	}
-
 	.vm-set-field-label p {
 		font-size: 0.75rem;
 	}
 }
-
 .vm-tools-send-row .buttons-wrapper {
 	margin: 0;
-
 	.admin-btn {
 		justify-content: center;
 		width: 100%;
 		height: 2.5rem;
 	}
 }
-
 // ---- Checks: hairline-separated rows in one card, like every other list ----
 .vm-checks {
 	display: flex;
 	flex-direction: column;
 }
-
 .vm-check {
-	border-top: 1px solid var(--ui-line, #f2f3f8);
-
+	border-top: 1px solid $border-color-soft;
 	&:first-child {
 		border-top: 0;
 	}
-
 	> summary {
 		display: flex;
 		align-items: center;
@@ -626,35 +508,28 @@
 		padding: 0.875rem 0;
 		list-style: none;
 		cursor: pointer;
-
 		&::-webkit-details-marker {
 			display: none;
 		}
-
 		&:focus-visible {
-			border-radius: 0.5rem;
-			outline: 2px solid var(--ui-accent, #5007aa);
+			border-radius: $border-radius-md;
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
-
 		&:hover .vm-check-title strong {
-			color: var(--ui-accent, #5007aa);
+			color: $theme-color;
 		}
 	}
-
 	&:first-child > summary {
 		padding-top: 0.25rem;
 	}
-
 	&[open] > summary .vm-check-line {
 		display: none;
 	}
-
 	&[open] > summary .vm-check-chevron {
 		transform: rotate(45deg);
 	}
 }
-
 .vm-check-head {
 	display: flex;
 	flex: 1;
@@ -662,93 +537,80 @@
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vm-check-title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.25rem 0.625rem;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--ui-ink, #1c1b33);
+		color: $text-color;
 		transition: color 0.15s;
 	}
 }
-
 .vm-check-line {
 	overflow: hidden;
 	font-size: 0.8125rem;
-	color: var(--ui-muted, #6b7086);
+	color: $sub-text-color;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 // A chip in a summary is a real button: no browser chrome.
-.vm-check summary .vm-chip-link {
+.vm-check summary .zyra-chip-link {
 	font-family: inherit;
 	line-height: 1.5;
 	cursor: pointer;
-
 	@media (width <= 600px) {
 		display: none;
 	}
 }
-
 .vm-check-chevron {
 	flex: none;
 	width: 0.4375rem;
 	height: 0.4375rem;
 	margin: 0 0.25rem;
-	border-right: 1.5px solid #9ca3af;
-	border-bottom: 1.5px solid #9ca3af;
+	border-right: 1.5px solid $border-color-strong;
+	border-bottom: 1.5px solid $border-color-strong;
 	transform: rotate(-45deg);
 	transition: transform 0.15s;
 }
-
 .vm-check-body {
 	display: flex;
 	flex-direction: column;
 	gap: 0.625rem;
 	padding: 0 0 1rem 2.75rem;
-
 	> p {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.55;
-		color: var(--ui-text, #3c4257);
+		color: $text-color-2;
 		overflow-wrap: anywhere;
 	}
 }
-
 .vm-check-fix {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.625rem;
 	padding: 0.75rem 0.875rem;
-	border-radius: 0.5rem;
-	background: var(--ui-sunken, #f7f7fa);
-
+	border-radius: $border-radius-md;
+	background: $background-muted;
 	i {
 		flex: none;
 		margin-top: 0.125rem;
-		color: var(--ui-accent, #5007aa);
+		color: $theme-color;
 	}
-
 	p {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-text, #3c4257);
+		color: $text-color-2;
 	}
-
 	strong {
 		display: block;
-		color: var(--ui-ink, #1c1b33);
+		color: $text-color;
 	}
 }
-
 .vm-check-passed-list {
 	display: flex;
 	flex-direction: column;
@@ -756,29 +618,25 @@
 	margin: 0;
 	padding: 0 0 1rem 2.75rem;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.5rem;
 		margin: 0;
 		font-size: 0.8125rem;
-		color: var(--ui-muted, #6b7086);
-
+		color: $sub-text-color;
 		i {
 			margin-top: 0.1875rem;
 			font-size: 0.75rem;
-			color: var(--ui-good, #15803d);
+			color: $color-success;
 		}
-
 		strong {
 			display: block;
 			font-weight: 600;
-			color: var(--ui-ink, #1c1b33);
+			color: $text-color;
 		}
 	}
 }
-
 // ---- Send a test: the select fills its column like the text field above it ----
 .vm-tools-test .vm-set-field-main {
 	.form-select-field,
@@ -787,7 +645,6 @@
 		margin: 0;
 	}
 }
-
 // "Not in use": a small label between the delivery order and the connections that have no place in it.
 .vm-set-conns > li.vm-set-conns-group {
 	display: block;
@@ -796,8 +653,7 @@
 	font-weight: 600;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: var(--ui-faint);
-
+	color: $text-color-faint;
 	+ li {
 		border-top: 0;
 	}

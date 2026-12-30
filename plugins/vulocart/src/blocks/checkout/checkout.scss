@@ -1,5 +1,4 @@
 // The Checkout block's own states (everything inside a running checkout is checkout-engine.scss).
-
 .vulocart-checkout-block {
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
@@ -10,7 +9,6 @@
 	// The pole opposite the page background, which is the direction a fill moves on hover. Never `currentColor`: a
 	// custom property resolves that against whatever element uses it, and on a filled button that is its own label.
 	--vc-ink: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #111));
-
 	// A link drawn as a button never wants the theme's link underline. The one place this block overrules a theme
 	// outright: the underline is hygiene, not design, and themes write these rules at a specificity no sane
 	// selector reaches (OceanWP's is `.single-post:not(.elementor-page) .entry-content a:not(…):not(…)`).
@@ -18,25 +16,20 @@
 		text-decoration: none !important;
 	}
 }
-
 .vulocart-checkout-notice {
 	padding: 1.25rem 1.5rem;
 	border: 1px solid var(--vc-line);
 	border-radius: 1rem;
-
 	p {
 		margin: 0 0 0.5rem;
 	}
 }
-
 .vulocart-checkout-notice-link {
 	font-weight: 600;
-
 	+ .vulocart-checkout-notice-link {
 		margin-left: 1.25rem;
 	}
 }
-
 .vulocart-checkout-empty {
 	display: grid;
 	justify-items: center;
@@ -45,23 +38,19 @@
 	border: 1px dashed var(--vc-line);
 	border-radius: 1rem;
 	text-align: center;
-
 	h2 {
 		margin: 0;
 		font-size: 1.375rem;
 	}
-
 	p {
 		margin: 0 0 0.75rem;
 		color: var(--vc-muted);
 	}
-
 	.wp-element-button {
 		border-radius: 999px;
 		text-decoration: none;
 	}
 }
-
 // The fallback look for "Browse the shop" when the theme has no button design of its own: targets our own class,
 // not `.wp-element-button` directly - matching that core class would tie, at equal (zero) specificity, against
 // core's own `:where(.wp-element-button)` default, a tie core can win regardless of source order.
@@ -73,7 +62,6 @@
 body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
 	background: var(--vc-accent);
 	color: var(--vc-on-accent);
-
 	&:hover,
 	&:focus,
 	&:active {
@@ -81,12 +69,10 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
 		color: var(--vc-on-accent);
 	}
 }
-
 .vulocart-checkout-loading {
 	display: grid;
 	gap: 1rem;
 	margin-block: 1.5rem;
-
 	span {
 		height: 5.5rem;
 		border-radius: 1rem;
@@ -95,7 +81,6 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
 		animation: vulocart-checkout-shimmer 1.2s linear infinite;
 	}
 }
-
 @keyframes vulocart-checkout-shimmer {
 	to {
 		background-position: -200% 0;

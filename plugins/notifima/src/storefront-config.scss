@@ -1,0 +1,9 @@
+// This plugin's colours outside Zyra's admin screens (storefront, blocks, post editor, popups): the site theme's
+// colour where WordPress has a standard one, else the value after it. Change a colour here, not in the stylesheets.
+$color-black: #181819;
+$text-color: var(--wp--preset--color--contrast, #16151d);
+$background-white: var(--wp--preset--color--base, #fff);
+$color-success: var(--wp--preset--color--vivid-green-cyan, #12804a);
+$color-error: var(--wp--preset--color--vivid-red, #c62f2f);
+$color-shadow: #16151d;
+$z-modal: 100100;

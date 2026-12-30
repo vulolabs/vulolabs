@@ -1,30 +1,27 @@
+@use '../config.scss' as *;
 // Settings → Migration: one card - what the import does and its button, then the SEO plugins whose data was found.
 .admin-main-wrapper.admin-main-wrapper .vp-migrate {
 	box-sizing: border-box;
 	padding: 1.25rem 1.375rem;
-	border: 1px solid var(--vp-border);
+	border: 1px solid $border-color;
 	border-radius: 0.625rem;
-	background: var(--vp-surface);
-	box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
-
+	background: $background-white;
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 	.vp-migrate-head {
 		display: grid;
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
 		gap: 1rem;
 		align-items: center;
 		padding-bottom: 1rem;
-		border-bottom: 1px solid var(--vp-border-soft);
-
+		border-bottom: 1px solid $border-color-soft;
 		@media (width <= 782px) {
 			grid-template-columns: 2.25rem minmax(0, 1fr);
-
 			> .buttons-wrapper,
 			> div:last-child {
 				grid-column: 2;
 			}
 		}
 	}
-
 	.vp-migrate-icon {
 		display: flex;
 		align-items: center;
@@ -32,56 +29,48 @@
 		align-self: start;
 		width: 2.25rem;
 		height: 2.25rem;
-		border-radius: 0.5rem;
-		background: color-mix(in srgb, var(--vp-primary) 9%, transparent);
+		border-radius: $border-radius-md;
+		background: color-mix(in srgb, $theme-color 9%, transparent);
 		font-size: 1.125rem;
-		color: var(--vp-primary);
+		color: $theme-color;
 	}
-
 	.vp-migrate-text {
 		min-width: 0;
-
 		h3 {
 			margin: 0;
 			font-size: 1rem;
 			font-weight: 650;
 			line-height: 1.4;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		p {
 			max-width: 40rem;
 			margin: 0.125rem 0 0;
 			font-size: 0.8125rem;
 			line-height: 1.5;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
-
 	.vp-migrate-sources {
 		padding: 1rem 0 0 3.25rem;
-
 		@media (width <= 782px) {
 			padding-left: 0;
 		}
 	}
-
 	.vp-migrate-sources-title {
 		margin-bottom: 0.5rem;
 		font-size: 0.6875rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
-
 	.vp-migrate-empty {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
-
 	.vp-migrate-source {
 		display: flex;
 		flex-wrap: wrap;
@@ -89,52 +78,43 @@
 		justify-content: space-between;
 		gap: 0.5rem 1rem;
 		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--vp-border-soft);
-		border-radius: 0.5rem;
-		background: #fafafc;
-
+		border: 1px solid $border-color-soft;
+		border-radius: $border-radius-md;
+		background: $background-muted;
 		& + .vp-migrate-source {
 			margin-top: 0.5rem;
 		}
 	}
-
 	.vp-migrate-source-name {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--vp-ink);
+		color: $text-color;
 	}
-
 	.vp-migrate-source-count {
 		font-size: 0.8125rem;
-		color: #067647;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 }
-
 .vulopilot-migration-row-label {
 	font-weight: 600;
 }
-
 .vulopilot-migration-popup-row {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
-
 	.vulopilot-migration-row-label {
 		flex-shrink: 0;
 	}
-
 	> div:has(> select),
 	.zyra-select-input {
 		flex: 1;
 	}
 }
-
 .vulopilot-migration-popup-empty {
 	flex: 1;
-	color: #6b7280;
+	color: $sub-text-color;
 	font-size: 0.875rem;
 }
-
 // Same progress-row shape @zyra/inputs' TaskExecutorInput uses (the component MultiVendorX's own
 // migration wizard is built on) - a thin underline that fills while running, then locks to
 // completed (green)/failed (red), driven by the real migrate/run REST response rather than a
@@ -144,7 +124,6 @@
 	flex-direction: column;
 	width: 100%;
 	padding: 0.75rem 0 0;
-
 	.sequential-task {
 		position: relative;
 		display: flex;
@@ -154,7 +133,6 @@
 		padding: 0.625rem 0;
 		font-size: 0.95rem;
 		font-weight: 500;
-
 		&::after {
 			position: absolute;
 			bottom: 0;
@@ -162,91 +140,76 @@
 			width: 0;
 			height: 0.125rem;
 			content: '';
-			background-color: #7c3aed;
+			background-color: $theme-color;
 		}
-
 		&.running::after {
 			width: 60%;
 			animation: vulopilot-migration-progress 1.4s ease-in-out infinite alternate;
 		}
-
 		&.completed::after {
 			width: 100%;
-			background-color: #16a34a;
+			background-color: $color-success;
 		}
-
 		&.failed::after {
 			width: 100%;
-			background-color: #dc2626;
+			background-color: $color-error;
 		}
-
 		&.completed {
-			color: #16a34a;
+			color: $color-success;
 		}
-
 		&.failed {
-			color: #dc2626;
+			color: $color-error;
 		}
-
 		.status-wrapper {
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
 			font-weight: 400;
-			color: #6b7280;
-
+			color: $sub-text-color;
 			i {
 				font-size: 1.125rem;
-
 				&.completed-icon {
-					color: #16a34a;
+					color: $color-success;
 				}
-
 				&.failed-icon {
-					color: #dc2626;
+					color: $color-error;
 				}
 			}
 		}
 	}
 }
-
 @keyframes vulopilot-migration-progress {
 	from {
 		left: 0;
 		width: 10%;
 	}
-
 	to {
 		left: 60%;
 		width: 40%;
 	}
 }
-
 .multivendorx-loader {
 	display: inline-block;
 	width: 1rem;
 	aspect-ratio: 1;
-	--c: no-repeat radial-gradient(farthest-side, #7c3aed 92%, #0000);
 	background:
-		var(--c) 50% 0,
-		var(--c) 50% 100%,
-		var(--c) 100% 50%,
-		var(--c) 0 50%;
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 0,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 100%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 100% 50%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 0 50%;
 	background-size: 0.3125rem 0.3125rem;
 	animation: vulopilot-migration-loader 1s infinite;
 	position: relative;
-
 	&::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		margin: 0.09375rem;
-		background: repeating-conic-gradient(#0000 0 35deg, #7c3aed 0 90deg);
-		mask: radial-gradient(farthest-side, #0000 calc(100% - 0.09375rem), #000 0);
+		background: repeating-conic-gradient(transparent 0 35deg, $theme-color 0 90deg);
+		mask: radial-gradient(farthest-side, transparent calc(100% - 0.09375rem), $color-shadow 0);
 		border-radius: 50%;
 	}
 }
-
 @keyframes vulopilot-migration-loader {
 	100% {
 		transform: rotate(0.5turn);

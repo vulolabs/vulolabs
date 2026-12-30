@@ -7,7 +7,9 @@ import {
 	ModuleGuardComponent,
 	NoticeManager,
 	NavigatorHeaderComponent,
-	SkeletonComponent
+	SkeletonComponent,
+	SettingToggle,
+	ButtonInput,
 } from '@zyra/components';
 import {
 	EmailTemplateEditorPopup,
@@ -24,7 +26,6 @@ import type { EmailSource } from '../global';
 import { errorMessage } from '../services/notify';
 import { ToggleInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
-import { Switch } from '../components/ui';
 
 interface Recipient {
 	id: number;
@@ -53,9 +54,11 @@ interface EmailTemplateRow {
 }
 
 const fetchSourceTemplates = (source: EmailSource) =>
-	apiGet<Omit<EmailTemplateRow, '__source'>[]>('email-templates', undefined, source.rest_namespace).then(
-		(rows) => rows.map((row) => ({ ...row, __source: source }))
-	);
+	apiGet<Omit<EmailTemplateRow, '__source'>[]>(
+		'email-templates',
+		undefined,
+		source.rest_namespace
+	).then((rows) => rows.map((row) => ({ ...row, __source: source })));
 
 type Audience = 'store' | 'customer' | 'admin';
 
@@ -74,28 +77,36 @@ interface RegistryItem {
 // The templates plugins register with `vulomail_email_templates`, as table rows.
 const fetchRegistryTemplates = () =>
 	apiGet<{ templates: RegistryItem[] }>('templates').then(({ templates }) =>
-		templates.map(
-			(item, index): EmailTemplateRow => ({
-				id: -1 - index,
-				event: item.title,
-				description: item.description,
-				category: item.category,
-				tag: item.category_label,
-				recipients: [],
-				channels: { mail: item.enabled },
-				email_subject: item.subject,
-				__source: { plugin: item.category, label: item.category_label, rest_namespace: '' },
-				__name: item.name,
-				__group: item.group,
-				__audience: item.recipients,
-			})
-		)
+		templates.map((item, index): EmailTemplateRow => ({
+			id: -1 - index,
+			event: item.title,
+			description: item.description,
+			category: item.category,
+			tag: item.category_label,
+			recipients: [],
+			channels: { mail: item.enabled },
+			email_subject: item.subject,
+			__source: {
+				plugin: item.category,
+				label: item.category_label,
+				rest_namespace: '',
+			},
+			__name: item.name,
+			__group: item.group,
+			__audience: item.recipients,
+		}))
 	);
 
 interface StarterTemplates {
 	email_body?: string;
 	legacy_blocks?: LegacyEmailBlock[];
-	templates?: { id: string; name: string; previewText?: string; blocks?: LegacyEmailBlock[]; email_body?: string }[];
+	templates?: {
+		id: string;
+		name: string;
+		previewText?: string;
+		blocks?: LegacyEmailBlock[];
+		email_body?: string;
+	}[];
 }
 
 const EmailTemplates = () => {
@@ -112,7 +123,10 @@ const EmailTemplates = () => {
 	} | null>(null);
 
 	const loadAll = useCallback(() => {
-		Promise.all([fetchRegistryTemplates(), ...sources.map(fetchSourceTemplates)])
+		Promise.all([
+			fetchRegistryTemplates(),
+			...sources.map(fetchSourceTemplates),
+		])
 			.then((lists) => setRows(lists.flat()))
 			.catch((e) => setError(errorMessage(e)));
 	}, [sources]);
@@ -126,7 +140,9 @@ const EmailTemplates = () => {
 			return;
 		}
 
-		const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+		const hash = new URLSearchParams(
+			window.location.hash.replace(/^#/, '')
+		);
 		const source = hash.get('source');
 		const template = hash.get('template');
 
@@ -137,7 +153,9 @@ const EmailTemplates = () => {
 		}
 
 		// `#&tab=email-templates&template=multivendorx/store-pending-approval` opens a registered template.
-		const registered = rows.find((r: EmailTemplateRow) => r.__name === template);
+		const registered = rows.find(
+			(r: EmailTemplateRow) => r.__name === template
+		);
 
 		if (registered) {
 			openEditor(registered);
@@ -149,22 +167,25 @@ const EmailTemplates = () => {
 		}
 
 		// `&source=catalogx&template=12`: an email a plugin serves from its own REST route.
-		const found = rows.find((r: EmailTemplateRow) => r.__source.plugin === source && String(r.id) === template);
+		const found = rows.find(
+			(r: EmailTemplateRow) =>
+				r.__source.plugin === source && String(r.id) === template
+		);
 		const owner = sources.find((candidate) => candidate.plugin === source);
 		const row =
 			found ||
 			(owner && /^\d+$/.test(template)
 				? ({
-					id: Number(template),
-					event: '',
-					description: '',
-					category: '',
-					tag: '',
-					recipients: [],
-					channels: {},
-					email_subject: null,
-					__source: owner,
-				} as EmailTemplateRow)
+						id: Number(template),
+						event: '',
+						description: '',
+						category: '',
+						tag: '',
+						recipients: [],
+						channels: {},
+						email_subject: null,
+						__source: owner,
+					} as EmailTemplateRow)
 				: null);
 
 		if (row) {
@@ -176,15 +197,22 @@ const EmailTemplates = () => {
 		if (!rows) {
 			return [];
 		}
-		const counts = [{ value: 'all', label: __('All', 'vulomail'), count: rows.length }];
+		const counts = [
+			{ value: 'all', label: __('All', 'vulomail'), count: rows.length },
+		];
 		const seen = new Map<string, { label: string; count: number }>();
 
 		rows.forEach((r: EmailTemplateRow) => {
-			const entry = seen.get(r.__source.plugin) || { label: r.__source.label, count: 0 };
+			const entry = seen.get(r.__source.plugin) || {
+				label: r.__source.label,
+				count: 0,
+			};
 
 			seen.set(r.__source.plugin, { ...entry, count: entry.count + 1 });
 		});
-		seen.forEach((entry, value) => counts.push({ value, label: entry.label, count: entry.count }));
+		seen.forEach((entry, value) =>
+			counts.push({ value, label: entry.label, count: entry.count })
+		);
 		return counts;
 	}, [rows]);
 
@@ -195,7 +223,9 @@ const EmailTemplates = () => {
 		if ('all' === categoryFilter) {
 			return rows;
 		}
-		return rows.filter((r: EmailTemplateRow) => r.__source.plugin === categoryFilter);
+		return rows.filter(
+			(r: EmailTemplateRow) => r.__source.plugin === categoryFilter
+		);
 	}, [rows, categoryFilter]);
 
 	const toggleMail = (row: EmailTemplateRow) => {
@@ -208,15 +238,19 @@ const EmailTemplates = () => {
 						: r
 				) ?? null
 		);
-		apiPost(`email-templates/${row.id}`, {
-			notifications: [
-				{
-					id: row.id,
-					channels: nextChannels,
-					recipients: row.recipients,
-				},
-			],
-		}, row.__source.rest_namespace);
+		apiPost(
+			`email-templates/${row.id}`,
+			{
+				notifications: [
+					{
+						id: row.id,
+						channels: nextChannels,
+						recipients: row.recipients,
+					},
+				],
+			},
+			row.__source.rest_namespace
+		);
 	};
 
 	const openRegistered = (row: EmailTemplateRow) => {
@@ -224,18 +258,32 @@ const EmailTemplates = () => {
 			subject?: string;
 			content?: string;
 			blocks?: LegacyEmailBlock[];
-			starters?: { id: string; name: string; previewText?: string; blocks?: LegacyEmailBlock[] | null; email_body?: string | null }[];
+			starters?: {
+				id: string;
+				name: string;
+				previewText?: string;
+				blocks?: LegacyEmailBlock[] | null;
+				email_body?: string | null;
+			}[];
 		}>('templates/item', { name: row.__name })
 			.then((full) => {
-				const toBlocks = (blocks?: LegacyEmailBlock[] | null, html?: string | null) =>
+				const toBlocks = (
+					blocks?: LegacyEmailBlock[] | null,
+					html?: string | null
+				) =>
 					legacyEmailBlocksToEmailBlocks(
 						blocks && blocks.length
 							? blocks
-							: (htmlToBlocks(html || '') as unknown as LegacyEmailBlock[])
+							: (htmlToBlocks(
+									html || ''
+								) as unknown as LegacyEmailBlock[])
 					);
 
 				setEditing({
-					row: { ...row, email_subject: full.subject ?? row.email_subject },
+					row: {
+						...row,
+						email_subject: full.subject ?? row.email_subject,
+					},
 					blocks: toBlocks(full.blocks, full.content),
 					templates: (full.starters || []).map((starter) => ({
 						id: starter.id,
@@ -261,10 +309,11 @@ const EmailTemplates = () => {
 			return;
 		}
 
-		apiGet<
-			| StarterTemplates
-			| StarterTemplates[]
-		>(`email-templates/${row.id}`, undefined, row.__source.rest_namespace)
+		apiGet<StarterTemplates | StarterTemplates[]>(
+			`email-templates/${row.id}`,
+			undefined,
+			row.__source.rest_namespace
+		)
 			.then((data) => {
 				const full = Array.isArray(data) ? data[0] : data;
 				setEditing({
@@ -272,10 +321,21 @@ const EmailTemplates = () => {
 					row: row.event
 						? row
 						: {
-							...row,
-							event: (full as { event?: string; event_name?: string })?.event || (full as { event_name?: string })?.event_name || row.event,
-							email_subject: (full as { email_subject?: string | null })?.email_subject ?? row.email_subject,
-						},
+								...row,
+								event:
+									(
+										full as {
+											event?: string;
+											event_name?: string;
+										}
+									)?.event ||
+									(full as { event_name?: string })
+										?.event_name ||
+									row.event,
+								email_subject:
+									(full as { email_subject?: string | null })
+										?.email_subject ?? row.email_subject,
+							},
 					templates: (full?.templates || []).map((template) => ({
 						id: template.id,
 						name: template.name,
@@ -283,16 +343,22 @@ const EmailTemplates = () => {
 						// A template is either ready-made blocks, or an event's default email as HTML.
 						blocks: legacyEmailBlocksToEmailBlocks(
 							template.blocks ||
-							(htmlToBlocks(template.email_body || '') as unknown as LegacyEmailBlock[])
+								(htmlToBlocks(
+									template.email_body || ''
+								) as unknown as LegacyEmailBlock[])
 						),
 					})),
 					// id 0 is the standalone "Email Template Customizer" row - it stores raw legacy blocks, not rendered HTML like every other row.
 					blocks:
 						row.id === 0
-							? legacyEmailBlocksToEmailBlocks(full?.legacy_blocks || [])
+							? legacyEmailBlocksToEmailBlocks(
+									full?.legacy_blocks || []
+								)
 							: legacyEmailBlocksToEmailBlocks(
-								htmlToBlocks(full?.email_body || '') as unknown as LegacyEmailBlock[]
-							),
+									htmlToBlocks(
+										full?.email_body || ''
+									) as unknown as LegacyEmailBlock[]
+								),
 				});
 			})
 			.catch((e) => {
@@ -329,16 +395,22 @@ const EmailTemplates = () => {
 			return;
 		}
 
-		apiPost(`email-templates/${editing.row.id}`, {
-			formData:
-				editing.row.id === 0
-					? { id: 0, legacy_blocks: legacyBlocks }
-					: {
-						id: editing.row.id,
-						email_subject: editing.row.email_subject,
-						email_body: renderBlocksToHTML(legacyBlocks as unknown as Block[]),
-					},
-		}, editing.row.__source.rest_namespace);
+		apiPost(
+			`email-templates/${editing.row.id}`,
+			{
+				formData:
+					editing.row.id === 0
+						? { id: 0, legacy_blocks: legacyBlocks }
+						: {
+								id: editing.row.id,
+								email_subject: editing.row.email_subject,
+								email_body: renderBlocksToHTML(
+									legacyBlocks as unknown as Block[]
+								),
+							},
+			},
+			editing.row.__source.rest_namespace
+		);
 	};
 
 	const saveEditor = (blocks: EmailBlock[]) => {
@@ -353,9 +425,15 @@ const EmailTemplates = () => {
 			row.recipients
 				.filter((r) => r.enabled)
 				.map((r) => r.label.toLowerCase())
-				.filter((label): label is Audience => ['store', 'customer', 'admin'].includes(label));
+				.filter((label): label is Audience =>
+					['store', 'customer', 'admin'].includes(label)
+				);
 
-		return audience.includes('admin') ? 'admin' : audience.includes('customer') ? 'customer' : 'store';
+		return audience.includes('admin')
+			? 'admin'
+			: audience.includes('customer')
+				? 'customer'
+				: 'store';
 	};
 	const audienceLabel: Record<Audience, string> = {
 		store: __('Store', 'vulomail'),
@@ -364,7 +442,9 @@ const EmailTemplates = () => {
 	};
 
 	const [search, setSearch] = useState('');
-	const [audienceFilter, setAudienceFilter] = useState<'any' | Audience>('any');
+	const [audienceFilter, setAudienceFilter] = useState<'any' | Audience>(
+		'any'
+	);
 	const audienceFilterLabel: Record<'any' | Audience, string> = {
 		any: __('Sent to anyone', 'vulomail'),
 		store: __('Sent to stores', 'vulomail'),
@@ -376,22 +456,28 @@ const EmailTemplates = () => {
 		const keyOf = (r: EmailTemplateRow) => `${r.__source.plugin}:${r.id}`;
 		const keys = new Set(targets.map(keyOf));
 
-		setRows((prev: EmailTemplateRow[] | null) =>
-			prev?.map((r: EmailTemplateRow) =>
-				keys.has(keyOf(r)) ? { ...r, channels: { ...r.channels, mail: enabled } } : r
-			) ?? null
+		setRows(
+			(prev: EmailTemplateRow[] | null) =>
+				prev?.map((r: EmailTemplateRow) =>
+					keys.has(keyOf(r))
+						? { ...r, channels: { ...r.channels, mail: enabled } }
+						: r
+				) ?? null
 		);
 
-		const registered = targets.filter((r) => r.__name).map((r) => r.__name as string);
+		const registered = targets
+			.filter((r) => r.__name)
+			.map((r) => r.__name as string);
 
 		if (registered.length) {
-			apiPost('templates/enabled', { names: registered, enabled }).catch((e) =>
-				NoticeManager.add({
-					title: __('Could not switch the email', 'vulomail'),
-					message: errorMessage(e),
-					type: 'error',
-					position: 'float',
-				})
+			apiPost('templates/enabled', { names: registered, enabled }).catch(
+				(e) =>
+					NoticeManager.add({
+						title: __('Could not switch the email', 'vulomail'),
+						message: errorMessage(e),
+						type: 'error',
+						position: 'float',
+					})
 			);
 		}
 
@@ -406,8 +492,10 @@ const EmailTemplates = () => {
 
 		return visibleRows.filter(
 			(r: EmailTemplateRow) =>
-				('any' === audienceFilter || primaryAudience(r) === audienceFilter) &&
-				(!query || `${r.event} ${r.description}`.toLowerCase().includes(query))
+				('any' === audienceFilter ||
+					primaryAudience(r) === audienceFilter) &&
+				(!query ||
+					`${r.event} ${r.description}`.toLowerCase().includes(query))
 		);
 	}, [visibleRows, search, audienceFilter]);
 
@@ -421,7 +509,13 @@ const EmailTemplates = () => {
 		});
 
 		// General first, then the rest as they come.
-		return [...map.entries()].sort(([a], [b]) => (a === __('General', 'vulomail') ? -1 : b === __('General', 'vulomail') ? 1 : 0));
+		return [...map.entries()].sort(([a], [b]) =>
+			a === __('General', 'vulomail')
+				? -1
+				: b === __('General', 'vulomail')
+					? 1
+					: 0
+		);
 	}, [shown]);
 
 	const totals = useMemo(() => {
@@ -430,9 +524,15 @@ const EmailTemplates = () => {
 		return {
 			on: all.filter((r: EmailTemplateRow) => r.channels.mail).length,
 			total: all.length,
-			store: all.filter((r: EmailTemplateRow) => primaryAudience(r) === 'store').length,
-			customer: all.filter((r: EmailTemplateRow) => primaryAudience(r) === 'customer').length,
-			admin: all.filter((r: EmailTemplateRow) => primaryAudience(r) === 'admin').length,
+			store: all.filter(
+				(r: EmailTemplateRow) => primaryAudience(r) === 'store'
+			).length,
+			customer: all.filter(
+				(r: EmailTemplateRow) => primaryAudience(r) === 'customer'
+			).length,
+			admin: all.filter(
+				(r: EmailTemplateRow) => primaryAudience(r) === 'admin'
+			).length,
 		};
 	}, [rows]);
 
@@ -440,10 +540,22 @@ const EmailTemplates = () => {
 		<div className="vulomail-emails">
 			<div className="vulomail-emails-toolbar">
 				<div className="vulomail-inline">
-					<SkeletonComponent variant="rectangular" width={4} height={2.25} />
-					<SkeletonComponent variant="rectangular" width={6} height={2.25} />
+					<SkeletonComponent
+						variant="rectangular"
+						width={4}
+						height={2.25}
+					/>
+					<SkeletonComponent
+						variant="rectangular"
+						width={6}
+						height={2.25}
+					/>
 				</div>
-				<SkeletonComponent variant="rectangular" width={10} height={2.25} />
+				<SkeletonComponent
+					variant="rectangular"
+					width={10}
+					height={2.25}
+				/>
 			</div>
 			<section className="vulomail-emails-section">
 				<header>
@@ -452,13 +564,25 @@ const EmailTemplates = () => {
 				<ul>
 					{[...Array(3)].map((_unused, index) => (
 						<li key={index}>
-							<SkeletonComponent variant="rectangular" width={2.75} height={1.5} />
+							<SkeletonComponent
+								variant="rectangular"
+								width={2.75}
+								height={1.5}
+							/>
 							<div className="vulomail-emails-text">
 								<SkeletonComponent width="60%" height={1} />
 								<SkeletonComponent width="85%" height={0.875} />
 							</div>
-							<SkeletonComponent variant="rectangular" width={5} height={1.75} />
-							<SkeletonComponent variant="rectangular" width={6} height={2.25} />
+							<SkeletonComponent
+								variant="rectangular"
+								width={5}
+								height={1.75}
+							/>
+							<SkeletonComponent
+								variant="rectangular"
+								width={6}
+								height={2.25}
+							/>
 						</li>
 					))}
 				</ul>
@@ -481,11 +605,17 @@ const EmailTemplates = () => {
 					filters={{
 						value: categoryFilter,
 						onChange: setCategoryFilter,
-						options: categoryCounts.map((tab: { value: string; label: string; count: number }) => ({
-							value: tab.value,
-							label: tab.label,
-							count: tab.count,
-						})),
+						options: categoryCounts.map(
+							(tab: {
+								value: string;
+								label: string;
+								count: number;
+							}) => ({
+								value: tab.value,
+								label: tab.label,
+								count: tab.count,
+							})
+						),
 					}}
 					search={{
 						value: search,
@@ -501,10 +631,35 @@ const EmailTemplates = () => {
 					activeFilters={[
 						...('all' === categoryFilter
 							? []
-							: [{ key: 'category', label: categoryCounts.find((tab: { value: string; label: string }) => tab.value === categoryFilter)?.label ?? categoryFilter }]),
-						...('any' === audienceFilter ? [] : [{ key: 'audience', label: audienceFilterLabel[audienceFilter] }]),
+							: [
+									{
+										key: 'category',
+										label:
+											categoryCounts.find(
+												(tab: {
+													value: string;
+													label: string;
+												}) =>
+													tab.value === categoryFilter
+											)?.label ?? categoryFilter,
+									},
+								]),
+						...('any' === audienceFilter
+							? []
+							: [
+									{
+										key: 'audience',
+										label: audienceFilterLabel[
+											audienceFilter
+										],
+									},
+								]),
 					]}
-					onRemoveFilter={(key) => ('category' === key ? setCategoryFilter('all') : setAudienceFilter('any'))}
+					onRemoveFilter={(key) =>
+						'category' === key
+							? setCategoryFilter('all')
+							: setAudienceFilter('any')
+					}
 					onClearAll={() => {
 						setCategoryFilter('all');
 						setAudienceFilter('any');
@@ -514,15 +669,26 @@ const EmailTemplates = () => {
 						<ToggleInput
 							variant="chips"
 							value={audienceFilter}
-							onChange={(value) => setAudienceFilter(String(value) as 'any' | Audience)}
+							onChange={(value) =>
+								setAudienceFilter(
+									String(value) as 'any' | Audience
+								)
+							}
 							options={Object.entries(audienceFilterLabel)
 								.map(([value, label]) => ({
 									key: value,
 									value,
 									label,
-									count: 'any' === value ? totals.total : totals[value as Audience],
+									count:
+										'any' === value
+											? totals.total
+											: totals[value as Audience],
 								}))
-								.filter((option) => option.count > 0 || option.value === audienceFilter)}
+								.filter(
+									(option) =>
+										option.count > 0 ||
+										option.value === audienceFilter
+								)}
 						/>
 					}
 				/>
@@ -531,45 +697,91 @@ const EmailTemplates = () => {
 					<ModuleGuardComponent
 						icon="mail"
 						title={__('No emails match', 'vulomail')}
-						desc={__('Try another filter or search. Plugins add their emails with the vulomail_email_templates filter.', 'vulomail')}
+						desc={__(
+							'Try another filter or search. Plugins add their emails with the vulomail_email_templates filter.',
+							'vulomail'
+						)}
 					/>
 				)}
 
 				{sections.map(([group, items]) => {
-					const onCount = items.filter((r: EmailTemplateRow) => r.channels.mail).length;
+					const onCount = items.filter(
+						(r: EmailTemplateRow) => r.channels.mail
+					).length;
 
 					return (
-						<section className="vulomail-emails-section" key={group}>
+						<section
+							className="vulomail-emails-section"
+							key={group}
+						>
 							<header>
 								<h3>
-									{group} <span>{sprintf(__('%1$d of %2$d on', 'vulomail'), onCount, items.length)}</span>
+									{group}{' '}
+									<span>
+										{sprintf(
+											__('%1$d of %2$d on', 'vulomail'),
+											onCount,
+											items.length
+										)}
+									</span>
 								</h3>
-								<button type="button" onClick={() => setEnabled(items, 0 === onCount)}>
-									{0 === onCount ? __('Turn all on', 'vulomail') : __('Turn all off', 'vulomail')}
-								</button>
+								<ButtonInput unstyled
+									type="button"
+									onClick={() =>
+										setEnabled(items, 0 === onCount)
+									}
+								>
+									{0 === onCount
+										? __('Turn all on', 'vulomail')
+										: __('Turn all off', 'vulomail')}
+								</ButtonInput>
 							</header>
 							<ul>
 								{items.map((row: EmailTemplateRow) => {
 									const audience = primaryAudience(row);
 
 									return (
-										<li key={`${row.__source.plugin}:${row.id}`}>
-											<Switch
+										<li
+											key={`${row.__source.plugin}:${row.id}`}
+										>
+											<SettingToggle
+												label={false}
 												checked={!!row.channels.mail}
-												onChange={() => setEnabled([row], !row.channels.mail)}
-												label={sprintf(__('Send %s', 'vulomail'), row.event)}
+												onChange={() =>
+													setEnabled(
+														[row],
+														!row.channels.mail
+													)
+												}
+												ariaLabel={sprintf(
+													__('Send %s', 'vulomail'),
+													row.event
+												)}
 											/>
 											<div className="vulomail-emails-text">
 												<strong>
 													{row.event}
-													{'vulomail' === row.__source.plugin && <em>{row.__source.label}</em>}
+													{'vulomail' ===
+														row.__source.plugin && (
+														<em>
+															{row.__source.label}
+														</em>
+													)}
 												</strong>
 												<span>{row.description}</span>
 											</div>
-											<span className={`vulomail-emails-pill is-${audience}`}>{audienceLabel[audience]}</span>
-											<button type="button" className="vulomail-emails-edit" onClick={() => openEditor(row)}>
+											<span
+												className={`vulomail-emails-pill is-${audience}`}
+											>
+												{audienceLabel[audience]}
+											</span>
+											<ButtonInput unstyled
+												type="button"
+												className="vulomail-emails-edit"
+												onClick={() => openEditor(row)}
+											>
 												{__('Customise', 'vulomail')}
-											</button>
+											</ButtonInput>
 										</li>
 									);
 								})}
@@ -586,11 +798,12 @@ const EmailTemplates = () => {
 			<NavigatorHeaderComponent
 				headerIcon="mail"
 				headerTitle={__('Email Templates', 'vulomail')}
-				headerDescription={__('Turn each email on or off, and customise what it says.', 'vulomail')}
+				headerDescription={__(
+					'Turn each email on or off, and customise what it says.',
+					'vulomail'
+				)}
 			/>
-			<ContainerComponent general>
-				{content}
-			</ContainerComponent>
+			<ContainerComponent general>{content}</ContainerComponent>
 			{editing && (
 				<EmailTemplateEditorPopup
 					open
@@ -598,14 +811,22 @@ const EmailTemplates = () => {
 					title={`${editing.row.event} - ${editing.row.__source.label}`}
 					value={editing.blocks}
 					onChange={saveEditor}
-					templates={editing.templates.length ? editing.templates : undefined}
+					templates={
+						editing.templates.length ? editing.templates : undefined
+					}
 					activeTemplateId={editing.activeTemplateId}
 					onTemplateSelect={(id) => {
-						const template = editing.templates.find((t) => t.id === id);
+						const template = editing.templates.find(
+							(t) => t.id === id
+						);
 
 						if (template) {
 							// The editor swaps its canvas when the active template changes; saving keeps it.
-							setEditing({ ...editing, blocks: template.blocks, activeTemplateId: id });
+							setEditing({
+								...editing,
+								blocks: template.blocks,
+								activeTemplateId: id,
+							});
 							persist(template.blocks);
 						}
 					}}

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { ButtonInput } from '@zyra/inputs';
+import { CardComponent } from '@zyra/components';
 import { fetchInventory, openInventoryTab, setTracking, type InventoryItem } from '../Inventory/inventory';
 import { StockAdjust } from '../Inventory/InventoryPage';
 import { showToast } from '../../services/rest-errors';
@@ -124,14 +125,14 @@ export function InventoryOverview() {
 				: sprintf( /* translators: %d: number of products. */ __( '%d are sold out, so shoppers cannot buy them.', 'vulocart' ), soldOut.length )
 			: __( 'They are running low. Restock before they sell out.', 'vulocart' );
 		focusAction = (
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %s: product name. */ __( 'Restock %s', 'vulocart' ), queue[ 0 ].title ), onClick: () => setRestocking( queue[ 0 ] ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: sprintf( /* translators: %s: product name. */ __( 'Restock %s', 'vulocart' ), queue[ 0 ].title ), onClick: () => setRestocking( queue[ 0 ] ) } ] } />
 		);
 	} else if ( untracked.length ) {
 		tone = 'warn';
 		headline = sprintf( /* translators: %d: number of products. */ _n( '%d product sells without a stock count', '%d products sell without a stock count', untracked.length, 'vulocart' ), untracked.length );
 		detail = __( 'They never sell out, so you can sell more than you have. Track their stock to be told before they run out.', 'vulocart' );
 		focusAction = (
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ _n( 'Track stock for %d product', 'Track stock for all %d', untracked.length, 'vulocart' ), untracked.length ), onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: sprintf( /* translators: %d: number of products. */ _n( 'Track stock for %d product', 'Track stock for all %d', untracked.length, 'vulocart' ), untracked.length ), onClick: () => track( untracked ), disabled: tracking.length > 0 } ] } />
 		);
 	}
 
@@ -162,20 +163,20 @@ export function InventoryOverview() {
 			<div className="vulocart-inv-cols">
 				{ /* 2a. Nothing tracked yet: the main task is turning tracking on, product by product. */ }
 				{ startTracking && (
-					<section className="vulocart-inv-card vulocart-inv-queue">
-						<header className="vulocart-inv-card-head">
-							<div>
-								<h3>
-									{ __( 'Start tracking stock', 'vulocart' ) }
-									<span className="vulocart-inv-count">{ untracked.length }</span>
-								</h3>
-								<p>{ __( 'Turn tracking on and the count below starts to matter: sales take from it, and you are told when it runs low.', 'vulocart' ) }</p>
-							</div>
-							<a href="#stock" onClick={ goTo( 'stock' ) }>
-								{ __( 'All stock levels', 'vulocart' ) }
-								<i className="adminfont-arrow-right" aria-hidden="true" />
-							</a>
-						</header>
+					<CardComponent
+						title={
+							<>
+								{ __( 'Start tracking stock', 'vulocart' ) }
+								<span className="vulocart-inv-count">{ untracked.length }</span>
+							</>
+						}
+						desc={ __( 'Turn tracking on and the count below starts to matter: sales take from it, and you are told when it runs low.', 'vulocart' ) }
+						link={{
+							label: __( 'All stock levels', 'vulocart' ),
+							href: '#stock',
+							onClick: goTo( 'stock' ),
+						}}
+					>
 						<ul className="vulocart-inv-queue-list">
 							{ untracked.slice( 0, QUEUE_LIMIT ).map( ( item ) => (
 								<li key={ item.id } className="is-none">
@@ -190,7 +191,7 @@ export function InventoryOverview() {
 											{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 										</span>
 									</a>
-									<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ), color: 'purple', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ [ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ), color: 'secondary', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } ] } />
 								</li>
 							) ) }
 						</ul>
@@ -199,26 +200,25 @@ export function InventoryOverview() {
 								{ sprintf( /* translators: %d: number of products. */ _n( 'See %d more product', 'See %d more products', untracked.length - QUEUE_LIMIT, 'vulocart' ), untracked.length - QUEUE_LIMIT ) }
 							</a>
 						) }
-					</section>
+					</CardComponent>
 				) }
 
 				{ /* 2b. The restock queue. */ }
 				{ ! startTracking && (
-				<section className="vulocart-inv-card vulocart-inv-queue">
-					<header className="vulocart-inv-card-head">
-						<div>
-							<h3>
-								{ __( 'Restock queue', 'vulocart' ) }
-								{ queue.length > 0 && <span className="vulocart-inv-count">{ queue.length }</span> }
-							</h3>
-							<p>{ __( 'Sold out first, then the fewest units left.', 'vulocart' ) }</p>
-						</div>
-						<a href="#stock" onClick={ goTo( 'stock' ) }>
-							{ __( 'All stock levels', 'vulocart' ) }
-							<i className="adminfont-arrow-right" aria-hidden="true" />
-						</a>
-					</header>
-
+				<CardComponent
+					title={
+						<>
+							{ __( 'Restock queue', 'vulocart' ) }
+							{ queue.length > 0 && <span className="vulocart-inv-count">{ queue.length }</span> }
+						</>
+					}
+					desc={ __( 'Sold out first, then the fewest units left.', 'vulocart' ) }
+					link={{
+						label: __( 'All stock levels', 'vulocart' ),
+						href: '#stock',
+						onClick: goTo( 'stock' ),
+					}}
+				>
 					{ isLoading && <div className="vulocart-inv-skeleton" /> }
 
 					{ ! isLoading && ! queue.length && (
@@ -251,7 +251,7 @@ export function InventoryOverview() {
 												{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 											</span>
 										</a>
-										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: __( 'Restock', 'vulocart' ), color: 'purple', onClick: () => setRestocking( item ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'plus', text: __( 'Restock', 'vulocart' ), color: 'secondary', onClick: () => setRestocking( item ) } ] } />
 									</li>
 								);
 							} ) }
@@ -263,27 +263,24 @@ export function InventoryOverview() {
 							{ sprintf( /* translators: %d: number of products. */ _n( 'See %d more product', 'See %d more products', queue.length - QUEUE_LIMIT, 'vulocart' ), queue.length - QUEUE_LIMIT ) }
 						</a>
 					) }
-				</section>
+				</CardComponent>
 				) }
 
 				{ /* 3. Where stock stands, and the side tasks. */ }
 				<aside className="vulocart-inv-side">
-					<section className="vulocart-inv-card">
-						<header className="vulocart-inv-card-head">
-							<div>
-								<h3>{ __( 'Stock health', 'vulocart' ) }</h3>
-								<p>
-									{ isLoading
-										? __( 'Loading…', 'vulocart' )
-										: sprintf(
-												/* translators: 1: number of units, 2: number of tracked products. */
-												_n( '%1$s units across %2$d tracked product', '%1$s units across %2$d tracked products', tracked.length, 'vulocart' ),
-												units.toLocaleString(),
-												tracked.length
-										  ) }
-								</p>
-							</div>
-						</header>
+					<CardComponent
+						title={ __( 'Stock health', 'vulocart' ) }
+						desc={
+							isLoading
+								? __( 'Loading…', 'vulocart' )
+								: sprintf(
+										/* translators: 1: number of units, 2: number of tracked products. */
+										_n( '%1$s units across %2$d tracked product', '%1$s units across %2$d tracked products', tracked.length, 'vulocart' ),
+										units.toLocaleString(),
+										tracked.length
+								  )
+						}
+					>
 						{ items.length > 0 && (
 							<>
 								<div className="vulocart-inv-health" role="img" aria-label={ segments.map( ( segment ) => `${ segment.label }: ${ segment.value }` ).join( ', ' ) }>
@@ -302,31 +299,29 @@ export function InventoryOverview() {
 								</ul>
 							</>
 						) }
-					</section>
+					</CardComponent>
 
 					{ ! startTracking && untracked.length > 0 && (
-						<section className="vulocart-inv-card vulocart-inv-warn">
-							<h3>
-								<i className="adminfont-info" aria-hidden="true" />
-								{ sprintf( /* translators: %d: number of products. */ _n( '%d product is not tracking stock', '%d products are not tracking stock', untracked.length, 'vulocart' ), untracked.length ) }
-							</h3>
-							<p>{ __( 'They keep selling with no count. Track them to get low-stock warnings and stop overselling.', 'vulocart' ) }</p>
+						<CardComponent
+							titleIcon="info"
+							title={ sprintf( /* translators: %d: number of products. */ _n( '%d product is not tracking stock', '%d products are not tracking stock', untracked.length, 'vulocart' ), untracked.length ) }
+							desc={ __( 'They keep selling with no count. Track them to get low-stock warnings and stop overselling.', 'vulocart' ) }
+						>
 							<ul className="vulocart-inv-untracked">
 								{ untracked.slice( 0, UNTRACKED_LIMIT ).map( ( item ) => (
 									<li key={ item.id }>
 										<a href={ `admin.php?page=products&action=edit&id=${ item.id }` }>{ item.title }</a>
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } ] } />
 									</li>
 								) ) }
 							</ul>
 							{ untracked.length > UNTRACKED_LIMIT && (
-								<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ), color: 'purple', onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
+								<ButtonInput wrapperClass="is-inline" buttons={ [ { text: sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ), color: 'secondary', onClick: () => track( untracked ), disabled: tracking.length > 0 } ] } />
 							) }
-						</section>
+						</CardComponent>
 					) }
 
-					<section className="vulocart-inv-card">
-						<h3 className="vulocart-inv-side-title">{ __( 'Shortcuts', 'vulocart' ) }</h3>
+					<CardComponent title={ __( 'Shortcuts', 'vulocart' ) }>
 						<ul className="vulocart-inv-links">
 							<li>
 								<a href="#stock" onClick={ goTo( 'stock' ) }>
@@ -347,7 +342,7 @@ export function InventoryOverview() {
 								</a>
 							</li>
 						</ul>
-					</section>
+					</CardComponent>
 				</aside>
 			</div>
 

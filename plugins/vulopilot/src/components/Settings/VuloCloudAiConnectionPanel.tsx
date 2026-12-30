@@ -6,10 +6,10 @@ import {
 	FormGroupWrapperComponent,
 	NoticeManager,
 	PopupComponent,
+	CardComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../Popup/Popup';
-import CardHeader from '../CardHeader';
 
 interface VuloCloudStatus {
 	connected: boolean;
@@ -131,9 +131,24 @@ const VuloCloudAiConnectionPanel = () => {
 				{isLoading ? (
 					<div className="desc">{__('Loading…', 'vulopilot')}</div>
 				) : (
-					<CardHeader
-						icon="ai orange"
-						title={__('VuloCloud AI', 'vulopilot')}
+					<CardComponent
+						titleIcon="ai orange"
+						title={
+							<>
+								{__('VuloCloud AI', 'vulopilot')}
+								<span
+									className={`admin-badge ${
+										!vulocloudStatus.connected ? 'red' : vulocloudStatus.configured ? 'green' : 'orange'
+									}`}
+								>
+									{!vulocloudStatus.connected
+										? __('Not Connected', 'vulopilot')
+										: vulocloudStatus.configured
+											? __('Connected', 'vulopilot')
+											: __('Awaiting AI key', 'vulopilot')}
+								</span>
+							</>
+						}
 						desc={
 							!vulocloudStatus.connected
 								? __(
@@ -150,43 +165,34 @@ const VuloCloudAiConnectionPanel = () => {
 											'vulopilot'
 										)
 						}
-						badge={
-							<span
-								className={`admin-badge ${
-									!vulocloudStatus.connected ? 'red' : vulocloudStatus.configured ? 'green' : 'orange'
-								}`}
-							>
-								{!vulocloudStatus.connected
-									? __('Not Connected', 'vulopilot')
-									: vulocloudStatus.configured
-										? __('Connected', 'vulopilot')
-										: __('Awaiting AI key', 'vulopilot')}
-							</span>
-						}
 						action={
 							!vulocloudStatus.connected ? (
 								<ButtonInput
-									buttons={{
-										text: isConnectingToVulocloud
-											? __('Connecting…', 'vulopilot')
-											: __('Connect to VuloCloud', 'vulopilot'),
-											icon: 'link',
-											color: 'orange-bg',
-										disabled: isConnectingToVulocloud,
-										onClick: handleConnectToVulocloud,
-									}}
+									buttons={[
+										{
+											text: isConnectingToVulocloud
+												? __('Connecting…', 'vulopilot')
+												: __('Connect to VuloCloud', 'vulopilot'),
+												icon: 'link',
+												color: 'orange-bg',
+											disabled: isConnectingToVulocloud,
+											onClick: handleConnectToVulocloud,
+										},
+									]}
 								/>
 							) : (
 								<ButtonInput
-									buttons={{
-										text: isDisconnectingFromVulocloud
-											? __('Disconnecting…', 'vulopilot')
-											: __('Disconnect', 'vulopilot'),
-											icon: 'close',
-											color: 'text-red',
-										disabled: isDisconnectingFromVulocloud,
-										onClick: handleDisconnectFromVulocloud,
-									}}
+									buttons={[
+										{
+											text: isDisconnectingFromVulocloud
+												? __('Disconnecting…', 'vulopilot')
+												: __('Disconnect', 'vulopilot'),
+												icon: 'close',
+												color: 'text-red',
+											disabled: isDisconnectingFromVulocloud,
+											onClick: handleDisconnectFromVulocloud,
+										},
+									]}
 								/>
 							)
 						}
@@ -200,17 +206,17 @@ const VuloCloudAiConnectionPanel = () => {
 				width={31.25}
 				height="auto"
 			>
-				<ShowProPopup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Disconnect VuloCloud', 'vulopilot')}
-					confirmMessage={__(
+					message={__(
 						'Disconnect this site from VuloCloud? AI features that rely on your Organization’s key will stop working until you connect again.',
 						'vulopilot'
 					)}
-					confirmYesText={__('Disconnect', 'vulopilot')}
-					confirmNoText={__('Cancel', 'vulopilot')}
+					confirmText={__('Disconnect', 'vulopilot')}
+					cancelText={__('Cancel', 'vulopilot')}
 					onConfirm={handleConfirmDisconnectVulocloud}
 					onCancel={() => setShowVulocloudDisconnectConfirm(false)}
+					confirmIcon="link"
 				/>
 			</PopupComponent>
 		</>

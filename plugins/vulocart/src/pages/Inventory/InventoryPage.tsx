@@ -67,7 +67,7 @@ function StockHistory( { item, onClose }: { item: InventoryItem; onClose: () => 
 			height="auto"
 			position="lightbox"
 			header={ { icon: 'store-inventory', title: __( 'Stock history', 'vulocart' ) } }
-			footer={ <ButtonInput buttons={ [ { text: __( 'Close', 'vulocart' ), color: 'purple', onClick: onClose } ] } /> }
+			footer={ <ButtonInput buttons={ [ { text: __( 'Close', 'vulocart' ), color: 'secondary', onClick: onClose } ] } /> }
 		>
 			<div className="vulocart-inv-history">
 				<div className="vulocart-inv-adjust-product">
@@ -151,7 +151,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -167,13 +167,13 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 				<div className="vulocart-qe-field">
 					<span>{ __( 'Units in stock', 'vulocart' ) }</span>
 					<div className="vulocart-inv-stepper">
-						<button type="button" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
+						<ButtonInput unstyled type="button" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
 							−
-						</button>
-						<input type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
-						<button type="button" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
+						</ButtonInput>
+						<input aria-label={ __( 'Quantity', 'vulocart' ) } type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
+						<ButtonInput unstyled type="button" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
 							+
-						</button>
+						</ButtonInput>
 					</div>
 				</div>
 
@@ -181,7 +181,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 					<span>{ __( 'Availability', 'vulocart' ) }</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={ __( 'Availability', 'vulocart' ) }>
 						{ STOCK_STATUS_OPTIONS.map( ( option ) => (
-							<button
+							<ButtonInput unstyled
 								key={ option.value }
 								type="button"
 								role="radio"
@@ -190,7 +190,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 								onClick={ () => setStatus( option.value ) }
 							>
 								{ option.label }
-							</button>
+							</ButtonInput>
 						) ) }
 					</div>
 				</div>
@@ -322,7 +322,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 			return undefined;
 		}
 
-		channel.set( <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportAll } ] } /> );
+		channel.set( <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportAll } ] } /> );
 
 		return () => channel.set( null );
 	} );
@@ -454,7 +454,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 					headerTitle={ __( 'Inventory', 'vulocart' ) }
 					headerDescription={ __( 'Stock levels for every physical, rental, bundle, and gift card product.', 'vulocart' ) }
 					buttons={ [
-						{ label: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportAll },
+						{ label: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportAll },
 						{
 							label: __( 'All products', 'vulocart' ),
 							icon: 'product',

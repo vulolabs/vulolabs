@@ -54,15 +54,15 @@ const LuxeDisplay = () => {
 							</div>{' '}
 						</div>
 						<div className="right-section">
-							<button className="admin-btn btn-purple">
+							<button className="admin-btn btn-secondary">
 								Support
 							</button>
-							<button className="admin-btn btn-purple">
+							<button className="admin-btn btn-secondary">
 								Chat
 							</button>
 							<div className="follow-wrapper">
 								{' '}
-								<button className="follow-btn admin-btn btn-purple">
+								<button className="follow-btn admin-btn btn-secondary">
 									Unfollow
 								</button>{' '}
 								<div

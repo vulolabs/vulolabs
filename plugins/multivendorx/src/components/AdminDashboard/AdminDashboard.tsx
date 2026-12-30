@@ -7,13 +7,15 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	TabsComponent,
+	ProPopupDialog,
+	ButtonInput,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import mascot from '../../assets/images/multivendorx-mascot-scale.png';
 import { DOCS_URL } from '../../services/links';
-import { ProPopupDialog } from '../Popup/Popup';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 import type { MarketplaceStage } from './Insights';
@@ -116,13 +118,13 @@ const AdminDashboard = () => {
 	// One main action for where the admin is: the setup wizard while the marketplace is being set up, the reports
 	// once it runs. Upgrade to Pro is the quieter second action on free sites; the top bar and the menu already pitch it.
 	const mainAction = isRunning ? (
-		<a className="admin-btn btn-purple-bg" href="#&tab=reports">
+		<a className="admin-btn btn-primary" href="#&tab=reports">
 			<i className="adminfont-report" aria-hidden="true" />
 			{__('View reports', 'dc-woocommerce-multi-vendor')}
 		</a>
 	) : (
 		<a
-			className="admin-btn btn-purple-bg"
+			className="admin-btn btn-primary"
 			href={`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx-setup`}
 		>
 			<i className="adminfont-import" aria-hidden="true" />
@@ -132,35 +134,28 @@ const AdminDashboard = () => {
 
 	// 7, 30 or 90 days: what the tiles, the chart and the top stores cover.
 	const periodSwitch = (
-		<div
-			className="mvx-insights-range"
-			role="group"
-			aria-label={__('Reporting period', 'dc-woocommerce-multi-vendor')}
-		>
-			{PERIOD_CHOICES.map((choice) => (
-				<button
-					key={choice}
-					type="button"
-					aria-pressed={choice === days}
-					className={choice === days ? 'is-active' : ''}
-					title={sprintf(
-						/* translators: %1$s: number of days (used twice). */
-						__(
-							'Last %1$s days, compared with the %1$s days before',
-							'dc-woocommerce-multi-vendor'
-						),
-						choice
-					)}
-					onClick={() => setDays(choice)}
-				>
-					{sprintf(
-						/* translators: %s: number of days; "30d" means 30 days. */
-						__('%sd', 'dc-woocommerce-multi-vendor'),
-						choice
-					)}
-				</button>
-			))}
-		</div>
+		<ToggleInput
+			variant="outline"
+			ariaLabel={__('Reporting period', 'dc-woocommerce-multi-vendor')}
+			value={String(days)}
+			onChange={(next) => setDays(Number(next))}
+			options={PERIOD_CHOICES.map((choice) => ({
+				value: String(choice),
+				title: sprintf(
+					/* translators: %1$s: number of days (used twice). */
+					__(
+						'Last %1$s days, compared with the %1$s days before',
+						'dc-woocommerce-multi-vendor'
+					),
+					choice
+				),
+				label: sprintf(
+					/* translators: %s: number of days; "30d" means 30 days. */
+					__('%sd', 'dc-woocommerce-multi-vendor'),
+					choice
+				),
+			}))}
+		/>
 	);
 
 	const welcomeLine = (() => {
@@ -192,9 +187,7 @@ const AdminDashboard = () => {
 	// actions at the right.
 	// Once the marketplace runs it is compact, so the figures sit higher.
 	const welcome = (
-		<CardComponent
-			className={`mvx-dash-welcome${isRunning ? ' is-compact' : ''}`}
-		>
+		<CardComponent className={`mvx-dash-welcome${isRunning ? ' is-compact' : ''}`}>
 			<div className="mvx-dash-welcome-body">
 				<img className="mvx-dash-welcome-mascot" src={mascot} alt="" />
 				<div className="mvx-dash-welcome-text">
@@ -235,14 +228,14 @@ const AdminDashboard = () => {
 					)}
 					{/* The Free vs Pro tab has its own upgrade panel right under this. */}
 					{!isPro && 0 === activeIndex && (
-						<button
+						<ButtonInput unstyled
 							type="button"
 							className="admin-btn mvx-upgrade-btn is-outline"
 							onClick={() => setProPopupOpen(true)}
 						>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
-						</button>
+						</ButtonInput>
 					)}
 					{mainAction}
 				</div>

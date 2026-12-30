@@ -538,14 +538,14 @@ const Orders: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setTracking(false);
 									},
 								},
 								{
 									icon: 'send',
-									color: 'purple',
+									color: 'secondary',
 									text: __('Send', 'dc-woocommerce-multi-vendor'),
 									onClick: handleTracking,
 								},

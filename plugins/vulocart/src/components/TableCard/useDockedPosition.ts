@@ -6,7 +6,7 @@ const GAP = 12;
 const EDGE = 24;
 
 /**
- * Where a floating bar (the bulk bar, the Undo toast) sits: centred under the table, just below its last row; once the
+ * Where a floating bar (the bulk bar) sits: centred under the table, just below its last row; once the
  * table runs past the bottom of the screen, pinned to the screen's bottom edge instead. Without this a short list left
  * the bar stranded at the foot of an empty screen, far from the rows it acts on.
  */

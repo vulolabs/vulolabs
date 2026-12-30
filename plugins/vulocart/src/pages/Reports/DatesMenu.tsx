@@ -88,10 +88,10 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 
 	return (
 		<div className="vcr-dates" ref={ ref }>
-			<button
+			<ButtonInput
 				ref={ button }
 				type="button"
-				className="admin-btn btn-purple"
+				color="secondary"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
 				onClick={ () => {
@@ -103,14 +103,14 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 				{ current && <span>{ current.label }</span> }
 				<span className={ current ? 'vcr-dates-range' : undefined }>{ rangeText( value ) }</span>
 				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-			</button>
+			</ButtonInput>
 
 			{ open && (
 				<div className="vcr-dates-panel" role="dialog" aria-label={ __( 'Dates', 'vulocart' ) }>
 					<ul>
 						{ PRESETS.map( ( preset ) => (
 							<li key={ preset.value }>
-								<button
+								<ButtonInput unstyled
 									type="button"
 									aria-pressed={ preset === current }
 									onClick={ () => {
@@ -120,7 +120,7 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 								>
 									<span>{ preset.label }</span>
 									<span className="vcr-dates-range">{ rangeText( rangeOf( preset.value, today ) ) }</span>
-								</button>
+								</ButtonInput>
 							</li>
 						) ) }
 					</ul>

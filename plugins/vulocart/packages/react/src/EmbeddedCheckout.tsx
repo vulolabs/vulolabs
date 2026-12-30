@@ -158,7 +158,7 @@ export function EmbeddedCheckout( { cartToken, onOrderPlaced, onBack }: Embedded
 	return (
 		<div className="vulocart-react-checkout-form">
 			<h4>Contact</h4>
-			<input type="email" placeholder="Email" value={ email } onChange={ ( e ) => setEmail( e.target.value ) } />
+			<input aria-label="Email" type="email" placeholder="Email" value={ email } onChange={ ( e ) => setEmail( e.target.value ) } />
 
 			<h4>Billing address</h4>
 			{ (
@@ -172,6 +172,7 @@ export function EmbeddedCheckout( { cartToken, onOrderPlaced, onBack }: Embedded
 				] as [ keyof AddressFields, string ][]
 			).map( ( [ field, placeholder ] ) => (
 				<input
+					aria-label={ placeholder }
 					key={ field }
 					type="text"
 					placeholder={ placeholder }

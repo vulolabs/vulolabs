@@ -12,13 +12,13 @@ import {
 	ModuleGuardComponent,
 	NoticeManager,
 	PopupComponent,
-	SectionComponent
+	SectionComponent,
+	TypographyComponent,
+	ProPopupComponent,
 } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
-import TypographyComponent from '../../components/TypographyComponent';
 import { useFindingsTable } from '../../services/useFindingsTable';
-import ShowProPopup from '../../components/Popup/Popup';
 import './SeoVisibility.scss';
 
 const nonceHeaders = { headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } };
@@ -139,13 +139,12 @@ export const RobotsTxtEditor = ({ value, onChange, placeholder, readOnly = false
 					dangerouslySetInnerHTML={{ __html: highlighted || '&nbsp;' }}
 				/>
 				{!readOnly && (
-					<textarea
-						className="rt-textarea"
+					<TextAreaInput
+						inputClass="rt-textarea"
 						value={value}
-						rows={lineCount}
-						spellCheck={false}
+						rowNumber={lineCount}
 						placeholder={placeholder}
-						onChange={(e) => onChange?.(e.target.value)}
+						onChange={(next) => onChange?.(next)}
 					/>
 				)}
 			</div>
@@ -426,12 +425,14 @@ const CrawlRobotsSitemapSection = () => {
 								{robots?.reachable ? (
 									<>
 										<ButtonInput
-											buttons={{
-												text: __('Test robots.txt', 'vulopilot'),
-												icon: 'refresh',
-												// Explicit click → refresh the editor content too.
-												onClick: () => loadRobots(true),
-											}}
+											buttons={[
+												{
+													text: __('Test robots.txt', 'vulopilot'),
+													icon: 'refresh',
+													// Explicit click → refresh the editor content too.
+													onClick: () => loadRobots(true),
+												},
+											]}
 										/>
 										<div className='broken-link-section'>
 											<div className="rt-editor-wrap">
@@ -445,15 +446,17 @@ const CrawlRobotsSitemapSection = () => {
 												/>
 												{robots.is_custom && (
 													<ButtonInput
-														buttons={{
-															text: __(
-																'Reset to WordPress default',
-																'vulopilot'
-															),
-															icon: 'refresh',
-															color: 'border-purple',
-															onClick: handleResetRobotsToDefault,
-														}}
+														buttons={[
+															{
+																text: __(
+																	'Reset to WordPress default',
+																	'vulopilot'
+																),
+																icon: 'refresh',
+																color: 'border-primary',
+																onClick: handleResetRobotsToDefault,
+															},
+														]}
 													/>
 												)}
 											</div>
@@ -605,15 +608,17 @@ const CrawlRobotsSitemapSection = () => {
 												)}
 											/>
 											<ButtonInput
-												buttons={{
-													text: isRegeneratingLlmsTxt
-														? __('Regenerating…', 'vulopilot')
-														: __('Regenerate', 'vulopilot'),
-													icon: 'refresh',
-													color: 'border-purple',
-													onClick: handleRegenerateLlmsTxt,
-													disabled: isRegeneratingLlmsTxt,
-												}}
+												buttons={[
+													{
+														text: isRegeneratingLlmsTxt
+															? __('Regenerating…', 'vulopilot')
+															: __('Regenerate', 'vulopilot'),
+														icon: 'refresh',
+														color: 'border-primary',
+														onClick: handleRegenerateLlmsTxt,
+														disabled: isRegeneratingLlmsTxt,
+													},
+												]}
 											/>
 										</div>
 									</div>
@@ -668,7 +673,7 @@ const CrawlRobotsSitemapSection = () => {
 										? [
 												{
 													text: __('View sitemap index', 'vulopilot'),
-													color: 'text-purple',
+													color: 'text-primary',
 													onClick: () => window.open(sitemap.index_url, '_blank'),
 												},
 											]
@@ -676,7 +681,7 @@ const CrawlRobotsSitemapSection = () => {
 									{
 										text: 'Settings',
 										icon: 'setting',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => {
 											window.location.hash = '#&tab=settings&subtab=sitemap';
 										},
@@ -778,7 +783,7 @@ const CrawlRobotsSitemapSection = () => {
 			</ContainerComponent>
 
 			<PopupComponent open={isProPopupOpen} onClose={closeProPopup} width={31.25} height="auto" position="lightbox">
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 			<PopupComponent
 				open={isRobotsTxtProPopupOpen}
@@ -787,7 +792,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 			<PopupComponent
 				open={isSitemapProPopupOpen}
@@ -796,7 +801,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 
 			{blockedPagesViewPopup}

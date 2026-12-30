@@ -61,7 +61,6 @@ const ShippingCard = ({
 			<CardComponent
 				title={__('How will this be delivered?', 'dc-woocommerce-multi-vendor')}
 				titleIcon="shipping"
-				className="full-width"
 				desc={__(
 					'Choose how customers receive this product after purchase.',
 					'dc-woocommerce-multi-vendor'

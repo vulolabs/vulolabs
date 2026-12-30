@@ -338,7 +338,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 															'Remove',
 															'dc-woocommerce-multi-vendor'
 														),
-														color: 'red',
+														color: 'danger',
 														icon: 'delete',
 														onClick: () =>
 															handleRemoveAdditionalOwner(
@@ -370,7 +370,7 @@ const StoreSquad: React.FC<StoreSquadProps> = ({ id }) => {
 											'Add additional owner',
 											'dc-woocommerce-multi-vendor'
 										),
-										color: 'purple',
+										color: 'secondary',
 										icon: 'plus',
 										onClick: handleAddAdditionalOwner,
 									},

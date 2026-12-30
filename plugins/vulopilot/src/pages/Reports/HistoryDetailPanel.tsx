@@ -237,7 +237,6 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 
 	return (
 		<CardComponent
-			className="issue-detail-panel history-detail-panel"
 			title={rowTitle(row)}
 			titleIcon="clock"
 			desc={formatWpDate(row.created_at)}
@@ -311,12 +310,14 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 								),
 								tags: page.edit_link ? (
 									<ButtonInput
-										buttons={{
-											text: __('View', 'vulopilot'),
-											icon: 'eye',
-											color: 'text-purple',
-											onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
-										}}
+										buttons={[
+											{
+												text: __('View', 'vulopilot'),
+												icon: 'eye',
+												color: 'text-primary',
+												onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
+											},
+										]}
 									/>
 								) : undefined,
 							}))}
@@ -348,12 +349,14 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 									titleTag: <BadgeComponent color="green" text={__('Clean', 'vulopilot')} />,
 									tags: page.edit_link ? (
 										<ButtonInput
-											buttons={{
-												text: __('View', 'vulopilot'),
-												icon: 'eye',
-												color: 'text-purple',
-												onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
-											}}
+											buttons={[
+												{
+													text: __('View', 'vulopilot'),
+													icon: 'eye',
+													color: 'text-primary',
+													onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
+												},
+											]}
 										/>
 									) : undefined,
 								}))}
@@ -363,13 +366,15 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 				{row.scan.total > 0 && (
 					<ButtonInput
 						position='full-width'
-						buttons={{
-							text: __('View findings', 'vulopilot'),
-							icon: 'search',
-							onClick: () => {
-								window.location.hash = `#&tab=ai-assistant&subtab=issues&scanner_id=${encodeURIComponent(row.scan?.scanner_id ?? '')}`;
+						buttons={[
+							{
+								text: __('View findings', 'vulopilot'),
+								icon: 'search',
+								onClick: () => {
+									window.location.hash = `#&tab=ai-assistant&subtab=issues&scanner_id=${encodeURIComponent(row.scan?.scanner_id ?? '')}`;
+								},
 							},
-						}}
+						]}
 					/>
 				)}
 				</>
@@ -435,15 +440,17 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 					{'executed' === row.change.status && (
 						<ButtonInput
 							position='full-width'
-							buttons={{
-								text: isRollingBack
-									? __('Undoing…', 'vulopilot')
-									: __('Undo this change', 'vulopilot'),
-								icon: 'undo',
-								color: 'border-purple',
-								onClick: handleRollback,
-								disabled: isRollingBack,
-							}}
+							buttons={[
+								{
+									text: isRollingBack
+										? __('Undoing…', 'vulopilot')
+										: __('Undo this change', 'vulopilot'),
+									icon: 'undo',
+									color: 'border-primary',
+									onClick: handleRollback,
+									disabled: isRollingBack,
+								},
+							]}
 						/>
 					)}
 				</>
@@ -502,13 +509,15 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 		</FormGroupWrapperComponent>
 				<ButtonInput
 					position='full-width'
-					buttons={{
-						text: __('Delete from history', 'vulopilot'),
-						icon: 'delete',
-						color: 'border-red',
-						onClick: handleDelete,
-						disabled: isDeleting,
-					}}
+					buttons={[
+						{
+							text: __('Delete from history', 'vulopilot'),
+							icon: 'delete',
+							color: 'border-red',
+							onClick: handleDelete,
+							disabled: isDeleting,
+						},
+					]}
 				/>
 		</CardComponent>
 	);

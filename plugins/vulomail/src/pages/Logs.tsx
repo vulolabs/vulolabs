@@ -3,21 +3,14 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import {
-	BadgeComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	NoticeComponent,
-	PopupComponent,
-} from '@zyra/components';
+import { BadgeComponent, ContainerComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, ConfirmPopupComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
+import { TableCard } from '@zyra/table';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { displayDate, providerLabel, settingsUrl } from '../services/types';
 import { errorNoticeHtml } from '../services/errorHelp';
 import type { Attempt } from '../services/types';
-import { Card, EmptyState } from '../components/ui';
 
 interface LogRow {
 	id: number;
@@ -394,13 +387,13 @@ const Logs = () => {
 								{
 									text: __('Delete all', 'vulomail'),
 									icon: 'delete',
-									color: 'red',
+									color: 'danger',
 									onClick: () => setToDelete('all'),
 								},
 								{
 									text: __('Export', 'vulomail'),
 									icon: 'download',
-									color: 'purple',
+									color: 'secondary',
 									onClick: exportMatching,
 								},
 							]}
@@ -411,14 +404,14 @@ const Logs = () => {
 			<ContainerComponent general>
 				<div id="logs-delivery-log-card" className="vm-log-list">
 					{error ? (
-						<Card>
-							<EmptyState
+						<CardComponent>
+							<EmptyStateComponent
 								icon="error"
-								tone="red"
 								title={__('Could not load the log', 'vulomail')}
-								text={error}
-							/>
-						</Card>
+							>
+								{error}
+							</EmptyStateComponent>
+						</CardComponent>
 					) : (
 						<TableCard
 							search={{
@@ -490,7 +483,7 @@ const Logs = () => {
 												/>
 											</span>
 											<div className="vulomail-log-cell">
-												<button
+												<ButtonInput unstyled
 													type="button"
 													className="vm-log-title"
 													onClick={() =>
@@ -507,7 +500,7 @@ const Logs = () => {
 																'(no subject)',
 																'vulomail'
 															)}
-												</button>
+												</ButtonInput>
 												<span className="vulomail-log-secondary">
 													{sprintf(
 														/* translators: %s: recipient addresses or numbers. */
@@ -542,7 +535,7 @@ const Logs = () => {
 											)}
 											{'yes' === row.clicked && (
 												<BadgeComponent
-													color="purple"
+													color="primary"
 													text={__(
 														'Clicked',
 														'vulomail'
@@ -696,7 +689,7 @@ const Logs = () => {
 								{
 									text: __('Resend', 'vulomail'),
 									icon: 'send',
-									color: 'purple',
+									color: 'secondary',
 									disabled: isBusy || !detail.can_resend,
 									onClick: () => resend(detail.id),
 								},
@@ -719,7 +712,7 @@ const Logs = () => {
 								)}
 								{'yes' === detail.clicked && (
 									<BadgeComponent
-										color="purple"
+										color="primary"
 										text={__('Clicked', 'vulomail')}
 									/>
 								)}
@@ -963,7 +956,7 @@ const Logs = () => {
 													>
 														{detail.message_id}
 													</code>
-													<button
+													<ButtonInput unstyled
 														type="button"
 														className="vm-log-copy"
 														onClick={copyMessageId}
@@ -980,7 +973,7 @@ const Logs = () => {
 															className="adminfont-copy"
 															aria-hidden="true"
 														/>
-													</button>
+													</ButtonInput>
 												</dd>
 											</>
 										)}
@@ -1153,10 +1146,8 @@ const Logs = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{'all' === toDelete
+				<ConfirmPopupComponent
+					title={ 'all' === toDelete
 							? __('Delete all logs?', 'vulomail')
 							: sprintf(
 									/* translators: %d: number of log entries. */
@@ -1167,10 +1158,8 @@ const Logs = () => {
 										'vulomail'
 									),
 									toDelete?.length ?? 0
-								)}
-					</div>
-					<div className="desc">
-						{'all' === toDelete
+								) }
+					message={ 'all' === toDelete
 							? __(
 									'Every email and SMS log entry will be permanently deleted. This cannot be undone.',
 									'vulomail'
@@ -1178,29 +1167,17 @@ const Logs = () => {
 							: __(
 									'The message and its delivery details will be permanently deleted. This cannot be undone.',
 									'vulomail'
-								)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vulomail'),
-								color: 'red',
-								disabled: isBusy,
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: isBusy
-									? __('Deleting…', 'vulomail')
-									: __('Delete', 'vulomail'),
-								disabled: isBusy,
-								onClick: confirmDelete,
-							},
-						]}
-					/>
-				</div>
+								) }
+					confirmText={
+						isBusy
+							? __('Deleting…', 'vulomail')
+							: __('Delete', 'vulomail')
+					}
+					cancelText={ __('Cancel', 'vulomail') }
+					disabled={ isBusy }
+					onConfirm={ confirmDelete }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);

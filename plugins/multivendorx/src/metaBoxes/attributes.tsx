@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 import { addFilter, applyFilters } from '@wordpress/hooks';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
 import {
@@ -200,7 +201,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         {
                                             icon: 'plus',
                                             text: __('Add variants Like size or color', 'dc-woocommerce-multi-vendor'),
-                                            color: 'purple',
+                                            color: 'secondary',
                                             onClick: () => setShowAttributeSelect(true),
                                         },
                                     ]}
@@ -229,7 +230,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                             {
                                                 icon: 'plus',
                                                 text: __('Add New Attribute', 'dc-woocommerce-multi-vendor'),
-                                                color: 'purple',
+                                                color: 'secondary',
                                                 onClick: addAttribute,
                                             },
                                         ]}
@@ -252,7 +253,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         {
                                             icon: 'delete',
                                             text: __('Delete', 'dc-woocommerce-multi-vendor'),
-                                            color: 'red',
+                                            color: 'danger',
                                             onClick: () => deleteAttribute(vIndex),
                                         },
                                         {
@@ -294,6 +295,9 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                                 }}
                                             />
                                             <span
+                                                role="button"
+                                                tabIndex={0}
+                                                onKeyDown={onKeyActivate}
                                                 className="admin-badge red adminfont-delete"
                                                 onClick={() => deleteOption(vIndex, oIndex)}
                                             />
@@ -324,12 +328,14 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         </div>
 
                                         <ButtonInput
-                                            buttons={{
-                                                icon: 'plus',
-                                                text: __('Add New', 'dc-woocommerce-multi-vendor'),
-                                                color: 'purple',
-                                                onClick: () => handleAddNewOption(vIndex),
-                                            }}
+                                            buttons={[
+                                                {
+                                                    icon: 'plus',
+                                                    text: __('Add New', 'dc-woocommerce-multi-vendor'),
+                                                    color: 'secondary',
+                                                    onClick: () => handleAddNewOption(vIndex),
+                                                },
+                                            ]}
                                         />
                                     </div>
                                 </div>
@@ -352,12 +358,14 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                 </div>
                                 <div className="right-section">
                                     <ButtonInput
-                                        buttons={{
-                                            icon: 'edit',
-                                            text: __('Edit', 'dc-woocommerce-multi-vendor'),
-                                            color: 'purple',
-                                            onClick: () => saveEditAttribute(vIndex, true),
-                                        }}
+                                        buttons={[
+                                            {
+                                                icon: 'edit',
+                                                text: __('Edit', 'dc-woocommerce-multi-vendor'),
+                                                color: 'secondary',
+                                                onClick: () => saveEditAttribute(vIndex, true),
+                                            },
+                                        ]}
                                     />
                                 </div>
                             </div>

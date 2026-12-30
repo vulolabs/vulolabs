@@ -82,12 +82,12 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
 					wrapperClass="info-banner-action"
 					buttons={[
 						...(secondaryAction
-							? [{ text: secondaryAction.label, color: 'purple', onClick: secondaryAction.onClick }]
+							? [{ text: secondaryAction.label, color: 'secondary', onClick: secondaryAction.onClick }]
 							: []),
 						{
 							text: actionLabel,
 							rightIcon: 'pagination-right-arrow',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: onAction,
 						},
 					]}

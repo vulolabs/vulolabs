@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { EmptyState, Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import { buildEditLink } from './seoIssuesShared';
 import { PAGE_ANALYSIS_CHECK_QUERY_PARAM } from '../../services/seoIssueEditorTarget';
 import { formatWpDate, formatWpTime } from '../../services/formatWpDate';
@@ -115,26 +115,25 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 
 	if (error) {
 		body = (
-			<EmptyState
-				compact
+			<EmptyStateComponent
 				icon="error"
-				tone="red"
 				title={__('Something went wrong', 'vulopilot')}
-				text={error}
 				action={
 					<ButtonInput
-						buttons={{ text: __('Try again', 'vulopilot'), color: 'purple', onClick: () => setReloadToken((n) => n + 1) }}
+						buttons={[{ text: __('Try again', 'vulopilot'), color: 'secondary', onClick: () => setReloadToken((n) => n + 1) }]}
 					/>
 				}
-			/>
+			>
+				{error}
+			</EmptyStateComponent>
 		);
 	} else if (!page) {
 		body = (
 			<>
-				<Skeleton size="block" />
-				<Skeleton />
-				<Skeleton />
-				<Skeleton />
+				<SkeletonComponent variant="rectangular" height={7} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
 			</>
 		);
 	} else {
@@ -210,11 +209,11 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 						<section key={status} className={`vp-pa-group is-${status}`}>
 							<header>
 								{'pass' === status ? (
-									<button type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
+									<ButtonInput unstyled type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
 										{title}
 										<span className="vp-pa-n">{rows.length}</span>
 										<i className={`vp-pa-fold adminfont-keyboard-arrow-down${folded ? '' : ' is-open'}`} aria-hidden="true" />
-									</button>
+									</ButtonInput>
 								) : (
 									<h4>
 										{title}
@@ -256,27 +255,22 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 	}
 
 	return (
-		<section className="vp-card vp-pa" aria-busy={isLoading} aria-label={__('Page analysis', 'vulopilot')}>
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-search" />
-					</span>
-					<div>
-						<h3>{__('Page analysis', 'vulopilot')}</h3>
-						<p>
-							{page
-								? sprintf(
-										/* translators: 1: date, 2: time. */
-										__('Checked live · %1$s, %2$s', 'vulopilot'),
-										formatWpDate(page.analyzed_at),
-										formatWpTime(page.analyzed_at)
-								  )
-								: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
-						</p>
-					</div>
-				</div>
-				<button
+		<CardComponent
+			className="vp-pa"
+			ariaLabel={__('Page analysis', 'vulopilot')}
+			ariaBusy={isLoading}
+			title={__('Page analysis', 'vulopilot')}
+			titleIcon="search"
+			desc={page
+				? sprintf(
+						/* translators: 1: date, 2: time. */
+						__('Checked live · %1$s, %2$s', 'vulopilot'),
+						formatWpDate(page.analyzed_at),
+						formatWpTime(page.analyzed_at)
+				  )
+				: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
+			action={
+				<ButtonInput unstyled
 					type="button"
 					className="vp-pa-recheck"
 					onClick={() => setReloadToken((n) => n + 1)}
@@ -285,32 +279,34 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 					title={__('Check again', 'vulopilot')}
 				>
 					<i className={`adminfont-refresh${isLoading ? ' vp-spin' : ''}`} aria-hidden="true" />
-				</button>
-			</header>
-
-			<div className="vp-card-body vp-pa-body">{body}</div>
+				</ButtonInput>
+			}
+		>
+			<div className="vp-pa-body">{body}</div>
 
 			{page && (
 				<footer className="vp-pa-foot">
 					<ButtonInput
 						position="full-width"
-						buttons={{
-							icon: 'ai',
-							color: 'purple-bg',
-							text: firstToFix
-								? sprintf(
-										/* translators: %d: number of checks to fix. */
-										_n('Fix %d check with AI', 'Fix %d checks with AI', counts.fail + counts.warn, 'vulopilot'),
-										counts.fail + counts.warn
-								  )
-								: __('Nothing to fix', 'vulopilot'),
-							disabled: !firstToFix,
-							onClick: () => {
-								if (firstToFix) {
-									window.location.href = buildCheckEditLink(postId, firstToFix.key);
-								}
+						buttons={[
+							{
+								icon: 'ai',
+								color: 'primary',
+								text: firstToFix
+									? sprintf(
+											/* translators: %d: number of checks to fix. */
+											_n('Fix %d check with AI', 'Fix %d checks with AI', counts.fail + counts.warn, 'vulopilot'),
+											counts.fail + counts.warn
+									  )
+									: __('Nothing to fix', 'vulopilot'),
+								disabled: !firstToFix,
+								onClick: () => {
+									if (firstToFix) {
+										window.location.href = buildCheckEditLink(postId, firstToFix.key);
+									}
+								},
 							},
-						}}
+						]}
 					/>
 					<div className="vp-pa-links">
 						<a href={buildEditLink(postId)}>
@@ -326,7 +322,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 					</div>
 				</footer>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

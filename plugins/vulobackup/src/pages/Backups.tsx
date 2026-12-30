@@ -247,7 +247,7 @@ const Backups = () => {
 				headerCustomContent={
 					<ButtonInput
 						buttons={[
-							{ text: __('Import a backup', 'vulobackup'), color: 'purple', icon: 'import', onClick: () => setIsImporting(true) },
+							{ text: __('Import a backup', 'vulobackup'), color: 'secondary', icon: 'import', onClick: () => setIsImporting(true) },
 							{ text: __('Back up now', 'vulobackup'), icon: 'database', disabled: Boolean(job), onClick: () => setIsCreating(true) },
 						]}
 					/>
@@ -294,7 +294,7 @@ const Backups = () => {
 										render: (row: Job) => (
 											<ButtonInput
 												buttons={[
-													{ text: __('Details', 'vulobackup'), icon: 'eye', color: 'purple', onClick: () => openDetail(row.id) },
+													{ text: __('Details', 'vulobackup'), icon: 'eye', color: 'secondary', onClick: () => openDetail(row.id) },
 													...(row.can_restore
 														? [
 																{
@@ -515,14 +515,14 @@ const Backups = () => {
 							{confirmDelete ? (
 								<ButtonInput
 									buttons={[
-										{ text: __('Keep it', 'vulobackup'), color: 'purple', onClick: () => setConfirmDelete(false) },
+										{ text: __('Keep it', 'vulobackup'), color: 'secondary', onClick: () => setConfirmDelete(false) },
 										...(detail.local && remoteCopies.length > 0
 											? [{ text: __('Delete from this server only', 'vulobackup'), color: 'border-red', disabled: isBusy, onClick: () => remove('local') }]
 											: []),
 										{
 											text: remoteCopies.length > 0 ? __('Delete everywhere', 'vulobackup') : __('Delete', 'vulobackup'),
 											icon: 'delete',
-											color: 'red',
+											color: 'danger',
 											disabled: isBusy,
 											onClick: () => remove('all'),
 										},
@@ -533,9 +533,9 @@ const Backups = () => {
 									buttons={[
 										...(detail.is_final ? [{ text: __('Delete', 'vulobackup'), icon: 'delete', color: 'border-red', disabled: isBusy, onClick: () => setConfirmDelete(true) }] : []),
 										...('completed' === detail.status
-											? [{ text: isBusy ? __('Checking…', 'vulobackup') : __('Verify integrity', 'vulobackup'), color: 'purple', icon: 'security', disabled: isBusy, onClick: verify }]
+											? [{ text: isBusy ? __('Checking…', 'vulobackup') : __('Verify integrity', 'vulobackup'), color: 'secondary', icon: 'security', disabled: isBusy, onClick: verify }]
 											: []),
-										...(detail.can_download ? [{ text: __('Download', 'vulobackup'), color: 'purple', icon: 'export', disabled: isBusy, onClick: download }] : []),
+										...(detail.can_download ? [{ text: __('Download', 'vulobackup'), color: 'secondary', icon: 'export', disabled: isBusy, onClick: download }] : []),
 										...(detail.can_restore
 											? [
 													{

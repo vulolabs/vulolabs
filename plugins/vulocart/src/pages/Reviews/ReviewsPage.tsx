@@ -213,7 +213,7 @@ function ReviewsQueue() {
 					label: __( 'Approve', 'vulocart' ),
 					icon: 'check',
 					type: 'button' as const,
-					color: 'text-purple',
+					color: 'text-primary',
 					hidden: ( row: Record< string, unknown > ) => 'approved' === row.status,
 					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'approved' ),
 				},
@@ -242,7 +242,7 @@ function ReviewsQueue() {
 					// Export in the header, like the Products list; it follows the table's current search and status.
 					headerCustomContent={
 						// Nothing to export until there are reviews.
-						totalRows > 0 ? <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: () => downloadAllCSV( lastQuery ) } ] } /> : undefined
+						totalRows > 0 ? <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: () => downloadAllCSV( lastQuery ) } ] } /> : undefined
 					}
 				/>
 

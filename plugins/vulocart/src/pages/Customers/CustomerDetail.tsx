@@ -420,7 +420,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 									{
 										icon: 'plus',
 										text: __( 'Add address', 'vulocart' ),
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => setShowAddressForm( true ),
 									},
 								] }
@@ -433,14 +433,14 @@ export function CustomerDetail( { id }: { id: number } ) {
 									<div key={ address.id } className="vulocart-cust-address">
 										<div className="vulocart-cust-address-head">
 											<strong>{ address.label || __( 'Address', 'vulocart' ) }</strong>
-											<button
+											<ButtonInput unstyled
 												type="button"
 												className="vulocart-cust-icon-button"
 												aria-label={ __( 'Delete address', 'vulocart' ) }
 												onClick={ () => setDeleteTarget( { kind: 'address', id: address.id } ) }
 											>
 												<i className="adminfont-delete" aria-hidden="true" />
-											</button>
+											</ButtonInput>
 										</div>
 										<div className="vulocart-product-cell-tags">
 											{ !! address.is_default_billing && <span className="admin-badge badge-info">{ __( 'Default billing', 'vulocart' ) }</span> }
@@ -472,7 +472,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 
 					<CardComponent titleIcon="document" title={ __( 'Notes', 'vulocart' ) } desc={ __( 'Internal only - customers never see these.', 'vulocart' ) }>
 						<TextAreaInput name="note" value={ noteText } onChange={ ( value ) => setNoteText( String( value ) ) } />
-						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), color: 'purple', onClick: addNote } ] } />
+						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), color: 'secondary', onClick: addNote } ] } />
 
 						{ notes.length > 0 && (
 							<ul className="vulocart-customer-notes">
@@ -481,14 +481,14 @@ export function CustomerDetail( { id }: { id: number } ) {
 										<p>{ note.note }</p>
 										<div className="vulocart-cust-note-meta">
 											<span>{ formatWpDateTime( note.created_at ) }</span>
-											<button
+											<ButtonInput unstyled
 												type="button"
 												className="vulocart-cust-icon-button"
 												aria-label={ __( 'Delete note', 'vulocart' ) }
 												onClick={ () => setDeleteTarget( { kind: 'note', id: note.id } ) }
 											>
 												<i className="adminfont-delete" aria-hidden="true" />
-											</button>
+											</ButtonInput>
 										</div>
 									</li>
 								) ) }
@@ -509,7 +509,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 					footer={
 						<ButtonInput
 							buttons={ [
-								{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: () => setShowAddressForm( false ) },
+								{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setShowAddressForm( false ) },
 								{ text: __( 'Save address', 'vulocart' ), icon: 'check', onClick: addAddress },
 							] }
 						/>

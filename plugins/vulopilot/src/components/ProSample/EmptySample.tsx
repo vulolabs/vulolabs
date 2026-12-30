@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import './ProSample.scss';
+import { CardComponent, DummyDataComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 
 interface EmptySampleProps {
 	/** Made-up rows in the real list's shape. */
@@ -16,42 +17,23 @@ interface EmptySampleProps {
 }
 
 /**
- * A list with nothing in it yet: sample rows in its own shape, faded and marked "Sample data", then a strip that says
- * what is missing and runs the real next step. ProSample's look without the Pro tag (VuloPilot Pro has the same
- * component for its own tables). Use it where empty means "not started yet", never where empty is good news.
+ * A list with nothing in it yet: says what is missing, runs the real next step and holds sample rows in the list's own
+ * shape. Use it where empty means "not started yet", never where empty is good news.
  */
 const EmptySample = ({ children, title, text, actionLabel, onAction, icon = 'info' }: EmptySampleProps) => (
-	<div className="vp-sample is-empty-sample">
-		<div
-			className="vp-sample-preview"
-			role="button"
-			tabIndex={0}
-			aria-label={actionLabel}
-			onClick={onAction}
-			onKeyDown={(event) => {
-				if ('Enter' === event.key || ' ' === event.key) {
-					event.preventDefault();
-					onAction();
-				}
+	<CardComponent titleIcon={icon} title={title}>
+		<DummyDataComponent
+			variant="banner"
+			heading={text}
+			actions={<ButtonInput buttons={[{ text: actionLabel, color: 'primary', onClick: onAction }]} />}
+			labels={{
+				sample: __('Sample', 'vulopilot'),
+				bannerNote: __('This is dummy data for visualization purposes only.', 'vulopilot'),
 			}}
 		>
-			<div className="vp-sample-content" aria-hidden="true">
-				{children}
-			</div>
-			<span className="vp-sample-label">{__('Sample data', 'vulopilot')}</span>
-		</div>
-
-		<div className="vp-sample-bar">
-			<span className="vp-sample-tag is-start">
-				<i className={`adminfont-${icon}`} aria-hidden="true" />
-				{title}
-			</span>
-			<p>{text}</p>
-			<button type="button" className="vp-sample-cta" onClick={onAction}>
-				{actionLabel}
-			</button>
-		</div>
-	</div>
+			{children}
+		</DummyDataComponent>
+	</CardComponent>
 );
 
 export default EmptySample;

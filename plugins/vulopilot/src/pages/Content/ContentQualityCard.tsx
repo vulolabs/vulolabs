@@ -229,14 +229,16 @@ const ContentQualityCard = ({ postId: externalPostId, title: externalTitle, onCl
 			action={
 				isExternal && onClose ? (
 					<ButtonInput
-						buttons={{
-							text: '',
-							icon: 'close',
-							className: 'icon',
-							color: 'text-gray',
-							tooltip: __('Close', 'vulopilot'),
-							onClick: onClose,
-						}}
+						buttons={[
+							{
+								text: '',
+								icon: 'close',
+								className: 'icon',
+								color: 'text-gray',
+								tooltip: __('Close', 'vulopilot'),
+								onClick: onClose,
+							},
+						]}
 					/>
 				) : !isLoadingOptions && options.length > 0 ? (
 					<div className="content-quality-picker">

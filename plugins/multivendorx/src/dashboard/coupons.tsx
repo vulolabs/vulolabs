@@ -13,17 +13,18 @@ import {
 	EmailInput,
 } from '@zyra/inputs';
 import {
+	NoticeManager,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	PopupComponent,
 	NoticeComponent,
 	NavigatorHeaderComponent,
 	TabsComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 
 import axios from 'axios';
-import Popup from '../components/Popup/Popup';
 import {
 	formatCurrency,
 	formatDate,
@@ -207,7 +208,12 @@ const AllCoupon: React.FC = () => {
 				setAddCoupon(true);
 			})
 			.catch(() => {
-				alert('Failed to fetch coupon details. Please try again.');
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to fetch coupon details. Please try again.',
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -931,12 +937,11 @@ const AllCoupon: React.FC = () => {
 				width={31.25}
 				height="auto"
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Coupon', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					message={__('Are you sure?', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);

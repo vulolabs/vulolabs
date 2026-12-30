@@ -115,14 +115,14 @@ const GeoAeoPageAnalysisPanel = ({
 			desc={desc}
 			action={
 				<div className="page-analysis-panel-actions">
-					<button
+					<ButtonInput
 						type="button"
-						className="page-analysis-panel-close"
+						color="quiet-danger" className="icon"
 						onClick={onClose}
 						aria-label={__('Close', 'vulopilot')}
 					>
 						<i className="adminfont-close" />
-					</button>
+					</ButtonInput>
 				</div>
 			}
 			isLoading={isLoading || undefined}

@@ -224,11 +224,11 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 						{
 							text: on ? __( 'Disable', 'vulocart' ) : __( 'Enable', 'vulocart' ),
 							icon: on ? 'cross' : 'check',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => toggleMethod( group ),
 						},
 						...( hasConfig
-							? [ { text: __( 'Configure', 'vulocart' ), icon: 'edit', color: 'purple', onClick: () => openConfigure( group ) } ]
+							? [ { text: __( 'Configure', 'vulocart' ), icon: 'edit', color: 'secondary', onClick: () => openConfigure( group ) } ]
 							: [] ),
 					] }
 				/>
@@ -288,7 +288,7 @@ const PaymentsPanel = ( { methodsOnly = false }: { methodsOnly?: boolean } ) => 
 				footer={
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: () => setEditing( null ), disabled: isSaving },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setEditing( null ), disabled: isSaving },
 							{
 								text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save', 'vulocart' ),
 								icon: 'check',

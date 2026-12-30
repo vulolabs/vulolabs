@@ -244,7 +244,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 	useHeaderNode(
 		showExport || showAdd || props.headerContent ? (
 			<div className="vulocart-header-actions">
-				{ showExport && headerButtons( [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportMatching } ] ) }
+				{ showExport && headerButtons( [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportMatching } ] ) }
 				{ props.headerContent }
 				{ showAdd && headerButtons( [ { text: addLabel, icon: 'plus', onClick: openAdd } ] ) }
 			</div>
@@ -395,7 +395,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 			icon: action.icon,
 			type: action.primary ? 'button' : undefined,
 			menu: action.menu,
-			color: 'text-purple',
+			color: 'text-primary',
 			hidden: action.hidden,
 			onClick: ( row: T ) => action.onClick( row, load ),
 		} ) ),
@@ -445,7 +445,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 			{ canAdd && props.inlineAdd && rows.length > 0 && (
 				<div className="vulocart-resource-toolbar">
 					<div className="vulocart-resource-toolbar-info">{ props.children }</div>
-					<ButtonInput buttons={ { text: addLabel, icon: 'plus', onClick: openAdd } } />
+					<ButtonInput buttons={ [ { text: addLabel, icon: 'plus', onClick: openAdd } ] } />
 				</div>
 			) }
 			{ ! isLoading && 0 === rows.length ? (
@@ -504,7 +504,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 				footer={
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: () => setIsFormOpen( false ), disabled: isSaving },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setIsFormOpen( false ), disabled: isSaving },
 							{
 								text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save', 'vulocart' ),
 								icon: 'check',

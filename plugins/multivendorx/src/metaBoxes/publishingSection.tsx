@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 /* global multivendorxAppLocalizer */
 import { addFilter } from '@wordpress/hooks';
 import { useRef, useState, useEffect } from 'react';
@@ -67,6 +68,9 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 						<div className="catalog-visibility">
 							{!isEditingVisibility && (
 								<div
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									onClick={() => {
 										setIsEditingVisibility((prev) => !prev);
 										setIsEditingStatus(false);
@@ -139,6 +143,9 @@ const PublishingSection = ({ product, setProduct, handleChange }) => {
 						<div className="catalog-visibility">
 							{!isEditingStatus && (
 								<div
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									onClick={() => {
 										setIsEditingStatus((prev) => !prev);
 										setIsEditingVisibility(false);

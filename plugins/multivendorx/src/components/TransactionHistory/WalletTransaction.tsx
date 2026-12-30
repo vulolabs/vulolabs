@@ -527,7 +527,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							),
 							actions: (
 								<a
-									className="mvx-locked-button"
+									className="zyra-locked-button"
 									href="#&tab=commissions"
 								>
 									{__('View commissions', 'dc-woocommerce-multi-vendor')}
@@ -546,7 +546,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 							),
 							actions: (
 								<a
-									className="mvx-locked-button"
+									className="zyra-locked-button"
 									href="#&tab=stores"
 								>
 									{__('Add a store', 'dc-woocommerce-multi-vendor')}
@@ -614,7 +614,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 								{
 									icon: 'wallet',
 									text: __('Disburse', 'dc-woocommerce-multi-vendor'),
-									color: 'purple',
+									color: 'secondary',
 									onClick: handleWithdrawal,
 								},
 							]}

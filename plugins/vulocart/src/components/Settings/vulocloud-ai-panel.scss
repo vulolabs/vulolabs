@@ -1,10 +1,9 @@
+@use '../../styles/config' as *;
 // Settings → Integrations → VuloCloud AI (VuloCloudAiPanel.tsx): one connection row in the look of the Payments tab's
 // method rows - icon chip, name with a soft state pill, one line on what that state means, and the next step.
-
 .form-group-wrapper:has(> .vc-connect) {
 	width: 100%;
 }
-
 .vc-connect {
 	display: grid;
 	box-sizing: border-box;
@@ -13,39 +12,33 @@
 	gap: 0.875rem;
 	align-items: center;
 	padding: 1rem;
-	border: 1px solid #ebebef;
+	border: 1px solid $border-color;
 	border-radius: 12px;
-	background: #fff;
-
+	background: $background-white;
 	@media (max-width: 782px) {
 		grid-template-columns: auto minmax(0, 1fr);
-
 		.vc-connect-action {
 			grid-column: 1 / -1;
 		}
 	}
 }
-
 .vc-connect-chip {
 	display: grid;
 	place-items: center;
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 0.75rem;
-	background: #f0ebfe;
-	color: #5007aa;
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 1.125rem;
-
 	.is-good & {
-		color: #12804a;
+		color: $color-success;
 	}
-
 	.is-warn & {
-		background: #fdf0dc;
-		color: #b45309;
+		background: $color-warning-soft;
+		color: $color-warning;
 	}
 }
-
 .vc-connect-title {
 	display: flex;
 	flex-wrap: wrap;
@@ -53,17 +46,15 @@
 	gap: 0.5rem;
 	font-size: 0.9375rem;
 	font-weight: 600;
-	color: #16151d;
+	color: $text-color;
 }
-
 .vc-connect-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: #75747f;
-
+	color: $sub-text-color;
 	&::before {
 		width: 0.375rem;
 		height: 0.375rem;
@@ -71,25 +62,20 @@
 		background: currentColor;
 		content: "";
 	}
-
 	.is-good & {
-		color: #12804a;
+		color: $color-success;
 	}
-
 	.is-warn & {
-		color: #b45309;
+		color: $color-warning;
 	}
 }
-
 .vc-connect .vc-connect-desc {
 	margin: 0.125rem 0 0;
 	font-size: 0.8125rem;
 	line-height: 1.5;
-	color: #75747f;
-
+	color: $sub-text-color;
 	a {
-		color: #5007aa;
+		color: $theme-color;
 		font-weight: 600;
 	}
 }
-

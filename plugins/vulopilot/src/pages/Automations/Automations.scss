@@ -1,73 +1,64 @@
+@use '../../components/config.scss' as *;
 // ---- Automations (pages/Automations): the two built-ins (also shown on Pro's page through the
 // `vulopilot_builtin_automations` filter), the summary, the Pro description and the guide link.
 // Cards, pills, switch and segmented control are ui.scss.
-
 .vp-auto-builtins {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
 }
-
 .vp-auto-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1.25rem;
 	align-items: stretch;
-
 	@media (width <= 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 // ---- One line of status above the cards ----
 .vp-auto-summary {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin: 0;
 	padding: 0;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
-	background: var(--ui-surface);
-	box-shadow: var(--ui-shadow);
+	border: 1px solid $border-color;
+	border-radius: $border-radius-lg;
+	background: $background-white;
+	box-shadow: $shadow-small;
 	list-style: none;
-
 	@media (width <= 782px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
+@mixin sum-tone($color, $soft) {
+	.vp-auto-sum-icon {
+		background: $soft;
+		color: $color;
+	}
+}
 .vp-auto-sum {
-	--sum-tone: var(--ui-accent);
-	--sum-tone-bg: var(--ui-accent-soft);
-
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	min-width: 0;
 	margin: 0;
 	padding: 0.875rem 1.25rem;
-
 	& + & {
-		border-left: 1px solid var(--ui-line);
-
+		border-left: 1px solid $border-color-soft;
 		@media (width <= 782px) {
-			border-top: 1px solid var(--ui-line);
+			border-top: 1px solid $border-color-soft;
 			border-left: 0;
 		}
 	}
-
 	&.is-good {
-		--sum-tone: var(--ui-good);
-		--sum-tone-bg: var(--ui-good-bg);
+		@include sum-tone($color-success, $color-success-soft);
 	}
-
 	&.is-bad {
-		--sum-tone: var(--ui-bad);
-		--sum-tone-bg: var(--ui-bad-bg);
+		@include sum-tone($color-error, $color-error-soft);
 	}
 }
-
 .vp-auto-sum-icon {
 	display: inline-flex;
 	flex: none;
@@ -75,156 +66,101 @@
 	justify-content: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
-	background: var(--sum-tone-bg);
+	border-radius: $border-radius-md;
+	background: $theme-background-color;
 	font-size: 0.9375rem;
-	color: var(--sum-tone);
+	color: $theme-color;
 }
-
 .vp-auto-sum-text {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 	font-size: 0.75rem;
-	color: var(--ui-muted);
+	color: $sub-text-color;
 }
-
 .vp-auto-sum-value {
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 1.35;
-	color: var(--ui-ink);
-
+	color: $text-color;
 	.is-bad & {
-		color: var(--ui-bad);
+		color: $color-error;
 	}
 }
-
 // ---- A built-in automation ----
 .vp-auto {
-	gap: 0;
-	overflow: hidden;
-	transition: border-color 0.15s;
-
-	&.is-off {
-		background: #fcfcfe;
+	// Cards in a row are equally tall, so their footers line up at the bottom.
+	> .card-body {
+		flex: 1;
 	}
 }
-
-.vp-auto-head {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.875rem;
-	padding: 1.25rem 1.5rem 1rem;
-
-	.vp-switch {
-		margin-top: 0.25rem;
-	}
-}
-
-.vp-auto-title {
-	flex: 1;
-	min-width: 0;
-
-	h3 {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.4;
-		color: var(--ui-ink);
-	}
-
-	p {
-		margin: 0.25rem 0 0;
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--ui-muted);
-	}
-}
-
 // "When … Then …": what starts it and what it does, in words.
 .vp-auto-recipe {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
-	margin: 0 1.5rem;
+	margin: 0;
 	padding: 0.875rem 1rem;
 	border-radius: 0.625rem;
-	background: var(--ui-sunken);
+	background: $background-muted;
 	list-style: none;
 	counter-reset: none;
-
 	li {
 		display: flex;
 		align-items: baseline;
 		gap: 0.625rem;
 		margin: 0;
 	}
-
 	strong {
 		font-size: 0.8125rem;
 		font-weight: 400;
 		line-height: 1.5;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
-
 	a {
 		font-weight: 500;
-		color: var(--ui-accent);
+		color: $theme-color;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
 }
-
 .vp-auto-step {
 	flex: none;
 	width: 2.75rem;
 	padding: 0.0625rem 0;
 	border-radius: 0.3125rem;
-	background: var(--ui-info-bg);
+	background: $color-info-soft;
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.03em;
 	text-align: center;
 	text-transform: uppercase;
-	color: var(--ui-info);
-
+	color: $color-info;
 	&.is-then {
-		background: var(--ui-accent-soft);
-		color: var(--ui-accent);
+		background: $theme-background-color;
+		color: $theme-color;
 	}
 }
-
 .vp-auto.is-off .vp-auto-recipe {
 	opacity: 0.7;
 }
-
 .vp-auto-schedule {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.625rem 0.75rem;
-	padding: 1rem 1.5rem;
-
-	.vp-seg {
+	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}
 }
-
 .vp-auto-label {
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-text);
+	color: $text-color-2;
 }
-
 .vp-auto-foot {
 	display: flex;
 	flex-wrap: wrap;
@@ -232,131 +168,72 @@
 	justify-content: space-between;
 	gap: 0.75rem;
 	margin-top: auto;
-	padding: 0.875rem 1.5rem;
-	border-top: 1px solid var(--ui-line);
-	background: #fcfcfe;
-
+	padding: 0.875rem 0 0;
+	border-top: 1px solid $border-color-soft;
 	.buttons-wrapper {
 		margin: 0;
 	}
 }
-
 .vp-auto-when {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vp-auto-next {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-text);
+	color: $text-color-2;
 }
-
 .vp-auto-dot {
 	flex: none;
 	width: 0.5rem;
 	height: 0.5rem;
 	border-radius: 50%;
-	background: var(--ui-faint);
-
+	background: $text-color-faint;
 	.is-on > & {
-		background: var(--ui-good);
-		box-shadow: 0 0 0 3px var(--ui-good-bg);
+		background: $color-success;
+		box-shadow: 0 0 0 3px $color-success-soft;
 	}
 }
-
 .vp-auto-last {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	padding-left: 1rem;
 	font-size: 0.75rem;
-	color: var(--ui-muted);
-
+	color: $sub-text-color;
 	&.is-bad {
 		font-weight: 500;
-		color: var(--ui-bad);
+		color: $color-error;
 	}
 }
-
 // ---- What needs the user, above the cards ----
 .vp-auto-alert {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.75rem;
 	padding: 0.875rem 1.125rem;
-	border: 1px solid #f6c9c9;
-	border-radius: var(--ui-radius);
-	background: var(--ui-bad-bg);
-	color: var(--ui-bad);
-
+	border: 1px solid $color-error-soft;
+	border-radius: $border-radius-lg;
+	background: $color-error-soft;
+	color: $color-error;
 	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
 		font-size: 0.8125rem;
 		font-weight: 500;
 		line-height: 1.6;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
 }
-
-// ---- What VuloPilot Pro adds: a description and three examples, nothing that pretends to run ----
-.vp-card.vp-auto-pro {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	overflow: hidden;
-	background: linear-gradient(135deg, #faf7ff 0%, #fff 55%);
-
-	@media (width <= 900px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-.vp-auto-pro-intro {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.75rem;
-	padding: 1.75rem;
-
-	h3 {
-		margin: 0;
-		font-size: 1.125rem;
-		font-weight: 700;
-		line-height: 1.35;
-		color: var(--ui-ink);
-	}
-
-	> p {
-		margin: 0;
-		font-size: 0.875rem;
-		line-height: 1.55;
-		color: var(--ui-muted);
-	}
-}
-
-.vp-auto-pro-tag {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	padding: 0.25rem 0.625rem;
-	border-radius: 999px;
-	background: var(--ui-accent-soft);
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: var(--ui-accent);
-}
-
 .vp-auto-pro-points {
 	display: flex;
 	flex-direction: column;
@@ -364,7 +241,6 @@
 	margin: 0.25rem 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -372,59 +248,19 @@
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-text);
+		color: $text-color-2;
 	}
-
 	i {
 		flex: none;
 		margin-top: 0.1875rem;
 		font-size: 0.875rem;
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 }
-
-.vp-auto-pro-cta {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-top: 0.25rem;
-	padding: 0.5625rem 1rem;
-	border: 1px solid var(--ui-accent);
-	border-radius: 0.5rem;
-	background: var(--ui-surface);
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--ui-accent);
-	cursor: pointer;
-
-	&:hover {
-		background: var(--ui-accent-soft);
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
-		outline-offset: 2px;
-	}
-
-	i {
-		font-size: 0.6875rem;
-	}
-}
-
 .vp-auto-pro-examples {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-	padding: 1.75rem;
-	border-left: 1px solid var(--ui-line);
-	background: rgb(255 255 255 / 70%);
-
-	@media (width <= 900px) {
-		border-top: 1px solid var(--ui-line);
-		border-left: 0;
-	}
-
 	ul {
 		display: flex;
 		flex-direction: column;
@@ -433,17 +269,15 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.875rem 1rem;
-		border: 1px solid var(--ui-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--ui-surface);
-
+		background: $background-white;
 		> div {
 			display: flex;
 			flex-direction: column;
@@ -451,85 +285,41 @@
 			min-width: 0;
 		}
 	}
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--ui-ink);
+		color: $text-color;
 	}
 }
-
 .vp-auto-pro-eyebrow {
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
-	color: var(--ui-muted);
+	color: $sub-text-color;
 }
-
 .vp-auto-pro-flow {
 	display: flex;
 	align-items: baseline;
 	gap: 0.5rem;
 	font-size: 0.75rem;
 	line-height: 1.5;
-	color: var(--ui-text);
-
+	color: $text-color-2;
 	em {
 		flex: none;
 		width: 2.5rem;
 		border-radius: 0.25rem;
-		background: var(--ui-info-bg);
+		background: $color-info-soft;
 		font-size: 0.625rem;
 		font-style: normal;
 		font-weight: 600;
 		letter-spacing: 0.03em;
 		text-align: center;
 		text-transform: uppercase;
-		color: var(--ui-info);
-
+		color: $color-info;
 		&.is-then {
-			background: var(--ui-accent-soft);
-			color: var(--ui-accent);
+			background: $theme-background-color;
+			color: $theme-color;
 		}
-	}
-}
-
-// ---- The guide, one slim strip ----
-.vp-auto-learn .vp-card-body {
-	flex-flow: row wrap;
-	align-items: center;
-	gap: 0.875rem;
-	padding: 1rem 1.5rem;
-
-	> i {
-		display: inline-grid;
-		flex: none;
-		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: 0.625rem;
-		background: var(--ui-sunken);
-		font-size: 1rem;
-		color: var(--ui-muted);
-	}
-
-	> span {
-		display: flex;
-		flex: 1 1 18rem;
-		flex-direction: column;
-		gap: 0.125rem;
-		font-size: 0.8125rem;
-		color: var(--ui-muted);
-	}
-
-	strong {
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--ui-ink);
-	}
-
-	.vp-card-link {
-		padding-top: 0;
 	}
 }

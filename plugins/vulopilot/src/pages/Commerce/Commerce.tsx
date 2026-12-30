@@ -3,9 +3,8 @@ import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
-import { ContainerComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ContainerComponent, NavigatorHeaderComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
-import ShowProPopup from '../../components/Popup/Popup';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import CommerceIssuesTable from './CommerceIssuesTable';
 import AiSalesAssistantCard from './AiSalesAssistantCard';
@@ -105,9 +104,9 @@ const Commerce = () => {
 				position="lightbox"
 			>
 				{isModuleGate ? (
-					<ShowProPopup moduleName={COMMERCE_MODULE_ID} />
+					<ProPopupComponent moduleName={COMMERCE_MODULE_ID} />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

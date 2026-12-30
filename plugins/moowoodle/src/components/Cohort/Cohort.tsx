@@ -157,13 +157,13 @@ const Cohort: React.FC = () => {
 								actions={
 									<>
 										<a
-											className="mw-locked-button"
+											className="zyra-locked-button"
 											href="#&tab=synchronization&subtab=synchronize-cohort"
 										>
 											{__('Sync cohorts', 'moowoodle')}
 										</a>
 										<a
-											className="mw-locked-link"
+											className="zyra-locked-link"
 											href="#&tab=settings&subtab=connection-access"
 										>
 											{__('Connect Moodle™', 'moowoodle')}

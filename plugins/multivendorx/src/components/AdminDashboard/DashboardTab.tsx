@@ -4,12 +4,17 @@ import {
 	CardComponent,
 	ModuleGridComponent,
 	NoticeManager,
+	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+	ProPopupDialog,
+	ProPopupComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogxIcon from '../../assets/images/catalogx.png';
 import notifimaIcon from '../../assets/images/brand-icon.png';
-import ShowProPopup, { ProPopupDialog } from '../Popup/Popup';
 import { MODULE_GRID_LABELS } from '../Modules/Modules';
 import { getModuleData } from '../../services/templateService';
 import Insights, { MarketplaceStage } from './Insights';
@@ -200,38 +205,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => /^https?:\/\//.test(link);
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="mvx-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="mvx-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="mvx-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`mvx-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -313,34 +286,29 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'Memberships, verified stores, bookings and subscriptions, in the admin you already use.',
 				'dc-woocommerce-multi-vendor'
 			)}
-			className="mvx-dash-pro"
 			action={
 				<span className="mvx-dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
-					<button
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-purple-bg"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
-					</button>
+					</ButtonInput>
 				</span>
 			}
 		>
-			<ul className="mvx-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="mvx-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="mvx-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.description,
+				}))}
+			/>
 			{proPopupOpen && (
 				<ProPopupDialog onClose={() => setProPopupOpen(false)} />
 			)}
@@ -352,7 +320,6 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	const helpCard = (
 		<CardComponent
 			id="multivendorx-help-support"
-			className="mvx-dash-help"
 			title={__('Help & resources', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Learn MultiVendorX, check the usual causes when something is missing, or ask us.',
@@ -362,27 +329,27 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			<div className="mvx-dash-help-groups">
 				<section>
 					<h3>{__('Learn', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{LEARN.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Troubleshoot first', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 			</div>
 		</CardComponent>
@@ -393,64 +360,25 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			title={__('More from the MultiVendorX team', 'dc-woocommerce-multi-vendor')}
 			desc={__('Free plugins for your WooCommerce store', 'dc-woocommerce-multi-vendor')}
 		>
-			<ul className="mvx-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-
-					return (
-						<li key={companion.slug} className="mvx-dash-row">
-							<img
-								className="mvx-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="mvx-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`mvx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'dc-woocommerce-multi-vendor')
-											: __('Free', 'dc-woocommerce-multi-vendor')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="mvx-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'dc-woocommerce-multi-vendor'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__(
-											'(opens in a new tab)',
-											'dc-woocommerce-multi-vendor'
-										)}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="mvx-dash-action"
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{__('Install', 'dc-woocommerce-multi-vendor')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'dc-woocommerce-multi-vendor'),
+						free: __('Free', 'dc-woocommerce-multi-vendor'),
+						install: __('Install', 'dc-woocommerce-multi-vendor'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'dc-woocommerce-multi-vendor'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'dc-woocommerce-multi-vendor'),
+					}}
+				/>
 		</CardComponent>
 	);
 
@@ -463,21 +391,16 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'Switch the features your marketplace uses on and off.',
 				'dc-woocommerce-multi-vendor'
 			)}
-			action={
-				<a
-					className="mvx-insights-more"
-					href="#&tab=settings&subtab=modules"
-				>
-					{__('View all', 'dc-woocommerce-multi-vendor')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{
+				label: __('View all', 'dc-woocommerce-multi-vendor'),
+				href: '#&tab=settings&subtab=modules',
+			}}
 		>
 			<ModuleGridComponent
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="multivendorx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				labels={MODULE_GRID_LABELS}
 				variant="mini-module"
 			/>

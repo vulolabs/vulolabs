@@ -120,7 +120,7 @@ const Enrollment: React.FC = () => {
 					color: (row: EnrollmentRow) => {
 						return row.status === 'enrolled'
 							? __('text-red', 'moowoodle')
-							: __('text-purple', 'moowoodle');
+							: __('text-primary', 'moowoodle');
 					},
 					icon: 'classroom-enrollment',
 				},
@@ -193,13 +193,13 @@ const Enrollment: React.FC = () => {
 								actions={
 									<>
 										<a
-											className="mw-locked-button"
+											className="zyra-locked-button"
 											href="#&tab=courses"
 										>
 											{__('Go to courses', 'moowoodle')}
 										</a>
 										<a
-											className="mw-locked-link"
+											className="zyra-locked-link"
 											href="#&tab=settings&subtab=course-enrollment"
 										>
 											{__(

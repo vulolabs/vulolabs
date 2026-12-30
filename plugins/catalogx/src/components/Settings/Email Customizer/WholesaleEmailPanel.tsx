@@ -1,9 +1,8 @@
 /* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import { ProPopupComponent, DummyDataComponent } from '@zyra/components';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
-import ShowProPopup from '../../Popup/Popup';
-import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real wholesale email instead of raw `{tag}` placeholders. */
 const demoTags = {
@@ -46,7 +45,7 @@ const WholesaleEmailPanel: React.FC = () => {
 
 	if (!catalogxAppLocalizer.is_data_populated || !wholesale) {
 		return (
-			<ShowProPopup
+			<ProPopupComponent
 				feature={{
 					title: __('Wholesale email customizer', 'woocommerce-catalog-enquiry'),
 					description: __(
@@ -67,58 +66,50 @@ const WholesaleEmailPanel: React.FC = () => {
 		}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
 
 		return (
-			<div className="cx-locked" style={{ minHeight: '20rem' }}>
-				<div
-					className="cx-locked-preview"
-					style={{ maxHeight: '20rem' }}
-					aria-hidden="true"
-					{...({ inert: '' } as Record<string, unknown>)}
-				>
-					<iframe
-						ref={previewFrame}
-						title={__('Email preview', 'woocommerce-catalog-enquiry')}
-						sandbox="allow-same-origin"
-						srcDoc={previewDocument}
-						onLoad={fitPreviewHeight}
-						style={{
-							width: '100%',
-							height: previewHeight,
-							border: 0,
-							display: 'block',
-							pointerEvents: 'none',
-							margin: '0 auto',
-						}}
-					/>
-				</div>
-
-				<div className="cx-locked-overlay">
-					<div className="cx-locked-card">
-						<span className="cx-locked-icon" aria-hidden="true">
-							<i className="adminfont-form" />
-						</span>
-						<h2>{__('Enable VuloMail', 'woocommerce-catalog-enquiry')}</h2>
-						<p>
-							{__(
-								'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-								'woocommerce-catalog-enquiry'
-							)}
-						</p>
-						<div className="cx-locked-actions">
-							<a className="cx-locked-button" href={wholesale.plugin_url}>
-								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
-							</a>
-							<a
-								className="cx-locked-link"
-								href="https://wordpress.org/plugins/vulomail/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{__('Learn more', 'woocommerce-catalog-enquiry')}
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			<DummyDataComponent
+				compact
+				feature={{
+					icon: 'form',
+					title: __('Enable VuloMail', 'woocommerce-catalog-enquiry'),
+					description: __(
+						'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
+						'woocommerce-catalog-enquiry'
+					),
+				}}
+				heading={__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
+				actions={
+					<>
+						<a className="zyra-locked-button" href={wholesale.plugin_url}>
+							{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
+						</a>
+						<a
+							className="zyra-locked-link"
+							href="https://wordpress.org/plugins/vulomail/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('Learn more', 'woocommerce-catalog-enquiry')}
+						</a>
+					</>
+				}
+				note=""
+			>
+				<iframe
+					ref={previewFrame}
+					title={__('Email preview', 'woocommerce-catalog-enquiry')}
+					sandbox="allow-same-origin"
+					srcDoc={previewDocument}
+					onLoad={fitPreviewHeight}
+					style={{
+						width: '100%',
+						height: previewHeight,
+						border: 0,
+						display: 'block',
+						pointerEvents: 'none',
+						margin: '0 auto',
+					}}
+				/>
+			</DummyDataComponent>
 		);
 	}
 

@@ -134,7 +134,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'woocommerce-catalog-enquiry'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{
@@ -169,7 +169,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'woocommerce-catalog-enquiry'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{

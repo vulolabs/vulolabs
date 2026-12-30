@@ -3,11 +3,13 @@ import {
 	ContainerComponent,
 	ColumnComponent,
 	NavigatorHeaderComponent,
+	ButtonInput,
 } from '@zyra/components';
 import ListGate from '../Popup/ListGate';
 import './inbox.scss';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
+import { TextAreaInput } from '@zyra/inputs';
 
 /** Sample conversations for the preview: name, product asked about, last message, when, unread replies. */
 const SAMPLE_CONVERSATIONS = [
@@ -37,7 +39,7 @@ const SAMPLE_PRODUCTS = [
 	{ name: 'Linen dining chair', meta: '$95 × 20', stock: __('On backorder', 'woocommerce-catalog-enquiry'), stockClass: 'is-warn' },
 ];
 
-const AVATAR_COLORS = ['#5007aa', '#0e7490', '#b45309', '#15803d', '#be123c', '#4338ca'];
+const AVATAR_COLORS = ['var(--color-primary)', 'var(--color-teal)', 'var(--color-warning)', 'color-mix(in srgb, var(--color-success) 75%, var(--color-shadow))', 'var(--color-error)', 'var(--color-primary)'];
 
 /** Initials avatar, as the real inbox draws it. */
 const Avatar = ({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' | 'lg' }) => (
@@ -129,13 +131,13 @@ const SampleInbox = () => (
 				</span>
 				<div className="cx-inbox-filter-row">
 					<div className="cx-inbox-tabs">
-						<button type="button" tabIndex={-1} className="is-active">
+						<ButtonInput unstyled type="button" tabIndex={-1} className="is-active">
 							{__('All', 'woocommerce-catalog-enquiry')}
-						</button>
-						<button type="button" tabIndex={-1}>
+						</ButtonInput>
+						<ButtonInput unstyled type="button" tabIndex={-1}>
 							{__('Unread', 'woocommerce-catalog-enquiry')}
 							<span className="cx-inbox-tab-badge">2</span>
-						</button>
+						</ButtonInput>
 					</div>
 				</div>
 			</div>
@@ -222,7 +224,7 @@ const SampleInbox = () => (
 			</div>
 			<div className="cx-inbox-composer">
 				<div className="cx-inbox-compose-box">
-					<textarea readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
+					<TextAreaInput readOnly rowNumber={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
 					<div className="cx-inbox-compose-bar">
 						<div className="cx-inbox-compose-tools">
 							<span className="cx-inbox-icon-btn">
@@ -261,7 +263,7 @@ const SampleInbox = () => (
 				<ul className="cx-inbox-products">
 					{SAMPLE_PRODUCTS.map((product) => (
 						<li key={product.name} className="cx-inbox-product">
-							<span className="cx-inbox-avatar is-sm" style={{ background: '#eef0f6', color: '#6b7280', borderRadius: '0.5rem' }}>
+							<span className="cx-inbox-avatar is-sm" style={{ background: 'var(--border-color-soft)', color: 'var(--sub-text-color)', borderRadius: '0.5rem' }}>
 								<i className="adminfont-cart" aria-hidden="true" />
 							</span>
 							<span className="cx-inbox-product-text">

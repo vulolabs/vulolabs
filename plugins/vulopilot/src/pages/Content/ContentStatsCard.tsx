@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { Delta, Segmented } from '../../components/ui';
+import { CardComponent, ButtonInput, BadgeComponent } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 
 interface StatMetric {
 	current: number;
@@ -63,39 +64,45 @@ const ContentStatsCard = () => {
 	}, []);
 
 	return (
-		<section className="vp-card vp-rail-card vp-cstats-card" aria-label={__('Your content', 'vulopilot')}>
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Your content', 'vulopilot')}</h3>
-					<p>
-						{sprintf(
-							/* translators: %s: number of days. */
-							__('Made with VuloPilot, last %s days', 'vulopilot'),
-							period
-						)}
-					</p>
-				</div>
-				<Segmented size="sm" label={__('Period', 'vulopilot')} value={period} onChange={setPeriod} options={PERIODS} />
-			</header>
-
+		<CardComponent
+			className="vp-cstats-card"
+			ariaLabel={__('Your content', 'vulopilot')}
+			title={__('Your content', 'vulopilot')}
+			desc={sprintf(
+				/* translators: %s: number of days. */
+				__('Made with VuloPilot, last %s days', 'vulopilot'),
+				period
+			)}
+			action={
+				<ToggleInput
+					wrapperClass="zyra-seg"
+					variant="filled"
+					size="sm"
+					ariaLabel={__('Period', 'vulopilot')}
+					value={period}
+					onChange={(next) => setPeriod(String(next))}
+					options={PERIODS}
+				/>
+			}
+		>
 			<dl className="vp-cstats">
 				<div>
 					<dt>{__('Pieces created', 'vulopilot')}</dt>
 					<dd>
 						{stats ? stats.content_created.current.toLocaleString() : '–'}
-						<Delta change={stats?.content_created.change_percent ?? null} />
+						<BadgeComponent variant="delta" change={stats?.content_created.change_percent ?? null} />
 					</dd>
 				</div>
 				<div>
 					<dt>{__('Words written', 'vulopilot')}</dt>
 					<dd>
 						{stats ? short(stats.words_generated.current) : '–'}
-						<Delta change={stats?.words_generated.change_percent ?? null} />
+						<BadgeComponent variant="delta" change={stats?.words_generated.change_percent ?? null} />
 					</dd>
 				</div>
 			</dl>
 
-			<button
+			<ButtonInput unstyled
 				type="button"
 				className={`vp-cstats-issues${issues ? ' is-open' : ''}`}
 				disabled={!issues}
@@ -114,8 +121,8 @@ const ContentStatsCard = () => {
 						: __('No content issues open', 'vulopilot')}
 				</span>
 				{Boolean(issues) && <i className="adminfont-arrow-down" aria-hidden="true" />}
-			</button>
-		</section>
+			</ButtonInput>
+		</CardComponent>
 	);
 };
 

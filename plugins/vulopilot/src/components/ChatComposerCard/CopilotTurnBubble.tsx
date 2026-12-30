@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import ChatMessage from './ChatMessage';
 import { ChatMarkdown } from '../ChatMarkdown';
 import type { CopilotChatTurn } from '../../services/useCopilotChat';
+import { ButtonInput } from '@zyra/components';
 
 /** Matches the image extensions AI Copilot's own ATTACHMENT_ACCEPT (ChatTab.tsx) allows. */
 const IMAGE_EXTENSION_RE = /\.(jpe?g|png|gif|webp)$/i;
@@ -62,9 +63,9 @@ const CopilotTurnBubble: React.FC<CopilotTurnBubbleProps> = ({
 		{quickReplies && quickReplies.length > 0 && onQuickReply && (
 			<div className="vp-chat-choices">
 				{quickReplies.map((option) => (
-					<button key={option} type="button" onClick={() => onQuickReply(option)}>
+					<ButtonInput unstyled key={option} type="button" onClick={() => onQuickReply(option)}>
 						{option}
-					</button>
+					</ButtonInput>
 				))}
 			</div>
 		)}

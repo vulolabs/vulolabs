@@ -1,11 +1,18 @@
 /* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager } from '@zyra/components';
+import {
+	CardComponent,
+	NoticeManager,
+	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+	ProPopupDialog,
+	ButtonInput,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import multivendorxIcon from '../../assets/images/multivendorx-icon.png';
 import notifimaIcon from '../../assets/images/notifima-icon.png';
-import { ProPopupDialog } from '../Popup/Popup';
 import Insights from './Insights';
 import {
 	ACCOUNT_URL,
@@ -202,38 +209,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => /^https?:\/\//.test(link);
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="cx-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="cx-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="cx-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`cx-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -308,36 +283,31 @@ const DashboardTab: React.FC<object> = () => {
 				'Quotations, wholesale selling, pricing rules and an enquiry inbox, in the admin you already use.',
 				'woocommerce-catalog-enquiry'
 			)}
-			className="cx-dash-pro"
 			action={
 				<span className="cx-dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</span>
-					<button
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-purple-bg"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
-					</button>
+					</ButtonInput>
 				</span>
 			}
 		>
-			<ul className="cx-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="cx-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="cx-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<ProPopupDialog onClose={() => setProPopupOpen(false)} />
 			)}
@@ -349,11 +319,11 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn CatalogX', 'woocommerce-catalog-enquiry')}
 			desc={__('Guides, the setup wizard and the community', 'woocommerce-catalog-enquiry')}
 		>
-			<ul className="cx-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 		</CardComponent>
 	);
 
@@ -370,19 +340,19 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="cx-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-catalog-enquiry')}</h3>
-					<ul className="cx-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'woocommerce-catalog-enquiry')}</h3>
-					<ul className="cx-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 			</div>
 		</CardComponent>
@@ -393,61 +363,25 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the CatalogX team', 'woocommerce-catalog-enquiry')}
 			desc={__('Free plugins for your WooCommerce store', 'woocommerce-catalog-enquiry')}
 		>
-			<ul className="cx-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-
-					return (
-						<li key={companion.slug} className="cx-dash-row">
-							<img
-								className="cx-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="cx-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`cx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'woocommerce-catalog-enquiry')
-											: __('Free', 'woocommerce-catalog-enquiry')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="cx-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'woocommerce-catalog-enquiry'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="cx-dash-action"
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{__('Install', 'woocommerce-catalog-enquiry')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'woocommerce-catalog-enquiry'),
+						free: __('Free', 'woocommerce-catalog-enquiry'),
+						install: __('Install', 'woocommerce-catalog-enquiry'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'woocommerce-catalog-enquiry'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'woocommerce-catalog-enquiry'),
+					}}
+				/>
 		</CardComponent>
 	);
 

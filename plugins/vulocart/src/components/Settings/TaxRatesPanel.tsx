@@ -2,8 +2,8 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { FilterComponent, NoticeManager } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { FilterComponent, NoticeManager, CardComponent } from '@zyra/components';
+import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
 import './tax-rates-panel.scss';
@@ -199,27 +199,25 @@ function TaxRatesEditor() {
 					__( 'Start from a preset', 'vulocart' ),
 					chosenPreset ? chosenPreset.note : __( 'A ready-made rate set replaces your standard rates. Rates change, so check them with your tax adviser.', 'vulocart' ),
 					<div className="vulocart-taxrates-preset">
-						<select value={ preset } onChange={ ( event ) => setPreset( event.target.value ) } aria-label={ __( 'Start from a preset', 'vulocart' ) }>
-							<option value="">{ __( 'Choose a rate set…', 'vulocart' ) }</option>
-							{ presets.map( ( item ) => (
-								<option key={ item.id } value={ item.id }>
-									{ item.label }
-								</option>
-							) ) }
-						</select>
+						<SelectInput
+							type="single-select"
+							value={ preset }
+							options={ presets.map( ( item ) => ( { value: item.id, label: item.label } ) ) }
+							onChange={ ( value ) => setPreset( String( value ) ) }
+							placeholder={ __( 'Choose a rate set…', 'vulocart' ) }
+						/>
 						{ chosenPreset?.needs_state && (
 							<>
 								<input type="text" placeholder={ __( 'Your state code, e.g. KA', 'vulocart' ) } value={ presetState } onChange={ ( event ) => setPresetState( event.target.value.toUpperCase() ) } aria-label={ __( 'Your state code', 'vulocart' ) } />
-								<select value={ presetSlab } onChange={ ( event ) => setPresetSlab( event.target.value ) } aria-label={ __( 'GST slab', 'vulocart' ) }>
-									{ GST_SLABS.map( ( slab ) => (
-										<option key={ slab } value={ slab }>
-											{ slab }% GST
-										</option>
-									) ) }
-								</select>
+								<SelectInput
+									type="single-select"
+									value={ presetSlab }
+									options={ GST_SLABS.map( ( slab ) => ( { value: String( slab ), label: `${ slab }% GST` } ) ) }
+									onChange={ ( value ) => setPresetSlab( String( value ) ) }
+								/>
 							</>
 						) }
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), color: 'purple', onClick: applyPreset, disabled: ! preset } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Apply', 'vulocart' ), color: 'secondary', onClick: applyPreset, disabled: ! preset } ] } />
 					</div>
 				) }
 
@@ -227,12 +225,12 @@ function TaxRatesEditor() {
 					showClasses ? sprintf( /* translators: %s: tax class name. */ __( 'Rates: %s', 'vulocart' ), currentName ) : __( 'Rates', 'vulocart' ),
 					__( 'Add a rate for each place you charge tax: a country, optionally a state or postcode. Where rates overlap, the most specific one wins.', 'vulocart' ),
 					<div className="vulocart-taxrates-actions">
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( '+ Add rate', 'vulocart' ), color: 'purple', onClick: addRate } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( '+ Add rate', 'vulocart' ), color: 'secondary', onClick: addRate } ] } />
 						{ 'standard' !== current && (
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Delete class', 'vulocart' ), color: 'text-red', onClick: () => removeClass( current ) } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Delete class', 'vulocart' ), color: 'text-red', onClick: () => removeClass( current ) } ] } />
 						) }
 						{ ! showClasses && (
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Some products taxed differently?', 'vulocart' ), color: 'text-purple', onClick: () => setShowClasses( true ) } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Some products taxed differently?', 'vulocart' ), color: 'text-primary', onClick: () => setShowClasses( true ) } ] } />
 						) }
 					</div>
 				) }
@@ -249,8 +247,8 @@ function TaxRatesEditor() {
 							onChange={ setCurrent }
 						/>
 						<div className="vulocart-taxrates-newclass">
-							<input type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Add class', 'vulocart' ), color: 'purple', onClick: addClass, disabled: '' === newClass.trim() } } />
+							<input aria-label={ __( 'New class, e.g. Digital goods', 'vulocart' ) } type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Add class', 'vulocart' ), color: 'secondary', onClick: addClass, disabled: '' === newClass.trim() } ] } />
 						</div>
 					</div>
 				) }
@@ -284,25 +282,29 @@ function TaxRatesEditor() {
 								{ rates.map( ( row ) => (
 									<tr key={ row.id }>
 										<td>
-											<select value={ row.country } onChange={ ( event ) => edit( row.id, { country: event.target.value, state: '' }, true ) } aria-label={ __( 'Country', 'vulocart' ) }>
-												<option value="">{ __( 'Any country', 'vulocart' ) }</option>
-												{ countries.map( ( country ) => (
-													<option key={ country.value } value={ country.value }>
-														{ country.label }
-													</option>
-												) ) }
-											</select>
+											<SelectInput
+												type="single-select"
+												value={ row.country }
+												options={ [
+													{ value: '', label: __( 'Any country', 'vulocart' ) },
+													...countries.map( ( country ) => ( { value: country.value, label: country.label } ) ),
+												] }
+												onChange={ ( value ) => edit( row.id, { country: String( value ), state: '' }, true ) }
+												placeholder={ __( 'Any country', 'vulocart' ) }
+											/>
 										</td>
 										<td>
 											{ getStates( row.country ) ? (
-												<select value={ row.state } onChange={ ( event ) => edit( row.id, { state: event.target.value }, true ) } aria-label={ __( 'State', 'vulocart' ) }>
-													<option value="">{ __( 'Any', 'vulocart' ) }</option>
-													{ ( getStates( row.country ) ?? [] ).map( ( state ) => (
-														<option key={ state.value } value={ state.value }>
-															{ state.label }
-														</option>
-													) ) }
-												</select>
+												<SelectInput
+													type="single-select"
+													value={ row.state }
+													options={ [
+														{ value: '', label: __( 'Any', 'vulocart' ) },
+														...( getStates( row.country ) ?? [] ).map( ( state ) => ( { value: state.value, label: state.label } ) ),
+													] }
+													onChange={ ( value ) => edit( row.id, { state: String( value ) }, true ) }
+													placeholder={ __( 'Any', 'vulocart' ) }
+												/>
 											) : (
 												<input type="text" value={ row.state } placeholder="*" onChange={ ( event ) => edit( row.id, { state: event.target.value.toUpperCase() } ) } onBlur={ () => patch( row.id, { state: row.state } ) } aria-label={ __( 'State', 'vulocart' ) } />
 											) }
@@ -323,9 +325,9 @@ function TaxRatesEditor() {
 											<input type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
 										</td>
 										<td>
-											<button type="button" className="vulocart-taxrates-remove" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
+											<ButtonInput type="button" color="quiet-danger" className="vulocart-taxrates-remove icon" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
 												<i className="adminfont-delete" />
-											</button>
+											</ButtonInput>
 										</td>
 									</tr>
 								) ) }
@@ -348,18 +350,18 @@ export default function TaxRatesPanel() {
 	if ( ! vulocartLocalizer.active_modules.includes( 'taxes' ) ) {
 		return (
 			<div className="vulocart-taxrates">
-				<div className="vulocart-taxrates-card">
+				<CardComponent className="vulocart-taxrates-card">
 					<p className="vulocart-taxrates-empty">
 						<strong>{ __( 'The Taxes module is off.', 'vulocart' ) }</strong>
 						<br />
 						{ __( 'Turn it on to charge tax and set tax rates and classes. Your stored rates are kept.', 'vulocart' ) }
 					</p>
 					<p className="vulocart-taxrates-empty">
-						<a className="admin-btn btn-purple" href={ `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=modules&module=taxes` }>
+						<a className="admin-btn btn-secondary" href={ `${ vulocartLocalizer.adminUrl }admin.php?page=vulocart#&tab=settings&subtab=modules&module=taxes` }>
 							{ __( 'Enable Now', 'vulocart' ) }
 						</a>
 					</p>
-				</div>
+				</CardComponent>
 			</div>
 		);
 	}

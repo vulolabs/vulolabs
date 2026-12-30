@@ -1,7 +1,14 @@
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { AnalyticsComponent, BadgeComponent, CardComponent, ListComponent } from '@zyra/components';
+import {
+	AnalyticsComponent,
+	BadgeComponent,
+	CardComponent,
+	ListComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
+import { TableCard } from '@zyra/table';
 import {
 	CartesianGrid,
 	Legend,
@@ -11,7 +18,6 @@ import {
 	XAxis,
 	YAxis,
 } from 'recharts';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import './SeoVisibility.scss';
 
@@ -34,7 +40,7 @@ const BlurredDummyContent = ({
 	desc: string;
 	/** `CardComponent`'s own header `action` slot. */
 	action?: ReactNode;
-	/** This dummy's own content class - `blur-wrapper-content` is appended automatically. */
+	/** This dummy's own content class. */
 	contentClassName: string;
 	onClick: () => void;
 	children: ReactNode;
@@ -43,7 +49,7 @@ const BlurredDummyContent = ({
 		<BlurredProContent contentClassName={contentClassName} onClick={onClick}>
 			{children}
 		</BlurredProContent>
-		<DummyDataNotice />
+		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 
@@ -78,28 +84,28 @@ export const AuthorityTrendsDummy = ({ onClick }: DummyCardProps) => (
 					type="monotone"
 					dataKey="authority"
 					name={__('Authority', 'vulopilot')}
-					stroke="#F59E0B"
+					stroke="var(--color-warning)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="brand"
 					name={__('Brand', 'vulopilot')}
-					stroke="#4B227A"
+					stroke="var(--color-primary)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="entity"
 					name={__('Entity', 'vulopilot')}
-					stroke="#EF4444"
+					stroke="var(--color-error)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="trust"
 					name={__('Trust', 'vulopilot')}
-					stroke="#00EED0"
+					stroke="var(--color-secondary)"
 					dot={false}
 				/>
 			</LineChart>
@@ -125,12 +131,14 @@ export const KnowledgePanelDummy = ({ onClick }: DummyCardProps) => (
 		)}
 		action={
 			<ButtonInput
-				buttons={{
-					text: __('Optimize Knowledge Panel', 'vulopilot'),
-					rightIcon: 'pagination-right-arrow',
-					color: 'text-purple',
-					onClick,
-				}}
+				buttons={[
+					{
+						text: __('Optimize Knowledge Panel', 'vulopilot'),
+						rightIcon: 'pagination-right-arrow',
+						color: 'text-primary',
+						onClick,
+					},
+				]}
 			/>
 		}
 		contentClassName="brand-knowledge-panel-dummy"
@@ -166,7 +174,7 @@ export const KnowledgePanelDummy = ({ onClick }: DummyCardProps) => (
 					</div>
 					<BadgeComponent
 						text={__('Author Schema', 'vulopilot')}
-						color="purple"
+						color="primary"
 						variant="dot"
 					/>
 				</li>
@@ -231,23 +239,20 @@ const COMPETITOR_SIGNAL_COLUMNS: string[] = [
 	__('Open Graph tags', 'vulopilot'),
 ];
 
-const DUMMY_COMPETITOR_ROWS: { label: string; score: string; isSelf: boolean; signals: boolean[] }[] = [
+const DUMMY_COMPETITOR_ROWS: { label: string; score: string; signals: boolean[] }[] = [
 	{
 		label: __('Your Site', 'vulopilot'),
 		score: '-',
-		isSelf: true,
 		signals: [true, false, false, true, true],
 	},
 	{
 		label: __('(Example competitor 1)', 'vulopilot'),
 		score: '82/100',
-		isSelf: false,
 		signals: [true, true, false, true, true],
 	},
 	{
 		label: __('(Example competitor 2)', 'vulopilot'),
 		score: '74/100',
-		isSelf: false,
 		signals: [true, false, true, true, false],
 	},
 ];
@@ -267,7 +272,7 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 						text: __('Add competitors', 'vulopilot'),
 						onClick,
 						icon: 'plus',
-						color: 'border-purple',
+						color: 'border-primary',
 					},
 					{
 						text: __('Analyze competitors', 'vulopilot'),
@@ -279,41 +284,36 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 		contentClassName="brand-competitor-comparison-dummy"
 		onClick={onClick}
 	>
-		<div className="brand-competitor-comparison-dummy-table-wrapper">
-			<table
-				className="brand-competitor-comparison-dummy-table"
-				aria-hidden="true"
-			>
-				<thead>
-					<tr>
-						<th>{__('URL', 'vulopilot')}</th>
-						<th>{__('Score', 'vulopilot')}</th>
-						{COMPETITOR_SIGNAL_COLUMNS.map((label) => (
-							<th key={label}>{label}</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{DUMMY_COMPETITOR_ROWS.map((row) => (
-						<tr
-							key={row.label}
-							className={
-								row.isSelf
-									? 'brand-competitor-comparison-dummy-row-self'
-									: undefined
-							}
-						>
-							<td>{row.label}</td>
-							<td>{row.score}</td>
-							{row.signals.map((hasSignal, index) => (
-								<td key={COMPETITOR_SIGNAL_COLUMNS[index]}>
-									{hasSignal ? '✓' : '-'}
-								</td>
-							))}
-						</tr>
-					))}
-				</tbody>
-			</table>
+		<div
+			className="brand-competitor-comparison-dummy-table-wrapper"
+			aria-hidden="true"
+		>
+			<TableCard
+				variant="transparent"
+				hideHeader={false}
+				showMenu={false}
+				headers={{
+					label: { label: __('URL', 'vulopilot') },
+					score: { label: __('Score', 'vulopilot') },
+					...Object.fromEntries(
+						COMPETITOR_SIGNAL_COLUMNS.map((label, index) => [
+							`signal_${index}`,
+							{ label },
+						])
+					),
+				}}
+				rows={DUMMY_COMPETITOR_ROWS.map((row) => ({
+					id: row.label,
+					label: row.label,
+					score: row.score,
+					...Object.fromEntries(
+						row.signals.map((hasSignal, index) => [
+							`signal_${index}`,
+							hasSignal ? '✓' : '-',
+						])
+					),
+				}))}
+			/>
 		</div>
 	</BlurredDummyContent>
 );

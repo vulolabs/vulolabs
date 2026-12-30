@@ -1,117 +1,54 @@
 /* global catalogxAppLocalizer */
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { type ProFeature, ProPopupDialog } from './Popup';
-import './locked-preview.scss';
+import { DummyDataComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 
 interface LockedPreviewProps {
 	/** The page drawn with sample rows: the same zyra table the real page uses. */
 	children: ReactNode;
 	/** The page this is (title, description, icon); the card names it and the Pro popup lists it first. */
 	feature: ProFeature;
-	/**
-	 * A free page with nothing in it yet (e.g. Quotation Requests before the first quote) passes its own heading and actions
-	 * instead of the Pro ones. Leave both out for a Pro-only page.
-	 */
+	/** A free page with nothing in it yet passes its own heading and actions instead of the Pro ones. */
 	heading?: string;
 	actions?: ReactNode;
-	/** The card's footer line; defaults to the Pro one ("…once it is on"). */
+	/** The card's footer line; defaults to the Pro one. */
 	note?: string;
 }
 
-/**
- * A Pro-only page while CatalogX Pro isn't active: the real page drawn with sample rows, dimmed, inert and fading
- * out, with a card floating over it that says the page comes with Pro, the Upgrade button (opens the Pro popup) and a
- * pricing link. Ported from VuloCart's ModuleRequired + LockedPreview (Marketing → Pricing Rules), so both products
- * show a locked page alike.
- *
- * With `heading` and `actions` it is the same preview for a free page that is still empty: that page's own heading and
- * next steps, without the Pro tag.
- */
-export function LockedPreview({
+/** A Pro-only page while CatalogX Pro isn't active: zyra's dummy data card with this plugin's texts and Pro popup. */
+export function LockedPreview( {
 	children,
 	feature,
 	heading,
 	actions,
 	note,
-}: LockedPreviewProps) {
-	const [open, setOpen] = useState(false);
-	const isPro = !actions;
-
+}: LockedPreviewProps ) {
 	return (
-		<div className="cx-locked">
-			{/* `inert` keeps the sample's search and row actions out of tab order and clicks. Spread because these
-			React typings predate the attribute. */}
-			<div
-				className="cx-locked-preview"
-				aria-hidden="true"
-				{...({ inert: '' } as Record<string, unknown>)}
-			>
-				{children}
-			</div>
-
-			<div className="cx-locked-overlay">
-				<div className="cx-locked-card">
-					{isPro ? (
-						<span className="admin-tag pro-tag">
-							<i
-								className="adminfont-pro-tag"
-								aria-hidden="true"
-							/>
-							{__('Pro', 'woocommerce-catalog-enquiry')}
-						</span>
-					) : (
-						<span className="cx-locked-icon" aria-hidden="true">
-							<i
-								className={`adminfont-${feature.icon ?? 'info'}`}
-							/>
-						</span>
-					)}
-					<h2>
-						{heading ??
-							sprintf(
-								/* translators: %s: page title, e.g. "Wholesale Users". */
-								__('%s comes with CatalogX Pro', 'woocommerce-catalog-enquiry'),
-								feature.title
-							)}
-					</h2>
-					<p>{feature.description}</p>
-					<div className="cx-locked-actions">
-						{actions ?? (
-							<>
-								<button
-									type="button"
-									className="cx-locked-button"
-									onClick={() => setOpen(true)}
-								>
-									{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
-								</button>
-								<a
-									className="cx-locked-link"
-									href={catalogxAppLocalizer.pro_url}
-									target="_blank"
-									rel="noreferrer"
-								>
-									{__('See pricing', 'woocommerce-catalog-enquiry')}
-								</a>
-							</>
-						)}
-					</div>
-					<p className="cx-locked-note">
-						<i className="adminfont-eye" aria-hidden="true" />
-						{note ??
-							__(
-								'A preview with sample data. Your own records show here once it is on.',
-								'woocommerce-catalog-enquiry'
-							)}
-					</p>
-				</div>
-			</div>
-
-			{open && (
-				<ProPopupDialog onClose={() => setOpen(false)} feature={feature} />
-			)}
-		</div>
+		<DummyDataComponent
+			feature={ feature }
+			heading={ heading }
+			actions={ actions }
+			note={ note }
+			pricingUrl={ catalogxAppLocalizer.pro_url }
+			popupContent={ <ProPopupComponent feature={ feature } /> }
+			labels={ {
+				pro: __( 'Pro', 'woocommerce-catalog-enquiry' ),
+				lockedTitle: ( title ) =>
+					sprintf(
+						/* translators: %s: page title. */
+						__( '%s comes with CatalogX Pro', 'woocommerce-catalog-enquiry' ),
+						title
+					),
+				upgrade: __( 'Upgrade to Pro', 'woocommerce-catalog-enquiry' ),
+				seePricing: __( 'See pricing', 'woocommerce-catalog-enquiry' ),
+				cardNote: __(
+					'A preview with sample data. Your own records show here once it is on.',
+					'woocommerce-catalog-enquiry'
+				),
+			} }
+		>
+			{ children }
+		</DummyDataComponent>
 	);
 }
 

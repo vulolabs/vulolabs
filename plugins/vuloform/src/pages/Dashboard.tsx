@@ -2,24 +2,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
-import {
-	Card,
-	EmptyState,
-	IconTile,
-	Kpi,
-	KpiGrid,
-	SectionHead,
-	Segmented,
-	Skeleton,
-	greeting,
-	percentChange,
-} from '../components/ui';
-import type { Tone } from '../components/ui';
+import type { UiKitTone as Tone } from '@zyra/components';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vuloform');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vuloform') : __('Good evening', 'vuloform');
+};
 
 interface Point {
 	date: string;
@@ -119,8 +118,8 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 				<svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
 					<defs>
 						<linearGradient id="vf-area" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0%" stopColor="#5007aa" stopOpacity="0.16" />
-							<stop offset="100%" stopColor="#5007aa" stopOpacity="0" />
+							<stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.16" />
+							<stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0" />
 						</linearGradient>
 					</defs>
 					<path d={`${receivedPath} L ${x(count - 1)} 190 L ${x(0)} 190 Z`} fill="url(#vf-area)" />
@@ -170,12 +169,12 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 /** One row of "Needs you" / "Get more from VuloForm": icon, a line of text, its action. */
 const ActionRow = ({ icon, tone, title, text, cta }: Omit<Action, 'id'>) => (
 	<li>
-		<IconTile icon={icon} tone={tone} />
-		<a className="vf-list-main" href={cta.href}>
+		<IconComponent variant="tile" name={icon} tone={tone} />
+		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
 		</a>
-		<a className="vf-chip-link" href={cta.href}>
+		<a className="zyra-chip-link" href={cta.href}>
 			{cta.label}
 		</a>
 	</li>
@@ -281,7 +280,7 @@ const Dashboard = () => {
 			items.push({
 				id: 'migrate',
 				icon: 'import',
-				tone: 'violet',
+				tone: 'primary',
 				title: sprintf(
 					/* translators: %s: comma-separated plugin names. */
 					__('Bring your %s forms into VuloForm', 'vuloform'),
@@ -337,7 +336,7 @@ const Dashboard = () => {
 		items.push({
 			id: 'templates',
 			icon: 'form',
-			tone: 'violet',
+			tone: 'primary',
 			title: __('Start from a template', 'vuloform'),
 			text: sprintf(
 				/* translators: %d: number of form templates. */
@@ -390,13 +389,13 @@ const Dashboard = () => {
 						{
 							text: __('Submissions', 'vuloform'),
 							icon: 'mail',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => goToTab('submissions'),
 						},
 						{
 							text: __('New form', 'vuloform'),
 							icon: 'plus',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => goToTab('forms&new=1'),
 						},
 					]}
@@ -411,9 +410,14 @@ const Dashboard = () => {
 				{header}
 				<ContainerComponent general>
 					<ColumnComponent>
-						<Card>
-							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vuloform')} text={error} />
-						</Card>
+						<CardComponent>
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load the dashboard', 'vuloform')}
+							>
+								{error}
+							</EmptyStateComponent>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -438,7 +442,7 @@ const Dashboard = () => {
 			{header}
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className={`vf-page${isLoading && overview ? ' is-loading' : ''}`}>
+					<div className={`zyra-page${isLoading && overview ? ' is-loading' : ''}`}>
 						{/* 1. Get set up. */}
 						{overview && setupLeft > 0 && (
 							<section className="vf-setup">
@@ -467,96 +471,107 @@ const Dashboard = () => {
 						)}
 
 						{/* 2. What needs doing, and what would help most. */}
-						<div className="vf-row">
-							<Card title={__('Needs you', 'vuloform')} icon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
-								{!overview && <Skeleton size="block" />}
+						<div className="zyra-row">
+							<CardComponent title={__('Needs you', 'vuloform')} titleIcon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="check"
-										tone="green"
+										tone="success"
 										title={__('You\'re all caught up', 'vuloform')}
-										text={
+									>
+										{
 											setupLeft > 0
 												? __('Nothing to answer yet. Finish the steps above to start getting submissions.', 'vuloform')
 												: __('Every submission is read and every notification went out.', 'vuloform')
 										}
-									/>
+									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{needs.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
-							<Card title={__('Get more from VuloForm', 'vuloform')} icon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
-								{!overview && <Skeleton size="block" />}
+							</CardComponent>
+							<CardComponent title={__('Get more from VuloForm', 'vuloform')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 
 						{/* 3. How the forms are doing. */}
-						<SectionHead title={__('Activity', 'vuloform')}>
-							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vuloform')} />
-						</SectionHead>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('Activity', 'vuloform')}</TypographyComponent>
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
+								options={RANGES}
+								value={days}
+								onChange={(next) => setDays(String(next))}
+								ariaLabel={__('Date range', 'vuloform')}
+							/>
+						</div>
 
-						<KpiGrid label={__('Key figures', 'vuloform')}>
-							{overview && totals && previous ? (
-								<>
-									<Kpi
-										icon="mail"
-										label={__('Submissions', 'vuloform')}
-										value={totals.submissions.toLocaleString()}
-										change={percentChange(totals.submissions, previous.submissions)}
-										hint={vsText}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="notification"
-										label={__('Unread', 'vuloform')}
-										value={overview.unread.toLocaleString()}
-										tone={overview.unread > 0 ? 'blue' : undefined}
-										hint={overview.unread > 0 ? __('Waiting for you to open them', 'vuloform') : __('All read', 'vuloform')}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="security"
-										label={__('Spam blocked', 'vuloform')}
-										value={totals.spam.toLocaleString()}
-										change={percentChange(totals.spam, previous.spam)}
-										inverse
-										hint={vsText}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="form"
-										label={__('Live forms', 'vuloform')}
-										value={overview.forms.published.toLocaleString()}
-										hint={sprintf(
+						<AnalyticsComponent
+							variant="kpi"
+							ariaLabel={__('Key figures', 'vuloform')}
+							isLoading={!(overview && totals && previous)}
+							data={
+								overview && totals && previous
+									? [
+									{
+										icon: 'mail',
+										text: __('Submissions', 'vuloform'),
+										number: totals.submissions.toLocaleString(),
+										change: percentChange(totals.submissions, previous.submissions),
+										desc: vsText,
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'notification',
+										text: __('Unread', 'vuloform'),
+										number: overview.unread.toLocaleString(),
+										colorClass: overview.unread > 0 ? 'blue' : undefined,
+										desc: overview.unread > 0 ? __('Waiting for you to open them', 'vuloform') : __('All read', 'vuloform'),
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'security',
+										text: __('Spam blocked', 'vuloform'),
+										number: totals.spam.toLocaleString(),
+										change: percentChange(totals.spam, previous.spam),
+										inverse: true,
+										desc: vsText,
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'form',
+										text: __('Live forms', 'vuloform'),
+										number: overview.forms.published.toLocaleString(),
+										desc: sprintf(
 											/* translators: %d: number of forms in total. */
 											_n('Of %d form', 'Of %d forms', overview.forms.total, 'vuloform'),
 											overview.forms.total
-										)}
-										href={tabUrl('forms')}
-									/>
-								</>
-							) : (
-								[0, 1, 2, 3].map((index) => <Skeleton key={index} size="block" />)
-							)}
-						</KpiGrid>
+										),
+										link: tabUrl('forms'),
+									},
+									  ]
+									: [0, 1, 2, 3].map(() => ({ number: '', text: '' }))
+							}
+						/>
 
-						<div className="vf-row is-wide-left">
-							<Card
+						<div className="zyra-row is-wide-left">
+							<CardComponent
 								title={__('Submissions', 'vuloform')}
-								icon="analytics"
+								titleIcon="analytics"
 								desc={
 									bestDay
 										? sprintf(
@@ -568,25 +583,25 @@ const Dashboard = () => {
 										: __('Submissions per day. Spam shows as a red line.', 'vuloform')
 								}
 							>
-								{series.length > 0 ? <TrendChart series={series} /> : <Skeleton size="chart" />}
-							</Card>
+								{series.length > 0 ? <TrendChart series={series} /> : <SkeletonComponent variant="rectangular" height={12} />}
+							</CardComponent>
 
-							<Card title={__('Top forms', 'vuloform')} icon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
-								{!overview && <Skeleton size="block" />}
+							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === overview.top_forms.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="form"
 										title={__('No submissions in this period', 'vuloform')}
-										text={__('Your busiest forms show here once people fill them in.', 'vuloform')}
-									/>
+									>
+										{__('Your busiest forms show here once people fill them in.', 'vuloform')}
+									</EmptyStateComponent>
 								)}
 								{overview && overview.top_forms.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{overview.top_forms.map((form) => (
 											<li key={form.id}>
-												<IconTile icon="form" tone="violet" size="sm" />
-												<a className="vf-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
+												<IconComponent variant="tile" name="form" tone="primary" tileSize="sm" />
+												<a className="zyra-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
 													<strong>{form.title}</strong>
 													<span>
 														{sprintf(
@@ -600,7 +615,7 @@ const Dashboard = () => {
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 					</div>
 				</ColumnComponent>

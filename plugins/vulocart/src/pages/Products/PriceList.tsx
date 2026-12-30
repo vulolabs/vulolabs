@@ -133,25 +133,25 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<button type="button" className="admin-btn btn-text-purple" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<ButtonInput type="button" color="text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
-					</button>
+					</ButtonInput>
 					{ addOpen && (
 						<ul className="vulocart-status-menu vulocart-price-menu vulocart-price-add-menu" role="menu">
 							{ types.map( ( type ) => (
 								<li key={ type.value }>
-									<button type="button" role="menuitem" onClick={ () => add( type ) }>
+									<ButtonInput unstyled type="button" role="menuitem" onClick={ () => add( type ) }>
 										<span className={ `vulocart-price-tag ${ type.tone }` }>{ type.label }</span>
 										<small>{ type.description }</small>
-									</button>
+									</ButtonInput>
 								</li>
 							) ) }
 						</ul>
 					) }
 				</>
 			) : (
-				<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', onClick: () => add( types[ 0 ] ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: 'plus', text: label, color: 'text-primary', onClick: () => add( types[ 0 ] ) } ] } />
 			) }
 		</div>
 	);
@@ -305,7 +305,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 							className={ `vulocart-price-row${ isOpen ? ' is-open' : '' }${ price.active ? '' : ' is-off' }${ problem ? ' has-problem' : '' }` }
 						>
 							<div className="vulocart-price-row-head">
-								<button
+								<ButtonInput unstyled
 									type="button"
 									className="vulocart-price-row-toggle"
 									aria-expanded={ isOpen }
@@ -320,7 +320,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										</span>
 										{ billing && <em>{ billing }</em> }
 									</span>
-								</button>
+								</ButtonInput>
 
 								<span className="vulocart-price-row-badges">
 									{ price.is_default && <span className="vulocart-price-default">{ __( 'Default', 'vulocart' ) }</span> }
@@ -329,7 +329,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 								</span>
 
 								<div className="vulocart-price-row-actions">
-									<button
+									<ButtonInput unstyled
 										type="button"
 										className="vulocart-price-icon"
 										aria-haspopup="menu"
@@ -338,39 +338,39 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										onClick={ () => setMenuId( menuId === price.id ? null : price.id ) }
 									>
 										<i className="adminfont-more-vertical" aria-hidden="true" />
-									</button>
-									<button
+									</ButtonInput>
+									<ButtonInput unstyled
 										type="button"
 										className="vulocart-price-icon"
 										aria-label={ isOpen ? __( 'Collapse price', 'vulocart' ) : __( 'Edit price', 'vulocart' ) }
 										onClick={ () => setOpenId( isOpen ? null : price.id ) }
 									>
 										<i className={ `adminfont-keyboard-arrow-down${ isOpen ? ' is-flipped' : '' }` } aria-hidden="true" />
-									</button>
+									</ButtonInput>
 
 									{ menuId === price.id && (
 										<ul className="vulocart-status-menu vulocart-price-menu" role="menu">
 											{ ! price.is_default && (
 												<li>
-													<button type="button" role="menuitem" onClick={ () => makeDefault( price.id ) }>
+													<ButtonInput unstyled type="button" role="menuitem" onClick={ () => makeDefault( price.id ) }>
 														{ __( 'Make default', 'vulocart' ) }
-													</button>
+													</ButtonInput>
 												</li>
 											) }
 											<li>
-												<button type="button" role="menuitem" onClick={ () => duplicate( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => duplicate( price.id ) }>
 													{ __( 'Duplicate', 'vulocart' ) }
-												</button>
+												</ButtonInput>
 											</li>
 											<li>
-												<button type="button" role="menuitem" onClick={ () => toggleActive( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => toggleActive( price.id ) }>
 													{ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
-												</button>
+												</ButtonInput>
 											</li>
 											<li>
-												<button type="button" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
 													{ __( 'Delete', 'vulocart' ) }
-												</button>
+												</ButtonInput>
 											</li>
 										</ul>
 									) }

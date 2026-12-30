@@ -1,9 +1,12 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { Delta, ScoreRing, Skeleton, scoreTone } from '../../components/ui';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent, scoreTone } from '@zyra/components';
+import type { StatusRowTone } from '@zyra/components';
 import { getAreaScores, getRating, getRatingSummary } from './scoring';
 import type { DashboardSummary } from '../../dashboard-widgets/types';
+
+const AREA_TONE: Record<string, StatusRowTone> = { green: 'good', blue: 'info', amber: 'warn', red: 'bad' };
 
 export interface HeroAction {
 	label: string;
@@ -25,8 +28,8 @@ const HealthHero: React.FC<{
 	if (isLoading) {
 		return (
 			<section className="vp-hero is-loading" aria-busy="true">
-				<Skeleton size="hero" />
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={5.5} />
+				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
 		);
 	}
@@ -64,7 +67,7 @@ const HealthHero: React.FC<{
 	return (
 		<section className="vp-hero" aria-label={__('Site health', 'vulopilot')}>
 			<div className="vp-hero-main">
-				<ScoreRing score={summary.overall_score} />
+				<ScoreRingComponent variant="banded" score={summary.overall_score} label={__('of 100', 'vulopilot')} />
 				<div className="vp-hero-copy">
 					<span className={`vp-hero-eyebrow is-${scoreTone(summary.overall_score)}`}>
 						{sprintf(
@@ -89,38 +92,33 @@ const HealthHero: React.FC<{
 					{primary && (
 						<div className="vp-hero-cta">
 							<ButtonInput
-								buttons={{
-									text: primary.label,
-									icon: primary.icon,
-									color: 'purple-bg',
-									onClick: primary.onClick,
-								}}
+								buttons={[
+									{
+										text: primary.label,
+										icon: primary.icon,
+										color: 'primary',
+										onClick: primary.onClick,
+									},
+								]}
 							/>
 						</div>
 					)}
 				</div>
 			</div>
 
-			<div className="vp-hero-areas">
-				<span className="vp-hero-areas-title">{__('Scores by area', 'vulopilot')}</span>
-				<ul>
-					{areas.map((area) => (
-						<li key={area.key}>
-							<a href={area.href}>
-								<i className={`adminfont-${area.icon}`} aria-hidden="true" />
-								<span className="vp-area-name">{area.label}</span>
-								<span className="vp-area-bar" aria-hidden="true">
-									<i className={`is-${scoreTone(area.score)}`} style={{ width: `${Math.max(0, Math.min(100, area.score))}%` }} />
-								</span>
-								<span className="vp-area-score">{area.score}</span>
-								<span className="vp-area-delta">
-									<Delta change={area.delta} suffix="" />
-								</span>
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
+			<StatusRowListComponent
+				panel
+				title={__('Scores by area', 'vulopilot')}
+				items={areas.map((area) => ({
+					id: area.key,
+					icon: area.icon,
+					label: area.label,
+					score: area.score,
+					delta: area.delta,
+					href: area.href,
+					tone: AREA_TONE[scoreTone(area.score)],
+				}))}
+			/>
 		</section>
 	);
 };

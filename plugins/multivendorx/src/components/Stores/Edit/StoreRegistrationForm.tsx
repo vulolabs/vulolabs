@@ -13,7 +13,7 @@ import {
 	ModuleGuardComponent,
 	NoticeComponent,
 } from '@zyra/components';
-import { ButtonInput, TextAreaInput } from '@zyra/inputs';
+import { MultiCheckboxInput, ButtonInput, TextAreaInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
@@ -326,21 +326,35 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 											/>
 										</FormGroupComponent>
 										<FormGroupComponent>
-											<label className="checkbox-label">
-												<input
-													type="checkbox"
-													name="store_permanent_reject"
-													checked={
-														formData.store_permanent_reject ||
-														false
-													}
-													onChange={handleChange}
-												/>
-												{__(
-													'Reject store permanently',
-													'dc-woocommerce-multi-vendor'
-												)}
-											</label>
+											<MultiCheckboxInput
+												options={[
+													{
+														key: 'store_permanent_reject',
+														value: 'store_permanent_reject',
+														label: __(
+															'Reject store permanently',
+															'dc-woocommerce-multi-vendor'
+														),
+													},
+												]}
+												value={
+													formData.store_permanent_reject
+														? ['store_permanent_reject']
+														: []
+												}
+												onChange={(val: string[]) =>
+													handleChange({
+														target: {
+															name: 'store_permanent_reject',
+															type: 'checkbox',
+															checked: val.includes(
+																'store_permanent_reject'
+															),
+														},
+													} as unknown as React.ChangeEvent<HTMLInputElement>)
+												}
+												modules={[]}
+											/>
 										</FormGroupComponent>
 										<ButtonInput
 											buttons={[
@@ -358,7 +372,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 														'Reject',
 														'dc-woocommerce-multi-vendor'
 													),
-													color: 'red',
+													color: 'danger',
 													onClick: () =>
 														handleSubmit('rejected'),
 												},
@@ -386,7 +400,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 									/>
 								}
 								fileName="registration-data.pdf"
-								className="admin-btn btn-purple"
+								className="admin-btn btn-secondary"
 							>
 								<>
 									<i className="adminfont-pdf"></i>

@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -114,6 +115,9 @@ const AIField: React.FC<AIFieldProps> = ({
 						<div className="title">{`Select ${HEADER_TITLE_MAP[field]}`}</div>
 						{suggestions.map((item, index) => (
 							<div
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								key={`${productKey}-${index}`}
 								className={`ai-item ${selectedIndex === index ? 'selected' : ''}`}
 								onClick={() => handleSelect(item, index)}

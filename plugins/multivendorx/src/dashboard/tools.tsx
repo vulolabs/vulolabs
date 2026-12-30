@@ -29,7 +29,7 @@ const Tools: React.FC = () => {
 						{
 							icon: 'delete',
 							text: __('Clear Transients', 'dc-woocommerce-multi-vendor'),
-							color: 'red',
+							color: 'danger',
 							// onClick: (e) => {
 							//     handleDownloadLog?.(e);
 							// },

@@ -1,9 +1,9 @@
+@use '../../components/config.scss' as *;
 // Reports → Overview without Pro: a hero with a sample report beside it, then the three report types.
 .admin-main-wrapper.admin-main-wrapper .vp-rp {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-
 	// ---- Hero ----
 	.vp-rp-hero {
 		display: grid;
@@ -13,52 +13,46 @@
 		box-sizing: border-box;
 		padding: 1.75rem;
 		overflow: hidden;
-		border: 1px solid var(--vp-border);
-		border-radius: 0.75rem;
+		border: 1px solid $border-color;
+		border-radius: $border-radius-medium;
 		background:
-			radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vp-primary) 10%, transparent), transparent 55%),
-			var(--vp-surface);
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
-
+			radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 10%, transparent), transparent 55%),
+			$background-white;
+		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 		@media (width <= 960px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-eyebrow {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.25rem 0.625rem;
-		border: 1px solid color-mix(in srgb, var(--vp-primary) 22%, transparent);
+		border: 1px solid color-mix(in srgb, $theme-color 22%, transparent);
 		border-radius: 1rem;
-		background: color-mix(in srgb, var(--vp-primary) 6%, #fff);
+		background: color-mix(in srgb, $theme-color 6%, $background-white);
 		font-size: 0.75rem;
 		font-weight: 600;
-		color: var(--vp-primary);
+		color: $theme-color;
 	}
-
 	.vp-rp-hero-main {
 		min-width: 0;
-
 		h2 {
 			margin: 0.875rem 0 0.5rem;
 			font-size: 1.5rem;
 			font-weight: 700;
 			line-height: 1.25;
 			letter-spacing: -0.01em;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		> p {
 			max-width: 34rem;
 			margin: 0;
 			font-size: 0.9375rem;
 			line-height: 1.55;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
-
 	.vp-rp-perks {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -66,35 +60,30 @@
 		margin: 1.25rem 0 0;
 		padding: 0;
 		list-style: none;
-
 		li {
 			display: flex;
 			gap: 0.5rem;
 			margin: 0;
 			font-size: 0.8125rem;
 			line-height: 1.45;
-			color: var(--vp-text);
+			color: $text-color-2;
 		}
-
 		i {
 			flex: 0 0 auto;
 			margin-top: 0.125rem;
 			font-size: 0.875rem;
-			color: #079455;
+			color: $color-success;
 		}
-
 		@media (width <= 600px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.625rem;
 		margin-top: 1.5rem;
 	}
-
 	.vp-rp-btn {
 		display: inline-flex;
 		align-items: center;
@@ -102,120 +91,103 @@
 		box-sizing: border-box;
 		height: 2.5rem;
 		padding: 0 1.125rem;
-		border: 1px solid #d9d9e3;
-		border-radius: 0.375rem;
-		background: var(--vp-surface);
+		border: 1px solid $border-color-strong;
+		border-radius: $border-radius-sm;
+		background: $background-white;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: #4b4a57;
+		color: $text-color-2;
 		text-decoration: none;
 		cursor: pointer;
 		transition: background 0.15s, border-color 0.15s, color 0.15s;
-
 		i {
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
-
 		&:hover {
-			border-color: #a9a8b6;
-			color: var(--vp-ink);
+			border-color: $border-color-strong;
+			color: $text-color;
 		}
-
 		&:focus-visible {
-			outline: 2px solid var(--vp-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
-
 		&.is-primary {
-			border-color: var(--vp-primary);
-			background: var(--vp-primary);
+			border-color: $theme-color;
+			background: $theme-color;
 			font-weight: 600;
-			color: #fff;
-
+			color: $color-on-accent;
 			i {
 				color: inherit;
 			}
-
 			&:hover {
-				background: color-mix(in srgb, var(--vp-primary) 86%, #000);
+				background: color-mix(in srgb, $theme-color 86%, $color-shadow);
 			}
 		}
 	}
-
 	// ---- The sample report ----
 	.vp-rp-sample {
 		display: flex;
 		justify-content: center;
 		padding: 0.5rem;
 	}
-
 	.vp-rp-doc {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 24rem;
 		padding: 1.125rem;
-		border: 1px solid var(--vp-border);
-		border-radius: 0.75rem;
-		background: #fff;
+		border: 1px solid $border-color;
+		border-radius: $border-radius-medium;
+		background: $background-white;
 		box-shadow:
-			0 12px 32px rgb(22 21 29 / 10%),
-			0 2px 6px rgb(22 21 29 / 5%);
+			0 12px 32px color-mix(in srgb, $color-shadow 10%, transparent),
+			0 2px 6px color-mix(in srgb, $color-shadow 5%, transparent);
 		transform: rotate(1.5deg);
 	}
-
 	.vp-rp-doc-head {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
 		padding-bottom: 0.875rem;
-		border-bottom: 1px solid var(--vp-border-soft);
-
+		border-bottom: 1px solid $border-color-soft;
 		div {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
 			min-width: 0;
 		}
-
 		strong {
 			font-size: 0.8125rem;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		span {
 			font-size: 0.6875rem;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
-
 	.vp-rp-doc-logo {
 		flex: 0 0 auto;
 		width: 1.75rem;
 		height: 1.75rem;
-		border-radius: 0.375rem;
-		background: linear-gradient(135deg, var(--vp-primary), color-mix(in srgb, var(--vp-primary) 55%, #fff));
+		border-radius: $border-radius-sm;
+		background: linear-gradient(135deg, $theme-color, color-mix(in srgb, $theme-color 55%, $background-white));
 	}
-
 	.vp-rp-doc-head .vp-rp-doc-tag {
 		padding: 0.125rem 0.5rem;
 		border-radius: 1rem;
-		background: #f4f5f9;
+		background: $background-color;
 		font-size: 0.625rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
-
 	.vp-rp-doc-score {
 		display: flex;
 		align-items: center;
 		gap: 1rem;
 		padding: 1rem 0;
 	}
-
 	.vp-rp-ring {
 		--vp-rp-score: 0;
-
 		display: grid;
 		flex: 0 0 auto;
 		place-items: center;
@@ -223,61 +195,52 @@
 		height: 4.25rem;
 		border-radius: 50%;
 		background:
-			radial-gradient(closest-side, #fff 78%, transparent 80%),
-			conic-gradient(#079455 calc(var(--vp-rp-score) * 1%), #eef0f6 0);
-
+			radial-gradient(closest-side, $background-white 78%, transparent 80%),
+			conic-gradient($color-success calc(var(--vp-rp-score) * 1%), $border-color-soft 0);
 		b {
 			font-size: 1.25rem;
 			font-weight: 700;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 	}
-
 	.vp-rp-doc-kpis {
 		display: grid;
 		flex: 1;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.5rem;
-
 		span {
 			display: flex;
 			flex-direction: column;
 			padding: 0.5rem;
-			border-radius: 0.5rem;
-			background: #fafafc;
+			border-radius: $border-radius-md;
+			background: $background-muted;
 			font-size: 0.6875rem;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
-
 		b {
 			font-size: 1rem;
 			font-weight: 700;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		.is-good {
-			color: #079455;
+			color: $color-success;
 		}
-
 		.is-warn {
-			color: #b54708;
+			color: $color-orange;
 		}
 	}
-
 	.vp-rp-doc-bars {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
 	}
-
 	.vp-rp-bar {
 		display: grid;
 		grid-template-columns: 5.5rem minmax(0, 1fr) 1.5rem;
 		gap: 0.625rem;
 		align-items: center;
 		font-size: 0.6875rem;
-		color: var(--vp-muted);
-
+		color: $sub-text-color;
 		// The track behind each bar.
 		&::before {
 			content: "";
@@ -285,82 +248,71 @@
 			grid-column: 2;
 			height: 0.375rem;
 			border-radius: 1rem;
-			background: #eef0f6;
+			background: $border-color-soft;
 		}
-
 		i {
 			grid-row: 1;
 			grid-column: 2;
 			height: 0.375rem;
 			border-radius: 1rem;
-			background: var(--vp-primary);
+			background: $theme-color;
 		}
-
 		b {
 			font-weight: 600;
 			text-align: right;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 	}
-
 	// ---- Report types ----
 	.vp-rp-types {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.875rem;
-
 		@media (width <= 960px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-type {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
 		box-sizing: border-box;
 		padding: 1rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--vp-surface);
+		background: $background-white;
 		font: inherit;
 		text-align: left;
 		color: inherit;
 		cursor: pointer;
 		transition: border-color 0.15s, box-shadow 0.15s;
-
 		&:hover {
-			border-color: color-mix(in srgb, var(--vp-primary) 40%, transparent);
-			box-shadow: 0 4px 14px rgb(22 21 29 / 7%);
+			border-color: color-mix(in srgb, $theme-color 40%, transparent);
+			box-shadow: 0 4px 14px color-mix(in srgb, $color-shadow 7%, transparent);
 		}
-
 		&:focus-visible {
-			outline: 2px solid var(--vp-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
-
 		strong {
 			margin-top: 0.625rem;
 			font-size: 0.9375rem;
 			font-weight: 600;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		ul {
 			margin: 0.75rem 0 0;
 			padding: 0.75rem 0 0;
-			border-top: 1px dashed var(--vp-border);
+			border-top: 1px dashed $border-color;
 			list-style: none;
 		}
-
 		li {
 			position: relative;
 			margin: 0 0 0.375rem;
 			padding-left: 0.875rem;
 			font-size: 0.8125rem;
 			line-height: 1.45;
-			color: var(--vp-text);
-
+			color: $text-color-2;
 			&::before {
 				content: "";
 				position: absolute;
@@ -369,35 +321,31 @@
 				width: 0.3125rem;
 				height: 0.3125rem;
 				border-radius: 50%;
-				background: #c3c7d5;
+				background: $border-color-strong;
 			}
-
 			&:last-child {
 				margin-bottom: 0;
 			}
 		}
 	}
-
 	.vp-rp-type-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
-
 	.vp-rp-type-desc {
 		font-size: 0.8125rem;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
-
 	.vp-rp-lock {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
 		padding: 0.125rem 0.5rem;
 		border-radius: 1rem;
-		background: #f4f5f9;
+		background: $background-color;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
 }

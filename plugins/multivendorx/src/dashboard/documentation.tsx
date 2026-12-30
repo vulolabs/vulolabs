@@ -156,13 +156,13 @@ const Documentation: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Close', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setPopupOpen(false),
 								},
 								{
 									icon: 'import',
 									text: __('Print', 'dc-woocommerce-multi-vendor'),
-									color: 'purple',
+									color: 'secondary',
 									onClick: () => handlePrint(activeDocument),
 								},
 							]}

@@ -1,11 +1,20 @@
 /* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import {
+	CardComponent,
+	NoticeManager,
+	PopupComponent,
+	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+	ProPopupComponent,
+	ButtonInput,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { PRO_FEATURES } from '../../services/pro';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
 import multivendorx from '../../assets/images/multivendorx.png';
-import ShowProPopup, { PRO_FEATURES } from '../Popup/Popup';
 import Insights from './Insights';
 import {
 	ACCOUNT_URL,
@@ -131,38 +140,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => !link.startsWith('#');
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="nf-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="nf-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="nf-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`nf-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -241,37 +218,32 @@ const DashboardTab: React.FC<object> = () => {
 				'Cleaner waitlists, a full subscriber list, Mailchimp and an inventory manager, in the admin you already use.',
 				'woocommerce-product-stock-alert'
 			)}
-			className="nf-dash-pro"
 			action={
 				<span className="nf-dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-product-stock-alert')}
 					</span>
-					<button
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-purple-bg"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
-					</button>
+					</ButtonInput>
 				</span>
 			}
 		>
-			<ul className="nf-dash-pro-features">
-				{/* The first six of the features the Pro popup lists, so the two never disagree. */}
-				{PRO_FEATURES.slice(0, 6).map((feature) => (
-					<li key={feature.name}>
-						<span className="nf-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.name}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			{/* The first six of the features the Pro popup lists, so the two never disagree. */}
+			<FeatureHighlightListComponent
+				className="nf-dash-pro-features"
+				items={PRO_FEATURES.slice(0, 6).map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.description,
+				}))}
+			/>
 			{proPopupOpen && (
 				<PopupComponent
 					position="lightbox"
@@ -280,7 +252,7 @@ const DashboardTab: React.FC<object> = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</CardComponent>
@@ -291,11 +263,10 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn Notifima', 'woocommerce-product-stock-alert')}
 			desc={__('Guides, the community and our team', 'woocommerce-product-stock-alert')}
 		>
-			<ul className="nf-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 		</CardComponent>
 	);
 
@@ -312,19 +283,17 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="nf-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-product-stock-alert')}</h3>
-					<ul className="nf-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'woocommerce-product-stock-alert')}</h3>
-					<ul className="nf-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 				</section>
 			</div>
 		</CardComponent>
@@ -335,61 +304,25 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the Notifima team', 'woocommerce-product-stock-alert')}
 			desc={__('Free plugins for your WooCommerce store', 'woocommerce-product-stock-alert')}
 		>
-			<ul className="nf-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-
-					return (
-						<li key={companion.slug} className="nf-dash-row">
-							<img
-								className="nf-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="nf-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`nf-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'woocommerce-product-stock-alert')
-											: __('Free', 'woocommerce-product-stock-alert')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="nf-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'woocommerce-product-stock-alert'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="nf-dash-action"
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{__('Install', 'woocommerce-product-stock-alert')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'woocommerce-product-stock-alert'),
+						free: __('Free', 'woocommerce-product-stock-alert'),
+						install: __('Install', 'woocommerce-product-stock-alert'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'woocommerce-product-stock-alert'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'woocommerce-product-stock-alert'),
+					}}
+				/>
 		</CardComponent>
 	);
 

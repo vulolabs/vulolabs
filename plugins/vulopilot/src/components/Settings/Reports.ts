@@ -18,7 +18,7 @@ export default {
 		{
 			key: 'default_report_format',
 			type: 'choice-toggle',
-			variant: 'compact',
+			variant: 'radio',
 			defaultValue: 'pdf',
 			proSetting: true,
 			label: 'Default report format',

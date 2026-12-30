@@ -2,9 +2,8 @@
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { NoticeManager, CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import { getCategoryTabHash } from '../../services/getCategoryTabLink';
@@ -111,27 +110,27 @@ const NextSteps: React.FC<{
 	const countOf = (label: string, count: number) => (count > 0 ? `${label} ${count}` : label);
 
 	return (
-		<section className="vp-card vp-steps" id={id}>
-			<header className="vp-steps-head">
-				<div>
-					<h3>{__('Next steps', 'vulopilot')}</h3>
-					<p>
-						{openTotal > 0
-							? sprintf(
-									/* translators: %d: number of open issues. */
-									_n(
-										'Most urgent first. %d open issue across your site.',
-										'Most urgent first. %d open issues across your site.',
-										openTotal,
-										'vulopilot'
-									),
-									openTotal
-							  )
-							: __('Most urgent first.', 'vulopilot')}
-					</p>
-				</div>
-				<Segmented
-					label={__('Show', 'vulopilot')}
+		<CardComponent
+			className="vp-steps"
+			id={id}
+			title={__('Next steps', 'vulopilot')}
+			desc={openTotal > 0
+				? sprintf(
+						/* translators: %d: number of open issues. */
+						_n(
+							'Most urgent first. %d open issue across your site.',
+							'Most urgent first. %d open issues across your site.',
+							openTotal,
+							'vulopilot'
+						),
+						openTotal
+				  )
+				: __('Most urgent first.', 'vulopilot')}
+			action={
+				<ToggleInput
+					wrapperClass="zyra-seg"
+					variant="filled"
+					ariaLabel={__('Show', 'vulopilot')}
 					size="sm"
 					value={filter}
 					onChange={(next) => onFilterChange(next as StepFilter)}
@@ -145,32 +144,33 @@ const NextSteps: React.FC<{
 						{ value: 'approvals', label: countOf(__('Approvals', 'vulopilot'), approvals.data.length) },
 					]}
 				/>
-			</header>
-
+			}
+		>
 			{isLoading && (
 				<div className="vp-steps-body">
-					<Skeleton />
-					<Skeleton />
-					<Skeleton />
+					<SkeletonComponent variant="rectangular" height={3} />
+					<SkeletonComponent variant="rectangular" height={3} />
+					<SkeletonComponent variant="rectangular" height={3} />
 				</div>
 			)}
 
 			{isEmpty && (
 				<div className="vp-steps-body">
-					<EmptyState
+					<EmptyStateComponent
 						icon="check"
-						tone="green"
+						tone="success"
 						title={
 							'approvals' === filter
 								? __('Nothing waiting for your approval', 'vulopilot')
 								: __("You're all caught up", 'vulopilot')
 						}
-						text={
+					>
+						{
 							'approvals' === filter
 								? __('When an AI change needs your OK before it runs, it shows up here.', 'vulopilot')
 								: __('Nothing here needs you right now. Run a scan any time to check again.', 'vulopilot')
 						}
-					/>
+					</EmptyStateComponent>
 				</div>
 			)}
 
@@ -197,13 +197,13 @@ const NextSteps: React.FC<{
 									buttons={[
 										{
 											text: __('Reject', 'vulopilot'),
-											color: 'purple',
+											color: 'secondary',
 											disabled: busyId === row.id,
 											onClick: () => decide(row, 'reject'),
 										},
 										{
 											text: __('Approve', 'vulopilot'),
-											color: 'purple-bg',
+											color: 'primary',
 											disabled: busyId === row.id,
 											onClick: () => decide(row, 'approve'),
 										},
@@ -262,13 +262,13 @@ const NextSteps: React.FC<{
 								hiddenCount
 							)}
 					</span>
-					<a className="vp-card-link" href="?page=vulopilot#&tab=reports">
+					<a className="zyra-card-link" href="?page=vulopilot#&tab=reports">
 						{__('See every issue', 'vulopilot')}
 						<i className="adminfont-arrow-right" aria-hidden="true" />
 					</a>
 				</footer>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

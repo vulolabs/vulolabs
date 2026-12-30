@@ -14,7 +14,7 @@ const AeoCitationCoverageCard = ({ isActive }: AeoCitationCoverageCardProps) => 
 	const Panel = useFilterSlot<ComponentType>('vulopilot_aeo_citation_coverage_panel');
 
 	const badges = [
-		{ text: __('Simulated Citation Checks', 'vulopilot'), color: 'purple' },
+		{ text: __('Simulated Citation Checks', 'vulopilot'), color: 'primary' },
 	];
 
 	const { wrap } = useContentGate('answer-engine-optimization', isActive);

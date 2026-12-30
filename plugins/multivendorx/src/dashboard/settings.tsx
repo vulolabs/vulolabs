@@ -8,8 +8,7 @@ import { getTemplateData } from '../services/templateService';
 
 import { InputRenderer } from '@zyra/inputs';
 import { getAvailableSettings, getSettingById, useModules } from '@zyra/core';
-import { NavigatorComponent } from '@zyra/components';
-import ShowProPopup from '../components/Popup/Popup';
+import { NavigatorComponent, ProPopupComponent } from '@zyra/components';
 import ShippingDelivery from './settings/ShippingDelivery';
 import BusinessAddress from './DashboardSettings/BusinessAddress';
 import MCPConnection from './DashboardSettings/MCPConnection';
@@ -145,7 +144,7 @@ const settings: React.FC<SettingsProps> = () => {
 						updateSetting={updateSetting}
 						multivendorxAppLocalizer={multivendorxAppLocalizer}
 						modules={modules}
-						Popup={ShowProPopup}
+						Popup={ProPopupComponent}
 						groupBySections={settingModal?.groupBySections}
 					/>
 				) : (

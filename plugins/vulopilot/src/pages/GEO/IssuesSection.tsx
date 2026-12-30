@@ -696,12 +696,14 @@ const IssuesSection = ({
 					/>
 					{exportCsv && (
 						<ButtonInput
-							buttons={{
-								text: __('Export CSV', 'vulopilot'),
-								icon: 'download',
-								onClick: exportCsv,
-								disabled: 0 === toolbarRows.length,
-							}}
+							buttons={[
+								{
+									text: __('Export CSV', 'vulopilot'),
+									icon: 'download',
+									onClick: exportCsv,
+									disabled: 0 === toolbarRows.length,
+								},
+							]}
 						/>
 					)}
 				</div>

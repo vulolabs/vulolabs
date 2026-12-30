@@ -5,11 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 
-import {
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-} from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, TypographyComponent, EmptyStateComponent } from '@zyra/components';
 
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
 import DashboardGrid from '../../dashboard-widgets/DashboardGrid';
@@ -20,10 +16,20 @@ import NextSteps from './NextSteps';
 import type { StepFilter } from './NextSteps';
 import AutopilotCard from './AutopilotCard';
 import ActivityFeed from './ActivityFeed';
-import { EmptyState, SectionHead, greeting } from '../../components/ui';
 import '../../dashboard-widgets/dashboard.scss';
 
 import type { DashboardSummary } from '../../dashboard-widgets/types';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vulopilot');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vulopilot') : __('Good evening', 'vulopilot');
+};
 
 /** Empty dashboard summary. */
 const EMPTY_SUMMARY: DashboardSummary = {
@@ -275,21 +281,19 @@ const Dashboard = () => {
 
 				<ContainerComponent general>
 					<ColumnComponent>
-						<section className="vp-card">
-							<div className="vp-card-body">
-								<EmptyState
-									icon="error"
-									tone="red"
-									title={__('Could not load the dashboard', 'vulopilot')}
-									text={error}
-									action={
-										<ButtonInput
-											buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: () => loadDashboard() }}
-										/>
-									}
-								/>
-							</div>
-						</section>
+						<CardComponent>
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load the dashboard', 'vulopilot')}
+								action={
+									<ButtonInput
+										buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => loadDashboard() }]}
+									/>
+								}
+							>
+								{error}
+							</EmptyStateComponent>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -302,7 +306,7 @@ const Dashboard = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-dashboard">
+					<div className="zyra-page vp-dashboard">
 						{/* 1. How the site is doing, and the one thing to do about it. */}
 						<HealthHero summary={summary} isLoading={isLoading} primary={primary} />
 
@@ -323,14 +327,15 @@ const Dashboard = () => {
 						</div>
 
 						{/* 3. Deeper analysis, arranged the way the user likes. */}
-						<SectionHead title={__('More insights', 'vulopilot')}>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('More insights', 'vulopilot')}</TypographyComponent>
 							{isCustomizing ? (
 								<ButtonInput
 									buttons={[
 										{
 											text: __('Reset to default', 'vulopilot'),
 											icon: 'refresh',
-											color: 'purple',
+											color: 'secondary',
 											onClick: () => {
 												setRestoreDefaultSignal((signal) => signal + 1);
 												setIsCustomizing(false);
@@ -339,18 +344,18 @@ const Dashboard = () => {
 										{
 											text: __('Done', 'vulopilot'),
 											icon: 'check',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: () => setIsCustomizing(false),
 										},
 									]}
 								/>
 							) : (
-								<button type="button" className="vp-widget-tool" onClick={() => setIsCustomizing(true)}>
+								<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={() => setIsCustomizing(true)}>
 									<i className="adminfont-edit" aria-hidden="true" />
 									{__('Customize', 'vulopilot')}
-								</button>
+								</ButtonInput>
 							)}
-						</SectionHead>
+						</div>
 
 						{isCustomizing && (
 							<p className="vp-customize-note">

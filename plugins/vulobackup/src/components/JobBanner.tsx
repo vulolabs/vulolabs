@@ -105,12 +105,14 @@ const JobBanner = () => {
 					<span>{job.percent}%</span>
 					{canCancel && (
 						<ButtonInput
-							buttons={{
-								text: isCancelling ? __('Cancelling…', 'vulobackup') : __('Cancel', 'vulobackup'),
-								color: 'border-red',
-								disabled: isCancelling,
-								onClick: cancel,
-							}}
+							buttons={[
+								{
+									text: isCancelling ? __('Cancelling…', 'vulobackup') : __('Cancel', 'vulobackup'),
+									color: 'border-red',
+									disabled: isCancelling,
+									onClick: cancel,
+								},
+							]}
 						/>
 					)}
 				</div>

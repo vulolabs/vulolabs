@@ -147,7 +147,7 @@ const ProductDetailsPanel = ({
 									buttons={[
 										{
 											text: __('View Page', 'vulopilot'),
-											color: 'border-purple',
+											color: 'border-primary',
 											onClick: () => window.open(product.url, '_blank'),
 										},
 										...(product.edit_url
@@ -155,7 +155,7 @@ const ProductDetailsPanel = ({
 													{
 														text: __('Edit', 'vulopilot'),
 														icon: 'edit',
-														color: 'border-purple',
+														color: 'border-primary',
 														onClick: () =>
 															window.open(
 																product.edit_url as string,

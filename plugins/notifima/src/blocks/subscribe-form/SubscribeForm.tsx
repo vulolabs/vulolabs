@@ -241,6 +241,10 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                 >
                     <p className="notifima-default-subscribe-row form-row form-row-wide">
                         <input
+                            aria-label={__(
+                                'Enter your email',
+                                'woocommerce-product-stock-alert'
+                            )}
                             type="email"
                             required
                             value={email}

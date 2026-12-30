@@ -1,8 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import EmptySample from '../../components/ProSample/EmptySample';
-import { IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+
 import type { HistoryFilter } from '../../services/historyTypes';
+import { IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface SampleRow {
 	time: string;
@@ -34,7 +35,7 @@ const SAMPLES: Record<HistoryFilter, Sample> = {
 		rows: [
 			{ time: '09:00', icon: 'scan', tone: 'blue', title: __('Scan · 24 checks', 'vulopilot'), detail: __('6 issues found by 3 checks', 'vulopilot') },
 			{ time: '09:12', icon: 'edit', tone: 'green', title: __('Meta description written', 'vulopilot'), detail: __('Pricing page', 'vulopilot'), pill: __('Applied', 'vulopilot') },
-			{ time: '09:20', icon: 'live-chat', tone: 'violet', title: __('Why did my SEO score drop?', 'vulopilot'), detail: __('Conversation with AI Copilot', 'vulopilot') },
+			{ time: '09:20', icon: 'live-chat', tone: 'primary', title: __('Why did my SEO score drop?', 'vulopilot'), detail: __('Conversation with AI Copilot', 'vulopilot') },
 		],
 	},
 	scan: {
@@ -55,8 +56,8 @@ const SAMPLES: Record<HistoryFilter, Sample> = {
 		action: __('Ask AI Copilot', 'vulopilot'),
 		hash: '#&tab=ai-assistant',
 		rows: [
-			{ time: '10:24', icon: 'live-chat', tone: 'violet', title: __('Why did my SEO score drop this week?', 'vulopilot'), detail: __('3 pages lost their meta descriptions on Tuesday…', 'vulopilot') },
-			{ time: '09:41', icon: 'live-chat', tone: 'violet', title: __('Which plugins slow my site down?', 'vulopilot'), detail: __('Two plugins add 1.2 s to every page…', 'vulopilot') },
+			{ time: '10:24', icon: 'live-chat', tone: 'primary', title: __('Why did my SEO score drop this week?', 'vulopilot'), detail: __('3 pages lost their meta descriptions on Tuesday…', 'vulopilot') },
+			{ time: '09:41', icon: 'live-chat', tone: 'primary', title: __('Which plugins slow my site down?', 'vulopilot'), detail: __('Two plugins add 1.2 s to every page…', 'vulopilot') },
 		],
 	},
 	change: {
@@ -102,12 +103,12 @@ const HistoryEmptySample = ({ filter }: { filter: HistoryFilter }) => {
 				{sample.rows.map((row) => (
 					<li key={row.title} className="vp-hist-row">
 						<span className="vp-hist-time">{row.time}</span>
-						<IconTile icon={row.icon} tone={row.tone} size="sm" />
+						<IconComponent variant="tile" name={row.icon} tone={row.tone} tileSize="sm" />
 						<span className="vp-hist-main">
 							<strong>{row.title}</strong>
 							<span>{row.detail}</span>
 						</span>
-						{row.pill && <span className={`vp-pill is-${row.pillTone ?? 'good'}`}>{row.pill}</span>}
+						{row.pill && <span className={`zyra-pill is-${row.pillTone ?? 'good'}`}>{row.pill}</span>}
 					</li>
 				))}
 			</ul>

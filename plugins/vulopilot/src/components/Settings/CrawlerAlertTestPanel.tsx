@@ -59,14 +59,16 @@ const CrawlerAlertTestPanel = () => {
 			<ButtonInput
 				wrapperClass="crawler-alert-test-button"
 				position="left"
-				buttons={{
-					text: isSending
-						? __('Sending…', 'vulopilot')
-						: __('Send Test Alert', 'vulopilot'),
-					icon: 'send',
-					disabled: isSending,
-					onClick: sendTestAlert,
-				}}
+				buttons={[
+					{
+						text: isSending
+							? __('Sending…', 'vulopilot')
+							: __('Send Test Alert', 'vulopilot'),
+						icon: 'send',
+						disabled: isSending,
+						onClick: sendTestAlert,
+					},
+				]}
 			/>
 
 			{result && (

@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent } from '@zyra/components';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput, EmptyStateComponent } from '@zyra/components';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
 import HistoryTimeline from './HistoryTimeline';
@@ -19,6 +18,7 @@ import '../AIAssistant/copilot.scss';
 import '../../components/common.scss';
 import './Reports.scss';
 import './History.scss';
+import { ToggleInput } from '@zyra/inputs';
 
 interface HistoryResponse {
 	data: HistoryRow[];
@@ -315,29 +315,22 @@ const HistoryTab = () => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent grid={8}>
-				<section className="vp-card vp-history">
-					<header className="vp-card-head">
-						<div className="vp-card-title">
-							<span className="vp-card-icon" aria-hidden="true">
-								<i className="adminfont-recent" />
-							</span>
-							<div>
-								<h3>{__('Activity', 'vulopilot')}</h3>
-								<p>{__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}</p>
-							</div>
-						</div>
-						<div className="vp-card-actions">
-							<button type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
-								<i className="adminfont-download" aria-hidden="true" />
-								{__('Export CSV', 'vulopilot')}
-							</button>
-						</div>
-					</header>
-
+				<CardComponent
+					className="vp-history"
+					title={__('Activity', 'vulopilot')}
+					titleIcon="recent"
+					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}
+					action={
+						<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
+							<i className="adminfont-download" aria-hidden="true" />
+							{__('Export CSV', 'vulopilot')}
+						</ButtonInput>
+					}
+				>
 					<div className="vp-history-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 							{FILTER_TABS.map((tab) => (
-								<button
+								<ButtonInput unstyled
 									key={tab.id}
 									type="button"
 									className={tab.id === activeFilter ? 'is-active' : ''}
@@ -346,7 +339,7 @@ const HistoryTab = () => {
 								>
 									{tab.label}
 									<b>{typeCounts[tab.id] ?? 0}</b>
-								</button>
+								</ButtonInput>
 							))}
 						</div>
 						<div className="vp-history-filters">
@@ -360,9 +353,11 @@ const HistoryTab = () => {
 									onChange={(event) => handleSearchChange(event.target.value)}
 								/>
 							</label>
-							<Segmented
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
 								size="sm"
-								label={__('Period', 'vulopilot')}
+								ariaLabel={__('Period', 'vulopilot')}
 								value={dateRange}
 								onChange={(value) => handleDateRangeChange(value)}
 								options={DATE_RANGE_OPTIONS}
@@ -372,22 +367,27 @@ const HistoryTab = () => {
 
 					<div className="vp-history-body">
 						{error && (
-							<EmptyState icon="error" tone="red" title={__('Could not load activity', 'vulopilot')} text={error} />
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load activity', 'vulopilot')}
+							>
+								{error}
+							</EmptyStateComponent>
 						)}
 						{isLoading && 0 === rows.length && !error && (
 							<>
-								<Skeleton />
-								<Skeleton />
-								<Skeleton />
+								<SkeletonComponent variant="rectangular" height={3} />
+								<SkeletonComponent variant="rectangular" height={3} />
+								<SkeletonComponent variant="rectangular" height={3} />
 							</>
 						)}
 						{isEmpty && isFiltered && (
-							<EmptyState
-								compact
+							<EmptyStateComponent
 								icon="search"
 								title={__('Nothing matches', 'vulopilot')}
-								text={__('Try another search, or a longer period.', 'vulopilot')}
-							/>
+							>
+								{__('Try another search, or a longer period.', 'vulopilot')}
+							</EmptyStateComponent>
 						)}
 						{isEmpty && !isFiltered && <HistoryEmptySample filter={activeFilter} />}
 						{rows.length > 0 && (
@@ -401,7 +401,7 @@ const HistoryTab = () => {
 							/>
 						)}
 					</div>
-				</section>
+				</CardComponent>
 			</ColumnComponent>
 
 			<ColumnComponent grid={4}>

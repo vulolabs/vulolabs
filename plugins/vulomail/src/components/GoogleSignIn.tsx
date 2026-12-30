@@ -109,14 +109,16 @@ const GoogleSignIn = ({
 						text={status}
 					/>
 					<ButtonInput
-						buttons={{
-							text: isConnected
-								? __('Sign in again', 'vulomail')
-								: __('Sign in with Google', 'vulomail'),
-							icon: 'link',
-							disabled: isBusy,
-							onClick: signIn,
-						}}
+						buttons={[
+							{
+								text: isConnected
+									? __('Sign in again', 'vulomail')
+									: __('Sign in with Google', 'vulomail'),
+								icon: 'link',
+								disabled: isBusy,
+								onClick: signIn,
+							},
+						]}
 					/>
 					</div>
 				</FormGroupComponent>
@@ -185,12 +187,14 @@ const GoogleSignIn = ({
 								<span className="vulomail-google-uri">
 									<code>{redirectUri}</code>
 									<ButtonInput
-										buttons={{
-											text: __('Copy', 'vulomail'),
-											icon: 'copy',
-											color: 'purple',
-											onClick: copyRedirect,
-										}}
+										buttons={[
+											{
+												text: __('Copy', 'vulomail'),
+												icon: 'copy',
+												color: 'secondary',
+												onClick: copyRedirect,
+											},
+										]}
 									/>
 								</span>
 							</li>

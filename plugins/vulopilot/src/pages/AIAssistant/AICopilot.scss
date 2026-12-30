@@ -1,44 +1,19 @@
 @use '../../components/config' as *;
-
-.chat-prompts-label {
-	font-weight: 600;
-	margin: 1.25rem 0 0.75rem;
-}
-
-.ai-copilot-title-info {
-	margin-left: 0.375rem;
-	font-size: 1rem;
-	color: $sub-text-color;
-	cursor: help;
-	vertical-align: middle;
-}
-
-.ai-copilot-main-chat .ai-copilot-chat-history-action {
-	white-space: nowrap;
-}
-
-.ai-copilot-inline-section-heading {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin: 0.5rem 0 1rem;
-	padding-top: 1.5rem;
-	border-top: $border-light-small;
-
-	h2 {
-		margin: 0;
-		font-size: 1.125rem;
+@mixin recommended-tone($color) {
+	border: 0.063rem solid color-mix(in srgb, $color 8%, transparent);
+	.recommended-actions-details {
+		background: color-mix(in srgb, $color 8%, transparent);
+	}
+	.recommended-actions-card-eyebrow {
+		color: $color;
 	}
 }
-
 .recommended-actions-grid {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
-
 	.recommended-actions-details{
 		padding: 1rem;
-		background: var(--recommended-bg);
 		min-height: 6rem;
 	}
 	.admin-btn{
@@ -49,204 +24,52 @@
 		min-width: 12rem;
 		display: flex;
 		flex-direction: column;
-		border: 0.063rem solid var(--recommended-bg);
 		border-radius: 0.313rem;
-
 		&.tone-red {
-			--recommended-bg: #{rgba(#dc2626, 0.08)};
-			--recommended-fg: #dc2626;
+			@include recommended-tone($color-error);
 		}
-
 		&.tone-green {
-			--recommended-bg: #{rgba(#65a30d, 0.08)};
-			--recommended-fg: #65a30d;
+			@include recommended-tone($color-success);
 		}
-
 		&.tone-teal {
-			--recommended-bg: #{rgba(#0d9488, 0.08)};
-			--recommended-fg: #0d9488;
+			@include recommended-tone($color-teal);
 		}
 	}
-
 	.recommended-actions-card-eyebrow {
 		display: flex;
 		align-items: center;
-		color: var(--recommended-fg);
 		font-size: 0.938rem;
 		font-weight: 600;
 		margin-bottom: 0.45rem;
-
 		.recommended-actions-card-icon {
 			font-size: 1.5rem;
 			padding-right: 0.5rem;
 		}
 	}
-
 	.recommended-actions-card-title {
 		font-size: 1.125rem;
 		padding: 0.313rem 0;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	.recommended-actions-card-detail {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
-	.recommended-actions-card-cta {
-		align-self: flex-start;
-		margin-top: 0.25rem;
-		border: none;
-		background: none;
-		padding: 0;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: var(--recommended-fg);
-		cursor: pointer;
-
-		&:hover {
-			text-decoration: underline;
-		}
-	}
 }
-
-.recent-conversations-grid {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1rem;
-
-	.recent-conversations-card {
-		flex: 1 1 14rem;
-		min-width: 14rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		padding: 1rem;
-		border: $border-light-small;
-		border-radius: $border-radius-small;
-	}
-
-	.recent-conversations-card-icon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: $border-radius-small;
-		background: $color-primary-background;
-		color: $theme-color;
-
-		.recent-conversations-card-icon-glyph {
-			font-size: 1.125rem;
-		}
-	}
-
-	.recent-conversations-card-title {
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: $text-color;
-	}
-
-	.recent-conversations-card-excerpt {
-		flex: 1;
-		font-size: 0.8125rem;
-		color: $sub-text-color;
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
-	}
-
-	.recent-conversations-card-footer {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.recent-conversations-card-time {
-		font-size: 0.75rem;
-		color: $sub-text-color;
-	}
-
-	.recent-conversations-card-cta {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		border: none;
-		border-radius: 50%;
-		background: $color-primary-background;
-		color: $theme-color;
-		cursor: pointer;
-
-		&:hover {
-			background: $theme-color;
-			color: $color-white;
-		}
-	}
-}
-
-.ai-workflow-run-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	border: none;
-	border-radius: 50%;
-	background: $theme-color;
-	color: $color-white;
-	cursor: pointer;
-
-	.dashicons {
-		font-size: 1rem;
-		width: 1rem;
-		height: 1rem;
-	}
-
-	&.disabled {
-		background: $border-color;
-		color: $sub-text-color;
-		cursor: not-allowed;
-	}
-}
-
 .ai-copilot-row-arrow {
 	font-size: 1.25rem;
 	cursor: pointer;
-
 }
-
 .zyra-chart.zyra-chart-pie--side .zyra-chart-pie-legend{
 	display: none !important;
 }
-
 .item-list.chip-grid .item {
 	display: flex !important;
 }
-
-.issues-page-title {
-	font-size: 1.5rem;
-	font-weight: 700;
-	margin: 0 0 0.25rem;
-}
-
-.issues-page-desc {
-	color: $sub-text-color;
-	margin: 0 0 1rem;
-}
-
 .issue-detail-panel {
-	.issue-detail-title {
-		font-size: 1.125rem;
-		margin: 0.5rem 0;
-	}
-
 	.issue-detail-section {
 		margin-top: 1rem;
-
 		h4 {
 			font-size: 0.75rem;
 			text-transform: uppercase;
@@ -254,25 +77,20 @@
 			color: $sub-text-color;
 			margin: 0 0 0.375rem;
 		}
-
 		p {
 			margin: 0 0 0.25rem;
 		}
 	}
-
 	.issue-detail-example-title {
 		font-weight: 600;
 	}
-
 	.issue-detail-example-desc {
 		color: $sub-text-color;
 	}
-
 	.issue-detail-where {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-
 		code {
 			background: $theme-background-color;
 			padding: 0.25rem 0.5rem;
@@ -281,23 +99,11 @@
 			overflow-wrap: anywhere;
 		}
 	}
-
-	.issue-detail-copy-btn {
-		cursor: pointer;
-		color: $sub-text-color;
-
-		&:hover {
-			color: $theme-color;
-		}
-	}
-
 	.mini-card.report .item .details {
 		display: block;
-
 		.item-title {
 			display: inline;
 		}
-
 		.desc {
 			display: inline;
 			margin-left: 0.375rem;
@@ -305,261 +111,57 @@
 		}
 	}
 }
-
 .issue-detail-panel .adminfont-close {
 	cursor: pointer;
 	color: $sub-text-color;
-
 	&:hover {
 		color: $theme-color;
 	}
 }
-
-.site-overview-health {
-	display: flex;
-	justify-content: center;
-	margin-bottom: 1rem;
-}
-
-.site-overview-health-title,
-.site-overview-health-rating {
-	display: block;
-}
-
-.site-overview-health-title {
-	font-weight: 600;
-	color: $text-color;
-}
-
-.site-overview-health-rating {
-	font-size: 0.875rem;
-	font-weight: 600;
-}
-
-.site-overview-score-row-value {
-	font-weight: 700;
-}
-
-.site-overview-score-row-suffix {
-	font-weight: 400;
-	color: $sub-text-color;
-	margin-left: 0.125rem;
-}
-
-.site-overview-health-rating,
-.site-overview-score-row-value {
-	&.tone-green {
-		color: $color-success;
-	}
-
-	&.tone-orange {
-		color: #e67a2e;
-	}
-
-	&.tone-red {
-		color: #dc2626;
-	}
-}
-
-.site-overview-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-	padding-top: 0.75rem;
-	border-top: $border-light-small;
-}
-
-.site-overview-footer-count {
-	font-weight: 600;
-	color: $text-color;
-}
-
-.site-overview-footer-link {
-	display: inline-flex;
-	align-items: center;
-	color: $theme-color;
-	font-weight: 600;
-	cursor: pointer;
-	white-space: nowrap;
-
-	&:hover {
-		text-decoration: underline;
-	}
-}
-
-.history-page-header {
-	margin-bottom: 1rem;
-}
-
-.history-page-title {
-	font-size: 1.375rem;
-	margin: 0 0 0.375rem;
-}
-
-.history-page-desc {
-	color: $sub-text-color;
-	margin: 0 0 1rem;
-}
-
-.history-filter-tabs {
-	margin-bottom: 1rem;
-}
-
-.history-affected-pages {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-
-	li {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-
-	a {
-		color: $theme-color;
-		text-decoration: none;
-
-		&:hover,
-		&:focus-visible {
-			text-decoration: underline;
-		}
-	}
-}
-
-.history-affected-page-count {
-	color: $sub-text-color;
-	font-size: 0.75rem;
-	white-space: nowrap;
-}
-
-.history-scanned-page-clean {
-	color: $color-success;
-}
-
 .history-auto-approved-note {
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 	font-style: italic;
 }
-
 .history-related-action-time {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 	white-space: nowrap;
 }
-
 .chat-thinking-spinner {
 	display: inline-block;
 	animation: chat-thinking-spin 1s linear infinite;
 }
-
 @keyframes chat-thinking-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-
-.chat-composer-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 0.75rem;
-}
-
-.chat-composer-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	font-size: 0.8rem;
-	font-weight: 500;
-	color: $theme-color;
-	background: $color-primary-background;
-	border-radius: 999px;
-	padding: 0.3rem 0.7rem;
-
-	.adminfont-close {
-		cursor: pointer;
-		opacity: 0.7;
-
-		&:hover {
-			opacity: 1;
-		}
-	}
-}
-
 .chat-message-attachments {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-bottom: 0.5rem;
 }
-
 .chat-message-attachment-thumb {
 	max-width: 10rem;
 	max-height: 10rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	object-fit: cover;
 }
-
 .chat-message-attachment-chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	font-size: 0.8rem;
 	font-weight: 500;
-	background: $color-primary-background;
+	background: $theme-background-color;
 	border-radius: 999px;
 	padding: 0.3rem 0.7rem;
 }
-
-.chat-composer-panel {
-	margin-top: 0.75rem;
-	padding: 0.75rem;
-	border: $border-light-small;
-	border-radius: 0.5rem;
-	max-height: 14rem;
-	overflow-y: auto;
-}
-
-.chat-composer-panel-label {
-	color: $sub-text-color;
-	font-size: 0.8rem;
-	margin: 0 0 0.5rem;
-}
-
-.chat-context-option {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.5rem;
-	border-radius: 0.375rem;
-	cursor: pointer;
-	font-size: 0.85rem;
-
-	&:hover {
-		background: $theme-background-color;
-	}
-
-	&.selected {
-		background: $color-primary-background;
-		color: $theme-color;
-	}
-
-	i {
-		flex-shrink: 0;
-	}
-}
-
 .copilot-created-link {
 	margin-top: 0.5rem;
 }
-
 .copilot-created-link-anchor {
 	display: inline-flex;
 	align-items: center;
@@ -567,46 +169,33 @@
 	color: $theme-color;
 	text-decoration: underline;
 }
-
 .copilot-created-undo {
 	display: inline-flex;
 	align-items: center;
 	margin-left: 0.75rem;
 	font-weight: 600;
-	color: #dc2626;
+	color: $color-error;
 	cursor: pointer;
-
 	&:hover {
 		text-decoration: underline;
 	}
-
 	&.disabled {
-		color: #6b7280;
+		color: $sub-text-color;
 		cursor: default;
 		pointer-events: none;
 	}
 }
-
-.recent-conversations-card .mini-card.report .item .tags {
-	position: static;
-	width: 100%;
-	margin-left: 2rem;
-	margin-top: 0.125rem;
-}
-
 .guided-flow-panel {
 	margin-top: 0.75rem;
 	padding: 0.75rem;
 	border: $border-light-small;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	max-height: 22rem;
 	overflow-y: auto;
-
 	.chat-message {
 		margin-bottom: 0.5rem;
 	}
 }
-
 .guided-flow-other-row {
 	display: flex;
 	align-items: center;

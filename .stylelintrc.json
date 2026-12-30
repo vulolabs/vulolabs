@@ -18,6 +18,26 @@
 	],
 
 	"rules": {
+		"rule-empty-line-before": null,
+		"at-rule-empty-line-before": null,
+		"declaration-empty-line-before": null,
+		"custom-property-empty-line-before": null,
+		"comment-empty-line-before": null,
+		"scss/dollar-variable-empty-line-before": null,
+		"scss/double-slash-comment-empty-line-before": null,
+		"color-named": ["never", { "severity": "warning" }],
+		"function-disallowed-list": [["rgb", "rgba", "hsl", "hsla"], { "severity": "warning" }],
+		"color-no-hex": [true, { "message": "Use a colour variable from Zyra (global.scss) or the plugin config.scss", "severity": "warning" }],
+		"selector-max-specificity": ["0,3,0", { "severity": "warning" }],
+		"selector-max-compound-selectors": [3, { "severity": "warning" }],
+		"selector-max-id": [0, { "severity": "warning" }],
+		"declaration-no-important": [true, { "severity": "warning" }]
+	},
 
-	}
+	"overrides": [
+		{
+			"files": ["**/config.scss", "**/_variables.scss", "**/global.scss", "**/storefront-config.scss", "**/storefront-colors.scss", "**/dashboardConfig.scss"],
+			"rules": { "color-no-hex": null, "color-named": null, "function-disallowed-list": null }
+		}
+	]
 }

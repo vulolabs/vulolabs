@@ -49,7 +49,7 @@ const InsufficientCreditsNotice = () => {
 					{
 						text: __('Buy Credits', 'vulopilot'),
 						leftIcon: 'cart',
-						color: 'purple-bg',
+						color: 'primary',
 						onClick: () => {
 							window.open(
 								detail.buyCreditsUrl || vulopilotAppLocalizer.shop_url,

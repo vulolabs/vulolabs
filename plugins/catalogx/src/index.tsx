@@ -4,8 +4,11 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import DeactivationPopup from './components/DeactivationPopup/DeactivationPopup';
 import { configureZyra, initializeModules } from '@zyra/core';
+import { PRO_CONFIG } from './services/pro';
+import './components/Popup/Popup.scss';
 
 configureZyra(catalogxAppLocalizer);
+configureZyra({ pro: PRO_CONFIG });
 initializeModules('catalogx', 'free', 'modules');
 
 /**

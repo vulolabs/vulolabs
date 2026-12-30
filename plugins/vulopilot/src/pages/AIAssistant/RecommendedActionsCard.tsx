@@ -3,13 +3,12 @@ import { useEffect, useState } from 'react';
 import type { ComponentType, FC } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatAffected } from '../../components/Issues/issuesTypes';
-import { Card, IconTile } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+
 import type { IssuesFilter } from './types';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface RecommendedActionsCardProps {
 	// eslint-disable-next-line no-unused-vars
@@ -61,9 +60,8 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 	}
 
 	return (
-		<Card
-			className="vp-suggest-card"
-			icon="ai"
+		<CardComponent
+			titleIcon="ai"
 			title={__('Suggested by VuloPilot', 'vulopilot')}
 			desc={__('The highest-impact fix in each area, ready for the AI to work on with VuloPilot Pro.', 'vulopilot')}
 		>
@@ -73,14 +71,14 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 					const urgent = isUrgent(rec.severity);
 
 					return (
-						<button
+						<ButtonInput unstyled
 							type="button"
 							key={rec.bucket}
 							className={`vp-suggest-tile is-${urgent ? 'red' : meta.tone}`}
 							onClick={() => setIsProPopupOpen(true)}
 						>
 							<span className="vp-suggest-eyebrow">
-								<IconTile icon={meta.icon} tone={urgent ? 'red' : meta.tone} size="sm" />
+								<IconComponent variant="tile" name={meta.icon} tone={urgent ? 'red' : meta.tone} tileSize="sm" />
 								{urgent ? __('Critical', 'vulopilot') : meta.label}
 								<span className="vp-pro-tag">
 									<i className="adminfont-pro-tag" aria-hidden="true" />
@@ -93,7 +91,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 								<i className="adminfont-ai" aria-hidden="true" />
 								{urgent ? __('Investigate with AI', 'vulopilot') : __('Improve with AI', 'vulopilot')}
 							</span>
-						</button>
+						</ButtonInput>
 					);
 				})}
 			</div>
@@ -104,9 +102,9 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="copilot-chat" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="copilot-chat" /> : <ProPopupComponent />}
 			</PopupComponent>
-		</Card>
+		</CardComponent>
 	);
 };
 

@@ -64,7 +64,7 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					<i className="adminfont-lock" aria-hidden="true" />
 					<strong>{ fileName }</strong>
 					<span>{ __( 'Stored privately', 'vulocart' ) }</span>
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Remove', 'vulocart' ), color: 'red', onClick: () => onChange( '' ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Remove', 'vulocart' ), color: 'danger', onClick: () => onChange( '' ) } ] } />
 				</p>
 			) : (
 				<TextInput
@@ -87,16 +87,18 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					}
 				} }
 			/>
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ), color: 'purple', onClick: () => input.current?.click(), disabled: uploading } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ), color: 'secondary', onClick: () => input.current?.click(), disabled: uploading } ] } />
 			{ hasMediaLibrary() && (
 				<ButtonInput
 					wrapperClass="is-inline"
-					buttons={ {
-						text: __( 'Media Library', 'vulocart' ),
-						color: 'purple',
-						disabled: uploading,
-						onClick: () => openMediaLibrary( { title: __( 'Choose the file buyers download', 'vulocart' ), button: __( 'Use this file', 'vulocart' ) }, ( [ file ] ) => file && onChange( file.url ) ),
-					} }
+					buttons={ [
+						{
+							text: __( 'Media Library', 'vulocart' ),
+							color: 'secondary',
+							disabled: uploading,
+							onClick: () => openMediaLibrary( { title: __( 'Choose the file buyers download', 'vulocart' ), button: __( 'Use this file', 'vulocart' ) }, ( [ file ] ) => file && onChange( file.url ) ),
+						},
+					] }
 				/>
 			) }
 			{ /* `vulocart_download_file_sources`: more places a file can come from (Pro's file storage). */ }

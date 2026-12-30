@@ -1,6 +1,6 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -36,33 +36,29 @@ const IssueStartersCard: React.FC<{
 	const { data, total, isLoading } = useApiList<FindingGroup>('findings/groups', { status: 'open', per_page: 4 });
 
 	return (
-		<section className="vp-card vp-rail-card">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Start from an issue', 'vulopilot')}</h3>
-					<p>{__('Most urgent first. Ask the AI how to fix one.', 'vulopilot')}</p>
-				</div>
-			</header>
-
-			{isLoading && <Skeleton />}
+		<CardComponent
+			title={__('Start from an issue', 'vulopilot')}
+			desc={__('Most urgent first. Ask the AI how to fix one.', 'vulopilot')}
+		>
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('No open issues. Run a scan any time to check again.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ul className="vp-list vp-starters">
+				<ul className="zyra-list vp-starters">
 					{data.map((group) => (
 						<li key={`${group.scanner_id}-${group.category}`} className={`is-${group.severity}`}>
 							<span className="vp-starter-mark" aria-hidden="true" />
-							<button type="button" className="vp-list-main" onClick={() => onShow(group)}>
+							<ButtonInput unstyled type="button" className="zyra-list-main" onClick={() => onShow(group)}>
 								<strong>{group.label}</strong>
 								<span>
 									{SEVERITY[group.severity] ?? SEVERITY.info} · {formatAffected(group.count, group.object_type)}
 								</span>
-							</button>
-							<button
+							</ButtonInput>
+							<ButtonInput
 								type="button"
-								className="vp-ask"
+								color="secondary" className="vp-ask pill"
 								disabled={disabled}
 								onClick={() => onAsk(group)}
 								aria-label={sprintf(
@@ -73,23 +69,23 @@ const IssueStartersCard: React.FC<{
 							>
 								<i className="adminfont-ai" aria-hidden="true" />
 								{__('Ask', 'vulopilot')}
-							</button>
+							</ButtonInput>
 						</li>
 					))}
 				</ul>
 			)}
 
 			{total > data.length && (
-				<button type="button" className="vp-card-link vp-rail-more" onClick={() => onShow()}>
+				<ButtonInput unstyled type="button" className="zyra-card-link vp-rail-more" onClick={() => onShow()}>
 					{sprintf(
 						/* translators: %d: number of open issues. */
 						_n('See %d open issue', 'See all %d open issues', total, 'vulopilot'),
 						total
 					)}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</button>
+				</ButtonInput>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

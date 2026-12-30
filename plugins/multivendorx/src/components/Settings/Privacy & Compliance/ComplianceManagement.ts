@@ -37,7 +37,7 @@ export default {
 					connected: true,
 					disableBtn: true,
 					...(!multivendorxAppLocalizer.is_data_populated && {
-						badgeColor: 'purple',
+						badgeColor: 'primary',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Verify store identity and business legitimacy',
@@ -57,7 +57,7 @@ export default {
 										'Store is verified through official business documents like trade license or permit.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -68,7 +68,7 @@ export default {
 										'Store authenticity is validated using connected social media accounts.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=store-identity">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
@@ -128,7 +128,7 @@ export default {
 					proSetting: true,
 					disableBtn: true,
 					...(!multivendorxAppLocalizer.is_data_populated && {
-						badgeColor: 'purple',
+						badgeColor: 'primary',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Require acceptance of platform terms and policies',
@@ -147,7 +147,7 @@ export default {
 										'Require stores to accept platform terms and conditions before proceeding.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -158,7 +158,7 @@ export default {
 										'Ensure stores acknowledge and agree to your platform’s data handling policies.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -169,7 +169,7 @@ export default {
 										'Collect signed seller agreements as part of the onboarding process.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -180,7 +180,7 @@ export default {
 										'Ensure stores follow the marketplace’s standard refund and return guidelines.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=legal-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
@@ -226,7 +226,7 @@ export default {
 					moduleEnabled: 'marketplace-compliance',
 					proSetting: true,
 					...(!multivendorxAppLocalizer.is_data_populated && {
-						badgeColor: 'purple',
+						badgeColor: 'primary',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Verify tax information and monitor transactions',
@@ -245,7 +245,7 @@ export default {
 										'Require stores to provide valid TIN, VAT, GST, EIN, or other tax identification.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -256,7 +256,7 @@ export default {
 										'Collect verified bank details to ensure secure and accurate payouts.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=tax-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},
@@ -341,7 +341,7 @@ export default {
 					label: 'Product compliance',
 					disableBtn: true,
 					...(!multivendorxAppLocalizer.is_data_populated && {
-						badgeColor: 'purple',
+						badgeColor: 'primary',
 						badgeText: __('PRO', 'dc-woocommerce-multi-vendor'),
 					}),
 					desc: 'Ensure product listings meet marketplace standards',
@@ -362,7 +362,7 @@ export default {
 										'Block restricted or banned products to maintain marketplace compliance.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -373,7 +373,7 @@ export default {
 										'Approve product reviews before publishing to ensure quality and consistency.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 								{
 									title: __(
@@ -384,7 +384,7 @@ export default {
 										'Enforce product image and description standards for authenticity and trust.',
 										'dc-woocommerce-multi-vendor'
 									),
-									tags: `<a class="admin-btn btn-purple" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
+									tags: `<a class="admin-btn btn-secondary" href="${multivendorxAppLocalizer.site_url}/wp-admin/admin.php?page=multivendorx#&tab=settings&subtab=product-compliance">${__('Set Up', 'dc-woocommerce-multi-vendor')}<i class="adminfont-arrow-right"/> </a>`,
 								},
 							],
 						},

@@ -1,3 +1,4 @@
+@use './config.scss' as *;
 // ---- Settings pages without sections ----
 // A settings tab that groups its fields into sections gets one card per section (design-system.scss). A tab that
 // does not - Accessibility, WooCommerce, Automation, Reports, Developer Tools, Instant Indexing - is drawn by zyra as
@@ -18,11 +19,9 @@
 		border: 0;
 		background: transparent;
 		box-shadow: none;
-
 		> .title-wrapper {
 			display: contents;
 		}
-
 		> .title-wrapper > .typography-title {
 			display: flex;
 			grid-column: 1;
@@ -33,14 +32,12 @@
 			font-size: 1rem;
 			font-weight: 650;
 			line-height: 1.4;
-			color: var(--vp-ink);
-
+			color: $text-color;
 			i {
 				font-size: 1.15rem;
-				color: var(--vp-muted);
+				color: $sub-text-color;
 			}
 		}
-
 		> .title-wrapper > .right-content {
 			display: flex;
 			grid-column: 2;
@@ -49,7 +46,6 @@
 			align-self: center;
 			margin: 0;
 		}
-
 		> .typography-desc {
 			grid-column: 1;
 			grid-row: 2;
@@ -57,43 +53,37 @@
 			padding: 0;
 			font-size: 0.8125rem;
 			line-height: 1.45;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
-
 		// With an icon, the line under the title starts where the title's text does, as on the section cards.
 		&:has(> .title-wrapper > .typography-title > i) > .typography-desc {
 			padding-left: 1.775rem;
 		}
 	}
-
 	// A tab whose rows follow the header directly: the header and the rows become one card.
 	.tab-content:has(> .divider-section + .form-group-wrapper) {
 		box-sizing: border-box;
 		padding: 1.25rem 1.375rem 0.25rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--vp-surface);
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
-
+		background: $background-white;
+		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 		> .divider-section {
 			padding-bottom: 0.875rem;
-			border-bottom: 1px solid var(--vp-border-soft);
+			border-bottom: 1px solid $border-color-soft;
 		}
-
 		> .form-group-wrapper .form-group {
 			margin: 0;
 			padding: 0.875rem 0;
 			border-top: 0;
 			background: transparent;
 		}
-
 		// Label and help on the left, the control on the right - the section cards' rows.
 		> .form-group-wrapper > .form-group.row {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 			gap: 0.5rem 2rem;
 			align-items: start;
-
 			> .settings-form-label,
 			> .settings-input-content {
 				width: auto;
@@ -102,100 +92,85 @@
 				margin: 0;
 				padding: 0;
 			}
-
 			&:not(:has(> .settings-form-label)) {
 				grid-template-columns: minmax(0, 1fr);
 			}
-
 			@media (width <= 782px) {
 				grid-template-columns: minmax(0, 1fr);
 			}
 		}
-
 		> .form-group-wrapper .settings-form-label .typography-title {
 			font-size: 0.875rem;
 			font-weight: 600;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
-
 		> .form-group-wrapper .settings-metabox-description {
 			margin-top: 0.125rem;
 			font-size: 0.8125rem;
 			line-height: 1.5;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
-
 		> .form-group-wrapper > .form-group:last-child {
 			padding-bottom: 1.125rem;
 		}
 	}
-
 	// A header above cards of its own (Migration, SEO Titles, Sitemap): a header card on its own.
 	.tab-content:not(:has(> .divider-section + .form-group-wrapper)) > .divider-section,
 	.tab-content > * > .divider-section:first-child {
 		box-sizing: border-box;
 		margin: 0 0 1rem;
 		padding: 1.125rem 1.375rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--vp-surface);
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		background: $background-white;
+		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 	}
-
 	// A tab with no header at all, its settings rows first (Instant Indexing): the rows get a card of their own too.
 	// Only real labelled rows - a tab that is one full-width component (Modules) keeps its own layout.
 	.tab-content > .form-group-wrapper:first-child:has(> .form-group > .settings-form-label) {
 		box-sizing: border-box;
 		margin: 0 0 1rem;
 		padding: 1.25rem 1.375rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--vp-surface);
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		background: $background-white;
+		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 	}
-
 	// Feature rows (Developer Tools, Integrations, Security's Protection...): their titles at the card-title size,
 	// not 18px - larger than the card they sit in.
-	.common-card .common-card-details .title,
 	.expandable-item .expandable-header-info .typography-title {
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--vp-ink);
+		color: $text-color;
 	}
-
 	// zyra prints a section's Pro tag before its title (Backups → Cloud Storage), where it floated above the card's
 	// heading. It sits under the heading, lined up with the text.
 	.settings-left-section:has(> .pro-tag) {
 		display: flex;
 		flex-direction: column;
-
 		> .pro-tag {
 			order: 1;
 			align-self: flex-start;
 			margin: 0.5rem 0 0 1.775rem;
 		}
 	}
-
 	// A list of choice cards (Reports → Default report format): one width, not each card as wide as its text.
 	.settings-input-content .toggle-option:has(.details-wrapper .des) {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 26rem;
 	}
-
 	// A card header with a control on its right (SEO Titles' Separator): the control wraps under the title when
 	// there is no room, instead of squeezing the title into a narrow column.
 	.card-content > .card-header:has(.site-identity-separator-action) {
 		flex-wrap: wrap;
 		row-gap: 0.75rem;
-
 		> .left {
 			flex: 1 1 16rem;
 			min-width: 0;
 		}
 	}
-
 	// Instant Indexing: the connection card on the right spans both rows on the left (what notifies automatically,
 	// then manual submission), so the second left row moves up beside it instead of leaving a gap under the first.
 	.form-group-wrapper:has(> .form-group.api-key-form) {
@@ -203,34 +178,28 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 0 2rem;
 		align-items: start;
-
 		> .form-group {
 			grid-column: 1;
 			width: auto;
 			max-width: none;
 			margin: 0;
 		}
-
 		> .form-group.api-key-form {
 			grid-column: 2;
 			grid-row: 1 / span 2;
 		}
-
 		@media (width <= 900px) {
 			grid-template-columns: minmax(0, 1fr);
-
 			> .form-group.api-key-form {
 				grid-column: 1;
 				grid-row: auto;
 			}
 		}
 	}
-
 	.form-group-wrapper > .form-group.api-key-form {
 		// "Why this matters": the text takes the width, the link goes under it when space runs out.
 		.ui-notice {
 			flex-wrap: wrap;
-
 			.notice-details {
 				flex: 1 1 14rem;
 			}

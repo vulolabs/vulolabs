@@ -222,7 +222,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'dc-woocommerce-multi-vendor'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{
@@ -268,7 +268,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'dc-woocommerce-multi-vendor'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{
@@ -397,7 +397,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'dc-woocommerce-multi-vendor'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{
@@ -427,7 +427,7 @@ const SetupWizard: React.FC = () => {
 								message: sprintf(
 									/* translators: %s: Active multivendor plugin name. */
 									__(
-										'We found an active multivendor plugin on your site <span class="admin-badge purple">%s</span>',
+										'We found an active multivendor plugin on your site <span class="admin-badge zyra-primary">%s</span>',
 										'dc-woocommerce-multi-vendor'
 									),
 									multivendorxAppLocalizer.multivendor_plugin
@@ -601,7 +601,7 @@ const SetupWizard: React.FC = () => {
 								options: [
 									{
 										label: __('Back', 'dc-woocommerce-multi-vendor'),
-										color: 'purple-bg',
+										color: 'primary',
 										action: 'back',
 									},
 									{
@@ -649,7 +649,7 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							label: __('Back', 'dc-woocommerce-multi-vendor'),
-							color: 'purple-bg',
+							color: 'primary',
 							action: 'back',
 						},
 						{

@@ -52,6 +52,7 @@ export function EmbeddedCart( { onOrderPlaced }: EmbeddedCartProps ) {
 					<div key={ item.id } className="vulocart-react-cart-row">
 						<span>{ item.title }</span>
 						<input
+							aria-label="Quantity"
 							type="number"
 							min={ 1 }
 							value={ item.quantity }

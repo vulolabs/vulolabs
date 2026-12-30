@@ -2,11 +2,14 @@ import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
 import { scrollToId } from '@zyra/core';
-import { CardComponent, PopupComponent } from '@zyra/components';
+import {
+	CardComponent,
+	PopupComponent,
+	ProPopupComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
-import DummyDataNotice from '../../components/DummyDataNotice';
-import ShowProPopup from '../../components/Popup/Popup';
 import ReportsDummyRows from './ReportsDummyRows';
 import { useFilterSlot } from '../../services/useFilterSlot';
 
@@ -28,12 +31,14 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 			desc={__('Your latest generated reports.', 'vulopilot')}
 			action={
 				<ButtonInput
-					buttons={{
-						text: __('View All Reports', 'vulopilot'),
-						rightIcon: 'arrow-right',
-						color: 'text-purple',
-						onClick: () => scrollToId('reports-history'),
-					}}
+					buttons={[
+						{
+							text: __('View All Reports', 'vulopilot'),
+							rightIcon: 'arrow-right',
+							color: 'text-primary',
+							onClick: () => scrollToId('reports-history'),
+						},
+					]}
 				/>
 			}
 		>
@@ -47,7 +52,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 					>
 						<ReportsDummyRows />
 					</BlurredProContent>
-					<DummyDataNotice />
+					<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 					<PopupComponent
 						open={isProPopupOpen}
 						onClose={() => setIsProPopupOpen(false)}
@@ -55,7 +60,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 						height="auto"
 						position="lightbox"
 					>
-						<ShowProPopup />
+						<ProPopupComponent />
 					</PopupComponent>
 				</>
 			)}

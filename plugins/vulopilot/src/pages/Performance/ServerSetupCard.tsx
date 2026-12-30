@@ -1,7 +1,8 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { Card, IconTile, Skeleton } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { CardComponent, SkeletonComponent, IconComponent } from '@zyra/components';
+
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 const TONE: Record<string, Tone> = { good: 'green', attention: 'amber', not_applicable: 'neutral' };
 
@@ -14,9 +15,8 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 	const attention = data?.summary.need_attention ?? 0;
 
 	return (
-		<Card
-			className="vp-server-setup"
-			icon="setting"
+		<CardComponent
+			titleIcon="setting"
 			title={__('Server setup', 'vulopilot')}
 			desc={
 				data
@@ -31,12 +31,12 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 			}
 		>
 			{isLoading && !data ? (
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={7} />
 			) : (
 				<ul className="vp-setup-checks">
 					{checks.map((check) => (
 						<li key={check.id} className={`is-${check.status.replace('_', '-')}`}>
-							<IconTile icon={(check.icon || 'setting').split(' ')[0]} tone={TONE[check.status] ?? 'neutral'} size="sm" />
+							<IconComponent variant="tile" name={(check.icon || 'setting').split(' ')[0]} tone={TONE[check.status] ?? 'neutral'} tileSize="sm" />
 							<div>
 								<strong>
 									{check.title}
@@ -57,7 +57,7 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 					))}
 				</ul>
 			)}
-		</Card>
+		</CardComponent>
 	);
 };
 

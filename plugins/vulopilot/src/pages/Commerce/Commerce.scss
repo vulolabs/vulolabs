@@ -1,139 +1,107 @@
 @use '../../components/config' as *;
-
 .ai-sales-optimize {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
 	width: 100%;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $theme-color;
 	color: $color-white;
 	font-weight: 600;
 	padding: 0.625rem 1rem;
 	margin-top: 0.75rem;
 	cursor: pointer;
-
 	&.disabled {
 		background: $border-color;
 		color: $sub-text-color;
 		cursor: not-allowed;
 	}
 }
-
 .store-health-banner {
 	padding-block: 1.75rem;
 	margin-bottom: 0;
 }
-
-.store-health-banner-title {
-	font-size: 1.75rem;
-	line-height: 1.2;
-}
-
 .store-health-banner-count {
-	color: #dc2626;
+	color: $color-error;
 	font-weight: 600;
 	margin-bottom: 0.25rem;
 }
-
 .store-health-banner.is-healthy .store-health-banner-count {
 	color: $sub-text-color;
 	font-weight: 400;
 }
-
-.store-health-banner-actions {
-	display: flex;
-	gap: 0.625rem;
-	margin-top: 1rem;
-}
-
 .woocommerce-category-rows {
 	margin-top: 0.625rem;
 }
-
 .woocommerce-category-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	font-size: 0.85rem;
 	padding: 0.25rem 0;
-
 	.value-warning {
-		color: #b45309;
+		color: $color-warning;
 		font-weight: 600;
 	}
-
 	.value-good {
-		color: #16a34a;
+		color: $color-success;
 		font-weight: 600;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
 	}
 }
-
 .woocommerce-category-highlight {
-	color: #dc2626;
+	color: $color-error;
 	font-weight: 700;
 	margin-top: 0.5rem;
 }
-
 .metric-tile-grid--woocommerce,
 .woocommerce-top-issues,
 .store-health-banner,
 .products-to-look-at {
 	.admin-badge {
 		&.red {
-			color: #dc2626;
-			background: color-mix(in srgb, #dc2626 14%, transparent);
+			color: $color-error;
+			background: color-mix(in srgb, $color-error 14%, transparent);
 		}
-
 		&.orange {
-			color: #b45309;
-			background: color-mix(in srgb, #b45309 14%, transparent);
+			color: $color-warning;
+			background: color-mix(in srgb, $color-warning 14%, transparent);
 		}
-
 		&.green {
-			color: #16a34a;
-			background: color-mix(in srgb, #16a34a 14%, transparent);
+			color: $color-success;
+			background: color-mix(in srgb, $color-success 14%, transparent);
 		}
-
 		&.blue {
-			color: #2563eb;
-			background: color-mix(in srgb, #2563eb 14%, transparent);
+			color: $color-info;
+			background: color-mix(in srgb, $color-info 14%, transparent);
 		}
-
 		&.purple {
-			color: #7c3aed;
-			background: color-mix(in srgb, #7c3aed 14%, transparent);
+			color: $theme-color;
+			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
-
 		&.indigo {
-			color: #4f46e5;
-			background: color-mix(in srgb, #4f46e5 14%, transparent);
+			color: $theme-color;
+			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
 	}
 }
-
 .store-intelligence-summary-card .item-list {
 	.item.is-orange .item-icon {
-		color: #ea580c;
+		color: $color-orange;
 	}
-
 	.item.is-green .item-icon {
-		color: #16a34a;
+		color: $color-success;
 	}
-
 	.item.is-red .item-icon {
-		color: #dc2626;
+		color: $color-error;
 	}
-
 	.item.is-blue .item-icon {
-		color: #2563eb;
+		color: $color-info;
 	}
 }
-
 .products-to-look-at .item-list {
 	.item.is-light .item-icon,
 	.item.is-grey .item-icon,
@@ -143,93 +111,54 @@
 		justify-content: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 	}
-
 	.item.is-light .item-icon {
 		background: color-mix(in srgb, $theme-color 12%, transparent);
 		color: $theme-color;
 	}
-
 	.item.is-grey .item-icon {
 		background: $border-color;
 		color: $sub-text-color;
 	}
-
 	.item.is-dark .item-icon {
-		background: #111827;
+		background: $color-shadow;
 		color: $color-white;
 	}
 }
-
 .woocommerce-issues-table {
 	margin-top: 1.5rem;
 }
-
-.woocommerce-issues-table-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 0.75rem;
-}
-
-.woocommerce-issues-table-title {
-	font-size: 1.125rem;
-	font-weight: 700;
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-
 .commerce-locked {
 	position: relative;
 }
-
-.commerce-locked-tag {
-	margin-bottom: 0.75rem;
-}
-
 .commerce-locked-preview {
 	display: grid;
-
 	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 	gap: 1rem;
 	filter: blur(2px);
 	opacity: 0.6;
 	pointer-events: none;
 }
-
 .commerce-locked-tile {
 	border: $border-light-small;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	padding: 1rem;
-
 	.commerce-locked-tile-title {
 		font-weight: 600;
 		margin-top: 0.5rem;
 	}
-
 	.commerce-locked-tile-desc {
 		color: $sub-text-color;
 		font-size: 0.8125rem;
 		margin-top: 0.25rem;
 	}
 }
-
-.commerce-locked-overlay {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-}
-
 .commerce-dummy-field {
 	padding: 0.625rem 0.75rem;
 	margin-bottom: 0.625rem;
 	border: $border-light-small;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	background: $color-white;
 	color: $sub-text-color;
 	font-size: 0.875rem;

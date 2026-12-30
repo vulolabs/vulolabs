@@ -2,27 +2,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { errorHelp } from '../services/errorHelp';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import type { Failure } from '../services/errorHelp';
-import {
-	Card,
-	EmptyState,
-	IconTile,
-	Kpi,
-	KpiGrid,
-	Pill,
-	SectionHead,
-	Segmented,
-	Skeleton,
-	greeting,
-	percentChange,
-} from '../components/ui';
-import type { Status, Tone } from '../components/ui';
+import type { UiKitStatus as Status, UiKitTone as Tone } from '@zyra/components';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vulomail');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vulomail') : __('Good evening', 'vulomail');
+};
 
 interface ChannelState {
 	sent: number;
@@ -139,8 +137,8 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 				<svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
 					<defs>
 						<linearGradient id="vm-area" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0%" stopColor="#5007aa" stopOpacity="0.16" />
-							<stop offset="100%" stopColor="#5007aa" stopOpacity="0" />
+							<stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.16" />
+							<stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0" />
 						</linearGradient>
 					</defs>
 					<path d={`${sentPath} L ${x(count - 1)} 190 L ${x(0)} 190 Z`} fill="url(#vm-area)" />
@@ -190,12 +188,12 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 /** One row of "Needs you" / "Get more from VuloMail": icon, a line of text, its action. */
 const ActionRow = ({ icon, tone, title, text, cta }: { icon: string; tone: Tone; title: ReactNode; text: string; cta: { label: string; href: string } }) => (
 	<li>
-		<IconTile icon={icon} tone={tone} />
-		<a className="vm-list-main" href={cta.href}>
+		<IconComponent variant="tile" name={icon} tone={tone} />
+		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
 		</a>
-		<a className="vm-chip-link" href={cta.href}>
+		<a className="zyra-chip-link" href={cta.href}>
 			{cta.label}
 		</a>
 	</li>
@@ -236,12 +234,12 @@ const ChannelRow = ({ channel, state, icon }: { channel: 'email' | 'sms'; state:
 
 	return (
 		<li>
-			<IconTile icon={icon} tone={'email' === channel ? 'green' : 'blue'} />
-			<a className="vm-list-main" href={settingsUrl(channel)}>
+			<IconComponent variant="tile" name={icon} tone={'email' === channel ? 'green' : 'blue'} />
+			<a className="zyra-list-main" href={settingsUrl(channel)}>
 				<strong>{'email' === channel ? __('Email', 'vulomail') : __('SMS', 'vulomail')}</strong>
 				<span>{text}</span>
 			</a>
-			<Pill status={status}>{word}</Pill>
+			<BadgeComponent variant="pill" color={status}>{word}</BadgeComponent>
 		</li>
 	);
 };
@@ -372,7 +370,7 @@ const Dashboard = () => {
 			items.push({
 				id: 'backup',
 				icon: 'refresh',
-				tone: 'violet',
+				tone: 'primary',
 				title: __('Add a backup connection', 'vulomail'),
 				text: sprintf(
 					/* translators: %s: primary connection name. */
@@ -449,13 +447,13 @@ const Dashboard = () => {
 						{
 							text: __('View logs', 'vulomail'),
 							icon: 'clock',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => goToTab('logs'),
 						},
 						{
 							text: __('Send a test', 'vulomail'),
 							icon: 'send',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => goToTab('settings&subtab=tools'),
 						},
 					]}
@@ -470,9 +468,14 @@ const Dashboard = () => {
 				{header}
 				<ContainerComponent general>
 					<ColumnComponent>
-						<Card>
-							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vulomail')} text={error} />
-						</Card>
+						<CardComponent>
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load the dashboard', 'vulomail')}
+							>
+								{error}
+							</EmptyStateComponent>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -510,7 +513,7 @@ const Dashboard = () => {
 			{header}
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className={`vm-page${isLoading && overview ? ' is-loading' : ''}`}>
+					<div className={`zyra-page${isLoading && overview ? ' is-loading' : ''}`}>
 						{/* 1. Get set up. */}
 						{overview && setupLeft > 0 && (
 							<section className="vm-setup">
@@ -539,94 +542,105 @@ const Dashboard = () => {
 						)}
 
 						{/* 2. What needs doing, and what would help most. */}
-						<div className="vm-row">
-							<Card title={__('Needs you', 'vulomail')} icon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
-								{!overview && <Skeleton size="block" />}
+						<div className="zyra-row">
+							<CardComponent title={__('Needs you', 'vulomail')} titleIcon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="check"
-										tone="green"
+										tone="success"
 										title={__('You\'re all caught up', 'vulomail')}
-										text={
+									>
+										{
 											setupLeft > 0
 												? __('Nothing has failed. Finish the steps above and every message is in safe hands.', 'vulomail')
 												: __('Everything is connected and nothing has failed.', 'vulomail')
 										}
-									/>
+									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										{needs.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
-							<Card title={__('Get more from VuloMail', 'vulomail')} icon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
-								{!overview && <Skeleton size="block" />}
+							</CardComponent>
+							<CardComponent title={__('Get more from VuloMail', 'vulomail')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 
 						{/* 3. How delivery is going. */}
-						<SectionHead title={__('Delivery', 'vulomail')}>
-							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vulomail')} />
-						</SectionHead>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('Delivery', 'vulomail')}</TypographyComponent>
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
+								options={RANGES}
+								value={days}
+								onChange={(next) => setDays(String(next))}
+								ariaLabel={__('Date range', 'vulomail')}
+							/>
+						</div>
 
-						<KpiGrid label={__('Key figures', 'vulomail')}>
-							{email && sms && previous ? (
-								<>
-									<Kpi
-										icon="mail"
-										label={__('Emails delivered', 'vulomail')}
-										value={email.sent.toLocaleString()}
-										change={percentChange(email.sent, previous.email.sent)}
-										hint={vsText}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="send"
-										label={__('Text messages delivered', 'vulomail')}
-										value={sms.sent.toLocaleString()}
-										change={percentChange(sms.sent, previous.sms.sent)}
-										hint={vsText}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="analytics"
-										label={__('Delivery rate', 'vulomail')}
-										value={null === deliveryRate ? '—' : `${deliveryRate}%`}
-										change={null !== deliveryRate && null !== rateBefore ? deliveryRate - rateBefore : null}
-										hint={null === deliveryRate ? __('Nothing sent yet', 'vulomail') : __('Delivered out of every attempt', 'vulomail')}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="error"
-										label={__('Failed', 'vulomail')}
-										value={failed.toLocaleString()}
-										change={percentChange(failed, failedBefore)}
-										inverse
-										tone={failed > 0 ? 'red' : undefined}
-										hint={failed > 0 ? __('Open the log to see why', 'vulomail') : vsText}
-										href={tabUrl('logs')}
-									/>
-								</>
-							) : (
-								[0, 1, 2, 3].map((index) => <Skeleton key={index} size="block" />)
-							)}
-						</KpiGrid>
+						<AnalyticsComponent
+							variant="kpi"
+							ariaLabel={__('Key figures', 'vulomail')}
+							isLoading={!(email && sms && previous)}
+							data={
+								email && sms && previous
+									? [
+									{
+										icon: 'mail',
+										text: __('Emails delivered', 'vulomail'),
+										number: email.sent.toLocaleString(),
+										change: percentChange(email.sent, previous.email.sent),
+										desc: vsText,
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'send',
+										text: __('Text messages delivered', 'vulomail'),
+										number: sms.sent.toLocaleString(),
+										change: percentChange(sms.sent, previous.sms.sent),
+										desc: vsText,
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'analytics',
+										text: __('Delivery rate', 'vulomail'),
+										number: null === deliveryRate ? '—' : `${deliveryRate}%`,
+										change: null !== deliveryRate && null !== rateBefore ? deliveryRate - rateBefore : null,
+										desc: null === deliveryRate ? __('Nothing sent yet', 'vulomail') : __('Delivered out of every attempt', 'vulomail'),
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'error',
+										text: __('Failed', 'vulomail'),
+										number: failed.toLocaleString(),
+										change: percentChange(failed, failedBefore),
+										inverse: true,
+										colorClass: failed > 0 ? 'red' : undefined,
+										desc: failed > 0 ? __('Open the log to see why', 'vulomail') : vsText,
+										link: tabUrl('logs'),
+									},
+									  ]
+									: [0, 1, 2, 3].map(() => ({ number: '', text: '' }))
+							}
+						/>
 
-						<div className="vm-row is-wide-left">
-							<Card
+						<div className="zyra-row is-wide-left">
+							<CardComponent
 								title={'email' === metric ? __('Emails sent', 'vulomail') : __('Text messages sent', 'vulomail')}
-								icon="analytics"
+								titleIcon="analytics"
 								desc={
 									bestDay
 										? sprintf(
@@ -638,7 +652,9 @@ const Dashboard = () => {
 										: __('Delivered messages per day. Failed ones show as a red line.', 'vulomail')
 								}
 								action={
-									<Segmented
+									<ToggleInput
+										wrapperClass="zyra-seg"
+										variant="filled"
 										size="sm"
 										options={[
 											{ value: 'email', label: __('Email', 'vulomail') },
@@ -646,23 +662,23 @@ const Dashboard = () => {
 										]}
 										value={metric}
 										onChange={(next) => setMetric(next as 'email' | 'sms')}
-										label={__('Chart channel', 'vulomail')}
+										ariaLabel={__('Chart channel', 'vulomail')}
 									/>
 								}
 							>
-								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <Skeleton size="chart" />}
-							</Card>
+								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <SkeletonComponent variant="rectangular" height={12} />}
+							</CardComponent>
 
-							<Card title={__('Sending through', 'vulomail')} icon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
+							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
 								{email && sms ? (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										<ChannelRow channel="email" state={email} icon="mail" />
 										<ChannelRow channel="sms" state={sms} icon="send" />
 									</ul>
 								) : (
-									<Skeleton size="block" />
+									<SkeletonComponent variant="rectangular" height={7} />
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 					</div>
 				</ColumnComponent>

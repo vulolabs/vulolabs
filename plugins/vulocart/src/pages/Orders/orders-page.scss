@@ -1,146 +1,123 @@
+@use '../../styles/config.scss' as *;
 .vulocart-back-link {
 	display: inline-block;
 	margin-bottom: 8px;
-	font-size: 13px;
+	font-size: 0.812rem;
 	text-decoration: none;
 }
-
 .vulocart-edit-page-title {
-	font-size: 22px;
+	font-size: 1.375rem;
 	margin: 0;
 }
-
 .vulocart-saved-notice {
-	background-color: #ecfdf5;
-	border: 1px solid #10b981;
-	color: #065f46;
+	background-color: $color-success-soft;
+	border: 1px solid $color-success;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 	border-radius: 6px;
-	padding: 10px 14px;
-	margin-bottom: 16px;
-	font-size: 13px;
+	padding: 0.625rem 0.875rem;
+	margin-bottom: 1rem;
+	font-size: 0.812rem;
 }
-
 .vulocart-field-hint {
 	margin: 4px 0 0;
-	font-size: 12px;
-	color: #6b7280;
+	font-size: 0.75rem;
+	color: $sub-text-color;
 }
-
 // --- Order edit page (WooCommerce-style order-detail layout) ---
-
 .vulocart-order-edit-page {
-	padding: 16px 20px 40px;
+	padding: 1rem 1.25rem 2.5rem;
 }
-
 .vulocart-status-pill {
 	display: inline-block;
 	text-transform: capitalize;
-	font-size: 12px;
+	font-size: 0.75rem;
 	font-weight: 600;
-	padding: 3px 10px;
+	padding: 3px 0.625rem;
 	border-radius: 999px;
-	background-color: #f3f4f6;
-	color: #374151;
-
+	background-color: $background-color;
+	color: $text-color-2;
 	&--processing,
 	&--paid {
-		background-color: #dbeafe;
-		color: #1e40af;
+		background-color: $color-info-soft;
+		color: $color-info;
 	}
-
 	&--shipped {
-		background-color: #ede9fe;
-		color: #5b21b6;
+		background-color: color-mix(in srgb, $theme-color 7%, $background-white);
+		color: $theme-color;
 	}
-
 	&--completed {
-		background-color: #dcfce7;
-		color: #166534;
+		background-color: $color-success-soft;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
-
 	&--cancelled,
 	&--failed {
-		background-color: #fee2e2;
-		color: #991b1b;
+		background-color: $color-error-soft;
+		color: $color-error;
 	}
-
 	&--pending,
 	&--draft {
-		background-color: #fef3c7;
-		color: #92400e;
+		background-color: $color-warning-soft;
+		color: $color-orange;
 	}
-
 	&--refunded {
-		background-color: #e0e7ff;
-		color: #3730a3;
+		background-color: $color-info-soft;
+		color: $theme-color;
 	}
 }
-
 .vulocart-order-items-table {
 	width: 100%;
 	border-collapse: collapse;
-	font-size: 13px;
-
+	font-size: 0.812rem;
 	th {
 		text-align: left;
-		background-color: #f9fafb;
-		color: #6b7280;
+		background-color: $background-muted;
+		color: $sub-text-color;
 		font-weight: 600;
-		padding: 8px 10px;
-		border-bottom: 1px solid #e5e7eb;
+		padding: 8px 0.625rem;
+		border-bottom: 1px solid $border-color;
 	}
-
 	td {
-		padding: 10px;
-		border-bottom: 1px solid #f3f4f6;
+		padding: 0.625rem;
+		border-bottom: 1px solid $border-color-soft;
 	}
-
 	tr:last-child td {
 		border-bottom: none;
 	}
 }
-
 .vulocart-order-summary-rows {
-	margin-top: 16px;
-	padding-top: 12px;
-	border-top: 1px solid #e5e7eb;
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid $border-color;
 }
-
 .vulocart-order-summary-row {
 	display: flex;
 	justify-content: space-between;
 	padding: 4px 0;
-	font-size: 13px;
-
+	font-size: 0.812rem;
 	&--total {
 		margin-top: 4px;
 		padding-top: 8px;
-		border-top: 1px solid #e5e7eb;
-		font-size: 14px;
+		border-top: 1px solid $border-color;
+		font-size: 0.875rem;
 	}
 }
-
 .vulocart-order-customer-name {
 	margin: 0;
-	font-size: 14px;
+	font-size: 0.875rem;
 	font-weight: 600;
 }
-
 .vulocart-order-customer-email {
 	margin: 2px 0 0;
-	font-size: 13px;
-	color: #6b7280;
+	font-size: 0.812rem;
+	color: $sub-text-color;
 }
-
 .vulocart-order-address {
-	font-size: 13px;
-	color: #374151;
-
+	font-size: 0.812rem;
+	color: $text-color-2;
 	p {
 		margin: 0 0 2px;
 	}
 }
-
 // The Order cell in the orders list: avatar, then number + date, customer, and status badges.
 .vulocart-order-cell {
 	display: flex;
@@ -149,67 +126,55 @@
 	min-width: 0;
 	padding: 0.25rem 0;
 }
-
 // Order statuses beyond the product page's draft/published/archived tag colours.
 .vulocart-status-tag {
 	&.is-info {
-		color: #1d5fbf;
+		color: $color-info;
 	}
-
 	&.is-danger {
-		color: #c02626;
+		color: $color-error;
 	}
 }
-
 // zyra greys every text in a card header; a status there keeps its colour.
 .card-header .right .vc-order-card-status .vulocart-status-tag {
 	&.is-published {
-		color: #12804a;
+		color: $color-success;
 	}
-
 	&.is-draft {
-		color: #b45309;
+		color: $color-warning;
 	}
-
 	&.is-info {
-		color: #1d5fbf;
+		color: $color-info;
 	}
-
 	&.is-danger {
-		color: #c02626;
+		color: $color-error;
 	}
 }
-
 .vulocart-product-edit-page.vulocart-order-edit-page .vulocart-topbar-actions {
 	gap: 1.25rem;
 }
-
 .vulocart-order-customer-head {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-
 	p {
 		margin: 0 0 0.25rem;
 	}
 }
-
 .vulocart-order-timeline {
 	position: relative;
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	&::before {
 		position: absolute;
 		top: 0.5rem;
 		bottom: 0.5rem;
 		left: 0.3125rem;
 		width: 2px;
-		background: #eceef5;
+		background: $background-color;
 		content: '';
 	}
-
 	li {
 		position: relative;
 		display: flex;
@@ -217,80 +182,68 @@
 		gap: 0.75rem;
 		padding: 0.5rem 0;
 		font-size: 0.8125rem;
-
 		> i {
 			z-index: 1;
 			flex: none;
 			width: 0.75rem;
 			height: 0.75rem;
 			margin-top: 0.25rem;
-			border: 2px solid #fff;
+			border: 2px solid $background-white;
 			border-radius: 50%;
-			background: #9ca3af;
-			box-shadow: 0 0 0 1px #d9dce8;
+			background: $text-color-faint;
+			box-shadow: 0 0 0 1px $color-shadow;
 		}
-
 		&.is-payment > i {
-			background: #10b981;
+			background: $color-success;
 		}
-
 		&.is-shipment > i {
-			background: #3b82f6;
+			background: $color-info;
 		}
-
 		&.is-placed > i {
-			background: var(--color-primary, #5007aa);
+			background: $theme-color;
 		}
-
 		> div {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
 			min-width: 0;
-
 			strong {
 				font-weight: 600;
-
 				em {
 					margin-left: 0.5rem;
 					font-style: normal;
 					font-weight: 500;
-					color: #6b7280;
+					color: $sub-text-color;
 				}
 			}
-
 			span {
 				font-size: 0.75rem;
-				color: #6b7280;
+				color: $sub-text-color;
 			}
 		}
-
 		time {
 			flex: none;
 			font-size: 0.75rem;
-			color: #9ca3af;
+			color: $text-color-faint;
 		}
 	}
 }
-
 .vulocart-order-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.375rem;
 	margin-bottom: 0.5rem;
 }
-
 .vulocart-order-tag {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	padding: 0.125rem 0.25rem 0.125rem 0.625rem;
 	border-radius: 999px;
-	background: #f3ecff;
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: #5007aa;
-
+	color: $theme-color;
 	button {
 		padding: 0 0.25rem;
 		border: 0;
@@ -301,11 +254,9 @@
 		cursor: pointer;
 	}
 }
-
 .vulocart-order-tag-input {
 	width: 100%;
 }
-
 // Missing values: a small action link, not a dash.
 .vulocart-order-missing {
 	display: inline-flex;
@@ -314,61 +265,26 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-decoration: none;
-	color: var(--color-primary, #5007aa);
-
+	color: $theme-color;
 	i {
 		font-size: 0.625rem;
 	}
-
 	&:hover {
 		text-decoration: underline;
 	}
-
 	&.is-plain {
-		color: #9ca3af;
+		color: $text-color-faint;
 	}
 }
-
 // Compact card chrome for the order screen (same look as the product page, tighter).
 .vulocart-product-edit-page.vulocart-product-edit-page.vulocart-order-edit-page {
-	.card-content {
-		.card-header {
-			padding: 0.75rem 1.125rem 0.125rem;
-
-			.left {
-				gap: 0.5rem;
-
-				i {
-					width: 1.75rem;
-					height: 1.75rem;
-					font-size: 0.9375rem;
-				}
-			}
-
-			.title,
-			.typography-title {
-				font-size: 0.9375rem;
-			}
-
-			.desc {
-				font-size: 0.75rem;
-			}
-		}
-
-		.card-body {
-			padding: 0.5rem 1.125rem 0.875rem;
-		}
-	}
-
 	.vulocart-product-edit-grid {
 		grid-template-columns: minmax(0, 1fr) 19rem;
 		gap: 1rem;
 	}
-
 	.vulocart-product-edit-col {
 		gap: 0.875rem;
 	}
-
 	.vulocart-order-items-table {
 		th {
 			padding: 0.375rem 0.5rem;
@@ -376,117 +292,96 @@
 			letter-spacing: 0.04em;
 			text-transform: uppercase;
 		}
-
 		td {
 			padding: 0.5rem;
 		}
 	}
-
 	.vulocart-order-summary-rows {
 		margin-top: 0.5rem;
 		padding-top: 0.5rem;
 	}
-
 	.vulocart-order-summary-row {
 		padding: 0.1875rem 0;
 		font-size: 0.8125rem;
-
 		> span:first-child {
-			color: #6b7280;
+			color: $sub-text-color;
 		}
 	}
-
 	.vulocart-order-timeline li {
 		padding: 0.3125rem 0;
 	}
 }
-
 .vulocart-order-documents {
 	display: flex;
 	flex-direction: column;
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.4375rem 0;
-		border-bottom: 1px solid #f0f1f6;
+		border-bottom: 1px solid $border-color-soft;
 		font-size: 0.8125rem;
-
 		&:last-child {
 			border-bottom: 0;
 		}
-
 		i {
-			color: #9ca3af;
+			color: $text-color-faint;
 		}
-
 		span {
 			flex: 1;
 			font-weight: 600;
 		}
-
 	}
 }
-
 .vulocart-order-documents-missing {
 	margin-top: 0.75rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: 0.375rem;
-	background: #fffbeb;
+	background: $color-warning-soft;
 	font-size: 0.75rem;
-
 	p {
 		margin: 0.25rem 0 0;
 		font-size: inherit;
 	}
 }
-
 // --- Add order page ---
-
 .vulocart-order-add-search {
 	position: relative;
 	display: flex;
 	align-items: center;
-
 	i {
 		position: absolute;
 		left: 0.625rem;
 		font-size: 0.875rem;
-		color: #9ca3af;
+		color: $text-color-faint;
 		pointer-events: none;
 	}
-
 	input {
 		width: 100%;
 		padding-left: 2rem;
 	}
 }
-
 .vulocart-order-add-results {
 	margin: 0.375rem 0 0;
 	padding: 0.25rem;
 	list-style: none;
-	border: 1px solid #e6e8f0;
-	border-radius: 0.5rem;
-	background: #fff;
-
+	border: 1px solid $border-color;
+	border-radius: $border-radius-md;
+	background: $background-white;
 	&.is-floating {
 		position: absolute;
 		right: 0;
 		left: 0;
 		z-index: 20;
-		box-shadow: 0 12px 32px rgba(31, 27, 62, 0.14);
+		box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 14%, transparent);
 	}
-
 	li.vulocart-field-hint {
 		margin: 0;
 		padding: 0.5rem;
 	}
-
 	button {
 		display: flex;
 		align-items: center;
@@ -495,44 +390,37 @@
 		width: 100%;
 		padding: 0.4375rem 0.5rem;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		background: transparent;
 		font-size: 0.8125rem;
 		text-align: left;
 		cursor: pointer;
-
 		&:hover {
-			background: #f7f8fc;
+			background: $background-muted;
 		}
-
 		span {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
 			min-width: 0;
 		}
-
 		small {
 			font-size: 0.6875rem;
-			color: #9ca3af;
+			color: $text-color-faint;
 		}
-
 		em {
 			font-style: normal;
 			font-weight: 600;
-			color: #4b5563;
+			color: $text-color-2;
 		}
-
 		i {
-			color: var(--color-primary, #5007aa);
+			color: $theme-color;
 		}
 	}
 }
-
 .vulocart-order-add-customer {
 	position: relative;
 }
-
 .vulocart-order-add-or {
 	margin: 0.625rem 0;
 	font-size: 0.6875rem;
@@ -540,25 +428,21 @@
 	letter-spacing: 0.06em;
 	text-align: center;
 	text-transform: uppercase;
-	color: #9ca3af;
+	color: $text-color-faint;
 }
-
 .vulocart-order-add-table {
 	margin-top: 0.75rem;
 }
-
 .vulocart-order-add-sku {
 	display: block;
 	font-size: 0.6875rem;
-	color: #9ca3af;
+	color: $text-color-faint;
 }
-
 .vulocart-order-add-stepper {
 	display: inline-flex;
 	align-items: center;
-	border: 1px solid #e3e6ef;
-	border-radius: 0.375rem;
-
+	border: 1px solid $border-color;
+	border-radius: $border-radius-sm;
 	button {
 		width: 1.5rem;
 		height: 1.5rem;
@@ -566,70 +450,47 @@
 		background: transparent;
 		cursor: pointer;
 	}
-
 	span {
 		min-width: 1.5rem;
 		font-weight: 600;
 		text-align: center;
 	}
 }
-
-.vulocart-order-add-remove {
-	border: 0;
-	background: transparent;
-	font-size: 1.125rem;
-	line-height: 1;
-	color: #9ca3af;
-	cursor: pointer;
-
-	&:hover {
-		color: #b91c1c;
-	}
-}
-
 .vulocart-order-customer-head .vulocart-order-add-remove {
 	margin-left: auto;
 }
-
 .vulocart-order-add-next {
 	margin: 0;
 	padding-left: 1.125rem;
 	font-size: 0.75rem;
 	line-height: 1.5;
-	color: #6b7280;
+	color: $sub-text-color;
 }
-
 // Items fill the whole left column: the card, its table and its totals all stretch to the edge.
 .vulocart-product-edit-page.vulocart-order-edit-page {
 	.vulocart-product-edit-col--center {
 		width: 100%;
-
 		> .card-content {
 			width: 100%;
 		}
 	}
-
 	.vulocart-order-items-table {
 		width: 100%;
 		table-layout: auto;
-
 		th:first-child,
 		td:first-child {
 			width: 100%;
 		}
-
 		th:not(:first-child),
 		td:not(:first-child) {
 			width: 1%;
 			white-space: nowrap;
 		}
 	}
-
 	.vulocart-order-summary-rows {
 		width: 100%;
 	}
 }
-
 // Inline "+ Add" editors.
 .vulocart-order-missing {
 	align-items: flex-start;
@@ -638,20 +499,17 @@
 	background: none;
 	text-align: left;
 	cursor: pointer;
-
 	i {
 		margin-top: 0.25em;
 		flex: none;
 	}
 }
-
 .vulocart-order-inline {
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.375rem;
 	max-width: 100%;
-
 	input,
 	select {
 		box-sizing: border-box;
@@ -662,13 +520,11 @@
 		font-size: 0.75rem;
 	}
 }
-
 .vulocart-order-inline-address {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 }
-
 // Fulfillment ahead of payment.
 .vulocart-order-warning {
 	display: flex;
@@ -676,75 +532,58 @@
 	gap: 0.5rem;
 	margin: 0 0 0.875rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid #fcd9a0;
-	border-radius: 0.5rem;
-	background: #fff8eb;
+	border: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
+	border-radius: $border-radius-md;
+	background: $color-warning-soft;
 	font-size: 0.8125rem;
-	color: #92400e;
-
+	color: $color-orange;
 	a {
 		margin-left: auto;
 		font-weight: 600;
 		color: inherit;
 	}
 }
-
 // Summary rows that open a card (Payment) need no divider above them.
 .admin-main-wrapper .card-body > .vulocart-order-summary-rows:first-child {
 	margin-top: 0;
 	padding-top: 0;
 	border-top: 0;
 }
-
 // No chosen tags yet: the empty list takes no space above the tag input.
 .admin-main-wrapper .vulocart-order-tags:empty {
 	display: none;
 }
-
 // ---- Order edit screen (OrderEdit.tsx): Items & fulfilment, Payment, Timeline | Customer, Tags, Documents ----
 // Same tokens as the product editor: 14px text, 36px controls, uppercase 11px labels, purple accent, soft panels.
 .vulocart-order-edit-page {
-	--vo-ink: #16151d;
-	--vo-text: #2c2b36;
-	--vo-muted: #6b6f80;
-	--vo-faint: #8a8fa0;
-	--vo-line: #eceef4;
-	--vo-panel: #fafafd;
-	--vo-accent: var(--vc-primary, #5007aa);
-
 	.vc-order-meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.25rem 0.625rem;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
-
 		> span {
 			display: inline-flex;
 			align-items: center;
 			gap: 0.625rem;
 		}
-
 		> span + span::before {
 			content: '';
 			width: 0.25rem;
 			height: 0.25rem;
 			border-radius: 50%;
-			background: #c4c7d4;
+			background: $border-color-strong;
 		}
 	}
-
 	.vc-order-muted {
-		color: var(--vo-faint);
+		color: $text-color-faint;
 	}
-
 	// Line items.
 	.vc-order-lines {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-
 		li {
 			display: grid;
 			grid-template-columns: 2.75rem minmax(0, 1fr) auto 5.5rem;
@@ -752,59 +591,51 @@
 			gap: 1rem;
 			margin: 0;
 			padding: 0.875rem 0;
-			border-bottom: 1px solid var(--vo-line);
-
+			border-bottom: 1px solid $border-color-soft;
 			&:first-child {
 				padding-top: 0;
 			}
 		}
 	}
-
 	.vc-order-line-thumb {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		width: 2.75rem;
 		height: 2.75rem;
-		border: 1px solid #ebe6f8;
+		border: 1px solid color-mix(in srgb, $theme-color 9%, $background-white);
 		border-radius: 0.625rem;
-		background: #f6f3fd;
-		color: var(--vo-accent);
+		background: $background-color;
+		color: $theme-color;
 		font-size: 1.125rem;
 	}
-
 	.vc-order-line-main {
 		display: flex;
 		flex-direction: column;
 		gap: 0.125rem;
 		min-width: 0;
-
 		strong {
-			color: var(--vo-ink);
+			color: $text-color;
 			font-size: 0.875rem;
 			font-weight: 600;
 		}
-
 		small {
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.75rem;
 		}
 	}
-
 	.vc-order-line-qty {
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		white-space: nowrap;
 	}
-
 	.vc-order-line-total {
-		color: var(--vo-ink);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 		text-align: right;
 		white-space: nowrap;
 	}
-
 	// Fact panels (shipping method / cost / destination; payment method / transaction).
 	.vc-order-fulfil {
 		display: grid;
@@ -812,49 +643,43 @@
 		gap: 1rem;
 		margin-top: 1.25rem;
 		padding: 1rem 1.25rem;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
-
+		background: $background-muted;
 		&.is-two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-
 		> div {
 			display: flex;
 			flex-direction: column;
 			align-items: flex-start;
 			gap: 0.375rem;
 			min-width: 0;
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.875rem;
 			line-height: 1.3;
 			overflow-wrap: anywhere;
 		}
-
 		// A missing value's "+ Add …" link reads as the value itself: same size and line as the values beside it.
 		> div > .vulocart-order-missing {
 			min-height: 1.3em;
 			font-size: 0.875rem;
 			line-height: 1.3;
 		}
-
 		small {
-			color: var(--vo-faint);
+			color: $text-color-faint;
 			font-size: 0.6875rem;
 			font-weight: 700;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;
 		}
-
 		code {
 			padding: 0.125rem 0.375rem;
 			border-radius: 0.25rem;
-			background: #fff;
+			background: $background-white;
 			font-size: 0.75rem;
 		}
 	}
-
 	// The card's next step: a hint on the left, the action on the right.
 	.vc-order-card-foot {
 		display: flex;
@@ -864,97 +689,83 @@
 		gap: 0.75rem 1rem;
 		margin-top: 1.25rem;
 		padding-top: 1.125rem;
-		border-top: 1px solid var(--vo-line);
-
+		border-top: 1px solid $border-color-soft;
 		> span {
 			flex: 1 1 14rem;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			line-height: 1.5;
 		}
 	}
-
 	.vc-order-foot-actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
 	}
-
 	// Payment summary.
 	.vc-order-sum {
 		display: flex;
 		flex-direction: column;
-
 		&.is-settlement {
 			margin-top: 0.75rem;
 			padding-top: 0.75rem;
-			border-top: 1px dashed #dfe2ec;
+			border-top: 1px dashed $border-color;
 		}
 	}
-
 	.vc-order-sum-row {
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
 		padding: 0.3125rem 0;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
-
 		> span:last-child {
-			color: var(--vo-text);
+			color: $text-color;
 			font-variant-numeric: tabular-nums;
 		}
-
 		&.is-total {
 			margin-top: 0.375rem;
 			padding-top: 0.75rem;
-			border-top: 1px solid var(--vo-line);
-			color: var(--vo-ink);
+			border-top: 1px solid $border-color-soft;
+			color: $text-color;
 			font-size: 0.9375rem;
 			font-weight: 700;
-
 			> span:last-child {
-				color: var(--vo-ink);
+				color: $text-color;
 			}
 		}
-
 		&.is-balance {
-			color: var(--vo-ink);
+			color: $text-color;
 			font-weight: 700;
 		}
-
 		&.is-due > span:last-child {
-			color: #b45309;
+			color: $color-warning;
 		}
 	}
-
 	.vc-order-note {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		margin: 1rem 0 0;
 		padding: 0.625rem 0.75rem;
-		border-radius: 0.5rem;
-		background: #f6f7fb;
-		color: var(--vo-muted);
+		border-radius: $border-radius-md;
+		background: $background-color;
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
-
 	.vc-order-subtitle {
 		margin: 1.25rem 0 0.25rem;
-		color: var(--vo-faint);
+		color: $text-color-faint;
 		font-size: 0.6875rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
-
 	.vc-order-txns {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-
 		li {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) auto 5.5rem;
@@ -962,53 +773,45 @@
 			gap: 1rem;
 			margin: 0;
 			padding: 0.625rem 0;
-			border-bottom: 1px solid var(--vo-line);
-
+			border-bottom: 1px solid $border-color-soft;
 			> div {
 				display: flex;
 				flex-direction: column;
 				gap: 0.125rem;
 			}
-
 			strong {
-				color: var(--vo-ink);
+				color: $text-color;
 				font-size: 0.875rem;
 				font-weight: 600;
 			}
-
 			> strong {
 				text-align: right;
 			}
-
 			small {
-				color: var(--vo-muted);
+				color: $sub-text-color;
 				font-size: 0.75rem;
 			}
 		}
 	}
-
 	.vc-order-refund {
 		margin-top: 1.25rem;
 		padding: 1rem;
-		border: 1px solid #fde2e2;
+		border: 1px solid $color-error-soft;
 		border-radius: 0.625rem;
-		background: #fffafa;
-
+		background: $background-muted;
 		label {
 			display: block;
 			margin-bottom: 0.5rem;
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.875rem;
 			font-weight: 600;
 		}
-
 		> div {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
 			gap: 0.5rem;
 		}
-
 		.setting-form-input,
 		.input-wrapper,
 		input {
@@ -1016,238 +819,187 @@
 			margin: 0;
 		}
 	}
-
 	// Sidebar.
 	.vc-order-card-link {
-		color: var(--vo-accent);
+		color: $theme-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
-
 	.vulocart-order-tag-input {
 		box-sizing: border-box;
 		height: 2.25rem;
 		margin-top: 0.5rem;
 		padding: 0 0.75rem;
-		border: 1px solid #dcdfea;
-		border-radius: 0.5rem;
+		border: 1px solid $border-color;
+		border-radius: $border-radius-md;
 		font-size: 0.875rem;
-
 		&:focus {
-			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			border-color: $theme-color;
+			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 			outline: 0;
 		}
 	}
-
 	.vulocart-order-tags:empty {
 		display: none;
 	}
-
 	.vc-order-locked {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.75rem;
-
 		p {
 			margin: 0;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			line-height: 1.5;
 		}
 	}
-
 	.vulocart-order-inline {
 		gap: 0.5rem;
-
 		input,
 		select {
 			height: 2rem;
 			padding: 0 0.625rem;
-			border: 1px solid #dcdfea;
-			border-radius: 0.375rem;
+			border: 1px solid $border-color;
+			border-radius: $border-radius-sm;
 			font-size: 0.8125rem;
 		}
 	}
-
 	.vulocart-order-inline-address {
 		gap: 0.75rem;
 		padding: 0.875rem;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
+		background: $background-muted;
 	}
-
 	.vc-order-tracking-form {
 		margin-top: 1.25rem;
-
 		.vulocart-field-hint {
 			margin: 0;
 		}
 	}
-
 	@media (max-width: 782px) {
 		.vc-order-lines li {
 			grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-
 			.vc-order-line-qty {
 				grid-column: 2;
 			}
 		}
-
 		.vc-order-fulfil {
 			grid-template-columns: 1fr;
 		}
 	}
 }
-
 // ---- Address form (InlineAddress): country first, then street, city + postcode, region, phone ----
 .vulocart-order-edit-page .vc-addr-form {
 	gap: 0.875rem;
-
 	.vc-addr-copy {
-		display: inline-flex;
-		align-items: center;
 		align-self: flex-start;
-		gap: 0.375rem;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--vo-accent);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		cursor: pointer;
-
-		&:hover {
-			text-decoration: underline;
-		}
 	}
-
 	.vc-addr-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem 0.625rem;
 	}
-
 	.vc-addr-field {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3125rem;
 		min-width: 0;
 		margin: 0;
-
 		&.is-wide {
 			grid-column: 1 / -1;
 		}
-
 		> span {
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.75rem;
 			font-weight: 600;
-
 			em {
 				margin-left: 0.125rem;
-				color: #dc2626;
+				color: $color-error;
 				font-style: normal;
 			}
 		}
-
 		input {
 			box-sizing: border-box;
 			width: 100%;
 			height: 2.25rem;
 			margin: 0;
 			padding: 0 0.75rem;
-			border: 1px solid #dcdfea;
-			border-radius: 0.5rem;
-			background: #fff;
-			color: var(--vo-ink);
+			border: 1px solid $border-color;
+			border-radius: $border-radius-md;
+			background: $background-white;
+			color: $text-color;
 			font-size: 0.875rem;
-
 			&::placeholder {
-				color: #a5a9b8;
+				color: $text-color-faint;
 			}
-
 			&:focus {
-				border-color: var(--vo-accent);
-				box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+				border-color: $theme-color;
+				box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 				outline: 0;
 			}
 		}
-
 		// zyra's searchable select, sized and outlined like the text fields.
 		.select-wrapper,
 		.form-select-field {
 			width: 100%;
 			margin: 0;
 		}
-
 		.select-prefix__control {
 			min-height: 2.25rem;
-			border-color: #dcdfea;
-			border-radius: 0.5rem;
+			border-color: $border-color;
+			border-radius: $border-radius-md;
 			box-shadow: none;
 			font-size: 0.875rem;
 		}
-
 		.select-prefix__control--is-focused {
-			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			border-color: $theme-color;
+			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
-
 		.select-prefix__indicator-separator {
 			display: none;
 		}
-
 		.select-prefix__menu {
 			z-index: 30;
 		}
-
 		&.is-invalid {
 			input,
 			.select-prefix__control {
-				border-color: #dc2626;
+				border-color: $color-error;
 			}
 		}
 	}
-
 	.vc-addr-error {
 		margin: 0;
-		color: #dc2626;
+		color: $color-error;
 		font-size: 0.8125rem;
 	}
-
 	.vc-addr-actions {
 		display: flex;
 		gap: 0.5rem;
 	}
 }
-
 .vulocart-order-edit-page .vulocart-order-address p.is-name {
-	color: var(--vo-ink);
+	color: $text-color;
 	font-weight: 600;
 }
-
 /* A card header's status badge with its caption ("Fulfillment" / "Payment") underneath, matching the top bar. */
 .vulocart-order-edit-page .vc-order-card-status {
 	display: inline-flex;
 	flex-direction: column;
 	align-items: flex-end;
 	gap: 0.125rem;
-
 	.vulocart-status-since {
 		font-size: 0.6875rem;
-		color: #6b6f80;
+		color: $sub-text-color;
 		white-space: nowrap;
 	}
 }
-
 // ---- Order edit → Customer card ----
 // Who (avatar, name, Guest / Registered badge, customer since), their history as three figures, then Contact and
 // Addresses. Each contact detail is a row with its own action (copy); anything missing is a dashed full-width row that
@@ -1257,20 +1009,16 @@
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-
 		p {
 			margin: 0;
 		}
-
 		> :first-child {
 			flex: none;
 		}
 	}
-
 	.vc-cust-id-text {
 		min-width: 0;
 	}
-
 	.vc-cust-name {
 		overflow: hidden;
 		font-size: 1rem;
@@ -1278,18 +1026,15 @@
 		line-height: 1.35;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--vo-ink);
-
+		color: $text-color;
 		a {
 			color: inherit;
 			text-decoration: none;
-
 			&:hover {
-				color: var(--vo-accent);
+				color: $theme-color;
 			}
 		}
 	}
-
 	.vc-cust-meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -1297,51 +1042,44 @@
 		gap: 0.375rem;
 		margin-top: 0.25rem !important;
 		font-size: 0.75rem;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 	}
-
 	.vc-cust-badge {
 		display: inline-flex;
 		align-items: center;
 		height: 1.125rem;
 		padding: 0 0.4375rem;
 		border-radius: 999px;
-		background: #f1f2f6;
+		background: $background-color;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: #4b4a57;
-
+		color: $text-color-2;
 		&.is-registered {
-			background: #e7f6ee;
-			color: #12804a;
+			background: $color-success-soft;
+			color: $color-success;
 		}
 	}
-
 	// Three figures in one soft strip, split by hairlines.
 	.vc-cust-stats {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		margin: 1rem 0 0;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
-
+		background: $background-muted;
 		> div {
 			min-width: 0;
 			padding: 0.625rem 0.75rem;
-
 			+ div {
-				border-left: 1px solid var(--vo-line);
+				border-left: 1px solid $border-color-soft;
 			}
 		}
-
 		dt {
 			margin: 0;
 			font-size: 0.6875rem;
 			font-weight: 500;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 		}
-
 		dd {
 			overflow: hidden;
 			margin: 0.125rem 0 0;
@@ -1349,30 +1087,26 @@
 			font-weight: 700;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			color: var(--vo-ink);
+			color: $text-color;
 		}
 	}
-
 	.vc-cust-section {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
 		margin-top: 1.25rem;
-
 		h4 {
 			margin: 0;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: var(--vo-ink);
+			color: $text-color;
 		}
-
 		// An open "Add phone" / "Add email": the field across the card, Save and Cancel under it on the right.
 		.vulocart-order-inline {
 			display: grid;
 			grid-template-columns: 1fr auto auto;
 			gap: 0.5rem;
 			width: 100%;
-
 			input,
 			select {
 				grid-column: 1 / -1;
@@ -1381,17 +1115,14 @@
 				height: 2.25rem;
 				margin: 0;
 			}
-
 			.vulocart-order-inline-save {
 				grid-column: 2;
 			}
-
 			.vulocart-order-inline-cancel {
 				grid-column: 3;
 			}
 		}
 	}
-
 	// A contact detail: icon, value (mail / call link), copy button that shows on hover or focus.
 	.vc-cust-row {
 		display: flex;
@@ -1400,16 +1131,14 @@
 		min-width: 0;
 		min-height: 2.25rem;
 		padding: 0 0.25rem 0 0.625rem;
-		border: 1px solid var(--vo-line);
-		border-radius: 0.5rem;
+		border: 1px solid $border-color-soft;
+		border-radius: $border-radius-md;
 		font-size: 0.875rem;
-
 		> i {
 			flex: none;
 			font-size: 0.9375rem;
-			color: var(--vo-faint);
+			color: $text-color-faint;
 		}
-
 		> a {
 			flex: 1;
 			min-width: 0;
@@ -1417,19 +1146,16 @@
 			text-decoration: none;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			color: var(--vo-text);
-
+			color: $text-color;
 			&:hover {
-				color: var(--vo-accent);
+				color: $theme-color;
 			}
 		}
-
 		&:hover .vc-cust-copy,
 		.vc-cust-copy:focus-visible {
 			opacity: 1;
 		}
 	}
-
 	.vc-cust-copy {
 		display: inline-grid;
 		flex: none;
@@ -1438,76 +1164,64 @@
 		height: 1.75rem;
 		padding: 0;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		background: transparent;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		cursor: pointer;
 		opacity: 0;
 		transition:
 			opacity 0.15s ease,
 			background 0.15s ease;
-
 		&:hover {
-			background: #f1f2f6;
-			color: var(--vo-ink);
+			background: $background-color;
+			color: $text-color;
 		}
-
 		i {
 			font-size: 0.875rem;
 		}
-
 		@media (hover: none) {
 			opacity: 1;
 		}
 	}
-
 	// An address: its own small heading, then the lines; "Same as shipping" as one quiet line with a tick.
 	.vc-cust-addr {
 		display: flex;
 		flex-direction: column;
 		gap: 0.375rem;
-
 		+ .vc-cust-addr {
 			margin-top: 0.625rem;
 		}
-
 		.vulocart-order-address {
 			padding: 0.625rem 0.75rem;
-			border: 1px solid var(--vo-line);
-			border-radius: 0.5rem;
-
+			border: 1px solid $border-color-soft;
+			border-radius: $border-radius-md;
 			p {
 				margin: 0;
 				font-size: 0.8125rem;
 				line-height: 1.55;
-				color: var(--vo-text);
-
+				color: $text-color;
 				&.is-name {
 					font-weight: 600;
-					color: var(--vo-ink);
+					color: $text-color;
 				}
-
 				&.is-phone {
-					color: var(--vo-muted);
+					color: $sub-text-color;
 				}
 			}
 		}
 	}
-
 	.vc-cust-same {
 		display: flex;
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
 		font-size: 0.8125rem;
-		color: var(--vo-muted);
-
+		color: $sub-text-color;
 		i {
 			font-size: 0.75rem;
-			color: #12804a;
+			color: $color-success;
 		}
 	}
-
 	// The access token: long, so it is cut short; the copy button takes all of it.
 	.vc-cust-token {
 		flex: 1;
@@ -1518,17 +1232,15 @@
 		font-size: 0.8125rem;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--vo-text);
+		color: $text-color;
 	}
-
 	.vc-cust-hint {
 		margin: 0;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 	}
 }
-
 // Downloads card (OrderDownloads.tsx).
 .vc-order-downloads {
 	display: grid;
@@ -1536,14 +1248,12 @@
 	margin: 0 0 0.75rem;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
 	}
-
 	small {
 		display: block;
 		opacity: 0.7;

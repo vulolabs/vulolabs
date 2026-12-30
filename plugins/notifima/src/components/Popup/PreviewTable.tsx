@@ -2,9 +2,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { applyFilters } from '@wordpress/hooks';
 import { TableCard } from '@zyra/table';
+import type { ProFeature } from '@zyra/components';
 import LockedPreview from './LockedPreview';
 import useNoRecordsYet from './useNoRecordsYet';
-import type { ProFeature } from './Popup';
 
 type TableProps = ComponentProps<typeof TableCard>;
 

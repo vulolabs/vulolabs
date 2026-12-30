@@ -6,13 +6,13 @@ import type { ReactElement, ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { BadgeComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import { BadgeComponent, NoticeManager, PopupComponent, TypographyComponent } from '@zyra/components';
 import type { TableCardProps, TableRow } from '@zyra/table';
 import { useApiList } from './useApiList';
 import { formatWpDate } from './formatWpDate';
 import { getSeverityColor } from './getSeverityClass';
-import TypographyComponent from '../components/TypographyComponent';
 import { columns } from './tableColumns';
+import './useFindingsTable.scss';
 
 /** Categories whose conventional written form isn't plain title-case. */
 const CATEGORY_ACRONYMS: Record<string, string> = {

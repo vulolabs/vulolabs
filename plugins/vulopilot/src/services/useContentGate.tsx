@@ -1,10 +1,14 @@
 /* global vulopilotAppLocalizer */
 import { useState, type ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ModuleGuardComponent, PopupComponent } from '@zyra/components';
+import {
+	ModuleGuardComponent,
+	PopupComponent,
+	ProPopupComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../components/Popup/Popup';
-import DummyDataNotice from '../components/DummyDataNotice';
+import { VuloCloudPopup } from '../components/VuloCloud';
 import { BlurredProContent } from '../components/UpgradeToProOverlay';
 import MODULES_CATALOG, { isModuleCatalogEntry } from '../components/Modules';
 import { useAiCredits } from './useAiCredits';
@@ -22,7 +26,7 @@ const DEFAULT_DUMMY_CONTENT = (
 		</div>
 		<ButtonInput
 			position="full-width"
-			buttons={{ text: __('Take Action', 'vulopilot'), icon: 'ai', color: 'orange-bg', disabled: true, onClick: () => {} }}
+			buttons={[{ text: __('Take Action', 'vulopilot'), icon: 'ai', color: 'orange-bg', disabled: true, onClick: () => {} }]}
 		/>
 	</div>
 );
@@ -86,7 +90,7 @@ export const useContentGate = (
 					>
 						{isVuloCloud ? realContent : dummyContent}
 					</BlurredProContent>
-					{!isVuloCloud && <DummyDataNotice />}
+					{!isVuloCloud && <DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />}
 					<PopupComponent
 						open={isPopupOpen}
 						onClose={() => setIsPopupOpen(false)}
@@ -94,7 +98,7 @@ export const useContentGate = (
 						height="auto"
 						position="lightbox"
 					>
-						{isVuloCloud ? <ShowProPopup vulocloud /> : <ShowProPopup />}
+						{isVuloCloud ? <VuloCloudPopup /> : <ProPopupComponent />}
 					</PopupComponent>
 				</div>
 			);

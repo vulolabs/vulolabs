@@ -1,8 +1,8 @@
 /* global moowoodleAppLocalizer */
-import React, { useRef, useState } from 'react';
+import { DummyDataComponent } from '@zyra/components';
+React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
-import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real enrollment instead of raw `{tag}` placeholders. */
 const demoTags = {
@@ -53,66 +53,59 @@ const EnrollmentEmailPanel: React.FC = () => {
 		}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
 
 		return (
-			<div className="mw-locked" style={{ minHeight: '20rem' }}>
-				<div
-					className="mw-locked-preview"
-					style={{ maxHeight: '20rem' }}
-					aria-hidden="true"
-					{...({ inert: '' } as Record<string, unknown>)}
-				>
-					<iframe
-						ref={previewFrame}
-						title={__('Email preview', 'moowoodle')}
-						sandbox="allow-same-origin"
-						srcDoc={previewDocument}
-						onLoad={fitPreviewHeight}
-						style={{
-							width: '100%',
-							height: previewHeight,
-							border: 0,
-							display: 'block',
-							pointerEvents: 'none',
-							margin: '0 auto',
-						}}
-					/>
-				</div>
-
-				<div className="mw-locked-overlay">
-					<div className="mw-locked-card">
-						<span className="mw-locked-icon" aria-hidden="true">
-							<i className="adminfont-mail" />
-						</span>
-						<h2>
-							{__(
-								'Personalize Your Enrollment Emails',
-								'moowoodle'
-							)}
-						</h2>
-						<p>
-							{__(
-								'Want to customize your student emails? Install VuloMail (Free) to add your logo, update email content, and rearrange sections to match your brand.',
-								'moowoodle'
-							)}
-						</p>
-						<div className="mw-locked-actions">
-							<a
-								className="mw-locked-button"
-								href={moowoodleAppLocalizer.vulomail.plugin_url}
-							>
-								{__('Install VuloMail for free', 'moowoodle')}
-							</a>
-							<a
-								className="mw-locked-link"
-								href="https://wordpress.org/plugins/vulomail/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{__('See what it adds', 'moowoodle')}
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			<DummyDataComponent
+				compact
+				feature={{
+					icon: 'mail',
+					title: __(
+						'Personalize Your Enrollment Emails',
+						'moowoodle'
+					),
+					description: __(
+						'Want to customize your student emails? Install VuloMail (Free) to add your logo, update email content, and rearrange sections to match your brand.',
+						'moowoodle'
+					),
+				}}
+				heading={__(
+					'Personalize Your Enrollment Emails',
+					'moowoodle'
+				)}
+				actions={
+					<>
+						<a
+							className="zyra-locked-button"
+							href={moowoodleAppLocalizer.vulomail.plugin_url}
+						>
+							{__('Install VuloMail for free', 'moowoodle')}
+						</a>
+						<a
+							className="zyra-locked-link"
+							href="https://wordpress.org/plugins/vulomail/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('See what it adds', 'moowoodle')}
+						</a>
+					</>
+				}
+				note=""
+			>
+				<iframe
+					ref={previewFrame}
+					title={__('Email preview', 'moowoodle')}
+					sandbox="allow-same-origin"
+					srcDoc={previewDocument}
+					onLoad={fitPreviewHeight}
+					style={{
+						width: '100%',
+						height: previewHeight,
+						border: 0,
+						display: 'block',
+						pointerEvents: 'none',
+						margin: '0 auto',
+					}}
+				/>
+			</DummyDataComponent>
 		);
 	}
 

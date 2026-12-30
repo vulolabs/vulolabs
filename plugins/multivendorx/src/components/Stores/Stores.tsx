@@ -266,7 +266,7 @@ const Stores = () => {
 										{
 											icon: 'close',
 											text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-											color: 'red',
+											color: 'danger',
 											onClick: () => {
 												resetForm();
 												setAddStore(false);
@@ -309,13 +309,15 @@ const Stores = () => {
 										}
 									/>
 									<ButtonInput
-										buttons={{
-											text: __(
-												'Check Slug',
-												'dc-woocommerce-multi-vendor'
-											),
-											onClick: handleSlugCheck,
-										}}
+										buttons={[
+											{
+												text: __(
+													'Check Slug',
+													'dc-woocommerce-multi-vendor'
+												),
+												onClick: handleSlugCheck,
+											},
+										]}
 									/>
 								</FormGroupComponent>
 

@@ -3,8 +3,11 @@ import { createRoot } from '@wordpress/element';
 import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import { configureZyra } from '@zyra/core';
+import { PRO_CONFIG } from './services/pro';
+import './components/Popup/Popup.scss';
 
 configureZyra(moowoodleAppLocalizer);
+configureZyra({ pro: PRO_CONFIG });
 
 /**
  * Mounts the admin app into `#admin-main-wrapper` (printed by Admin::create_settings_page()).

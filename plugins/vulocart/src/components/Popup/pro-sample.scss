@@ -1,111 +1,43 @@
-// ProSample.tsx: a Pro-only section's sample content (faded, opens the Pro popup), then a strip with the Pro tag, one
-// line and the action. A sample table (`table` inside the content) and sample tiles (`.vc-sample-tiles`) are styled
-// here so every section's sample looks alike.
+@use '../../styles/config.scss' as *;
+// ProSample.tsx: how a Pro-only section's sample table looks inside zyra's dummy data banner.
 .vc-sample {
 	margin: 1rem 0 0.25rem;
-	overflow: hidden;
-	border: 1px solid #e3e6ef;
-	border-radius: 0.625rem;
-	background: #fff;
 }
 
-.vc-sample-preview {
-	position: relative;
-	cursor: pointer;
-
-	.vc-sample-content {
-		opacity: 0.7;
-		transition: opacity 0.15s ease;
-	}
-
-	table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.8125rem;
-	}
+.vc-sample .zyra-locked-preview {
+	overflow: hidden;
+	border: 0.063rem solid $border-color;
+	border-radius: 0.625rem;
+	background: $background-white;
 
 	th {
 		padding: 0.625rem 1rem;
-		border-bottom: 1px solid #eef0f6;
-		background: #fafbfd;
+		border-bottom: 0.063rem solid $border-color-soft;
+		background: $background-muted;
 		font-size: 0.6875rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-align: left;
 		text-transform: uppercase;
-		color: #6b7280;
+		color: $sub-text-color;
 	}
-
 	td {
 		padding: 0.6875rem 1rem;
-		border-bottom: 1px solid #eef0f6;
+		border-bottom: 0.063rem solid $border-color-soft;
 		vertical-align: top;
-		color: #374151;
-
+		color: $text-color-2;
 		strong {
 			display: block;
 			font-weight: 600;
-			color: #1f1b3e;
+			color: $text-color;
 		}
 	}
-
 	tr:last-child td {
 		border-bottom: 0;
 	}
-
 	.is-num {
 		text-align: right;
 		white-space: nowrap;
-	}
-
-	&:hover .vc-sample-content,
-	&:focus-visible .vc-sample-content {
-		opacity: 0.9;
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--vc-primary, #5007aa);
-		outline-offset: -2px;
-	}
-}
-
-// "Sample data", top right over the header row.
-.vc-sample-label {
-	position: absolute;
-	top: 0.5rem;
-	right: 0.75rem;
-	padding: 0.125rem 0.5rem;
-	border: 1px dashed #d6d9e4;
-	border-radius: 999px;
-	background: #fff;
-	font-size: 0.6875rem;
-	font-weight: 500;
-	color: #6b7280;
-}
-
-.vc-sample-bar {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.75rem 1rem;
-	border-top: 1px solid #eef0f6;
-	background: #faf8ff;
-
-	p {
-		flex: 1;
-		min-width: 0;
-		margin: 0;
-		font-size: 0.8125rem;
-		color: #4b4a57;
-	}
-
-	@media (max-width: 782px) {
-		flex-wrap: wrap;
-
-		p {
-			flex-basis: 100%;
-			order: -1;
-		}
 	}
 }
 

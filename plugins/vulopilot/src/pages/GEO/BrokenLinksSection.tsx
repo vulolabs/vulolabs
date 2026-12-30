@@ -15,13 +15,13 @@ import {
 	NoticeManager,
 	PopupComponent,
 	TypographyComponent,
-	ContainerComponent
+	ContainerComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
 import { Finding } from '../../services/useFindingsTable';
 import { formatWpDate } from '../../services/formatWpDate';
-import ShowProPopup from '../../components/Popup/Popup';
 import './SeoVisibility.scss';
 import type { QueryProps } from '@zyra/table';
 import { columns } from '../../services/tableColumns';
@@ -1117,23 +1117,27 @@ const BrokenLinksSection = () => {
 					/>
 					<div className="broken-link-redirect-actions">
 						<ButtonInput
-							buttons={{
-								text: __('Cancel', 'vulopilot'),
-								icon: 'close',
-								color: 'red',
-								onClick: closeRedirectPopup,
-							}}
+							buttons={[
+								{
+									text: __('Cancel', 'vulopilot'),
+									icon: 'close',
+									color: 'danger',
+									onClick: closeRedirectPopup,
+								},
+							]}
 						/>
 						<ButtonInput
-							buttons={{
-								text: isSavingRedirect
-									? __('Creating…', 'vulopilot')
-									: __('Create redirect', 'vulopilot'),
-								icon: 'plus',
-								onClick: handleCreateRedirect,
-								disabled:
-									isSavingRedirect || '' === redirectTargetUrl.trim(),
-							}}
+							buttons={[
+								{
+									text: isSavingRedirect
+										? __('Creating…', 'vulopilot')
+										: __('Create redirect', 'vulopilot'),
+									icon: 'plus',
+									onClick: handleCreateRedirect,
+									disabled:
+										isSavingRedirect || '' === redirectTargetUrl.trim(),
+								},
+							]}
 						/>
 					</div>
 				</div>
@@ -1225,9 +1229,9 @@ const BrokenLinksSection = () => {
 				position="lightbox"
 			>
 				{vulopilotAppLocalizer.is_data_populated ? (
-					<ShowProPopup moduleName="one-click-fix" />
+					<ProPopupComponent moduleName="one-click-fix" />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

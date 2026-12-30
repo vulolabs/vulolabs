@@ -3,11 +3,12 @@
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	TabsComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ProPopupDialog } from '../Popup/Popup';
+import { ProPopupDialog } from '@zyra/components';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 
@@ -77,19 +78,19 @@ const AdminDashboard = () => {
 	// is the page's one prominent button, Upgrade to Pro, which opens the Pro popup (features, plans, buy) like every
 	// other upgrade button in CatalogX.
 	const actions = isPro ? (
-		<a className="admin-btn btn-purple" href="#&tab=quote-requests">
+		<a className="admin-btn btn-secondary" href="#&tab=quote-requests">
 			<i className="adminfont-quote" aria-hidden="true"></i>
 			{__('View quote requests', 'woocommerce-catalog-enquiry')}
 		</a>
 	) : (
-		<button
+		<ButtonInput unstyled
 			type="button"
 			className="admin-btn cx-upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
 			{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
-		</button>
+		</ButtonInput>
 	);
 
 	return (

@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { InputRenderer } from '@zyra/inputs';
 import { getAvailableSettings, getSettingById, useModules } from '@zyra/core';
+import { ProPopupComponent } from '@zyra/components';
 import { useSetting } from '../../contexts/SettingContext';
-import ShowProPopup from '../Popup/Popup';
 
 type SettingsList = ReturnType<typeof getAvailableSettings>;
 
@@ -113,7 +113,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			updateSetting={updateSetting}
 			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			modules={modules}
-			Popup={ShowProPopup}
+			Popup={ProPopupComponent}
 			storeTabSetting={storeTabSetting}
 			groupBySections={settingModal.groupBySections}
 		/>

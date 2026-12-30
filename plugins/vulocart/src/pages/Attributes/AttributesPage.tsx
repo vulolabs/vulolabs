@@ -213,7 +213,7 @@ export function AttributesPage() {
 					headerIcon="product-options"
 					headerTitle={ __( 'Attributes', 'vulocart' ) }
 					headerDescription={ __( 'Named properties products can be described by - e.g. "Color" with values Red/Blue/Green.', 'vulocart' ) }
-					headerCustomContent={ <ButtonInput buttons={ [ { text: __( 'Add attribute', 'vulocart' ), icon: 'plus', color: '', onClick: () => setIsAddOpen( true ) } ] } /> }
+					headerCustomContent={ <ButtonInput buttons={ [ { text: __( 'Add attribute', 'vulocart' ), icon: 'plus', onClick: () => setIsAddOpen( true ) } ] } /> }
 				/>
 
 				<TableCard
@@ -251,12 +251,14 @@ export function AttributesPage() {
 					header={ { title: __( 'Add attribute', 'vulocart' ), icon: 'plus' } }
 					footer={
 						<ButtonInput
-							buttons={ {
-								text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save', 'vulocart' ),
-								icon: 'save',
-								onClick: handleAddAttribute,
-								disabled: isSaving || ! newName.trim(),
-							} }
+							buttons={ [
+								{
+									text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save', 'vulocart' ),
+									icon: 'save',
+									onClick: handleAddAttribute,
+									disabled: isSaving || ! newName.trim(),
+								},
+							] }
 						/>
 					}
 				>
@@ -288,12 +290,14 @@ export function AttributesPage() {
 					} }
 					footer={
 						<ButtonInput
-							buttons={ {
-								text: __( 'Add value', 'vulocart' ),
-								icon: 'plus',
-								onClick: () => managing && handleAddValue( managing.id ),
-								disabled: ! newValue.trim(),
-							} }
+							buttons={ [
+								{
+									text: __( 'Add value', 'vulocart' ),
+									icon: 'plus',
+									onClick: () => managing && handleAddValue( managing.id ),
+									disabled: ! newValue.trim(),
+								},
+							] }
 						/>
 					}
 				>

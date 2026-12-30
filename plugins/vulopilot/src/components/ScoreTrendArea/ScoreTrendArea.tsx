@@ -50,12 +50,12 @@ export const TrendHead = ({ points, days, suffix = '/100' }: { points: ScorePoin
 /** Green when the score rose over the window, red when it fell, the brand colour when flat. */
 const toneFor = (change: number): { line: string; name: string } => {
 	if (change > 0) {
-		return { line: '#12a26b', name: 'up' };
+		return { line: 'var(--color-success)', name: 'up' };
 	}
 	if (change < 0) {
-		return { line: '#e5484d', name: 'down' };
+		return { line: 'var(--color-error)', name: 'down' };
 	}
-	return { line: '#5b5bd6', name: 'flat' };
+	return { line: 'var(--color-primary)', name: 'flat' };
 };
 
 /**
@@ -90,7 +90,7 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 
 	const tone =
 		'count' === scale
-			? { line: '#5b5bd6', name: 'flat' }
+			? { line: 'var(--color-primary)', name: 'flat' }
 			: toneFor(points[points.length - 1].score - points[0].score);
 	const firstDate = points[0].date;
 	const lastDate = points[points.length - 1].date;
@@ -106,14 +106,14 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 							<stop offset="100%" stopColor={tone.line} stopOpacity={0} />
 						</linearGradient>
 					</defs>
-					<CartesianGrid vertical={false} stroke="#eef0f6" />
+					<CartesianGrid vertical={false} stroke="var(--border-color-soft)" />
 					<XAxis
 						dataKey="date"
 						ticks={[firstDate, midDate, lastDate]}
 						tickFormatter={(value: string) => formatWpDay(value)}
 						tickLine={false}
 						axisLine={false}
-						tick={{ fontSize: 11, fill: '#8a8fa3' }}
+						tick={{ fontSize: 11, fill: 'var(--sub-text-color)' }}
 						interval="preserveStartEnd"
 						minTickGap={24}
 					/>
@@ -123,10 +123,10 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 						allowDecimals={false}
 						tickLine={false}
 						axisLine={false}
-						tick={{ fontSize: 11, fill: '#8a8fa3' }}
+						tick={{ fontSize: 11, fill: 'var(--sub-text-color)' }}
 					/>
 					<Tooltip
-						cursor={{ stroke: '#c9cddc', strokeDasharray: '3 3' }}
+						cursor={{ stroke: 'var(--text-color-faint)', strokeDasharray: '3 3' }}
 						content={({ active, payload }) => {
 							if (!active || !payload?.length) {
 								return null;
@@ -154,7 +154,7 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 						strokeWidth={2.25}
 						fill={`url(#${gradientId})`}
 						dot={false}
-						activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff', fill: tone.line }}
+						activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--color-on-accent)', fill: tone.line }}
 						isAnimationActive={false}
 					/>
 				</AreaChart>

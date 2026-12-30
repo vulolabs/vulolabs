@@ -12,7 +12,7 @@ import {
 	TourComponent,
 	TabsComponent,
 } from '@zyra/components';
-import { getApiLink, useOutsideClick, useModules } from '@zyra/core';
+import { onKeyActivate, getApiLink, useOutsideClick, useModules } from '@zyra/core';
 import { useParams, useNavigate, NavLink } from 'react-router-dom';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
@@ -392,7 +392,7 @@ const Dashboard = () => {
 						)}
 					</a>
 				</div>
-				<i className='close-btn adminfont-close red' onClick={() => { setIsMenuResponsive((prev) => !prev);}}/>
+				<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className='close-btn adminfont-close red' onClick={() => { setIsMenuResponsive((prev) => !prev);}}/>
 				{storeData?.status === 'active' && (
 					<div className="dashboard-tabs">
 						<ul>
@@ -482,6 +482,9 @@ const Dashboard = () => {
 					<div className="top-navbar">
 						<div className="navbar-leftside">
 							<i
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								className={`adminfont-${isMenuCollapsed ? 'menu' : 'arrow-left'} toggle-menu-icon desktop`}
 								onClick={() => {
 									setIsMenuCollapsed((prev) => {
@@ -492,6 +495,9 @@ const Dashboard = () => {
 								}}
 							></i>
 							<i
+								role="button"
+								tabIndex={0}
+								onKeyDown={onKeyActivate}
 								className={`adminfont-menu toggle-menu-icon hamburger`}
 								onClick={() => { setIsMenuResponsive((prev) => !prev);}}
 							></i>
@@ -503,7 +509,7 @@ const Dashboard = () => {
 								position="bottom"
 								text={isDarkMode ? __('Light mode', 'dc-woocommerce-multi-vendor') : __('Dark mode', 'dc-woocommerce-multi-vendor')}
 							>
-								<li onClick={() => setIsDarkMode((prev) => !prev)}>
+								<li role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={() => setIsDarkMode((prev) => !prev)}>
 									<div
 										className={`adminfont-icon admin-icon dark-icon adminfont-${
 											isDarkMode ? 'light' : 'moon'
@@ -518,6 +524,9 @@ const Dashboard = () => {
 								text={__('Add product', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									onClick={() => {
 										if (
 											modules.includes('shared-listing')
@@ -541,6 +550,9 @@ const Dashboard = () => {
 								text={__('View storefront', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									onClick={() =>
 										window.open(storefrontUrl, '_blank')
 									}
@@ -643,6 +655,9 @@ const Dashboard = () => {
 								text={__('Full Screen', 'dc-woocommerce-multi-vendor')}
 							>
 								<li
+									role="button"
+									tabIndex={0}
+									onKeyDown={onKeyActivate}
 									id="fullscreenToggle"
 									onClick={toggleFullscreen}
 								>
@@ -657,6 +672,9 @@ const Dashboard = () => {
 							>
 								<li className="dropdown login-user">
 									<div
+										role="button"
+										tabIndex={0}
+										onKeyDown={onKeyActivate}
 										className="avatar-wrapper"
 										onClick={toggleUserDropdown}
 									>
@@ -735,6 +753,7 @@ const Dashboard = () => {
 																<li className="switch-store-wrapper">
 																	<a
 																		href="#"
+																		role="button"
 																		onClick={(
 																			e
 																		) => {
@@ -804,6 +823,7 @@ const Dashboard = () => {
 																					>
 																						<a
 																							href="#"
+																							role="button"
 																							className="switch-store"
 																							onClick={(
 																								e
@@ -844,7 +864,7 @@ const Dashboard = () => {
 
 											<div className="footer">
 												<a
-													className="admin-btn btn-red"
+													className="admin-btn btn-danger"
 													href={
 														multivendorxAppLocalizer.user_logout_url
 													}

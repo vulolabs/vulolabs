@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 .multivendorx-modal {
 	display: none;
 	position: fixed;
@@ -6,9 +7,8 @@
 	width: 100%;
 	height: 100%;
 	background: rgba(0, 0, 0, 0.6);
-	z-index: 9999;
+	z-index: z.$z-overlay;
 }
-
 .multivendorx-modal-content {
 	background: #fff;
 	margin: 10% auto;
@@ -17,7 +17,6 @@
 	border-radius: 5px;
 	position: relative;
 }
-
 .multivendorx-close {
 	position: absolute;
 	top: 10px;

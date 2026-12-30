@@ -9,8 +9,7 @@ import {
 	SectionComponent,
 	SettingRowComponent
 } from '@zyra/inputs';
-import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent } from '@zyra/components';
-import ShowProPopup from '../../Popup/Popup';
+import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent, SettingToggle, ProPopupComponent } from '@zyra/components';
 import { useSetting } from '../../../contexts/SettingContext';
 
 const STATUS_LABELS = { active: __('Active', 'vulopilot'), inactive: __('Inactive', 'vulopilot') };
@@ -307,12 +306,12 @@ const SecurityPanel = () => {
 				),
 				desc: row.desc,
 				control: (
-					<input
-						type="checkbox"
-						className="setting-row-checkbox"
+					<SettingToggle
+						label={false}
+						ariaLabel={row.label}
 						checked={isChecked(setting[row.flatKey])}
 						disabled={locked}
-						onChange={(e) => handleChange({ [row.id]: { enable: e.target.checked } })}
+						onChange={(enable) => handleChange({ [row.id]: { enable } })}
 					/>
 				),
 			};
@@ -501,7 +500,7 @@ const SecurityPanel = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup moduleName="website-security" />
+				<ProPopupComponent moduleName="website-security" />
 			</PopupComponent>
 		</>
 	);

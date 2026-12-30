@@ -59,7 +59,7 @@ const RunScanHeaderExtra = ({
 										{
 											text: replaceRunScanButton.text,
 											icon: replaceRunScanButton.icon,
-											color: replaceRunScanButton.color ?? 'purple-bg',
+											color: replaceRunScanButton.color ?? 'primary',
 											onClick: replaceRunScanButton.onClick,
 										},
 									]
@@ -71,7 +71,7 @@ const RunScanHeaderExtra = ({
 												? label
 												: runScanButton.label,
 										icon: runScanButton.icon,
-										color: 'purple-bg',
+										color: 'primary',
 										onClick: runScanButton.onClick,
 									},
 								]),
@@ -81,7 +81,8 @@ const RunScanHeaderExtra = ({
 									{
 										text: '',
 										icon: 'setting',
-										color: 'text-purple icon',
+										color: 'text-primary',
+										className: 'icon',
 										tooltip: __('Scan settings', 'vulopilot'),
 										onClick: () => {
 											window.location.hash = `#&tab=settings&subtab=${settingsSubtab}`;

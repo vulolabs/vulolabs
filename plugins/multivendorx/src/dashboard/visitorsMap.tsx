@@ -113,14 +113,14 @@ const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
 									const code = getCountryCode(geo);
 									const fill =
 										(code && data.colors[code]) ||
-										'#a0a0a0';
+										'var(--text-color-faint)';
 
 									return (
 										<Geography
 											key={geo.rsmKey}
 											geography={geo}
 											fill={fill}
-											stroke="#fff"
+											stroke="var(--color-on-accent)"
 											style={{
 												default: { outline: 'none' },
 												hover: {

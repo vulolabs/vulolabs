@@ -57,16 +57,18 @@ const PluginOverlapCard = ({ category }: PluginOverlapCardProps) => {
 						),
 						tags: (
 							<ButtonInput
-								buttons={{
-									text: __('View in VuloPilot ', 'vulopilot'),
-									icon: 'eye',
-									color: 'text-purple',
-									onClick: () =>
-										window.open(
-											`${vulopilotAppLocalizer.admin_url}${hash}`,
-											'_self'
-										),
-								}}
+								buttons={[
+									{
+										text: __('View in VuloPilot ', 'vulopilot'),
+										icon: 'eye',
+										color: 'text-primary',
+										onClick: () =>
+											window.open(
+												`${vulopilotAppLocalizer.admin_url}${hash}`,
+												'_self'
+											),
+									},
+								]}
 							/>
 						),
 					};

@@ -12,10 +12,10 @@ import {
 	NoticeManager,
 	PopupComponent,
 	SectionComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { MultiCheckboxInput, SelectInput, TextInput } from '@zyra/inputs';
 import { useSetting } from '../../../contexts/SettingContext';
-import ShowProPopup from '../../Popup/Popup';
 import { formatWpDate } from '../../../services/formatWpDate';
 import SitemapHowItWorksCard from './SitemapHowItWorksCard';
 
@@ -421,7 +421,7 @@ const SitemapPanel = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup />
+				<ProPopupComponent />
 			</PopupComponent>
 		</div>
 	);

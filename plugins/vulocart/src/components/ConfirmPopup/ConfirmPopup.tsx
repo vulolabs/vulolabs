@@ -28,7 +28,7 @@ export function ConfirmPopup( { open, title, message, confirmText, confirmIcon =
 				<ButtonInput
 					position="center"
 					buttons={ [
-						{ icon: 'close', text: cancelText ?? __( 'Cancel', 'vulocart' ), color: 'red', onClick: onCancel },
+						{ icon: 'close', text: cancelText ?? __( 'Cancel', 'vulocart' ), color: 'danger', onClick: onCancel },
 						{ icon: confirmIcon, text: confirmText ?? __( 'Delete', 'vulocart' ), onClick: onConfirm },
 					] }
 				/>

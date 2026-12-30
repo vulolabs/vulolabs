@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import { ButtonInput, TextInput } from '@zyra/inputs';
-import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager } from '@zyra/components';
-import CardHeader from '../CardHeader';
+import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, CardComponent } from '@zyra/components';
 import { useSetting } from '../../contexts/SettingContext';
 
 interface PsiStatus {
@@ -111,42 +110,44 @@ const PageSpeedStatusPanel = () => {
 
 	return (
 		<FormGroupWrapperComponent>
-			<CardHeader
-				icon="analytics green"
-				title={__('Google API key', 'vulopilot')}
+			<CardComponent
+				titleIcon="analytics green"
+				title={
+					<>
+						{__('Google API key', 'vulopilot')}
+						<span className={`admin-badge ${status?.connected ? 'green' : 'red'}`}>
+							{status?.connected ? __('Connected', 'vulopilot') : __('Not Connected', 'vulopilot')}
+						</span>
+					</>
+				}
 				desc={__(
 					'Get real-performance data and optimization insights directly from Google PageSpeed Insights.',
 					'vulopilot'
 				)}
-				badge={
-					<span className={`admin-badge ${status?.connected ? 'green' : 'red'}`}>
-						{status?.connected ? __('Connected', 'vulopilot') : __('Not Connected', 'vulopilot')}
-					</span>
-				}
 				action={
 					<ButtonInput
 						wrapperClass="psi-test-connection-button"
-						buttons={{
-							color: 'purple-bg',
-							text: isTesting ? __('Testing…', 'vulopilot') : __('Connect', 'vulopilot'),
-							icon: 'link',
-							disabled: isTesting,
-							onClick: testConnection,
-						}}
+						buttons={[
+							{
+								color: 'primary',
+								text: isTesting ? __('Testing…', 'vulopilot') : __('Connect', 'vulopilot'),
+								icon: 'link',
+								disabled: isTesting,
+								onClick: testConnection,
+							},
+						]}
 					/>
 				}
 			>
-				<div className='ai-provider-card-body'>
-					{/* Plain text with masked display, not type="password": a password box on the page makes Chrome autofill saved logins. */}
-					<TextInput
-						id="psi-api-key-input"
-						type="text"
-						inputClass="psi-api-key-masked"
-						value={apiKey}
-						onChange={(value) => handleApiKeyChange(String(value))}
-					/>
-				</div>
-			</CardHeader>
+								{/* Plain text with masked display, not type="password": a password box on the page makes Chrome autofill saved logins. */}
+				<TextInput
+					id="psi-api-key-input"
+					type="text"
+					inputClass="psi-api-key-masked"
+					value={apiKey}
+					onChange={(value) => handleApiKeyChange(String(value))}
+				/>
+			</CardComponent>
 			<FormGroupComponent>
 				<NoticeComponent
 					displayPosition="inline-notice"

@@ -30,7 +30,7 @@ export function ContentBlock( { title, hint, action, onAdd, addLabel, children }
 				</div>
 				<div className="vulocart-content-block-actions">
 					{ onAdd && (
-						<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: addLabel || __( 'Add', 'vulocart' ), color: 'text-purple', onClick: onAdd } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: 'plus', text: addLabel || __( 'Add', 'vulocart' ), color: 'text-primary', onClick: onAdd } ] } />
 					) }
 					{ action }
 				</div>
@@ -95,9 +95,9 @@ export function SpecsEditor( { rows, onChange }: { rows: SpecRow[]; onChange: ( 
 						value={ row.value }
 						onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, value: String( value ) } : current ) ) ) }
 					/>
-					<button type="button" className="vulocart-row-remove" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput type="button" color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
-					</button>
+					</ButtonInput>
 				</div>
 			) ) }
 		</div>
@@ -124,9 +124,9 @@ export function FaqEditor( { rows, onChange }: { rows: FaqRow[]; onChange: ( row
 							onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, answer: value } : current ) ) ) }
 						/>
 					</div>
-					<button type="button" className="vulocart-row-remove" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput type="button" color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
-					</button>
+					</ButtonInput>
 				</div>
 			) ) }
 		</div>
@@ -155,13 +155,13 @@ export function TranslationsEditor( {
 			<ul>
 				{ locales.map( ( locale ) => (
 					<li key={ locale } className={ openLocale === locale ? 'is-open' : '' }>
-						<button type="button" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
+						<ButtonInput unstyled type="button" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
 							<b>{ locale.toUpperCase() }</b>
 							<span>{ translations[ locale ].title || __( '(no title)', 'vulocart' ) }</span>
-						</button>
-						<button
+						</ButtonInput>
+						<ButtonInput
 							type="button"
-							className="vulocart-row-remove"
+							color="quiet-danger" className="vulocart-row-remove icon"
 							aria-label={ sprintf( /* translators: %s: language code. */ __( 'Remove %s translation', 'vulocart' ), locale.toUpperCase() ) }
 							onClick={ () => {
 								const next = { ...translations };
@@ -172,7 +172,7 @@ export function TranslationsEditor( {
 							} }
 						>
 							<i className="adminfont-close" aria-hidden="true" />
-						</button>
+						</ButtonInput>
 					</li>
 				) ) }
 			</ul>

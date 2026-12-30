@@ -200,7 +200,7 @@ const CommerceIssuesTable = ({
 											(row as unknown as FindingGroup).scanner_id ===
 											selectedGroup?.scanner_id
 												? 'text-green'
-												: 'text-purple',
+												: 'text-primary',
 										icon: (row) =>
 											(row as unknown as FindingGroup).scanner_id ===
 											selectedGroup?.scanner_id

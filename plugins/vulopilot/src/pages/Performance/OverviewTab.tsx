@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, ButtonInput } from '@zyra/components';
 import AreaHero, { urgentCount } from '../../components/AreaHero';
 import type { HeroArea } from '../../components/AreaHero';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -129,9 +129,9 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 		<>
 			<strong>{urgent}</strong> {__('critical or high', 'vulopilot')}
 		</>,
-		<button type="button" className="vp-link-btn" onClick={onNavigateToSlowPages}>
+		<ButtonInput type="button" color="link" className="vp-link-btn" onClick={onNavigateToSlowPages}>
 			{__('Check page by page', 'vulopilot')} →
-		</button>,
+		</ButtonInput>,
 	];
 
 	if (hasPsi) {
@@ -145,7 +145,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent>
-				<div className="vp-page vp-performance">
+				<div className="zyra-page vp-performance">
 					<AreaHero
 						label={__('Speed', 'vulopilot')}
 						score={score}
@@ -175,7 +175,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 					/>
 
 					{/* 2. How the server is set up and whether speed is improving, beside what to do about it. */}
-					<div className="vp-row vp-perf-split">
+					<div className="zyra-row vp-perf-split">
 						<div className="vp-rail">
 							<ServerSetupCard data={efficiency} isLoading={isLoadingEfficiency} />
 							<SpeedTrendCard />

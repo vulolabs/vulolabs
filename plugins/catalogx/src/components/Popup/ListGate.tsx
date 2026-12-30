@@ -1,8 +1,8 @@
 /* global catalogxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
+import { ListGateComponent, ProFeature } from '@zyra/components';
 import LockedPreview from './LockedPreview';
-import type { ProFeature } from './Popup';
 
 interface ListGateProps {
 	/** The page (title, description, icon); the Pro card names it and the Pro popup lists it first. */
@@ -25,76 +25,51 @@ interface ListGateProps {
 }
 
 /**
- * The four states of a CatalogX Pro list screen (Quotation Requests, Wholesale Users, Rules, Enquiry Messages), each
- * drawn the same way:
- * - without Pro: the page with sample rows behind the "comes with CatalogX Pro" card;
- * - with Pro but its module off: the same preview, with a card that links to the module;
- * - module on, nothing yet: the same preview, with what to do to get the first record;
- * - otherwise: the real page.
+ * The four states of a CatalogX Pro list screen (Quotation Requests, Wholesale Users, Rules, Enquiry Messages): without
+ * Pro, module off, nothing yet, or the real page. The states are drawn by zyra's ListGateComponent.
  */
-export function ListGate({
-	feature,
-	module,
-	sample,
-	isEmpty,
-	empty,
-	children,
-}: ListGateProps) {
-	if (!catalogxAppLocalizer.is_data_populated) {
-		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
-	}
+export function ListGate({ module, ...rest }: ListGateProps) {
+	const moduleOn = (catalogxAppLocalizer.active_modules ?? []).includes(
+		module.id
+	);
 
-	if (!(catalogxAppLocalizer.active_modules ?? []).includes(module.id)) {
-		return (
-			<LockedPreview
-				feature={{
-					...feature,
-					description: sprintf(
+	return (
+		<ListGateComponent
+			{...rest}
+			preview={LockedPreview}
+			locked={!catalogxAppLocalizer.is_data_populated}
+			moduleOff={
+				moduleOn
+					? undefined
+					: {
+							name: module.name,
+							href: `#&tab=settings&subtab=modules&module=${module.id}`,
+						}
+			}
+			labels={{
+				moduleOffDescription: (name) =>
+					sprintf(
 						/* translators: %s: module name, e.g. "Wholesale". */
 						__(
 							'This page belongs to the %s module, which is switched off. Turn it on under Settings → Modules.',
 							'woocommerce-catalog-enquiry'
 						),
-						module.name
+						name
 					),
-				}}
-				heading={sprintf(
-					/* translators: %s: module name, e.g. "Wholesale". */
-					__('Turn on %s', 'woocommerce-catalog-enquiry'),
-					module.name
-				)}
-				actions={
-					<a
-						className="cx-locked-button"
-						href={`#&tab=settings&subtab=modules&module=${module.id}`}
-					>
-						{__('Open Modules', 'woocommerce-catalog-enquiry')}
-					</a>
-				}
-				note={__(
+				turnOn: (name) =>
+					sprintf(
+						/* translators: %s: module name, e.g. "Wholesale". */
+						__('Turn on %s', 'woocommerce-catalog-enquiry'),
+						name
+					),
+				openModules: __('Open Modules', 'woocommerce-catalog-enquiry'),
+				moduleOffNote: __(
 					'A preview with sample data. Your own records show here once the module is on.',
 					'woocommerce-catalog-enquiry'
-				)}
-			>
-				{sample}
-			</LockedPreview>
-		);
-	}
-
-	if (isEmpty) {
-		return (
-			<LockedPreview
-				feature={{ ...feature, description: empty.description }}
-				heading={empty.heading}
-				actions={empty.actions}
-				note={empty.note}
-			>
-				{sample}
-			</LockedPreview>
-		);
-	}
-
-	return <>{children}</>;
+				),
+			}}
+		/>
+	);
 }
 
 export default ListGate;

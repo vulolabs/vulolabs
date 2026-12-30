@@ -9,8 +9,8 @@ import {
 	TextAreaInput,
 	TextInput,
 } from '@zyra/inputs';
+import { VuloCloudInlineNotice } from '../../components/VuloCloud';
 import { ContentTool, ToolField } from './ContentToolsGrid';
-import { VuloCloudInlineNotice } from '../../components/Popup/Popup';
 import { useAiCredits } from '../../services/useAiCredits';
 
 interface WpRestPost {
@@ -418,45 +418,53 @@ const ContentToolPopup: React.FC<ContentToolPopupProps> = ({
 				<>
 					{'input' === step && (
 						<ButtonInput
-							buttons={{
-								text: __('Generate', 'vulopilot'),
-								icon: 'ai',
-								color: 'orange-bg',
-								onClick: handleSubmit,
-								disabled: !isReadyToSubmit,
-							}}
+							buttons={[
+								{
+									text: __('Generate', 'vulopilot'),
+									icon: 'ai',
+									color: 'orange-bg',
+									onClick: handleSubmit,
+									disabled: !isReadyToSubmit,
+								},
+							]}
 						/>
 					)}
 
 					{'error' === step && !isNoProviderError && (
 						<ButtonInput
-							buttons={{
-								text: __('Try again', 'vulopilot'),
-								icon: 'refresh',
-								color: 'border-red',
-								onClick: () => setStep('input'),
-							}}
+							buttons={[
+								{
+									text: __('Try again', 'vulopilot'),
+									icon: 'refresh',
+									color: 'border-red',
+									onClick: () => setStep('input'),
+								},
+							]}
 						/>
 					)}
 
 					{'preview' === step && preview && (
 						<>
 							<ButtonInput
-								buttons={{
-									text: __('Reject', 'vulopilot'),
-									icon: 'close',
-									color: 'border-red',
-									onClick: handleReject,
-									disabled: isBusy,
-								}}
+								buttons={[
+									{
+										text: __('Reject', 'vulopilot'),
+										icon: 'close',
+										color: 'border-red',
+										onClick: handleReject,
+										disabled: isBusy,
+									},
+								]}
 							/>
 							<ButtonInput
-								buttons={{
-									text: __('Approve & apply', 'vulopilot'),
-									icon: 'check',
-									onClick: handleApprove,
-									disabled: isBusy,
-								}}
+								buttons={[
+									{
+										text: __('Approve & apply', 'vulopilot'),
+										icon: 'check',
+										onClick: handleApprove,
+										disabled: isBusy,
+									},
+								]}
 							/>
 						</>
 					)}

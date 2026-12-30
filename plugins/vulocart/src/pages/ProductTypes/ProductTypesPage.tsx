@@ -3,7 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { CardComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, NoticeManager } from '@zyra/components';
+import { CardComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, NoticeManager, SettingToggle } from '@zyra/components';
 import '../Products/products-page.scss';
 import './product-types-page.scss';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
@@ -115,7 +115,7 @@ export function ProductTypesPage() {
 										</div>
 										{ /* The Pro tag only tells an unlicensed store what Pro would add. */ }
 										{ row.pro_only && ! proActive && (
-										<span className="vulocart-type-pro">
+										<span className="vulocart-type-pro zyra-pro-tag">
 											<i className="adminfont-lock" aria-hidden="true" />
 											{ __( 'Pro', 'vulocart' ) }
 										</span>
@@ -123,22 +123,17 @@ export function ProductTypesPage() {
 										{ locked ? (
 											<i className="adminfont-lock vulocart-type-lock" aria-label={ row.coming_soon ? __( 'Coming soon', 'vulocart' ) : __( 'Needs VuloCart Pro', 'vulocart' ) } />
 										) : (
-											<button
-												type="button"
-												role="switch"
-												aria-checked={ row.enabled }
-												aria-label={ sprintf(
+											<SettingToggle
+												label={ false }
+												checked={ row.enabled }
+												ariaLabel={ sprintf(
 													/* translators: %s: product type. */
 													__( 'Enable %s', 'vulocart' ),
 													humanize( row.type )
 												) }
-												className={ `vulocart-switch${ row.enabled ? ' is-on' : '' }` }
 												disabled={ busyType === row.type || ( row.enabled && 1 === enabledCount ) }
-												title={ row.enabled && 1 === enabledCount ? __( 'At least one type must stay on.', 'vulocart' ) : undefined }
-												onClick={ () => toggle( row ) }
-											>
-												<span aria-hidden="true" />
-											</button>
+												onChange={ () => toggle( row ) }
+											/>
 										) }
 									</header>
 

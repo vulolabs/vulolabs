@@ -1,203 +1,157 @@
+@use '../../../src/styles/config' as *;
 // Variable products: the Variants card and the live-preview picker, ported 1:1 from the Variable product
 // prototype. Everything is scoped under `.vx` so the prototype's short class names cannot clash with WordPress or
 // other VuloCart screens; the tokens live on `.vx` too. `--shape` is set inline from the product's swatch shape.
-
 .vx {
-	--accent: #5b2bd5;
-	--accent-d: #4a1fb8;
-	--accent-soft: #f1ecfd;
-	--accent-line: #d9ccf8;
-	--text: #1e1e2a;
-	--muted: #6b6b80;
-	--faint: #9a9aad;
-	--border: #e4e4ea;
-	--bg: #f6f6f9;
-	--card: #fff;
-	--warn: #d97706;
-	--warn-soft: #fff6e6;
-	--err: #dc2626;
-	--err-soft: #fdeeee;
-	--ok: #16a34a;
-	--ok-soft: #eaf7ef;
-	--r: 10px;
-
-	color: var(--text);
+	color: $text-color;
 	font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-
 	*,
 	*::before,
 	*::after {
 		box-sizing: border-box;
 	}
-
 	button {
 		font: inherit;
 		cursor: pointer;
 		color: inherit;
 	}
-
 	input,
 	select,
 	textarea {
 		font: inherit;
-		color: var(--text);
+		color: $text-color;
 	}
-
 	.muted {
-		color: var(--muted);
+		color: $sub-text-color;
 	}
-
 	.faint {
-		color: var(--faint);
+		color: $text-color-faint;
 	}
-
 	// ---------- base pieces the card uses ----------
 	.btn {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		padding: 8px 14px;
-		border: 1px solid var(--border);
+		padding: 8px 0.875rem;
+		border: 1px solid $border-color;
 		border-radius: 8px;
-		background: #fff;
+		background: $background-white;
 		font-weight: 500;
 		white-space: nowrap;
-
 		&:hover {
-			border-color: #cfcfda;
+			border-color: $border-color-strong;
 		}
-
 		&.primary {
-			border-color: var(--accent-d);
-			background: var(--accent-d);
-			color: #fff;
-
+			border-color: $theme-color;
+			background: $theme-color;
+			color: $color-on-accent;
 			&:hover {
-				background: var(--accent);
+				background: $theme-color;
 			}
 		}
-
 		&.soft {
-			border-color: var(--accent-soft);
-			background: var(--accent-soft);
-			color: var(--accent);
+			border-color: color-mix(in srgb, $theme-color 6%, $background-white);
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
+			color: $theme-color;
 		}
-
 		&.ghost {
 			background: none;
 		}
-
 		&.danger {
-			border-color: #f3c9c9;
-			background: #fff;
-			color: var(--err);
+			border-color: $color-error-soft;
+			background: $background-white;
+			color: $color-error;
 		}
-
 		&.sm {
-			padding: 5px 10px;
+			padding: 5px 0.625rem;
 			border-radius: 7px;
-			font-size: 12px;
+			font-size: 0.75rem;
 		}
-
 		&[disabled] {
 			opacity: 0.55;
 			cursor: not-allowed;
 		}
 	}
-
 	.link {
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--accent);
+		color: $theme-color;
 		font-weight: 500;
 	}
-
 	.fld {
 		display: block;
-		margin-bottom: 16px;
-
+		margin-bottom: 1rem;
 		> span {
 			display: flex;
 			justify-content: space-between;
 			margin-bottom: 6px;
-			font-size: 12.5px;
+			font-size: 0.781rem;
 			font-weight: 500;
-
 			em {
-				color: var(--faint);
+				color: $text-color-faint;
 				font-style: normal;
 				font-weight: 400;
 			}
 		}
-
 		input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
 		select,
 		textarea {
 			width: 100%;
-			padding: 8px 10px;
-			border: 1px solid var(--border);
+			padding: 8px 0.625rem;
+			border: 1px solid $border-color;
 			border-radius: 7px;
-			background: #fff;
+			background: $background-white;
 			outline: 0;
 		}
 	}
-
 	.fld input:focus,
 	.fld select:focus,
 	td input:focus,
 	.money-in:focus-within {
-		border-color: var(--accent);
-		box-shadow: 0 0 0 3px rgba(91, 43, 213, 0.12);
+		border-color: $theme-color;
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 	}
-
 	.err,
 	.money-in.err {
-		border-color: var(--err) !important;
-		background: var(--err-soft) !important;
+		border-color: $color-error !important;
+		background: $color-error-soft !important;
 	}
-
 	.unit {
 		display: flex;
 		overflow: hidden;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 7px;
-
 		input {
 			border: 0 !important;
 			box-shadow: none !important;
 		}
-
 		b {
-			padding: 8px 10px;
-			border-left: 1px solid var(--border);
-			background: #f4f4f7;
-			color: var(--muted);
+			padding: 8px 0.625rem;
+			border-left: 1px solid $border-color;
+			background: $background-color;
+			color: $sub-text-color;
 			font-weight: 400;
 		}
 	}
-
 	.hint {
 		margin-top: 6px;
-		color: var(--faint);
-		font-size: 11.5px;
+		color: $text-color-faint;
+		font-size: 0.719rem;
 	}
-
 	// ---------- options ----------
 	.opt {
-		margin-bottom: 10px;
-		padding: 12px 14px;
-		border: 1px solid var(--border);
+		margin-bottom: 0.625rem;
+		padding: 0.75rem 0.875rem;
+		border: 1px solid $border-color;
 		border-radius: 9px;
 	}
-
 	.opt-head {
 		display: flex;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
 		justify-content: space-between;
 	}
-
 	.opt-name {
 		display: flex;
 		gap: 8px;
@@ -205,121 +159,103 @@
 		margin-bottom: 6px;
 		font-weight: 600;
 	}
-
 	.tag {
 		padding: 1px 7px;
 		border-radius: 999px;
-		background: var(--accent-soft);
-		color: var(--accent);
-		font-size: 10.5px;
+		background: color-mix(in srgb, $theme-color 6%, $background-white);
+		color: $theme-color;
+		font-size: 0.656rem;
 		font-weight: 500;
-
 		&.def {
-			background: #fff7d6;
-			color: #946200;
+			background: $color-warning-soft;
+			color: color-mix(in srgb, $color-warning 75%, $color-black);
 		}
 	}
-
 	.vals {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px;
 	}
-
 	.val {
 		display: inline-flex;
 		gap: 6px;
 		align-items: center;
-		padding: 3px 10px 3px 4px;
+		padding: 3px 0.625rem 3px 4px;
 		border-radius: 999px;
-		background: #f2f2f6;
-		font-size: 12px;
-
+		background: $background-color;
+		font-size: 0.75rem;
 		&.plain {
-			padding-left: 10px;
+			padding-left: 0.625rem;
 		}
 	}
-
 	.opt.editing {
-		border-color: var(--accent-line);
-		background: #fcfbff;
+		border-color: color-mix(in srgb, $theme-color 17%, $background-white);
+		background: $background-muted;
 	}
-
 	.showas {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
-		margin: -4px 0 12px;
-		font-size: 12.5px;
+		margin: -4px 0 0.75rem;
+		font-size: 0.781rem;
 		font-weight: 500;
 	}
-
 	.vsteps {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 8px;
-		margin-bottom: 16px;
+		margin-bottom: 1rem;
 	}
-
 	.vstep {
 		display: flex;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
-		padding: 9px 12px;
-		border: 1px solid var(--border);
+		padding: 9px 0.75rem;
+		border: 1px solid $border-color;
 		border-radius: 9px;
-		color: var(--muted);
-
+		color: $sub-text-color;
 		span {
 			display: grid;
 			flex: none;
 			place-items: center;
-			width: 24px;
-			height: 24px;
+			width: 1.5rem;
+			height: 1.5rem;
 			border-radius: 50%;
-			background: #f0f0f4;
-			font-size: 12px;
+			background: $background-color;
+			font-size: 0.75rem;
 			font-weight: 700;
 		}
-
 		b {
 			display: block;
-			font-size: 12.5px;
+			font-size: 0.781rem;
 		}
-
 		small {
-			font-size: 11px;
+			font-size: 0.688rem;
 		}
-
 		&.cur {
-			border-color: var(--accent);
-			background: var(--accent-soft);
-			color: var(--text);
-
+			border-color: $theme-color;
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
+			color: $text-color;
 			span {
-				background: var(--accent);
-				color: #fff;
+				background: $theme-color;
+				color: $color-on-accent;
 			}
 		}
-
 		&.done {
 			span {
-				background: var(--ok);
-				color: #fff;
+				background: $color-success;
+				color: $color-on-accent;
 			}
-
 			b {
-				color: var(--ok);
+				color: $color-success;
 			}
 		}
 	}
-
 	tr.grp td {
-		border-bottom: 1px solid var(--border);
-		background: #f7f5fd;
+		border-bottom: 1px solid $border-color;
+		background: $background-muted;
 	}
-
 	.gtog {
 		display: inline-flex;
 		gap: 8px;
@@ -327,68 +263,57 @@
 		padding: 2px 0;
 		border: 0;
 		background: none;
-		font-size: 13px;
+		font-size: 0.812rem;
 	}
-
 	.gprice {
 		display: flex;
 		gap: 6px;
 		justify-content: flex-end;
-
 		.money-in {
-			width: 200px;
+			width: 12.5rem;
 		}
 	}
-
 	tr.in-grp td:nth-child(3) {
-		padding-left: 22px;
+		padding-left: 1.375rem;
 	}
-
 	.mini {
 		display: inline-block;
 		margin-right: 4px;
 		padding: 0 7px;
 		border-radius: 999px;
-		background: #f0f0f4;
-		color: var(--muted);
-		font-size: 10.5px;
-
+		background: $background-color;
+		color: $sub-text-color;
+		font-size: 0.656rem;
 		&.sale {
-			background: var(--err-soft);
-			color: var(--err);
+			background: $color-error-soft;
+			color: $color-error;
 		}
-
 		&.need {
-			background: var(--err-soft);
-			color: var(--err);
+			background: $color-error-soft;
+			color: $color-error;
 			font-weight: 500;
 		}
 	}
-
 	.vlist {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
 		margin-bottom: 8px;
 	}
-
 	.vrow {
 		display: flex;
 		gap: 8px;
 		align-items: center;
 		padding: 5px 8px;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 8px;
-		background: #fff;
-
+		background: $background-white;
 		&.drag {
 			opacity: 0.4;
 		}
-
 		&.over {
-			border-color: var(--accent);
+			border-color: $theme-color;
 		}
-
 		.vlabel {
 			flex: 1;
 			padding: 4px 2px;
@@ -397,75 +322,65 @@
 			background: none;
 			box-shadow: none;
 		}
-
 		input[type="color"] {
-			width: 28px;
-			height: 28px;
+			width: 1.75rem;
+			height: 1.75rem;
 			padding: 0;
 			border: 0;
 			background: none;
 			cursor: pointer;
 		}
 	}
-
 	.grip {
-		color: var(--faint);
+		color: $text-color-faint;
 		letter-spacing: -2px;
 		cursor: grab;
 		user-select: none;
 	}
-
 	.vimgbtn {
 		flex: none;
-		width: 30px;
-		height: 30px;
-		border: 1px dashed var(--accent-line);
+		width: 1.875rem;
+		height: 1.875rem;
+		border: 1px dashed color-mix(in srgb, $theme-color 17%, $background-white);
 		border-radius: var(--shape);
-		background: var(--accent-soft) center / cover;
-		color: var(--accent);
-		font-size: 14px;
-
+		background: color-mix(in srgb, $theme-color 6%, $background-white) center / cover;
+		color: $theme-color;
+		font-size: 0.875rem;
 		&.has {
 			border-style: solid;
 			color: transparent;
 		}
 	}
-
 	.x {
 		padding: 2px 6px;
 		border: 0;
 		border-radius: 5px;
 		background: none;
-		color: var(--faint);
-		font-size: 18px;
+		color: $text-color-faint;
+		font-size: 1.125rem;
 		line-height: 1;
-
 		&:hover {
-			background: var(--err-soft);
-			color: var(--err);
+			background: $color-error-soft;
+			color: $color-error;
 		}
 	}
-
 	.vadd {
 		width: 100%;
-		padding: 9px 10px;
-		border: 1px dashed var(--accent-line);
+		padding: 9px 0.625rem;
+		border: 1px dashed color-mix(in srgb, $theme-color 17%, $background-white);
 		border-radius: 8px;
 		outline: 0;
-		background: #fff;
-
+		background: $background-white;
 		&:focus {
 			border-style: solid;
-			border-color: var(--accent);
+			border-color: $theme-color;
 		}
 	}
-
 	.opt-foot {
 		display: flex;
 		justify-content: space-between;
-		margin-top: 12px;
+		margin-top: 0.75rem;
 	}
-
 	.presets {
 		display: flex;
 		flex-wrap: wrap;
@@ -473,99 +388,73 @@
 		align-items: center;
 		margin-top: 6px;
 	}
-
-	.chipbtn {
-		padding: 3px 10px;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: #fff;
-		font-size: 12px;
-
-		&:hover {
-			border-color: var(--accent);
-			color: var(--accent);
-		}
-	}
-
 	// ---------- swatches ----------
 	.sw {
 		display: inline-block;
 		flex: none;
-		width: 20px;
-		height: 20px;
+		width: 1.25rem;
+		height: 1.25rem;
 		border-radius: var(--shape);
 		background-position: center;
 		background-size: cover;
-		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, $color-shadow 12%, transparent);
 		vertical-align: middle;
-
 		&.xs {
-			width: 14px;
-			height: 14px;
+			width: 0.875rem;
+			height: 0.875rem;
 		}
-
 		&.lg {
-			width: 32px;
-			height: 32px;
+			width: 2rem;
+			height: 2rem;
 		}
 	}
-
 	.sw-img.empty {
-		background: repeating-linear-gradient(45deg, #eee 0 4px, #fafafa 4px 8px);
+		background: repeating-linear-gradient(45deg, $background-color 0 4px, $background-muted 4px 8px);
 	}
-
 	.sws {
 		display: inline-flex;
 		gap: 3px;
 		margin-right: 7px;
 		vertical-align: middle;
 	}
-
 	// ---------- variants ----------
 	.bulk {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
 		align-items: center;
-		margin: 16px 0 10px;
-
+		margin: 1rem 0 0.625rem;
 		.sp {
 			flex: 1;
 		}
-
 		&.on {
-			padding: 8px 10px;
-			border: 1px solid var(--accent-line);
+			padding: 8px 0.625rem;
+			border: 1px solid color-mix(in srgb, $theme-color 17%, $background-white);
 			border-radius: 8px;
-			background: var(--accent-soft);
-
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
 			input {
-				width: 84px;
+				width: 5.25rem;
 				padding: 5px 8px;
-				border: 1px solid var(--accent-line);
+				border: 1px solid color-mix(in srgb, $theme-color 17%, $background-white);
 				border-radius: 6px;
 				outline: 0;
 			}
 		}
-
 		.money-in {
-			width: 170px;
+			width: 10.625rem;
 		}
 	}
-
 	.money-in {
 		display: flex;
 		align-items: center;
 		overflow: hidden;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 7px;
-		background: #fff;
-
+		background: $background-white;
 		span {
 			padding-left: 9px;
-			color: var(--muted);
+			color: $sub-text-color;
 		}
-
 		input {
 			width: 100%;
 			min-width: 0;
@@ -576,377 +465,321 @@
 			box-shadow: none !important;
 		}
 	}
-
 	.tbl-wrap {
 		overflow: auto;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 9px;
 	}
-
 	table.vt {
 		width: 100%;
-		min-width: 640px;
+		min-width: 40rem;
 		border-collapse: collapse;
 	}
-
 	.vt {
 		th {
 			padding: 9px 8px;
-			border-bottom: 1px solid var(--border);
-			background: #fafafc;
-			color: var(--muted);
-			font-size: 10.5px;
+			border-bottom: 1px solid $border-color;
+			background: $background-muted;
+			color: $sub-text-color;
+			font-size: 0.656rem;
 			font-weight: 600;
 			letter-spacing: 0.07em;
 			text-align: left;
 			text-transform: uppercase;
 		}
-
 		td {
 			padding: 7px 8px;
-			border-bottom: 1px solid #f0f0f4;
+			border-bottom: 1px solid $border-color-soft;
 			vertical-align: middle;
 		}
-
 		tr:last-child td {
 			border-bottom: 0;
 		}
-
 		td input.c {
 			width: 100%;
-			min-width: 70px;
+			min-width: 4.375rem;
 			padding: 7px 9px;
-			border: 1px solid var(--border);
+			border: 1px solid $border-color;
 			border-radius: 7px;
 			outline: 0;
 		}
-
 		tr.sel > td {
-			background: #faf8ff;
+			background: $background-muted;
 		}
-
 		tr.off > td {
 			opacity: 0.5;
 		}
-
 		tr.off > td:nth-last-child(2),
 		tr.off > td:first-child {
 			opacity: 1;
 		}
-
 		.vname {
 			font-weight: 500;
 			white-space: nowrap;
-
 			.sub {
 				display: block;
-				color: var(--faint);
-				font-size: 11px;
+				color: $text-color-faint;
+				font-size: 0.688rem;
 				font-weight: 400;
 			}
 		}
 	}
-
 	.vthumb {
 		display: grid;
 		place-items: center;
 		overflow: hidden;
-		width: 36px;
-		height: 36px;
+		width: 2.25rem;
+		height: 2.25rem;
 		padding: 0;
-		border: 1px dashed var(--accent-line);
+		border: 1px dashed color-mix(in srgb, $theme-color 17%, $background-white);
 		border-radius: 7px;
-		background: var(--accent-soft);
-		color: var(--accent);
-		font-size: 16px;
-
+		background: color-mix(in srgb, $theme-color 6%, $background-white);
+		color: $theme-color;
+		font-size: 1rem;
 		img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
 		}
-
 		&.has {
 			border-style: solid;
-			border-color: var(--border);
+			border-color: $border-color;
 		}
 	}
-
 	.switch {
 		position: relative;
 		display: inline-block;
-		width: 32px;
-		height: 18px;
-
+		width: 2rem;
+		height: 1.125rem;
 		input {
 			width: 0;
 			height: 0;
 			opacity: 0;
 		}
-
 		i {
 			position: absolute;
 			inset: 0;
 			border-radius: 99px;
-			background: #d4d4dd;
+			background: $border-color-strong;
 			transition: 0.15s;
-
 			&::after {
 				content: "";
 				position: absolute;
 				top: 2px;
 				left: 2px;
-				width: 14px;
-				height: 14px;
+				width: 0.875rem;
+				height: 0.875rem;
 				border-radius: 50%;
-				background: #fff;
+				background: $background-white;
 				transition: 0.15s;
 			}
 		}
-
 		input:checked + i {
-			background: var(--accent);
+			background: $theme-color;
 		}
-
 		input:checked + i::after {
-			left: 16px;
+			left: 1rem;
 		}
-
 		input:focus-visible + i {
-			outline: 2px solid var(--accent);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 	}
-
 	.chev {
 		padding: 4px 6px;
 		border: 0;
 		border-radius: 5px;
 		background: none;
-		color: var(--muted);
-		font-size: 13px;
+		color: $sub-text-color;
+		font-size: 0.812rem;
 		transition: 0.15s;
-
 		&:hover {
-			background: var(--bg);
+			background: $background-color;
 		}
-
 		&.open {
 			transform: rotate(180deg);
 		}
 	}
-
 	tr.more td {
-		background: #fbfbfd;
+		background: $background-muted;
 	}
-
 	.more-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 12px;
+		gap: 0.75rem;
 		padding: 6px 4px;
-
 		.fld {
 			margin: 0;
 		}
 	}
-
 	.empty {
-		margin-top: 14px;
-		padding: 26px;
-		border: 1px dashed var(--border);
+		margin-top: 0.875rem;
+		padding: 1.625rem;
+		border: 1px dashed $border-color;
 		border-radius: 9px;
-		color: var(--muted);
+		color: $sub-text-color;
 		text-align: center;
 	}
-
 	.warn-line {
 		margin-top: 6px;
-		color: var(--warn);
-		font-size: 11.5px;
+		color: $color-warning;
+		font-size: 0.719rem;
 	}
-
 	.seg {
 		display: inline-flex;
 		overflow: hidden;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 7px;
-
 		button {
 			padding: 4px 9px;
 			border: 0;
-			background: #fff;
-			color: var(--muted);
-			font-size: 11.5px;
-
+			background: $background-white;
+			color: $sub-text-color;
+			font-size: 0.719rem;
 			&.on {
-				background: var(--accent-soft);
-				color: var(--accent);
+				background: color-mix(in srgb, $theme-color 6%, $background-white);
+				color: $theme-color;
 				font-weight: 600;
 			}
 		}
 	}
-
 	// ---------- image picker ----------
 	.vx-modal {
 		position: fixed;
-		z-index: 100100;
+		z-index: $z-modal;
 		inset: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 16px;
-		background: rgba(18, 12, 40, 0.45);
+		padding: 1rem;
+		background: color-mix(in srgb, $color-shadow 45%, transparent);
 	}
-
 	.mbox {
 		overflow: auto;
-		width: min(560px, 100%);
+		width: min(35rem, 100%);
 		max-height: 86vh;
 		border-radius: 12px;
-		background: #fff;
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+		background: $background-white;
+		box-shadow: 0 24px 60px color-mix(in srgb, $color-shadow 25%, transparent);
 		outline: 0;
 	}
-
 	.mhead {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 14px 18px;
-		border-bottom: 1px solid var(--border);
-
+		padding: 0.875rem 1.125rem;
+		border-bottom: 1px solid $border-color;
 		b {
-			font-size: 15px;
+			font-size: 0.938rem;
 		}
 	}
-
 	.mbody {
-		padding: 18px;
+		padding: 1.125rem;
 	}
-
 	.mfoot {
 		display: flex;
 		gap: 8px;
 		justify-content: flex-end;
-		padding: 12px 18px;
-		border-top: 1px solid var(--border);
+		padding: 0.75rem 1.125rem;
+		border-top: 1px solid $border-color;
 	}
-
 	.pick-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 10px;
+		gap: 0.625rem;
 	}
-
 	.pick {
 		position: relative;
 		overflow: hidden;
 		aspect-ratio: 1 / 1;
 		padding: 0;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 8px;
-		background: #fafafc;
-
+		background: $background-muted;
 		img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
 		}
-
 		&.on {
-			outline: 2.5px solid var(--accent);
+			outline: 2.5px solid $theme-color;
 			outline-offset: 1px;
 		}
-
 		&.up {
 			display: grid;
 			place-items: center;
-			border: 1.5px dashed var(--accent-line);
-			background: var(--accent-soft);
-			color: var(--accent);
+			border: 1.5px dashed color-mix(in srgb, $theme-color 17%, $background-white);
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
+			color: $theme-color;
 			font-weight: 500;
 			cursor: pointer;
 		}
 	}
-
 	.chk {
 		display: flex;
 		gap: 8px;
 		align-items: center;
-		margin-top: 14px;
-		font-size: 12.5px;
+		margin-top: 0.875rem;
+		font-size: 0.781rem;
 	}
-
 	// ---------- preview variant picker ----------
 	.pv-thumbs {
 		display: flex;
 		gap: 6px;
-		margin-bottom: 10px;
-
+		margin-bottom: 0.625rem;
 		button {
 			overflow: hidden;
-			width: 42px;
-			height: 42px;
+			width: 2.625rem;
+			height: 2.625rem;
 			padding: 0;
-			border: 1px solid var(--border);
+			border: 1px solid $border-color;
 			border-radius: 6px;
-			background: #fff;
-
+			background: $background-white;
 			&.on {
-				border-color: var(--accent);
-				box-shadow: 0 0 0 2px rgba(91, 43, 213, 0.18);
+				border-color: $theme-color;
+				box-shadow: 0 0 0 2px color-mix(in srgb, $color-shadow 18%, transparent);
 			}
 		}
-
 		img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
 		}
 	}
-
 	.pv-price {
 		display: flex;
 		gap: 8px;
 		align-items: baseline;
-		margin-bottom: 10px;
-		font-size: 16px;
+		margin-bottom: 0.625rem;
+		font-size: 1rem;
 		font-weight: 700;
-
 		s {
-			color: var(--faint);
-			font-size: 13px;
+			color: $text-color-faint;
+			font-size: 0.812rem;
 			font-weight: 400;
 		}
-
 		.none {
-			color: var(--faint);
-			font-size: 13px;
+			color: $text-color-faint;
+			font-size: 0.812rem;
 			font-weight: 400;
 		}
 	}
-
 	.pv-opt {
-		margin-bottom: 11px;
+		margin-bottom: 0.688rem;
 	}
-
 	.pv-ol {
 		margin-bottom: 6px;
-		color: var(--muted);
-		font-size: 12px;
-
+		color: $sub-text-color;
+		font-size: 0.75rem;
 		b {
-			color: var(--text);
+			color: $text-color;
 		}
 	}
-
 	.pv-sws {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 7px;
 	}
-
 	.pv-sw {
 		position: relative;
 		padding: 2px;
@@ -954,31 +787,26 @@
 		border-radius: var(--shape);
 		background: none;
 		box-shadow: 0 0 0 1.5px transparent;
-
 		&.on {
-			box-shadow: 0 0 0 2px var(--accent);
+			box-shadow: 0 0 0 2px $theme-color;
 		}
 	}
-
 	.pv-btn {
 		position: relative;
-		min-width: 38px;
-		padding: 5px 12px;
-		border: 1px solid var(--border);
+		min-width: 2.375rem;
+		padding: 5px 0.75rem;
+		border: 1px solid $border-color;
 		border-radius: 7px;
-		background: #fff;
-		font-size: 12px;
-
+		background: $background-white;
+		font-size: 0.75rem;
 		&.on {
-			border-color: var(--text);
-			background: var(--text);
-			color: #fff;
+			border-color: $text-color;
+			background: $text-color;
+			color: $color-on-accent;
 		}
 	}
-
 	.na {
 		opacity: 0.4;
-
 		&::after {
 			content: "";
 			position: absolute;
@@ -986,66 +814,55 @@
 			right: 3px;
 			left: 3px;
 			height: 1.5px;
-			background: #888;
+			background: $text-color-faint;
 			transform: rotate(-35deg);
 		}
 	}
-
 	.pv-sel {
 		width: 100%;
 		max-width: none;
 		padding: 7px 9px;
-		border: 1px solid var(--border);
+		border: 1px solid $border-color;
 		border-radius: 7px;
-		background: #fff;
+		background: $background-white;
 	}
-
 	.pv-stock {
-		margin: 2px 0 10px;
-		font-size: 12px;
-
+		margin: 2px 0 0.625rem;
+		font-size: 0.75rem;
 		&.ok {
-			color: var(--ok);
+			color: $color-success;
 		}
-
 		&.no {
-			color: var(--err);
+			color: $color-error;
 		}
-
 		&.mid {
-			color: var(--warn);
+			color: $color-warning;
 		}
 	}
-
 	.pv-cta {
 		justify-content: center;
 		width: 100%;
 	}
-
 	@media (max-width: 1100px) {
 		.more-grid {
 			grid-template-columns: 1fr 1fr;
 		}
 	}
-
 	@media (max-width: 782px) {
 		.vsteps {
 			grid-template-columns: 1fr;
 		}
 	}
 }
-
 // The save check pulses the Variants card (outside `.vx`).
 .vx-flash {
 	animation: vx-flash 1.2s;
 }
-
 @keyframes vx-flash {
 	0% {
-		box-shadow: 0 0 0 0 rgba(91, 43, 213, 0.5);
+		box-shadow: 0 0 0 0 color-mix(in srgb, $color-shadow 50%, transparent);
 	}
-
 	100% {
-		box-shadow: 0 0 0 14px rgba(91, 43, 213, 0);
+		box-shadow: 0 0 0 14px transparent;
 	}
 }

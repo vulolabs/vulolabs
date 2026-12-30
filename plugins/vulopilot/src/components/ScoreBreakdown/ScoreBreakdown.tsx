@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import './ScoreBreakdown.scss';
+import { ButtonInput } from '@zyra/components';
 
 /** good ≥ 70, warn ≥ 40, bad below - the bands every SEO & Visibility score uses. */
 export type ScoreBand = 'good' | 'warn' | 'bad';
@@ -110,9 +111,9 @@ const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreak
 					return (
 						<li key={row.key}>
 							{row.onClick ? (
-								<button type="button" className="vp-breakdown-row" onClick={row.onClick}>
+								<ButtonInput unstyled type="button" className="vp-breakdown-row" onClick={row.onClick}>
 									{body}
-								</button>
+								</ButtonInput>
 							) : (
 								<div className="vp-breakdown-row">{body}</div>
 							)}

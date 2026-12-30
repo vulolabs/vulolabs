@@ -12,7 +12,6 @@ export interface ChatComposerCardProps<TTurn = unknown> {
 	/** Passed straight through to CardComponent's own `desc`. */
 	cardDesc?: ReactNode;
 	cardAction?: ReactNode;
-	cardClassName?: string;
 	/** Wraps the body in AiCopilotGuard (the shared "AI Copilot is turned off" fallback). */
 	guarded?: boolean;
 	/** A custom header rendered above everything else, for cards whose title isn't a plain CardComponent `title`. */
@@ -45,7 +44,6 @@ const ChatComposerCard = <TTurn,>({
 	cardTitleIcon,
 	cardDesc,
 	cardAction,
-	cardClassName,
 	guarded = false,
 	header,
 	welcome,
@@ -122,11 +120,11 @@ const ChatComposerCard = <TTurn,>({
 
 	return (
 		<CardComponent
+			className="ai-card-wrapper"
 			title={cardTitle}
 			titleIcon={cardTitleIcon}
 			desc={cardDesc}
 			action={cardAction}
-			className={`${cardClassName} ai-card-wrapper`}
 		>
 			<div className='chat-composer-body'>
 				{guarded ? <AiCopilotGuard>{body}</AiCopilotGuard> : body}

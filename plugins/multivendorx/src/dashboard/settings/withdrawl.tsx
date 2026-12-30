@@ -4,7 +4,7 @@ import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { FormGroupComponent, FormGroupWrapperComponent, NoticeManager } from '@zyra/components';
-import { TextInput, ToggleInput } from '@zyra/inputs';
+import { ButtonInput, TextInput, ToggleInput } from '@zyra/inputs';
 import {
 	ConnectComponentsProvider,
 	ConnectAccountOnboarding,
@@ -252,15 +252,16 @@ const Withdrawl: React.FC = () => {
 									className="form-group-wrapper"
 									key={field.key || index}
 								>
-									<button
-										type="button"
-										className="admin-btn btn-purple-bg"
-										onClick={() =>
-											handleButtonClick(field, formData)
-										}
-									>
-										{__(field.label, 'dc-woocommerce-multi-vendor')}
-									</button>
+									<ButtonInput
+										position="left"
+										buttons={[
+											{
+												text: __(field.label, 'dc-woocommerce-multi-vendor'),
+												onClick: () =>
+													handleButtonClick(field, formData),
+											},
+										]}
+									/>
 								</div>
 							);
 						}

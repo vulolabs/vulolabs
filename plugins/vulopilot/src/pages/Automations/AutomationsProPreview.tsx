@@ -1,4 +1,6 @@
 import { __ } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 
 export const CUSTOM_AUTOMATIONS = {
 	title: __('Custom automations', 'vulopilot'),
@@ -48,39 +50,30 @@ const EXAMPLES = [
  * tells you about Pro.
  */
 const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => (
-	<section className="vp-card vp-auto-pro">
-		<div className="vp-auto-pro-intro">
-			<span className="vp-auto-pro-tag">
-				<i className="adminfont-pro-tag" aria-hidden="true" />
-				{__('VuloPilot Pro', 'vulopilot')}
-			</span>
-			<h3>{__('Create your own automations', 'vulopilot')}</h3>
-			<p>
-				{__(
-					'Choose what starts it and what happens next. VuloPilot then handles it for you, every time.',
-					'vulopilot'
-				)}
-			</p>
-			<ul className="vp-auto-pro-points">
-				{POINTS.map((point) => (
-					<li key={point.text}>
-						<i className={`adminfont-${point.icon}`} aria-hidden="true" />
-						{point.text}
-					</li>
-				))}
-			</ul>
-			<button type="button" className="vp-auto-pro-cta" onClick={onLearnMore}>
-				{__('See what Pro adds', 'vulopilot')}
-				<i className="adminfont-arrow-right" aria-hidden="true" />
-			</button>
-		</div>
+	<CardComponent
+		titleIcon="pro-tag"
+		title={__('Create your own automations', 'vulopilot')}
+		desc={__('Choose what starts it and what happens next. VuloPilot then handles it for you, every time.', 'vulopilot')}
+		badges={[{ text: __('VuloPilot Pro', 'vulopilot') }]}
+		action={
+			<ButtonInput buttons={[{ text: __('See what Pro adds', 'vulopilot'), icon: 'arrow-right', color: 'primary', onClick: onLearnMore }]} />
+		}
+	>
+		<ul className="vp-auto-pro-points">
+			{POINTS.map((point) => (
+				<li key={point.text}>
+					<i className={`adminfont-${point.icon}`} aria-hidden="true" />
+					{point.text}
+				</li>
+			))}
+		</ul>
 
 		<div className="vp-auto-pro-examples">
 			<span className="vp-auto-pro-eyebrow">{__('For example', 'vulopilot')}</span>
 			<ul>
 				{EXAMPLES.map((example) => (
 					<li key={example.name}>
-						<span className={`vp-icon is-sm ${example.tone}`} aria-hidden="true">
+						<span className={`zyra-icon is-sm ${example.tone}`} aria-hidden="true">
 							<i className={`adminfont-${example.icon}`} />
 						</span>
 						<div>
@@ -98,7 +91,7 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 				))}
 			</ul>
 		</div>
-	</section>
+	</CardComponent>
 );
 
 export default AutomationsProPreview;

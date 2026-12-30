@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, ButtonInput } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
 	formatDate,
@@ -267,16 +267,16 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 						actions: (
 							<>
 								{onAddStore && (
-									<button
+									<ButtonInput unstyled
 										type="button"
-										className="mvx-locked-button"
+										className="zyra-locked-button"
 										onClick={onAddStore}
 									>
 										{__('Add a store', 'dc-woocommerce-multi-vendor')}
-									</button>
+									</ButtonInput>
 								)}
 								<a
-									className="mvx-locked-link"
+									className="zyra-locked-link"
 									href="#&tab=settings&subtab=registration"
 								>
 									{__('Set up registration', 'dc-woocommerce-multi-vendor')}

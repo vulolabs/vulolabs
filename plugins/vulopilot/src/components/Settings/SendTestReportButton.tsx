@@ -3,10 +3,9 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeComponent, PopupComponent } from '@zyra/components';
+import { NoticeComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { formatWpDate } from '../../services/formatWpDate';
-import ShowProPopup from '../Popup/Popup';
 
 interface TestReportResult {
 	success: boolean;
@@ -64,15 +63,17 @@ const SendTestReportButton = () => {
 				<ButtonInput
 					wrapperClass="send-test-report-button-input"
 					position="left"
-					buttons={{
-						color: 'text-purple',
-						rightIcon: 'send',
-						text: isSending
-							? __('Sending…', 'vulopilot')
-							: __('Send Test Report', 'vulopilot'),
-						disabled: isSending,
-						onClick: isPro ? sendTestReport : () => setIsProPopupOpen(true),
-					}}
+					buttons={[
+						{
+							color: 'text-primary',
+							rightIcon: 'send',
+							text: isSending
+								? __('Sending…', 'vulopilot')
+								: __('Send Test Report', 'vulopilot'),
+							disabled: isSending,
+							onClick: isPro ? sendTestReport : () => setIsProPopupOpen(true),
+						},
+					]}
 				/>
 			</div>
 
@@ -85,7 +86,7 @@ const SendTestReportButton = () => {
 					height="auto"
 					position="lightbox"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>,
 				document.body
 			)}

@@ -86,15 +86,17 @@ const RecentContentCard = () => {
 					activePostId={analyzingId}
 					headerAction={
 						<ButtonInput
-							buttons={{
-								text: __('View All', 'vulopilot'),
-								rightIcon: 'arrow-right',
-								color: 'text-purple',
-								onClick: (e: { preventDefault: () => void }) => {
-									e.preventDefault();
-									window.location.href = `${vulopilotAppLocalizer.site_url}/wp-admin/edit.php`;
+							buttons={[
+								{
+									text: __('View All', 'vulopilot'),
+									rightIcon: 'arrow-right',
+									color: 'text-primary',
+									onClick: (e: { preventDefault: () => void }) => {
+										e.preventDefault();
+										window.location.href = `${vulopilotAppLocalizer.site_url}/wp-admin/edit.php`;
+									},
 								},
-							}}
+							]}
 						/>
 					}
 				/>

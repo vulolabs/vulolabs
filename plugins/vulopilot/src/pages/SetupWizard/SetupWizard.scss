@@ -1,5 +1,5 @@
+@use '../../components/config' as *;
 // The wizard's page, rail, step pane, actions and done screen come from zyra's SetupWizardComponent.
-
 // Same progress-row visuals MigrationPanel.scss already defines (import on this module's own
 // bundle too, since SetupWizard.tsx is a separate page chunk that doesn't otherwise load it).
 .sequential-task-executor {
@@ -7,7 +7,6 @@
 	flex-direction: column;
 	width: 100%;
 	padding: 0.75rem 0 0;
-
 	.sequential-task {
 		position: relative;
 		display: flex;
@@ -17,7 +16,6 @@
 		padding: 0.625rem 0;
 		font-size: 0.95rem;
 		font-weight: 500;
-
 		&::after {
 			position: absolute;
 			bottom: 0;
@@ -25,61 +23,53 @@
 			width: 0;
 			height: 0.125rem;
 			content: '';
-			background-color: #7c3aed;
+			background-color: $theme-color;
 		}
-
 		&.running::after {
 			width: 60%;
 			animation: vulopilot-setup-wizard-progress 1.4s ease-in-out infinite alternate;
 		}
-
 		.status-wrapper {
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
 			font-weight: 400;
-			color: #6b7280;
+			color: $sub-text-color;
 		}
 	}
 }
-
 @keyframes vulopilot-setup-wizard-progress {
 	from {
 		left: 0;
 		width: 10%;
 	}
-
 	to {
 		left: 60%;
 		width: 40%;
 	}
 }
-
 .multivendorx-loader {
 	display: inline-block;
 	width: 1rem;
 	aspect-ratio: 1;
-	--c: no-repeat radial-gradient(farthest-side, #7c3aed 92%, #0000);
 	background:
-		var(--c) 50% 0,
-		var(--c) 50% 100%,
-		var(--c) 100% 50%,
-		var(--c) 0 50%;
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 0,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 100%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 100% 50%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 0 50%;
 	background-size: 0.3125rem 0.3125rem;
 	animation: vulopilot-setup-wizard-loader 1s infinite;
 	position: relative;
-
 	&::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		margin: 0.09375rem;
-		background: repeating-conic-gradient(#0000 0 35deg, #7c3aed 0 90deg);
-		mask: radial-gradient(farthest-side, #0000 calc(100% - 0.09375rem), #000 0);
+		background: repeating-conic-gradient(transparent 0 35deg, $theme-color 0 90deg);
+		mask: radial-gradient(farthest-side, transparent calc(100% - 0.09375rem), $color-shadow 0);
 		border-radius: 50%;
 	}
 }
-
 @keyframes vulopilot-setup-wizard-loader {
 	100% {
 		transform: rotate(0.5turn);

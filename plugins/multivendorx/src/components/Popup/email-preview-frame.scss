@@ -1,0 +1,8 @@
+@use '../config.scss' as *;
+// EmailTemplateField.tsx's plain (not dimmed/locked) preview, shown once VuloMail is active.
+.mvx-email-preview-frame {
+	margin-bottom: 1rem;
+	border: 1px solid $border-color;
+	border-radius: $border-radius-md;
+	overflow: hidden;
+}

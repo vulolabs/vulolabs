@@ -1,85 +1,16 @@
 @use '../../config' as *;
-
 .site-identity-title-formats {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 }
-
-.site-identity-showing-badge {
-	display: flex;
-	justify-content: flex-end;
-	margin-bottom: 0.5rem;
-}
-
 .site-identity-separator-action {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-
 	label {
 		font-size: 0.85rem;
 		color: $sub-text-color;
 		white-space: nowrap;
-	}
-}
-
-.site-identity-preview-list {
-	.tags {
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-		flex-wrap: wrap;
-	}
-}
-
-.site-identity-preview-desc-block {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-}
-
-.site-identity-preview-url {
-	font-size: 0.8rem;
-	color: $sub-text-color;
-	overflow-wrap: anywhere;
-}
-
-.site-identity-preview-title {
-	font-size: 0.95rem;
-	font-weight: 500;
-	color: $theme-color;
-}
-
-.site-identity-preview-desc {
-	font-size: 0.85rem;
-	color: $sub-text-color;
-}
-
-.site-identity-preview-desc-tags {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-top: 0.125rem;
-}
-
-.site-identity-variables-list {
-	.item {
-		cursor: pointer;
-
-		&:hover {
-			background: color-mix(in srgb, $theme-color 6%, transparent);
-		}
-	}
-
-	.item-title {
-		color: $theme-color;
-	}
-}
-
-.site-identity-tips-list {
-	.item-title {
-		font-size: 0.85rem;
-		color: $text-color;
 	}
 }

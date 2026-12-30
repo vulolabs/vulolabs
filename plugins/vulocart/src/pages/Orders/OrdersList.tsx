@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
 import { downloadCSV } from '../../services/utils';
@@ -118,7 +118,7 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -128,20 +128,22 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Fulfillment', 'vulocart' ) }</span>
-					<select value={ fulfillment } onChange={ ( event ) => setFulfillment( event.target.value ) }>
-						{ FULFILLMENT_STATUS_OPTIONS.map( ( option ) => (
-							<option key={ option.value } value={ option.value }>{ option.label }</option>
-						) ) }
-					</select>
+					<SelectInput
+						type="single-select"
+						value={ fulfillment }
+						options={ FULFILLMENT_STATUS_OPTIONS.map( ( option ) => ( { value: option.value, label: option.label } ) ) }
+						onChange={ ( value ) => setFulfillment( String( value ) ) }
+					/>
 				</label>
 
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Payment', 'vulocart' ) }</span>
-					<select value={ payment } onChange={ ( event ) => setPayment( event.target.value ) }>
-						{ PAYMENT_STATUS_OPTIONS.map( ( option ) => (
-							<option key={ option.value } value={ option.value }>{ option.label }</option>
-						) ) }
-					</select>
+					<SelectInput
+						type="single-select"
+						value={ payment }
+						options={ PAYMENT_STATUS_OPTIONS.map( ( option ) => ( { value: option.value, label: option.label } ) ) }
+						onChange={ ( value ) => setPayment( String( value ) ) }
+					/>
 				</label>
 
 				{ error && <p className="vulocart-qe-error" role="alert">{ error }</p> }
@@ -450,7 +452,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						{
 							label: __( 'Export', 'vulocart' ),
 							icon: 'download',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => downloadAllCSV( lastQuery.current ),
 						},
 						{

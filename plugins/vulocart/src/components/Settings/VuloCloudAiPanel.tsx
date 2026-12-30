@@ -7,6 +7,7 @@ import {
 	SectionComponent,
 	NoticeManager,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import './vulocloud-ai-panel.scss';
@@ -175,9 +176,9 @@ const VuloCloudAiPanel = () => {
 							</div>
 							<div className="vc-connect-action">
 								{ ! status.connected ? (
-									<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'link', text: isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ), onClick: handleConnect, disabled: isConnecting } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'link', text: isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ), onClick: handleConnect, disabled: isConnecting } ] } />
 								) : (
-									<ButtonInput wrapperClass="is-inline" buttons={ { text: isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ), color: 'red', onClick: () => setConfirmDisconnect( true ), disabled: isDisconnecting } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ [ { text: isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ), color: 'danger', onClick: () => setConfirmDisconnect( true ), disabled: isDisconnecting } ] } />
 								) }
 							</div>
 						</div>
@@ -186,20 +187,14 @@ const VuloCloudAiPanel = () => {
 				</div>
 			</div>
 			<PopupComponent position="lightbox" open={ confirmDisconnect } onClose={ () => setConfirmDisconnect( false ) } width={ 31.25 } height="auto">
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red"></i>
-					<div className="title">{ __( 'Disconnect VuloCloud', 'vulocart' ) }</div>
-					<div className="desc">
-						{ __( 'Disconnect this site from VuloCloud? AI features will stop working until you connect again.', 'vulocart' ) }
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={ [
-							{ icon: 'close', text: __( 'Cancel', 'vulocart' ), color: 'red', onClick: () => setConfirmDisconnect( false ) },
-							{ icon: 'delete', text: __( 'Disconnect', 'vulocart' ), onClick: handleDisconnect },
-						] }
-					/>
-				</div>
+				<ConfirmPopupComponent
+					title={ __( 'Disconnect VuloCloud', 'vulocart' ) }
+					message={ __( 'Disconnect this site from VuloCloud? AI features will stop working until you connect again.', 'vulocart' ) }
+					confirmText={ __( 'Disconnect', 'vulocart' ) }
+					cancelText={ __( 'Cancel', 'vulocart' ) }
+					onConfirm={ handleDisconnect }
+					onCancel={ () => setConfirmDisconnect( false ) }
+				/>
 			</PopupComponent>
 		</>
 	);

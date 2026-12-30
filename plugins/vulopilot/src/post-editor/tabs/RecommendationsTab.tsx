@@ -72,6 +72,14 @@ export default function RecommendationsTab( { onNavigate, onDismiss }: Recommend
 					<ul className="vulopilot-seo-checklist__list">
 						{ actionableRules.map( ( rule ) => (
 							<li
+								role="button"
+								tabIndex={0}
+								onKeyDown={(event) => {
+									if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+										event.preventDefault();
+										(event.currentTarget as HTMLElement).click();
+									}
+								}}
 								key={ rule.rule_id }
 								className="vulopilot-seo-checklist__item vulopilot-seo-checklist__item--clickable"
 								onClick={ () => onNavigate?.( 'content-analysis' ) }
@@ -95,6 +103,14 @@ export default function RecommendationsTab( { onNavigate, onDismiss }: Recommend
 					<ul className="vulopilot-seo-checklist__list">
 						{ geoSuggestions.map( ( suggestion, index ) => (
 							<li
+								role="button"
+								tabIndex={0}
+								onKeyDown={(event) => {
+									if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+										event.preventDefault();
+										(event.currentTarget as HTMLElement).click();
+									}
+								}}
 								key={ index }
 								className="vulopilot-seo-checklist__item vulopilot-seo-checklist__item--clickable"
 								onClick={ () => onNavigate?.( 'geo' ) }

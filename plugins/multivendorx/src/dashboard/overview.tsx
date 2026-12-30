@@ -292,7 +292,7 @@ const Overview: React.FC<OverviewProps> = () => {
 											formatCurrency(value)
 										}
 										contentStyle={{
-											backgroundColor: '#fff',
+											backgroundColor: 'var(--color-on-accent)',
 											borderRadius: '8px',
 											border: '1px solid #ddd',
 										}}

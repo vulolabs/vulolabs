@@ -2,9 +2,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
-import ShowProPopup from '../Popup/Popup';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
 import FieldError from '../FieldError/FieldError';
@@ -129,15 +128,17 @@ const GoogleServiceCard = ( {
 
 			<div className="gsc-card-actions">
 				<ButtonInput
-					buttons={ {
-						text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
-						icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
-						color: isConnected || isExpanded ? 'border-purple' : undefined,
-						onClick: onManage,
-					} }
+					buttons={ [
+						{
+							text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
+							icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
+							color: isConnected || isExpanded ? 'border-primary' : undefined,
+							onClick: onManage,
+						},
+					] }
 				/>
 				<div className="gsc-service-menu">
-					<button
+					<ButtonInput unstyled
 						type="button"
 						className="gsc-icon-button"
 						onClick={ onToggleMenu }
@@ -145,16 +146,16 @@ const GoogleServiceCard = ( {
 						aria-expanded={ isMenuOpen }
 					>
 						<i className="adminfont-more-vertical" />
-					</button>
+					</ButtonInput>
 					{ isMenuOpen && (
 						<div className="gsc-service-menu-dropdown">
-							<button type="button" onClick={ onTest }>
+							<ButtonInput unstyled type="button" onClick={ onTest }>
 								{ __( 'Test connection', 'vulopilot' ) }
-							</button>
+							</ButtonInput>
 							{ isConnected && (
-								<button type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
+								<ButtonInput unstyled type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
 									{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
-								</button>
+								</ButtonInput>
 							) }
 						</div>
 					) }
@@ -302,7 +303,7 @@ const GoogleServicesPanel = () => {
 		return () => observer.disconnect();
 	}, [] );
 	/**
-	 * Shown via the `confirmMode` popup below instead of `window.confirm()`. `'all'` confirms the
+	 * Shown via the confirmation popup below instead of `window.confirm()`. `'all'` confirms the
 	 * shared account disconnect; any other value confirms unlinking just that one service.
 	 */
 	const [ confirmDisconnectTarget, setConfirmDisconnectTarget ] = useState<null | 'all' | keyof TestResults>( null );
@@ -415,12 +416,12 @@ const GoogleServicesPanel = () => {
 		).then( ( response ) => setGa4Streams( response ?? [] ) );
 	}, [ selectedPropertyId ] );
 
-	/** Opens the `confirmMode` popup for the shared account disconnect. */
+	/** Opens the confirmation popup for the shared account disconnect. */
 	const disconnectAndResetPickers = () => {
 		setConfirmDisconnectTarget( 'all' );
 	};
 
-	/** Opens the `confirmMode` popup for unlinking just one service. */
+	/** Opens the confirmation popup for unlinking just one service. */
 	const disconnectServiceConfirm = ( service: keyof TestResults ) => {
 		setConfirmDisconnectTarget( service );
 	};
@@ -579,47 +580,35 @@ const GoogleServicesPanel = () => {
 		return (
 			<div className="gsc-panel">
 				{ ! status.has_broker ? (
-					<div className="gsc-connect-card is-unavailable">
-						<span className="gsc-connect-icon">
-							<i className="adminfont-error" />
-						</span>
-						<div className="gsc-connect-body">
-							<div className="gsc-connect-title">{ __( 'Google Connect isn’t available yet', 'vulopilot' ) }</div>
-							<p className="gsc-connect-desc">
-								{ __(
-									'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
-									'vulopilot'
-								) }
-							</p>
-						</div>
-					</div>
+					<CardComponent
+						titleIcon="error"
+						title={ __( 'Google Connect isn’t available yet', 'vulopilot' ) }
+						desc={ __(
+							'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
+							'vulopilot'
+						) }
+					/>
 				) : (
-					<div className="gsc-connect-card">
-						<div className="gsc-connect-head">
-							<span className="gsc-connect-icon">
-								<i className="adminfont-google" />
-							</span>
-							<div className="gsc-connect-body">
-								<div className="gsc-connect-title">{ __( 'Connect your Google account', 'vulopilot' ) }</div>
-								<p className="gsc-connect-desc">
-									{ __(
-										'One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest.',
-										'vulopilot'
-									) }
-								</p>
-							</div>
-							<div className="gsc-connect-cta">
-								<ButtonInput
-									buttons={ {
+					<CardComponent
+						titleIcon="google"
+						title={ __( 'Connect your Google account', 'vulopilot' ) }
+						desc={ __(
+							'One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest.',
+							'vulopilot'
+						) }
+						action={
+							<ButtonInput
+								buttons={ [
+									{
 										text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
 										icon: 'google',
 										onClick: handleConnect,
 										disabled: isConnecting,
-									} }
-								/>
-							</div>
-						</div>
-
+									},
+								] }
+							/>
+						}
+					>
 						<ul className="gsc-benefit-grid">
 							{ BENEFITS.map( ( benefit ) => (
 								<li key={ benefit }>
@@ -630,7 +619,7 @@ const GoogleServicesPanel = () => {
 						</ul>
 
 						{ connectError && <FieldError variant="block">{ connectError }</FieldError> }
-					</div>
+					</CardComponent>
 				) }
 			</div>
 		);
@@ -667,15 +656,15 @@ const GoogleServicesPanel = () => {
 					) }
 				</div>
 				<div className="gsc-account-actions">
-					<button type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
+					<ButtonInput unstyled type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
 						<i className="adminfont-refresh" />
 						{ __( 'Test all', 'vulopilot' ) }
-					</button>
-					<button type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
+					</ButtonInput>
+					<ButtonInput unstyled type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
 						<i className="adminfont-google" />
 						{ isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Reconnect', 'vulopilot' ) }
-					</button>
-					<button
+					</ButtonInput>
+					<ButtonInput unstyled
 						type="button"
 						className="gsc-text-button is-destructive"
 						onClick={ disconnectAndResetPickers }
@@ -683,7 +672,7 @@ const GoogleServicesPanel = () => {
 					>
 						<i className="adminfont-close" />
 						{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
-					</button>
+					</ButtonInput>
 				</div>
 
 				{ testResults && (
@@ -1048,28 +1037,27 @@ const GoogleServicesPanel = () => {
 				height="auto"
 			>
 				{ 'all' === confirmDisconnectTarget ? (
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={ __( 'Disconnect Google Account', 'vulopilot' ) }
-						confirmMessage={ __(
+						message={ __(
 							'Disconnect your Google account? Search Console, Analytics, AdSense, and Tag Manager share one connection, so all four are disconnected and their saved settings and synced data are deleted.',
 							'vulopilot'
 						) }
-						confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
-						confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+						confirmText={ __( 'Disconnect', 'vulopilot' ) }
+						cancelText={ __( 'Cancel', 'vulopilot' ) }
 						onConfirm={ confirmDisconnect }
 						onCancel={ () => setConfirmDisconnectTarget( null ) }
+						confirmIcon="link"
 					/>
 				) : (
 					confirmDisconnectTarget && (
-						<ShowProPopup
-							confirmMode
+						<ConfirmPopupComponent
 							title={ sprintf(
 								/* translators: %s: the one service being unlinked, e.g. "Tag Manager". */
 								__( 'Disconnect %s', 'vulopilot' ),
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
-							confirmMessage={ sprintf(
+							message={ sprintf(
 								/* translators: %1$s: the one service being unlinked, e.g. "Tag Manager". */
 								__(
 									'Unlink %1$s? Its saved settings and synced data are deleted. Your Google account stays connected for the other services, and you can reconnect %1$s at any time.',
@@ -1077,10 +1065,11 @@ const GoogleServicesPanel = () => {
 								),
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
-							confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
-							confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+							confirmText={ __( 'Disconnect', 'vulopilot' ) }
+							cancelText={ __( 'Cancel', 'vulopilot' ) }
 							onConfirm={ () => confirmDisconnectService( confirmDisconnectTarget ) }
 							onCancel={ () => setConfirmDisconnectTarget( null ) }
+							confirmIcon="link"
 						/>
 					)
 				) }
