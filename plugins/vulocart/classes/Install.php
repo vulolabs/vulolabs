@@ -322,7 +322,7 @@ class Install {
 
     /**
      * Creates `vulocart_customers`/`vulocart_customer_addresses`/`vulocart_customer_notes` (one customer per email, see
-     * Customer\Customer).
+     * Customer\CustomerService's own docblock).
      *
      * @return void
      */

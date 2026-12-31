@@ -18,7 +18,7 @@ use VuloCart\Checkout\CheckoutService;
 use VuloCart\Checkout\ConfirmationRest;
 use VuloCart\Checkout\OrderReviewService;
 use VuloCart\Checkout\WPDBCheckoutSessionRepository;
-use VuloCart\Customer\CustomerManager;
+use VuloCart\Customer\CustomerService;
 use VuloCart\Downloads\DownloadsManager;
 use VuloCart\Order\OrderManager;
 use VuloCart\Payment\PaymentManager;
@@ -219,7 +219,7 @@ final class VuloCart {
         // build on them.
         $this->container['cart']         = new CartManager();
         $this->container['order']        = new OrderManager();
-        $this->container['customer']     = new CustomerManager();
+        $this->container['customer']     = new CustomerService();
         $this->container['address']      = new AddressService();
         $this->container['payment']      = new PaymentManager();
         $this->container['review']       = new OrderReviewService();

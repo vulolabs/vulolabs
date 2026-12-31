@@ -151,12 +151,10 @@ Categories, brands, collections and tags.
 | Class | File | Purpose |
 |---|---|---|
 | `VuloCart\Customer\AccountRest` | `classes/Customer/AccountRest.php` | The customer account page's routes: tabs, a tab's content, the customer's orders. For the signed-in customer only |
-| `VuloCart\Customer\CustomerService` | `classes/Customer/CustomerService.php` | Where Customer business logic lives - Rest calls only this class |
-| `VuloCart\Customer\Customer` | `classes/Customer/Customer.php` | The persistent profile this module previously deliberately didn't have (CustomerManager.php's own pre-existing docblock explained why a snapshot-only model was enough until now) - every downstream feature this plugin pair's own… |
+| `VuloCart\Customer\CustomerService` | `classes/Customer/CustomerService.php` | Customer, part of the store core (not a module): customer records, address books and notes. Every order dispatches `vulocart_order_created`; this class then finds or creates the customer and updates their order count and lifetime spend. A customer is a plain array, not an object: it has no behavior of its own |
 | `VuloCart\Customer\WPDBAddressRepository` | `classes/Customer/WPDBAddressRepository.php` | Owns `vulocart_customer_addresses` - the real address book `Checkout\AddressService`'s own docblock (pre-dating this pass) explicitly said this plugin didn't have yet |
 | `VuloCart\Customer\WPDBCustomerRepository` | `classes/Customer/WPDBCustomerRepository.php` | The only class in this codebase that runs SQL against `vulocart_customers` - same "one repository owns the raw SQL for its own table" convention `Order\WPDBOrderRepository` already establishes |
 | `VuloCart\Customer\WPDBNoteRepository` | `classes/Customer/WPDBNoteRepository.php` | Owns `vulocart_customer_notes` - admin-only internal notes about a customer (never shown to the customer themselves), same role `vulocart-pro`'s own order notes (classes/Orders/Notes) play for an Order |
-| `VuloCart\Customer\CustomerManager` | `classes/Customer/CustomerManager.php` | Every order dispatches `vulocart_order_created`; this module then finds or creates the customer and updates their order count and lifetime spend |
 | `VuloCart\Customer\Rest` | `classes/Customer/Rest.php` | `GET /customer/me` is public (it prefills the checkout) |
 
 ## `classes/Downloads`

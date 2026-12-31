@@ -120,7 +120,7 @@ class AddressService extends \WP_REST_Controller {
     }
 
     /**
-     * Registers its own checkout step - see Customer/CustomerManager.php's own
+     * Registers its own checkout step - see Customer/CustomerService.php's own
      * docblock on register_checkout_step() for what this mechanism is.
      *
      * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.

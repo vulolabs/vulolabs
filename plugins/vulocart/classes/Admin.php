@@ -246,7 +246,7 @@ class Admin {
 
     /**
      * Registers Customers as its own top-level admin menu, separate from the "VuloCart" menu (a customer is a stored
-     * entity, `Customer\Customer`).
+     * record, `Customer\CustomerService`'s own docblock).
      *
      * Pro modules extend the customer detail view through the `vulocart_customer_detail_sections` filter
      * (`src/pages/Customers/CustomerDetail.tsx`). Wishlist, saved carts, groups, segments, loyalty and communication

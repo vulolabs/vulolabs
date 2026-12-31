@@ -12,8 +12,18 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer CustomerService.
  *
- * Customer records, address books and notes: what the customer REST routes, the account page and the order hooks call
- * (`VuloCart()->customer_service`).
+ * Customer, part of the store core (not a module): customer records, addresses and notes, what the customer REST
+ * routes, the account page and the order hooks call (`VuloCart()->customer_service`). A customer (`array{id, email,
+ * wp_user_id, name, phone, total_orders, total_spent, last_order_at, created_at, updated_at}`) is one per email -
+ * keyed by `email` (unique in the customers table) rather than by WP user, because guests can check out; `wp_user_id`
+ * is filled in once the email is used by a signed-in account. `total_orders`, `total_spent` and `last_order_at` are
+ * stored columns, recounted from the orders whenever one of them changes (`WPDBCustomerRepository::refresh_totals()`).
+ * It's a plain array, built and read by this class and WPDBCustomerRepository only - neither has behavior of its own,
+ * so it doesn't need a class.
+ *
+ * Every order dispatches `vulocart_order_created`; this class then finds or creates the customer, recounts their order
+ * totals and saves a signed-in shopper's checkout addresses to their address book. It also adds the Customer step to
+ * the checkout, and recounts the totals when an order's payment or fulfillment status changes or the order is deleted.
  *
  * @since 1.0.0
  */
@@ -55,16 +65,73 @@ class CustomerService {
     private $notes;
 
     /**
-     * CustomerService constructor.
-     *
-     * @param WPDBCustomerRepository $customers Owns the customers table.
-     * @param WPDBAddressRepository  $addresses Owns the customer addresses table.
-     * @param WPDBNoteRepository     $notes     Owns the customer notes table.
+     * Creates the repositories and routes, adds the Customer checkout step, and keeps customer order totals up to
+     * date as orders change.
      */
-    public function __construct( WPDBCustomerRepository $customers, WPDBAddressRepository $addresses, WPDBNoteRepository $notes ) {
-        $this->customers = $customers;
-        $this->addresses = $addresses;
-        $this->notes     = $notes;
+    public function __construct() {
+        $this->customers = new WPDBCustomerRepository();
+        $this->addresses = new WPDBAddressRepository();
+        $this->notes     = new WPDBNoteRepository();
+
+        VuloCart()->customer_service = $this;
+
+        new Rest();
+        // The customer account page's routes (the `vulocart/account` block).
+        new AccountRest();
+        new Registration();
+
+        add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
+        add_action( 'vulocart_order_created', array( $this, 'maybe_record_order' ) );
+        add_action( 'vulocart_order_payment_status_changed', array( $this, 'maybe_refresh_totals' ) );
+        add_action( 'vulocart_order_fulfillment_status_changed', array( $this, 'maybe_refresh_totals' ) );
+        add_action( 'vulocart_order_deleted', array( $this, 'maybe_refresh_totals' ) );
+    }
+
+    /**
+     * Keeps a customer's totals in step with a status change on one of their orders.
+     *
+     * @param array{order: object} $payload Order\Order under the 'order' key.
+     * @return void
+     */
+    public function maybe_refresh_totals( $payload ) {
+        $this->refresh_for_order( $payload['order'] );
+    }
+
+    /**
+     * `vulocart_order_created`'s own listener.
+     *
+     * @param array{order: object} $payload Order\Order under the 'order' key.
+     * @return void
+     */
+    public function maybe_record_order( $payload ) {
+        $this->record_order( $payload['order'] );
+
+        // Only an order the shopper placed at the checkout: an order made in the admin or a renewal has no cart.
+        if ( ! empty( $payload['order']->cart_token ) ) {
+            try {
+                $this->remember_addresses( $payload['order'] );
+            } catch ( \Throwable $e ) {
+                // The order is placed (and maybe paid) by now; an address that could not be saved must not fail it.
+                unset( $e );
+            }
+        }
+    }
+
+    /**
+     * Adds the Customer step to the checkout (`vulocart_checkout_steps`).
+     *
+     * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.
+     * @return array<int, array<string, mixed>>
+     */
+    public function register_checkout_step( $steps ) {
+        $steps[] = array(
+            'id'        => 'customer',
+            'label'     => __( 'Customer', 'vulocart' ),
+            'order'     => 10,
+            'rest_base' => 'customer',
+        );
+
+        return $steps;
     }
 
     /**
@@ -115,9 +182,9 @@ class CustomerService {
      * Fetches one customer by id.
      *
      * @param int $id Customer id.
-     * @return Customer|null
+     * @return array|null
      */
-    public function get( int $id ): ?Customer {
+    public function get( int $id ): ?array {
         return $this->customers->find( $id );
     }
 
@@ -125,9 +192,9 @@ class CustomerService {
      * Fetches one customer by email.
      *
      * @param string $email A candidate email.
-     * @return Customer|null
+     * @return array|null
      */
-    public function get_by_email( string $email ): ?Customer {
+    public function get_by_email( string $email ): ?array {
         return $this->customers->find_by_email( $email );
     }
 
@@ -136,7 +203,7 @@ class CustomerService {
      * Customers list screen.
      *
      * @param array{page?: int, per_page?: int, search?: string} $args Pagination/filter args.
-     * @return array{data: Customer[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function list_customers( array $args = array() ): array {
         return $this->customers->paginate( $args );
@@ -153,21 +220,34 @@ class CustomerService {
      * @param string|null $name       Display name, if known.
      * @param string|null $phone      Phone number, if known.
      * @param int|null    $wp_user_id WP user id, if the request is logged in.
-     * @return Customer
+     * @return array
      */
-    public function find_or_create_by_email( string $email, $name = null, $phone = null, $wp_user_id = null ): Customer {
+    public function find_or_create_by_email( string $email, $name = null, $phone = null, $wp_user_id = null ): array {
         $existing = $this->customers->find_by_email( $email );
 
         if ( $existing ) {
             // The most recent name, phone and account win: they can change between orders.
-            $existing->name       = $name ? $name : $existing->name;
-            $existing->phone      = $phone ? $phone : $existing->phone;
-            $existing->wp_user_id = $wp_user_id ? $wp_user_id : $existing->wp_user_id;
+            $existing['name']       = $name ? $name : $existing['name'];
+            $existing['phone']      = $phone ? $phone : $existing['phone'];
+            $existing['wp_user_id'] = $wp_user_id ? $wp_user_id : $existing['wp_user_id'];
 
             return $this->customers->update( $existing );
         }
 
-        $customer = $this->customers->insert( new Customer( null, $email, $wp_user_id, $name, $phone ) );
+        $customer = $this->customers->insert(
+            array(
+                'id'            => null,
+                'email'         => $email,
+                'wp_user_id'    => $wp_user_id,
+                'name'          => $name,
+                'phone'         => $phone,
+                'total_orders'  => 0,
+                'total_spent'   => 0.0,
+                'last_order_at' => null,
+                'created_at'    => null,
+                'updated_at'    => null,
+            )
+        );
 
         do_action( 'vulocart_customer_created', array( 'customer' => $customer ) );
 
@@ -175,7 +255,7 @@ class CustomerService {
     }
 
     /**
-     * Finds or creates the order's customer and recounts their totals (`CustomerManager::maybe_record_order()`, on
+     * Finds or creates the order's customer and recounts their totals (`CustomerService::maybe_record_order()`, on
      * `vulocart_order_created`). An order without an email has no customer to key on, so it is skipped.
      *
      * @param object $order `Order\Order`.
@@ -193,7 +273,7 @@ class CustomerService {
             $order->customer_user_id
         );
 
-        $this->customers->refresh_totals( (string) $customer->email );
+        $this->customers->refresh_totals( (string) $customer['email'] );
     }
 
     /**
@@ -214,18 +294,18 @@ class CustomerService {
      *
      * @param int                  $id   Customer id.
      * @param array<string, mixed> $data Already-sanitized partial update (`name`/`phone`/`wp_user_id`).
-     * @return Customer|null Null if no customer with this id exists.
+     * @return array|null Null if no customer with this id exists.
      */
-    public function update_profile( int $id, array $data ): ?Customer {
+    public function update_profile( int $id, array $data ): ?array {
         $customer = $this->customers->find( $id );
 
         if ( ! $customer ) {
             return null;
         }
 
-        $customer->name       = array_key_exists( 'name', $data ) ? $data['name'] : $customer->name;
-        $customer->phone      = array_key_exists( 'phone', $data ) ? $data['phone'] : $customer->phone;
-        $customer->wp_user_id = array_key_exists( 'wp_user_id', $data ) ? $data['wp_user_id'] : $customer->wp_user_id;
+        $customer['name']       = array_key_exists( 'name', $data ) ? $data['name'] : $customer['name'];
+        $customer['phone']      = array_key_exists( 'phone', $data ) ? $data['phone'] : $customer['phone'];
+        $customer['wp_user_id'] = array_key_exists( 'wp_user_id', $data ) ? $data['wp_user_id'] : $customer['wp_user_id'];
 
         return $this->customers->update( $customer );
     }
@@ -354,7 +434,7 @@ class CustomerService {
         // The account page's customer goes by the account's email, which need not be the one given at the checkout.
         $email    = (string) $user->user_email;
         $customer = $this->customers->find_by_email( $email ) ?? $this->find_or_create_by_email( $email, (string) $user->display_name, null, (int) $user->ID );
-        $saved    = $this->addresses->list_for_customer( (int) $customer->id );
+        $saved    = $this->addresses->list_for_customer( (int) $customer['id'] );
         $places   = array(
             'is_default_shipping' => $order->shipping_address ? $order->shipping_address : ( $order->shipping_method ? $order->billing_address : null ),
             'is_default_billing'  => $order->billing_address,
@@ -378,7 +458,7 @@ class CustomerService {
             }
 
             if ( null === $match ) {
-                $saved[] = $this->add_address( (int) $customer->id, $entry + array( $default => $is_first ? 1 : 0 ) );
+                $saved[] = $this->add_address( (int) $customer['id'], $entry + array( $default => $is_first ? 1 : 0 ) );
             } elseif ( $is_first ) {
                 $saved[ $match ] = $this->addresses->update( (int) $saved[ $match ]['id'], array( $default => 1 ) ) ?? $saved[ $match ];
             }
@@ -504,7 +584,7 @@ class CustomerService {
      *
      * @param array<int, array{field: string, operator: string, value: mixed}> $criteria AND-combined criteria.
      * @param bool                                                             $only_count Whether to return just the count.
-     * @return array{data: Customer[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function find_matching( array $criteria, bool $only_count = false ): array {
         return $this->customers->find_matching( $criteria, $only_count );
@@ -514,15 +594,15 @@ class CustomerService {
      * A customer's lifetime numbers. The totals are stored columns (`WPDBCustomerRepository::refresh_totals()`); only
      * the average order value is worked out here.
      *
-     * @param Customer $customer A customer entity.
+     * @param array $customer A customer.
      * @return array{total_orders: int, total_spent: float, average_order_value: float, last_order_at: string|null}
      */
-    public function get_analytics( Customer $customer ): array {
+    public function get_analytics( array $customer ): array {
         return array(
-            'total_orders'        => $customer->total_orders,
-            'total_spent'         => $customer->total_spent,
-            'average_order_value' => $customer->total_orders > 0 ? round( $customer->total_spent / $customer->total_orders, 2 ) : 0.0,
-            'last_order_at'       => $customer->last_order_at,
+            'total_orders'        => $customer['total_orders'],
+            'total_spent'         => $customer['total_spent'],
+            'average_order_value' => $customer['total_orders'] > 0 ? round( $customer['total_spent'] / $customer['total_orders'], 2 ) : 0.0,
+            'last_order_at'       => $customer['last_order_at'],
         );
     }
 

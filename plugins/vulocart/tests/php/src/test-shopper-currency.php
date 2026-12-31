@@ -211,7 +211,7 @@ class Test_Shopper_Currency extends TestCase {
 			VuloCart()->order_service->update_payment_status( $order->id, PaymentStatus::PAID );
 		}
 
-		$this->assertEquals( 40, VuloCart()->customer_service->get_by_email( 'buyer@example.test' )->total_spent );
+		$this->assertEquals( 40, VuloCart()->customer_service->get_by_email( 'buyer@example.test' )['total_spent'] );
 
 		$this->as_admin();
 		list( , $data ) = $this->rest( 'GET', '/orders/' . $euro->id );

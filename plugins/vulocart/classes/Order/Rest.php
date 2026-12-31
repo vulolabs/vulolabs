@@ -538,12 +538,12 @@ class Rest extends \WP_REST_Controller {
         }
 
         return array(
-            'id'            => $customer->id,
-            'is_registered' => ! empty( $customer->wp_user_id ),
-            'total_orders'  => $customer->total_orders,
-            'total_spent'   => $customer->total_spent,
-            'last_order_at' => $customer->last_order_at,
-            'since'         => $customer->created_at,
+            'id'            => $customer['id'],
+            'is_registered' => ! empty( $customer['wp_user_id'] ),
+            'total_orders'  => $customer['total_orders'],
+            'total_spent'   => $customer['total_spent'],
+            'last_order_at' => $customer['last_order_at'],
+            'since'         => $customer['created_at'],
         );
     }
 
