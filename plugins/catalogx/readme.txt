@@ -5,7 +5,7 @@ Donate link: https://vulolabs.com/donate?utm_source=wporg&utm_medium=plugindescr
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 6.2.4
+Stable tag: 6.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,9 @@ With your opt-in, we share basic diagnostics (site URL, admin name/email, active
 7. Enquiry Dashboard
 
 == Changelog ==
+
+= 6.2.5 - 2026-12-31 =
+* Added     - Compatibility with WooCommerce 11.4.2.
 
 = 6.2.4 - 2026-12-22 =
 * Added     - Compatibility with WooCommerce 11.4.1.
