@@ -18,9 +18,6 @@ defined( 'ABSPATH' ) || exit;
  */
 class ProGuard {
 
-	/** Before Free boots (WooCommerce fires `woocommerce_loaded` at plugins_loaded -1). */
-	const PRIORITY = -1000;
-
 	/** @var array{version_constant: string, required: string, pro_class: string, notice?: callable} */
 	private $args;
 
@@ -32,7 +29,7 @@ class ProGuard {
 	public function __construct( array $args ) {
 		$this->args = $args;
 
-		add_action( 'plugins_loaded', array( $this, 'check' ), self::PRIORITY );
+		add_action( 'plugins_loaded', array( $this, 'check' ), -1000 );
 	}
 
 	/**
