@@ -16,8 +16,9 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart Order WPDBOrderRepository.
  *
  * The only class in this codebase that runs SQL against `vulocart_orders`/
- * `vulocart_order_items` - implements OrderRepositoryInterface,
- * bound in OrderManager::wire_services(). Table names are hardcoded here rather
+ * `vulocart_order_items`, bound in OrderManager::wire_services() (via
+ * ServiceContainer, so the storage engine can be swapped without touching
+ * OrderService). Table names are hardcoded here rather
  * than added to the free plugin's `Utill::TABLES` - same "module owns its
  * own table names" convention `vulocart-pro`'s Passport module already
  * establishes.
@@ -26,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * @version     1.0.0
  * @author      VuloLabs
  */
-class WPDBOrderRepository implements OrderRepositoryInterface {
+class WPDBOrderRepository {
 
     /**
      * In-request cache of resolved orders, keyed by id - same pattern
@@ -153,7 +154,10 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
     }
 
     /**
-     * Finds the most recent order placed with a given customer email.
+     * Finds the most recent order placed with a given customer email -
+     * vulocart-pro's One-Click Checkout uses this to source a returning
+     * (or repeat-guest) buyer's last-used address/payment as their
+     * one-click default.
      *
      * @param string $customer_email Customer email to match.
      * @return Order|null Null if no order has ever been placed with this email.
@@ -170,7 +174,8 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
     }
 
     /**
-     * Finds one order by its human-facing order number and access token.
+     * Finds one order by its human-facing order number and access token -
+     * the guest order-tracking lookup.
      *
      * @param string $order_number Human-facing order identifier.
      * @param string $access_token Opaque buyer-held access token.

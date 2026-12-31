@@ -15,15 +15,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBReviewRepository.
  *
- * The only class that runs SQL against `vulocart_reviews` - implements
- * Catalog\ReviewRepositoryInterface, bound in
- * VuloCart::init_classes().
+ * The only class that runs SQL against `vulocart_reviews`, bound in
+ * VuloCart::init_classes() (via ServiceContainer, so the storage engine
+ * can be swapped without touching ReviewService).
  *
  * @class       WPDBReviewRepository class
  * @version     1.0.0
  * @author      VuloLabs
  */
-class WPDBReviewRepository implements ReviewRepositoryInterface {
+class WPDBReviewRepository {
 
     /**
      * Resolves the fully-prefixed `vulocart_reviews` table name.
@@ -163,7 +163,9 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
     }
 
     /**
-     * Counts reviews in each ReviewStatus bucket.
+     * Counts reviews in each ReviewStatus bucket - backs the admin
+     * grid's "saved view" tabs, same pattern Order's own
+     * `count_by_fulfillment_status()` establishes.
      *
      * @return array<string, int> Status value => count.
      */

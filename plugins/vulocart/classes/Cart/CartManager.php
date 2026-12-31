@@ -60,14 +60,14 @@ class CartManager {
      */
     public function __construct() {
         VuloCart()->service_container->singleton(
-            CartRepositoryInterface::class,
+            WPDBCartRepository::class,
             function () {
                 return new WPDBCartRepository();
             }
         );
 
         $service = new CartService(
-            VuloCart()->service_container->make( CartRepositoryInterface::class ),
+            VuloCart()->service_container->make( WPDBCartRepository::class ),
             VuloCart()->product_service,
             VuloCart()->event_dispatcher
         );

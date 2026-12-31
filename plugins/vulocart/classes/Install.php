@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * additionally keeps its own version in TABLE_VERSIONS, which is what makes an upgrade run only the dbDelta() calls
  * (and the one-time data migrations below them) that have something to do.
  *
- * Three tables are created elsewhere, because they are not part of an install: the ProductVariants module's own
+ * Four tables are created elsewhere, because they are not part of an install: the ProductVariants module's three
  * (`modules/ProductVariants/Util.php`, which owns that data for as long as the module is on) and
  * `vulocart_migration_map` (`classes/Migration/AbstractMigrator.php`, created when an import first writes to it).
  *
@@ -151,19 +151,13 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_terms` (Categories/Brands/Collections -
-     * Catalog\Taxonomy's own docblock explains the shared-table
-     * design), `vulocart_attributes`/`vulocart_attribute_values`, and
-     * `vulocart_reviews`.
+     * Creates `vulocart_terms` (Categories, Brands and Collections share it; Catalog\Taxonomy's docblock explains why),
+     * `vulocart_attributes`/`vulocart_attribute_values` and `vulocart_reviews`.
      *
      * @return void
      */
     private static function create_catalog_taxonomy_tables() {
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
@@ -250,20 +244,13 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_checkout_sessions` - the Checkout Engine's own
-     * session-tracking table (Checkout\CheckoutSession's own
-     * docblock). `UNIQUE KEY idx_cart_token` since a session is always
-     * one-per-cart (Checkout\CheckoutService::start_session()'s own
-     * find-or-create semantics rely on that).
+     * Creates `vulocart_checkout_sessions`, the Checkout Engine's sessions (Checkout\CheckoutSession). `cart_token` is
+     * unique because there is one session per cart: Checkout\CheckoutService::start_session() finds or creates it.
      *
      * @return void
      */
     private static function create_checkout_sessions_table() {
         global $wpdb;
-
-        if ( ! function_exists( 'dbDelta' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-        }
 
         $collate = $wpdb->get_charset_collate();
 
@@ -299,12 +286,8 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        // Vision: independent Cart Engine, own tables - not WooCommerce's
-        // cart/session. `token` is the cart's client-held identity
-        // (Cart's own docblock explains why); items are a separate
-        // table rather than a JSON column on the cart row so quantity
-        // updates/deletes on one line item don't require rewriting the
-        // whole cart.
+        // The cart's own tables, not WooCommerce's cart/session. `token` is the cart's client-held identity (Cart's
+        // docblock explains why); items get their own table, so changing one line never rewrites the whole cart.
         $sql_carts = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['carts'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `token`      varchar(64) NOT NULL,
@@ -339,8 +322,8 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_customers`/`vulocart_customer_addresses`/`vulocart_customer_notes` (Customer\Domain\Customer's
-     * own docblock explains why a persistent entity is new here).
+     * Creates `vulocart_customers`/`vulocart_customer_addresses`/`vulocart_customer_notes` (Customer\Customer's
+     * docblock explains why customers are stored).
      *
      * @return void
      */
@@ -397,9 +380,7 @@ class Install {
 
         dbDelta( $sql_addresses );
 
-        // Admin-only, same "internal record about a customer" role
-        // `Order`'s own admin-facing fields play - never shown to the
-        // customer themselves.
+        // Admin-only notes about a customer, never shown to the customer.
         $sql_notes = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['customer_notes'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `customer_id`    bigint(20) unsigned NOT NULL,
@@ -521,14 +502,10 @@ class Install {
 
         $collate = $wpdb->get_charset_collate();
 
-        // `type` is one of 'intent'/'authorize'/'capture'/'refund'/
-        // 'cancel'/'webhook' - a log entry, not a state machine row (a
-        // single payment naturally has several rows: authorize, capture,
-        // a later partial refund). `gateway_transaction_id` is how
-        // `handle_webhook()`'s own result gets reconciled back to the
-        // right row/order without the gateway ever knowing this table
-        // exists. `raw_response` is admin-visible-only audit data, never
-        // returned to the storefront.
+        // A log, not a state row: `type` is intent/authorize/capture/refund/cancel/webhook, so one payment has several
+        // rows (authorize, capture, a later partial refund). `gateway_transaction_id` ties a handle_webhook() result
+        // back to its row and order without the gateway knowing this table exists. `raw_response` is admin-only audit
+        // data, never returned to the storefront.
         $sql = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['payment_transactions'] . "` (
             `id`                     bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_id`               bigint(20) unsigned DEFAULT NULL,

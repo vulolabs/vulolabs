@@ -34,7 +34,7 @@ class CartService {
     /**
      * The bound repository implementation.
      *
-     * @var CartRepositoryInterface Resolved via VuloCart's ServiceContainer, not `new`d directly.
+     * @var WPDBCartRepository Resolved via VuloCart's ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -55,11 +55,11 @@ class CartService {
     /**
      * CartService constructor.
      *
-     * @param CartRepositoryInterface $repository    Resolved via VuloCart's ServiceContainer, not `new`d directly.
-     * @param ProductService          $product_service  Used to validate a product exists and to snapshot its current price.
-     * @param EventDispatcher         $events         Broadcasts what happened; never decides what should happen.
+     * @param WPDBCartRepository $repository       Resolved via VuloCart's ServiceContainer, not `new`d directly.
+     * @param ProductService     $product_service  Used to validate a product exists and to snapshot its current price.
+     * @param EventDispatcher    $events           Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( CartRepositoryInterface $repository, ProductService $product_service, EventDispatcher $events ) {
+    public function __construct( WPDBCartRepository $repository, ProductService $product_service, EventDispatcher $events ) {
         $this->repository      = $repository;
         $this->product_service = $product_service;
         $this->events          = $events;
@@ -449,7 +449,7 @@ class CartService {
 
     /**
      * Deletes carts that haven't been touched in over $days days - see
-     * CartRepositoryInterface::delete_expired()'s own docblock for the
+     * WPDBCartRepository::delete_expired()'s own docblock for the
      * batching rationale. Called by CartManager's
      * daily cron, using the Settings screen's `cart_expiry_days`.
      *

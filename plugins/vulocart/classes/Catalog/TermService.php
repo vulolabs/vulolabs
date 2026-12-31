@@ -28,7 +28,7 @@ class TermService {
     /**
      * The bound repository implementation.
      *
-     * @var TermRepositoryInterface Resolved via ServiceContainer, not `new`d directly.
+     * @var WPDBTermRepository Resolved via ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -42,10 +42,10 @@ class TermService {
     /**
      * TermService constructor.
      *
-     * @param TermRepositoryInterface $repository Resolved via ServiceContainer, not `new`d directly.
-     * @param EventDispatcher         $events     Broadcasts what happened; never decides what should happen.
+     * @param WPDBTermRepository $repository Resolved via ServiceContainer, not `new`d directly.
+     * @param EventDispatcher    $events     Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( TermRepositoryInterface $repository, EventDispatcher $events ) {
+    public function __construct( WPDBTermRepository $repository, EventDispatcher $events ) {
         $this->repository = $repository;
         $this->events     = $events;
     }

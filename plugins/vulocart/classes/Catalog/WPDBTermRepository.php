@@ -14,8 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBTermRepository.
  *
- * The only class that runs SQL against `vulocart_terms` - implements
- * Catalog\TermRepositoryInterface, bound in VuloCart::init_classes().
+ * The only class that runs SQL against `vulocart_terms`, bound in
+ * VuloCart::init_classes() (via ServiceContainer, so the storage engine
+ * can be swapped without touching TermService).
  * `count_products_for_term()` counts live against `vulocart_products.meta`
  * (a quoted-substring `LIKE` on the term's own slug) rather than a
  * maintained `term_relationships` join table - Product.meta already stores
@@ -28,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * @version     1.0.0
  * @author      VuloLabs
  */
-class WPDBTermRepository implements TermRepositoryInterface {
+class WPDBTermRepository {
 
     /**
      * Resolves the fully-prefixed `vulocart_terms` table name.
@@ -89,7 +90,8 @@ class WPDBTermRepository implements TermRepositoryInterface {
     }
 
     /**
-     * Finds one term by taxonomy + slug.
+     * Finds one term by taxonomy + slug - used to enforce slug uniqueness
+     * within a taxonomy (two different taxonomies may reuse the same slug).
      *
      * @param string $taxonomy One of Taxonomy's constants.
      * @param string $slug     URL-safe slug.

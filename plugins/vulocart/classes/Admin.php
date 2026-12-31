@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * from `location.hash` to decide what to show.
  *
  * Orders, Products, Customers and Marketing have their own top-level menus. Inventory is a submenu of Products, and
- * Shipping, AI and Workflows of the "VuloCart" menu, each with its own page slug (they are separate screens, not tabs). Analytics has no
- * menu entry of its own: it redirects to the dashboard. See the add_*_menu() methods below.
+ * Shipping, AI and Workflows of the "VuloCart" menu, each with its own page slug (they are separate screens, not tabs).
+ * Analytics has no menu entry of its own: it is part of the dashboard. See the add_*_menu() methods below.
  *
  * @class       Admin class
  * @version     1.0.0
@@ -41,7 +41,7 @@ class Admin {
         add_action( 'admin_menu', array( $this, 'add_workflows_menu' ) );
         add_action( 'admin_menu', array( $this, 'add_marketing_menu' ) );
         add_action( 'admin_menu', array( $this, 'order_submenu' ), 999 );
-        add_filter( 'submenu_file', array( $this, 'highlight_current_submenu' ), 10, 2 );
+        add_filter( 'submenu_file', array( $this, 'highlight_current_submenu' ) );
     }
 
     /**
@@ -97,7 +97,7 @@ class Admin {
             function () {
                 global $title;
                 if ( empty( $title ) ) {
-                    $title = __( 'VuloCart', 'vulocart' );
+                    $title = __( 'VuloCart', 'vulocart' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- core left it null, see above.
                 }
             }
         );
@@ -193,9 +193,8 @@ class Admin {
      * Registers Products as its own top-level admin menu, separate from the "VuloCart" menu.
      *
      * "All Products" and "Add New" use the same `products` page slug; `&action=add` is only a query-string addition.
-     * Categories, Collections, Brands, Tags, Attributes, Product Types, Inventory and Reviews work the same way
-     * through `&view=`. `src/pages/Products/Products.tsx` reads `action`, `id` and `view` to decide which screen to
-     * render.
+     * Categories, Collections, Brands, Tags, Attributes and Product types work the same way through `&view=`.
+     * `src/pages/Products/Products.tsx` reads `action`, `id` and `view` to decide which screen to render.
      *
      * @return void
      */
@@ -229,11 +228,11 @@ class Admin {
         );
 
         $sub_views = array(
-            'categories'     => __( 'Categories', 'vulocart' ),
-            'collections'    => __( 'Collections', 'vulocart' ),
-            'brands'         => __( 'Brands', 'vulocart' ),
-            'tags'           => __( 'Tags', 'vulocart' ),
-            'attributes'     => __( 'Attributes', 'vulocart' ),
+            'categories'    => __( 'Categories', 'vulocart' ),
+            'collections'   => __( 'Collections', 'vulocart' ),
+            'brands'        => __( 'Brands', 'vulocart' ),
+            'tags'          => __( 'Tags', 'vulocart' ),
+            'attributes'    => __( 'Attributes', 'vulocart' ),
             'product-types' => __( 'Product types', 'vulocart' ),
         );
 
@@ -250,8 +249,8 @@ class Admin {
     }
 
     /**
-     * Registers Customers as its own top-level admin menu, separate from the "VuloCart" menu, now that a customer is
-     * a stored entity (`Customer\Domain\Customer`).
+     * Registers Customers as its own top-level admin menu, separate from the "VuloCart" menu (a customer is a stored
+     * entity, `Customer\Customer`).
      *
      * Pro modules extend the customer detail view through the `vulocart_customer_detail_sections` filter
      * (`src/pages/Customers/CustomerDetail.tsx`). Wishlist, saved carts, groups, segments, loyalty and communication
@@ -290,25 +289,9 @@ class Admin {
     }
 
     /**
-     * Registers Inventory as its own dedicated top-level WP admin menu -
-     * same "deserves first-class space, not a settings-style tab"
-     * treatment `add_orders_menu()`/`add_products_menu()`/
-     * `add_customers_menu()`'s own docblocks establish. Unlike Customers,
-     * this plugin owns no Inventory-engine entity of its own - Warehouses/
-     * Purchase Orders/Transfers/Reservations/Batch & Serial Tracking/
-     * Forecasting all live in `vulocart-pro`'s own Inventory module, same
-     * "Free owns top-level chrome, Pro fills it in via a filtered router"
-     * split `add_customers_menu()`'s own docblock documents for
-     * CustomerGrowth. This is distinct from the existing
-     * `products&view=inventory` sub-page (a simple bulk stock-
-     * quantity/status editor scoped to one product at a time,
-     * RestAPI\Controllers\Inventory.php) - that page is left untouched;
-     * this top-level menu is for the warehouse-aware engine sitting above
-     * it, not a replacement.
-     *
-     * Inventory is one submenu of Products (page slug `inventory`, registered after Products' own items); stock levels,
-     * warehouses, suppliers, purchase orders and the rest are tabs on that page (`&view=`), filled in by `vulocart-pro`
-     * through `vulocart_inventory_view`.
+     * Registers Inventory as a submenu of Products (page slug `inventory`, after Products' own items). Its tabs
+     * (`&view=`) are the overview and stock levels, which the free plugin draws, and warehouses, suppliers, purchase
+     * orders and the rest, which vulocart-pro's Inventory module fills in through `vulocart_inventory_view`.
      *
      * @return void
      */
@@ -324,18 +307,9 @@ class Admin {
     }
 
     /**
-     * Registers Fulfillment (page slug `shipping`) as its own dedicated top-level WP admin menu -
-     * same "Free owns top-level chrome, Pro fills it in" split
-     * `add_inventory_menu()`'s own docblock documents. Distinct from the
-     * free Shipping module's own checkout-step settings (Settings tab,
-     * `flat_rate_shipping_cost`) - this menu is for
-     * `vulocart-pro`'s own Fulfillment module (Zones/Rates/Packaging/
-     * Shipments/Labels/Returns/Pickup), which extends
-     * `ShippingService::get_available_methods()` via the
-     * `vulocart_shipping_methods` filter rather than replacing it.
-     *
-     * Fulfillment is one submenu of VuloCart; shipments, returns and pickup are tabs on that page (`&view=`). Zones,
-     * rates and packaging are configuration, so they live in Settings → Shipping, filled in by `vulocart-pro`'s Fulfillment module through `vulocart_fulfillment_view`.
+     * Registers Shipment (page slug `shipping`) as a submenu of VuloCart. Shipments, returns and pickup are its tabs
+     * (`&view=`), filled in by vulocart-pro's Shipping module through `vulocart_fulfillment_view`. Zones, rates and
+     * packaging are configuration, so they live in Settings → Shipping.
      *
      * @return void
      */
@@ -351,9 +325,9 @@ class Admin {
     }
 
     /**
-     * Registers AI as a single submenu of VuloCart. The page slug is `ai`, and
-     * `&view=catalog|checkout|support|search` selects a tab on the same page. The free plugin owns the frame; each
-     * tab is a tool of vulocart-pro's AI module plugged into `vulocart_ai_view`.
+     * Registers AI as a submenu of VuloCart (page slug `ai`): the assistant chat and the AI tools, each a card that
+     * vulocart-pro's AI module draws through `vulocart_ai_view`. An old `&view=catalog|checkout|support|search` link
+     * scrolls to that tool.
      *
      * @return void
      */
@@ -408,9 +382,9 @@ class Admin {
 
     /**
      * Registers Marketing as its own top-level admin menu with one submenu item per feature. The free plugin owns the
-     * menu and the frame, so every item is listed whether or not Pro is installed, licensed or the module is on;
-     * Coupons, Pricing Rules, Gift Cards, Abandoned Checkout and Checkout Links are vulocart-pro modules that fill their
-     * page through `vulocart_marketing_view`, and until one does, the page shows its sample-data preview.
+     * menu and the frame, so every item is listed whether or not Pro is installed, licensed or the module is on. Each
+     * page is filled through `vulocart_marketing_view` (Coupons by the free Marketing module, the rest by
+     * vulocart-pro); until it is, the page shows its sample-data preview.
      *
      * Coupons takes the parent's own slug, so the bare `?page=marketing` is the Coupons item rather than a separate
      * "Marketing" entry that showed Coupons a second time.
@@ -455,10 +429,8 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Orders admin app - a
-     * different root element id than render_admin_page()'s, so
-     * src/index.tsx can tell which top-level page it's mounting into and
-     * render the right, self-contained app (see index.tsx's docblock).
+     * Renders the Orders app's mount point. Each top-level page has its own root element id, so src/index.tsx knows
+     * which app to render (see its docblock).
      *
      * @return void
      */
@@ -467,9 +439,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Products admin app - see
-     * render_orders_admin_page()'s docblock for why this is a separate
-     * root element id rather than reusing render_admin_page()'s.
+     * Renders the Products app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -478,9 +448,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Customers admin app -
-     * see render_orders_admin_page()'s docblock for why this is a
-     * separate root element id rather than reusing render_admin_page()'s.
+     * Renders the Customers app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -489,9 +457,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Inventory admin app - see
-     * render_orders_admin_page()'s docblock for why this is a separate
-     * root element id rather than reusing render_admin_page()'s.
+     * Renders the Inventory app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -500,9 +466,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Shipping admin app - see
-     * render_orders_admin_page()'s docblock for why this is a separate
-     * root element id rather than reusing render_admin_page()'s.
+     * Renders the Shipping app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -511,9 +475,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone AI admin app - see
-     * render_orders_admin_page()'s docblock for why this is a separate
-     * root element id.
+     * Renders the AI app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -522,8 +484,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Marketing admin app - see
-     * render_orders_admin_page()'s docblock for why this is a separate root element id.
+     * Renders the Marketing app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -532,9 +493,7 @@ class Admin {
     }
 
     /**
-     * Renders the mount point for the standalone Workflows admin app -
-     * see render_orders_admin_page()'s docblock for why this is a
-     * separate root element id.
+     * Renders the Workflows app's mount point (see render_orders_admin_page()).
      *
      * @return void
      */
@@ -543,19 +502,15 @@ class Admin {
     }
 
     /**
-     * Keeps the right submenu item highlighted on `?page=vulocart-x&view=y`
-     * (and `&action=add`) screens. Every such item is registered with a slug
-     * like `products&view=collections`, but WordPress matches the
-     * active item against the `page` query value alone - which never equals that
-     * slug - so it falls back to the first item ("All Products") and the
-     * page you're on never looks selected. Returns the registered slug that
-     * matches the current `view`/`action`, when one exists.
+     * Keeps the right submenu item highlighted on `&view=` and `&action=add` screens. Those items are registered with
+     * slugs like `products&view=collections`, but WordPress matches the active item against the `page` query value
+     * alone, which never equals such a slug, so the first item ("All products") would look selected instead. Returns
+     * the registered slug that matches the current `view`/`action`, when there is one.
      *
      * @param string|null $submenu_file Submenu file WordPress resolved.
-     * @param string      $parent_file  Parent menu file.
      * @return string|null
      */
-    public function highlight_current_submenu( $submenu_file, $parent_file ) {
+    public function highlight_current_submenu( $submenu_file ) {
         global $submenu;
 
         $page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );

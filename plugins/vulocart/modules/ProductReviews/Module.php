@@ -33,7 +33,7 @@ class Module {
         $container = VuloCart()->service_container;
 
         VuloCart()->review_service = new \VuloCart\Catalog\ReviewService(
-            $container->make( \VuloCart\Catalog\ReviewRepositoryInterface::class ),
+            $container->make( \VuloCart\Catalog\WPDBReviewRepository::class ),
             VuloCart()->product_service,
             VuloCart()->event_dispatcher
         );

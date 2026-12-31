@@ -30,6 +30,13 @@ class Block {
     private $blocks;
 
     /**
+     * The checkout delivery styles VuloCart Pro draws; `page` is the free one.
+     *
+     * @var string[]
+     */
+    const PRO_DELIVERY_STYLES = array( 'popup', 'drawer', 'hosted', 'one_click' );
+
+    /**
      * Block constructor.
      */
     public function __construct() {
@@ -62,12 +69,8 @@ class Block {
             'restUrl'              => VuloCart()->rest_namespace,
             'compareUrl'           => VuloCart()->storefront->url_for_block( 'vulocart/product-compare' ),
             'compareLabel'         => __( 'Compare', 'vulocart' ),
-            // Checkout tab settings (src/components/Settings/Checkout.ts) - real
-            // storefront behavior now, not just saved-and-unread values:
-            // src/blocks/checkout/Checkout.tsx enforces both client-side,
-            // and Order\Rest::create_item() enforces guestCheckoutEnabled
-            // again server-side (a client-side-only check isn't real
-            // enforcement against a direct API call).
+            // Checkout tab settings (src/components/Settings/Checkout.ts): src/blocks/checkout/Checkout.tsx enforces
+            // them, and Order\Rest::create_item() checks guestCheckoutEnabled again on the server.
             'guestCheckoutEnabled' => ! empty( $settings['guest_checkout_enabled'] ),
             // The account page's "Create an account" form (Customer\Registration), for somebody not signed in.
             'canSignUp'            => ! is_user_logged_in() && ! empty( $settings['account_registration_enabled'] ),
@@ -91,10 +94,7 @@ class Block {
             // Layout the public products listing renders in; anything unknown falls back to the grid.
             'listingTemplate'      => in_array( $settings['listing_template'], array( 'grid', 'compact', 'list', 'showcase' ), true ) ? (string) $settings['listing_template'] : 'grid',
             'listingColumns'       => in_array( (string) $settings['listing_columns'], array( '2', '3', '4', '5' ), true ) ? (int) $settings['listing_columns'] : 4,
-            // Cross-links between the storefront blocks - see
-            // find_page_url_with_block()'s own docblock for why this is
-            // auto-discovered rather than a settings field the merchant
-            // has to fill in by hand.
+            // Links between the storefront blocks, found by find_page_url_with_block() rather than typed into Settings.
             'checkoutPageUrl'      => $this->find_page_url_with_block( 'vulocart/checkout' ),
             'cartPageUrl'          => $this->find_page_url_with_block( 'vulocart/cart' ),
             'accountPageUrl'       => $this->find_page_url_with_block( 'vulocart/account' ),
@@ -115,19 +115,9 @@ class Block {
      */
     public function announce_frontend_config(): void {
         /**
-         * Fires unconditionally on every `wp_head`, same "cheap and
-         * harmless" posture this whole method already has - lets
-         * vulocart-pro enqueue its own storefront bundle (e.g. Order
-         * Notes/Coupons/Gift Cards' checkout-step extensions,
-         * `window.vulocartCheckoutEngine`'s own registrants -
-         * `src/blocks/checkout-engine/registry.ts`'s own docblock on why
-         * a *storefront* Pro bundle, distinct from the wp-admin one
-         * `VuloCartPro\Admin::enqueue_admin_script()` already handles, is
-         * needed at all) without this class knowing vulocart-pro exists.
-         * A registrant is expected to call `has_block('vulocart/checkout')`
-         * itself before actually enqueueing anything, same as this method
-         * would if it needed to conditionally skip pages with no
-         * checkout block.
+         * Fires on every `wp_head`, once `vulocartFrontendData` is on the page, so vulocart-pro can enqueue its
+         * storefront bundle (the checkout-step extensions that register into `window.vulocartCheckoutEngine`) without
+         * this class knowing Pro exists. A listener decides itself which pages need its bundle.
          */
         do_action( 'vulocart_frontend_config_printed' );
     }
@@ -158,9 +148,8 @@ class Block {
     }
 
     /**
-     * The checkout layout to render: the Settings → Checkout layout value, unless something more specific overrides
-     * it (a checkout block can force its own layout). Anything that is not one of the
-     * free layouts falls back to the setting.
+     * The checkout layout to render: the Settings → Checkout layout, unless something more specific overrides it (a
+     * checkout block can force its own layout). Anything that is not a free layout becomes `multi_step`.
      *
      * @param string $configured The Settings value.
      * @return string `single_page` or `multi_step`.
@@ -169,7 +158,7 @@ class Block {
         /**
          * Filters the checkout layout (`single_page` or `multi_step`).
          *
-         * @param string $configured The layout chosen in Settings → Commerce → Checkout.
+         * @param string $configured The layout chosen in Settings → Checkout.
          */
         $mode = (string) apply_filters( 'vulocart_checkout_mode', $configured );
 
@@ -186,7 +175,7 @@ class Block {
         $configured = (string) $settings['checkout_delivery'];
 
         // Every style but the page is drawn by VuloCart Pro, so it only takes effect while Pro is licensed.
-        if ( ! in_array( $configured, array( 'popup', 'drawer', 'hosted', 'one_click' ), true ) || ! VuloCart()->util->vulocart_is_data_populated() ) {
+        if ( ! in_array( $configured, self::PRO_DELIVERY_STYLES, true ) || ! VuloCart()->util->vulocart_is_data_populated() ) {
             $configured = 'page';
         }
 
@@ -197,7 +186,7 @@ class Block {
          */
         $delivery = (string) apply_filters( 'vulocart_checkout_delivery', $configured );
 
-        return in_array( $delivery, array( 'popup', 'drawer', 'hosted', 'one_click' ), true ) ? $delivery : 'page';
+        return in_array( $delivery, self::PRO_DELIVERY_STYLES, true ) ? $delivery : 'page';
     }
 
     /**
@@ -222,8 +211,9 @@ class Block {
      * `checkoutPageUrl` and `shopPageUrl` in `vulocartFrontendData`, so storefront blocks can link to each other
      * (for example the "Go to checkout" link) without the merchant entering a page URL in Settings.
      *
-     * The result is cached in a transient and cleared on every `save_post` and `deleted_post` (clear_block_page_url_cache()). It only
-     * needs to be roughly fresh: a page's blocks rarely change, and a stale URL for one save is harmless.
+     * The result is cached in a transient and cleared on every `save_post`, `deleted_post` and permalink change
+     * (clear_block_page_url_cache()). It only needs to be roughly fresh: a page's blocks rarely change, and a stale
+     * URL for one save is harmless.
      *
      * @param string $block_name Registered block name, e.g. 'vulocart/checkout'.
      * @return string|null Permalink, or null if no published page/post has this block.
@@ -270,8 +260,8 @@ class Block {
 
     /**
      * Drops every cached block page URL whenever a post or page is saved (which includes trashing and restoring) or
-     * deleted. Cheap and broad rather than working out which save could have added or removed a block: saves are
-     * admin-only and infrequent.
+     * deleted, and when the permalink structure changes. Cheap and broad rather than working out which save could
+     * have added or removed a block: saves are admin-only and infrequent.
      *
      * @return void
      */
@@ -446,20 +436,13 @@ class Block {
     }
 
     /**
-     * Enqueues `src/storefront/index.tsx`'s built output
-     * (`assets/js/storefront.js`) - see that file's own docblock for why
-     * this exists as an independent entry from the `vulocart/checkout`
-     * block's own view script, and why that independence matters for
-     * vulocart-pro's Popup/Embedded delivery modes specifically. Not gated on
-     * `has_block()` - unlike a block's own
-     * view script, this has nothing to do with which blocks are on THIS
-     * page, so a page-content check would be the wrong gate entirely.
+     * Enqueues `assets/js/storefront.js`, built from `src/storefront/index.tsx` (its docblock explains why it is
+     * separate from the checkout block's own view script). Not gated on `has_block()`: vulocart-pro's popup, drawer
+     * and embedded checkout run on pages without the checkout block.
      *
      * @return void
      */
     public function enqueue_storefront_bootstrap(): void {
-        $settings = Utill::settings();
-
         // The checkout engine's stylesheet: the engine runs on the Checkout page and, through vulocart-pro's popup,
         // drawer and embedded modes, on any page - the same reach as the bootstrap script below.
         if ( wp_style_is( 'vulocart-checkout-engine', 'registered' ) ) {

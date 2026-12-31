@@ -15,15 +15,15 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart WPDBAttributeRepository.
  *
  * The only class that runs SQL against `vulocart_attributes`/
- * `vulocart_attribute_values` - implements
- * Catalog\AttributeRepositoryInterface, bound in
- * VuloCart::init_classes().
+ * `vulocart_attribute_values`, bound in VuloCart::init_classes() (via
+ * ServiceContainer, so the storage engine can be swapped without touching
+ * AttributeService).
  *
  * @class       WPDBAttributeRepository class
  * @version     1.0.0
  * @author      VuloLabs
  */
-class WPDBAttributeRepository implements AttributeRepositoryInterface {
+class WPDBAttributeRepository {
 
     /**
      * Resolves the fully-prefixed `vulocart_attributes` table name.

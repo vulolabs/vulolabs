@@ -701,7 +701,7 @@ class Test_SureCart_Migration extends TestCase {
 	 * @return \VuloCart\Order\Order|null
 	 */
 	private function order_of( string $id ) {
-		return VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( (int) SureCartMigrator::map_get( 'surecart', 'orders', $id ) );
+		return VuloCart()->service_container->make( \VuloCart\Order\WPDBOrderRepository::class )->find( (int) SureCartMigrator::map_get( 'surecart', 'orders', $id ) );
 	}
 
 	/**

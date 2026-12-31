@@ -6,7 +6,7 @@ The catalog is part of the always-on core (it is not a module). Products are in 
 
 One table, `vulocart_products`, holds every product of every type. The columns every product has are `type`, `title`, `slug`, `sku`, `status`, `price` and `currency`. A product saved without a SKU gets one made from its slug (`BLUE-BOTTLE`, then `BLUE-BOTTLE-2`), unique among products and variants (`ProductService::suggest_sku()`, which the editor shows in the empty field through `GET /products/sku-suggestion`); this also fills in older products the next time they are saved. Everything else is stored in two JSON columns: `meta` (type-specific details and content) and `passport` (the Digital Product Passport, see vulocart-pro).
 
-`Product\Product` is a plain object. `Product\ProductService` is the only class that talks to `ProductRepositoryInterface`; the REST controller and any other caller (an MCP tool, for example) go through the service.
+`Product\Product` is a plain object. `Product\ProductService` is the only class that talks to `WPDBProductRepository`; the REST controller and any other caller (an MCP tool, for example) go through the service.
 
 ### Statuses
 

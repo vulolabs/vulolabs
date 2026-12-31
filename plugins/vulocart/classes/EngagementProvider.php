@@ -7,10 +7,10 @@
 
 namespace VuloCart;
 
-defined( 'ABSPATH' ) || exit;
-
 use VuloLabs\Engagement\Engagement;
 use VuloLabs\Engagement\VuloCloudTracker;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers VuloCart with the shared Engagement Framework: its admin notices and its opt-in usage diagnostics.
@@ -31,7 +31,9 @@ class EngagementProvider {
     }
 
     /**
-     * Register this plugin with the shared framework and its opt-in usage diagnostics.
+     * Registers this plugin with the shared framework and its opt-in usage diagnostics.
+     *
+     * @return void
      */
     public function register() {
         Engagement::instance()->register_provider( 'vulocart', VuloCart()->rest_namespace );

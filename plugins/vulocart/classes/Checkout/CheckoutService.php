@@ -34,7 +34,7 @@ class CheckoutService {
     /**
      * The bound repository implementation.
      *
-     * @var CheckoutSessionRepositoryInterface Resolved via ServiceContainer, not `new`d directly.
+     * @var WPDBCheckoutSessionRepository Resolved via ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -48,10 +48,10 @@ class CheckoutService {
     /**
      * CheckoutService constructor.
      *
-     * @param CheckoutSessionRepositoryInterface $repository Resolved via ServiceContainer, not `new`d directly.
-     * @param EventDispatcher                    $events     Broadcasts what happened; never decides what should happen.
+     * @param WPDBCheckoutSessionRepository $repository Resolved via ServiceContainer, not `new`d directly.
+     * @param EventDispatcher               $events     Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( CheckoutSessionRepositoryInterface $repository, EventDispatcher $events ) {
+    public function __construct( WPDBCheckoutSessionRepository $repository, EventDispatcher $events ) {
         $this->repository = $repository;
         $this->events     = $events;
 
@@ -105,7 +105,7 @@ class CheckoutService {
      * `current_step`/`customer_email` (once known) stay current for
      * Abandoned Checkout's own listing.
      *
-     * @param string                                          $cart_token Cart\Cart::$token.
+     * @param string                                                                             $cart_token Cart\Cart::$token.
      * @param array{current_step?: string, customer_email?: string, meta?: array<string, mixed>} $data Partial update.
      * @return CheckoutSession|null Null if no session with this cart_token exists yet.
      */

@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * own `modules/` folder through the `vulocart_module_sources` filter. Modules are never instantiated directly; this
  * class creates the active ones.
  *
- * A module is a whole package (`Module.php` plus `Rest.php`, `Install.php`, `src/` and so on), which is why modules
+ * A module is a whole package (`Module.php` plus `Rest.php`, `Util.php`, `src/` and so on), which is why modules
  * use folder scanning rather than a plain class-name filter like the smaller extension points.
  *
  * @class       Modules class
@@ -26,8 +26,7 @@ defined( 'ABSPATH' ) || exit;
 class Modules {
 
     /**
-     * Every discovered module, keyed by its kebab-case id (or
-     * `{namespace}_{id}` if two sources both register the same id).
+     * Every discovered module, keyed by its kebab-case id (or `{namespace}_{id}` if two sources register the same id).
      *
      * @var array
      */
@@ -67,11 +66,6 @@ class Modules {
     const RENAMED_MODULE_IDS = array( 'coupons' => 'marketing' );
 
     /**
-     * Modules constructor.
-     */
-    public function __construct() {}
-
-    /**
      * Converts a PascalCase folder name into a kebab-case module id.
      *
      * @param string $string_param e.g. 'ComplianceReports'.
@@ -88,9 +82,8 @@ class Modules {
     }
 
     /**
-     * Scans every registered module source directory for a `{Folder}/Module.php`
-     * and indexes what it finds - this never instantiates anything, see
-     * load_active_modules() for that.
+     * Scans every registered module source directory for a `{Folder}/Module.php` and indexes what it finds. It never
+     * instantiates anything; load_active_modules() does that.
      *
      * @return array
      */
@@ -195,8 +188,7 @@ class Modules {
             update_option( Utill::ACTIVE_MODULES_DB_KEY, $with_companions );
         }
 
-        $all_modules    = $this->get_all_modules();
-
+        $all_modules      = $this->get_all_modules();
         $validated_active = array();
 
         foreach ( $active_modules as $module_id ) {
@@ -253,7 +245,7 @@ class Modules {
      * example a module that needs another one).
      *
      * @param array $module One get_all_modules() entry.
-     * @return bool False if the module's file vanished, or its own static
+     * @return bool False if the module's file vanished or its is_compatible() says no.
      */
     private function is_module_available( $module ) {
         if ( ! file_exists( $module['module_file'] ) ) {

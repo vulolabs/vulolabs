@@ -15,16 +15,16 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart WPDBCheckoutSessionRepository.
  *
  * The only class in this codebase that runs SQL against
- * `vulocart_checkout_sessions` - implements
- * Checkout\CheckoutSessionRepositoryInterface, bound in
- * VuloCart::init_classes(). Same `$wpdb->prepare()` discipline every
+ * `vulocart_checkout_sessions`, bound in VuloCart::init_classes() (via
+ * ServiceContainer, so the storage engine can be swapped without touching
+ * CheckoutService). Same `$wpdb->prepare()` discipline every
  * other repository here already follows.
  *
  * @class       WPDBCheckoutSessionRepository class
  * @version     1.0.0
  * @author      VuloLabs
  */
-class WPDBCheckoutSessionRepository implements CheckoutSessionRepositoryInterface {
+class WPDBCheckoutSessionRepository {
 
     /**
      * Resolves the fully-prefixed table name.
@@ -119,7 +119,9 @@ class WPDBCheckoutSessionRepository implements CheckoutSessionRepositoryInterfac
     }
 
     /**
-     * Lists active sessions last touched before $before.
+     * Lists active sessions last touched before $before - vulocart-pro's
+     * Abandoned Checkout feature's own query, exposed here since only
+     * this repository talks SQL directly.
      *
      * @param string $before   MySQL datetime string cutoff.
      * @param int    $page     1-indexed page number.

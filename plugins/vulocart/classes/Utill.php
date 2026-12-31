@@ -130,7 +130,7 @@ class Utill {
         'store_postcode'                => '',
 
         // Frontend.
-        // Storefront listing template (Storefront::render_collection()): grid|compact|list|showcase.
+        // Storefront listing template (Storefront\CollectionBlocks::render_collection()): grid|compact|list|showcase.
         'listing_template'              => 'grid',
         'listing_columns'               => '4',
 
@@ -151,8 +151,7 @@ class Utill {
         'checkout_terms_url'            => '',
         // Whether the checkout asks for a phone number: hidden, optional or required.
         'checkout_phone'                => 'optional',
-        // Checkout\CheckoutMode::free() - which of the two free
-        // delivery modes Checkout.tsx mounts CheckoutEngine in.
+        // One of Checkout\CheckoutMode::free(): the layout Checkout.tsx mounts CheckoutEngine in.
         'checkout_mode'                 => \VuloCart\Checkout\CheckoutMode::MULTI_STEP,
 
         // Where "Proceed to checkout" / "Buy now" lead: page, or (VuloCart Pro) popup, drawer, hosted, one_click.
@@ -259,7 +258,7 @@ class Utill {
     }
 
     /**
-     * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `vulocart_is_data_populated` filter
+     * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `vulocart_has_populated_data` filter
      * (false when Pro is not present) instead of checking for the plugin directly.
      *
      * @return bool

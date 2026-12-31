@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Where product business logic lives. RestAPI\Controllers\Products calls only this class, and this class is the only
- * one that talks to ProductRepositoryInterface. Anything else that creates or lists products (an MCP tool, a future
+ * one that talks to WPDBProductRepository. Anything else that creates or lists products (an MCP tool, a future
  * GraphQL resolver) should use this service too, instead of the repository.
  *
  * @class       ProductService class
@@ -27,7 +27,7 @@ class ProductService {
     /**
      * The bound repository implementation.
      *
-     * @var ProductRepositoryInterface Resolved via ServiceContainer, not `new`d directly.
+     * @var WPDBProductRepository Resolved via ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -41,10 +41,10 @@ class ProductService {
     /**
      * ProductService constructor.
      *
-     * @param ProductRepositoryInterface $repository Resolved via ServiceContainer, not `new`d directly.
-     * @param EventDispatcher            $events     Broadcasts what happened; never decides what should happen.
+     * @param WPDBProductRepository $repository Resolved via ServiceContainer, not `new`d directly.
+     * @param EventDispatcher       $events     Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( ProductRepositoryInterface $repository, EventDispatcher $events ) {
+    public function __construct( WPDBProductRepository $repository, EventDispatcher $events ) {
         $this->repository = $repository;
         $this->events     = $events;
     }
