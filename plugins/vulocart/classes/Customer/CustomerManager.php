@@ -12,20 +12,16 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Customer, part of the store core (not a module): customer records, addresses and notes.
  *
- * Every order dispatches `vulocart_order_created`; this class then finds or creates the customer and updates their
- * order count and lifetime spend, and saves a signed-in shopper's checkout addresses to their address book. It also
- * adds the Customer step to the checkout, refreshes the totals when an order's payment or fulfillment status changes or
- * the order is deleted, and fills in the totals of customers that were created before they were tracked.
+ * Every order dispatches `vulocart_order_created`; this class then finds or creates the customer, recounts their order
+ * totals and saves a signed-in shopper's checkout addresses to their address book. It also adds the Customer step to
+ * the checkout, and recounts the totals when an order's payment or fulfillment status changes or the order is deleted.
  *
  * @since 1.0.0
  */
 class CustomerManager {
 
     /**
-     * The customer service - promoted to an instance
-     * property because `maybe_record_order()` (the
-     * `vulocart_order_created` listener) reaches it outside the
-     * constructor.
+     * The customer service the order hooks below call.
      *
      * @var CustomerService
      */
@@ -87,8 +83,7 @@ class CustomerManager {
     }
 
     /**
-     * Registers its own step into the Checkout Engine's step
-     * registry.
+     * Adds the Customer step to the checkout (`vulocart_checkout_steps`).
      *
      * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.
      * @return array<int, array<string, mixed>>

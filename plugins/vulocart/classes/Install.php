@@ -149,7 +149,7 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_terms` (Categories, Brands and Collections share it; Catalog\Taxonomy's docblock explains why),
+     * Creates `vulocart_terms` (Categories, Brands and Collections share it; Catalog\Term\Taxonomy's docblock explains why),
      * `vulocart_attributes`/`vulocart_attribute_values` and `vulocart_reviews`.
      *
      * @return void
@@ -242,8 +242,9 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_checkout_sessions`, the Checkout Engine's sessions (Checkout\CheckoutSession). `cart_token` is
-     * unique because there is one session per cart: Checkout\CheckoutService::start_session() finds or creates it.
+     * Creates `vulocart_checkout_sessions`, the Checkout Engine's sessions (Checkout\CheckoutService's own docblock).
+     * `cart_token` is unique because there is one session per cart: Checkout\CheckoutService::start_session() finds or
+     * creates it.
      *
      * @return void
      */
@@ -320,8 +321,8 @@ class Install {
     }
 
     /**
-     * Creates `vulocart_customers`/`vulocart_customer_addresses`/`vulocart_customer_notes` (Customer\Customer's
-     * docblock explains why customers are stored).
+     * Creates `vulocart_customers`/`vulocart_customer_addresses`/`vulocart_customer_notes` (one customer per email, see
+     * Customer\Customer).
      *
      * @return void
      */

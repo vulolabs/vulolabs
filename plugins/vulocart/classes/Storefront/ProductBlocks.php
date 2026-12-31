@@ -7,8 +7,6 @@
 
 namespace VuloCart\Storefront;
 
-use VuloCart\Catalog\Taxonomy;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -478,7 +476,7 @@ class ProductBlocks {
 	/**
 	 * The review service, or null while the Product Reviews module is off.
 	 *
-	 * @return \VuloCart\Catalog\ReviewService|null
+	 * @return \VuloCart\Catalog\Review\ReviewService|null
 	 */
 	private static function review_service() {
 		return \VuloCart()->review_service ?? null;
@@ -515,8 +513,8 @@ class ProductBlocks {
 			_n( '%s review', '%s reviews', $summary['count'], 'vulocart' ),
 			number_format_i18n( $summary['count'] )
 		);
-		$stars      = Storefront::stars( $summary['average'] );
-		$inner      = $stars . '<span class="vulocart-rating__value">' . esc_html( number_format_i18n( $summary['average'], 1 ) ) . '</span>' . ( $show_count ? '<span class="vulocart-rating__count">(' . esc_html( $label ) . ')</span>' : '' );
+		$stars = Storefront::stars( $summary['average'] );
+		$inner = $stars . '<span class="vulocart-rating__value">' . esc_html( number_format_i18n( $summary['average'], 1 ) ) . '</span>' . ( $show_count ? '<span class="vulocart-rating__count">(' . esc_html( $label ) . ')</span>' : '' );
 
 		// On a product page the rating jumps to the reviews; on a card it is just a label.
 		$on_page = ! isset( Storefront::query_of( $block )['products'] );

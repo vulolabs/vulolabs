@@ -12,17 +12,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Product entity.
  *
- * Plain domain object - no `$wpdb`, no WordPress function calls, no REST
- * request handling. `Product\WPDBProductRepository` is the
- * only class that knows how a Product is actually stored; everything above
- * it (ProductService, RestAPI\Controllers\Products) works with
- * this object, never a raw row array.
+ * A product as the code works with it: no `$wpdb`, no WordPress functions, never a raw row.
+ * `Product\WPDBProductRepository` is the only class that knows how it is stored.
  *
- * No constructor property promotion / named arguments (both PHP 8.0+) -
- * this repo's phpcs.xml.dist targets PHP 7.4 (testVersion, coding-standards.md),
- * so plain property declarations + constructor assignment is used
- * throughout, matching every other class in this codebase despite
- * composer.json's own `>=8.0` platform requirement.
+ * Plain properties assigned in the constructor, without constructor promotion or named arguments: phpcs checks against
+ * PHP 7.4 (`testVersion` in phpcs.xml.dist), although composer.json asks for 8.0.
  *
  * @since 1.0.0
  */
@@ -149,17 +143,17 @@ class Product {
         $updated_at = null,
         $published_at = null
     ) {
-        $this->id         = $id;
-        $this->type       = $type;
-        $this->title      = $title;
-        $this->slug       = $slug;
-        $this->sku        = $sku;
-        $this->status     = $status;
-        $this->price      = $price;
-        $this->currency   = $currency;
-        $this->meta       = $meta;
-        $this->created_at = $created_at;
-        $this->updated_at = $updated_at;
+        $this->id           = $id;
+        $this->type         = $type;
+        $this->title        = $title;
+        $this->slug         = $slug;
+        $this->sku          = $sku;
+        $this->status       = $status;
+        $this->price        = $price;
+        $this->currency     = $currency;
+        $this->meta         = $meta;
+        $this->created_at   = $created_at;
+        $this->updated_at   = $updated_at;
         $this->published_at = $published_at;
     }
 

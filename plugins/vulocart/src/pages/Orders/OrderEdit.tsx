@@ -53,9 +53,8 @@ interface OrderItem {
 }
 
 /**
- * Checkout\AddressService::FIELDS (classes/Address/Application/
- * AddressService.php) - the same open-shape bag snapshotted onto an order,
- * not a reusable address-book entry.
+ * Checkout\AddressService (classes/Checkout/AddressService.php) -
+ * the same open-shape bag snapshotted onto an order, not a reusable address-book entry.
  */
 interface AddressBag {
 	full_name: string;

@@ -123,17 +123,17 @@ class Products extends \WP_REST_Controller {
             'member_only_products'     => 'text',
         ),
         'booking'      => array(
-            'slot_duration_minutes'      => 'int',
-            'buffer_minutes'             => 'int',
-            'min_notice_hours'           => 'int',
-            'max_advance_days'           => 'int',
-            'max_attendees_per_slot'     => 'int',
-            'assigned_resource'          => 'text',
-            'event_date'                 => 'text',
-            'venue'                      => 'text',
-            'capacity'                   => 'int',
-            'requires_confirmation'      => 'bool',
-            'cancellation_window_hours'  => 'int',
+            'slot_duration_minutes'     => 'int',
+            'buffer_minutes'            => 'int',
+            'min_notice_hours'          => 'int',
+            'max_advance_days'          => 'int',
+            'max_attendees_per_slot'    => 'int',
+            'assigned_resource'         => 'text',
+            'event_date'                => 'text',
+            'venue'                     => 'text',
+            'capacity'                  => 'int',
+            'requires_confirmation'     => 'bool',
+            'cancellation_window_hours' => 'int',
         ),
         'rental'       => array(
             'rental_period'      => 'key',
@@ -215,13 +215,8 @@ class Products extends \WP_REST_Controller {
                 array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'get_item', 'get_items_permissions_check' ),
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item', 'create_item_permissions_check' ),
                 array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item', 'create_item_permissions_check' ),
-                // Bulk endpoints - the Products list screen's bulk-actions bar
-                // (src/pages/Products/ProductsList.tsx). Registered as their own
-                // routes rather than teaching update_item()/delete_item() to accept
-                // an array of ids, matching Order\Rest.php's own
-                // `orders/bulk-payment-status`/`orders/bulk-fulfillment-status`
-                // precedent (one route per bulk operation, same permission gate as
-                // the single-item mutation it bulk-applies).
+                // Bulk actions of the products list (src/pages/Products/ProductsList.tsx): one route per action, each
+                // with the permission of the single-product route, as for orders (`orders/bulk-*`).
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-status', 'bulk_update_status', 'create_item_permissions_check' ),
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-price', 'bulk_update_price', 'create_item_permissions_check' ),
                 array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-stock', 'bulk_update_stock', 'create_item_permissions_check' ),
@@ -358,11 +353,8 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Bulk-sets stock status and/or stock quantity across several
-     * products - "Bulk Inventory Update". Same fields Inventory.php's own
-     * single-item `PATCH /inventory/{id}` already writes into
-     * `meta.stock_status`/`meta.stock_quantity`, applied to many products
-     * at once here instead.
+     * Sets the stock status and/or quantity of several products at once: the same `meta.stock_status` and
+     * `meta.stock_quantity` that `PATCH /inventory/{id}` writes for one.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -433,16 +425,9 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Whether product listing is open to everyone - genuinely public read
-     * access, same "cart token is the access control, not a nonce"
-     * posture RestAPI\Controllers\Cart's docblock explains for a
-     * different reason: a storefront checkout page (src/blocks/checkout)
-     * has no WordPress session at all and still needs to browse products to
-     * add them to a cart. get_items() itself is what keeps this safe -
-     * it force-scopes results to `status = published` for anyone without
-     * `manage_options`, so a logged-out visitor can never see (or infer
-     * the existence of) a draft/archived product just by passing a
-     * different `status` query param.
+     * Listing products is open to everyone: a storefront page has no WordPress session and still has to show products.
+     * get_items() keeps that safe by listing only published products to anyone without `manage_options`, whatever
+     * `status` they ask for.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return bool
@@ -508,19 +493,19 @@ class Products extends \WP_REST_Controller {
      */
     private function prepare_product_for_response( Product $product ): array {
         return array(
-            'id'         => $product->id,
-            'type'       => $product->type,
-            'title'      => $product->title,
-            'slug'       => $product->slug,
-            'permalink'  => \VuloCart\Storefront\Permalinks::product_url( (int) $product->id, (string) $product->slug, \VuloCart()->storefront->shop_url() ? \VuloCart()->storefront->shop_url() : home_url( '/' ) ),
-            'sku'        => $product->sku,
-            'status'     => $product->status,
-            'price'      => $product->price,
-            'currency'   => $product->currency,
-            'meta'       => current_user_can( 'manage_options' ) ? $product->meta : self::public_meta( $product->meta ),
-            'prices'     => $this->prepare_prices_for_response( $product ),
-            'created_at' => $product->created_at,
-            'updated_at' => $product->updated_at,
+            'id'           => $product->id,
+            'type'         => $product->type,
+            'title'        => $product->title,
+            'slug'         => $product->slug,
+            'permalink'    => \VuloCart\Storefront\Permalinks::product_url( (int) $product->id, (string) $product->slug, \VuloCart()->storefront->shop_url() ? \VuloCart()->storefront->shop_url() : home_url( '/' ) ),
+            'sku'          => $product->sku,
+            'status'       => $product->status,
+            'price'        => $product->price,
+            'currency'     => $product->currency,
+            'meta'         => current_user_can( 'manage_options' ) ? $product->meta : self::public_meta( $product->meta ),
+            'prices'       => $this->prepare_prices_for_response( $product ),
+            'created_at'   => $product->created_at,
+            'updated_at'   => $product->updated_at,
             'published_at' => $product->published_at,
         );
     }
@@ -542,11 +527,7 @@ class Products extends \WP_REST_Controller {
         // falls back to newest first.
         $orderby = sanitize_key( (string) $request->get_param( 'orderby' ) );
 
-        // Anyone without manage_options is a public storefront request
-        // (see get_items_permissions_check()'s docblock) - force
-        // `published` regardless of what `status` they passed, so a
-        // logged-out visitor can never list/discover draft or archived
-        // products by guessing a different status value.
+        // Anyone without manage_options is the storefront: only published products, whatever `status` was asked for.
         if ( ! current_user_can( 'manage_options' ) ) {
             $status = 'published';
         }
@@ -568,14 +549,8 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Fetches one product by id - backs the dedicated
-     * `src/pages/Products/ProductEdit.tsx` page loading its initial data
-     * directly from the URL's `id` query param (a real navigation, not a
-     * client-side transition carrying the row already in memory - see
-     * Menu.php's `add_products_menu()` docblock), so a fresh page load
-     * needs a single-item lookup rather than only the list endpoint.
-     * Same public-with-published-only-for-non-admins posture as
-     * get_items() - see get_items_permissions_check()'s docblock.
+     * Fetches one product by id, for the product edit screen (`src/pages/Products/ProductEdit.tsx`), which loads it
+     * from the URL's `id`. As in get_items(), anyone without `manage_options` only gets a published product.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -667,11 +642,8 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Updates an existing product - backs the Products table's inline cell
-     * editing (title/sku/status/price) in src/pages/Products/ProductsList.tsx.
-     * Only ever touches the fields actually present on the request, via
-     * Product\ProductService::update_product()'s own partial-update
-     * semantics - a cell edit for one field never clobbers the others.
+     * Updates a product: the edit screen's save and the list's inline edits. Only the fields in the request change
+     * (ProductService::update_product()); `meta`, when sent, replaces the stored meta as a whole.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -833,22 +805,10 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Sanitizes the product-detail-page's meta bag - a whitelist rather
-     * than a generic recursive sanitizer, since this meta shape now holds
-     * mixed types (bools, nested media objects, string arrays), not just
-     * flat strings `map_deep(..., 'sanitize_text_field')` could handle
-     * safely. Backs `src/pages/Products/ProductEdit.tsx`'s full
-     * WooCommerce/Shopify-style edit screen - short/full description,
-     * sale price, stock management, delivery method, package dimensions,
-     * policies, simple related/add-on product lists (comma-separated ids,
-     * no picker UI yet), featured/catalog-visibility flags, category/tag/
-     * brand/collection references (real DB-backed Catalog\Term slugs -
-     * classes/RestAPI/Controllers/Terms.php - stored by slug in this meta
-     * bag rather than a join table, same tradeoff WPDBTermRepository::
-     * count_products_for_term()'s own docblock explains), and featured
-     * image/gallery (real `wp.media()` attachment id + url pairs, via
-     * zyra's `FileInput`). Unknown keys are silently dropped - this is
-     * deliberately whitelist-based, not "sanitize whatever keys show up.".
+     * Sanitizes the meta the product edit screen saves (`src/pages/Products/ProductEdit.tsx`) field by field, because
+     * its values are of mixed types (flags, media, lists, nested rows) that one generic sanitizer could not handle.
+     * Category, tag, brand and collection references are term slugs (`Catalog\Term\TermService`); images are attachment id and URL
+     * pairs. Keys not listed here are dropped.
      *
      * @param array<string, mixed> $meta Raw meta payload from the request.
      * @param string               $type The product's type - determines which TYPE_DETAIL_FIELDS entry (if any) governs `meta.type_details`.
@@ -861,13 +821,9 @@ class Products extends \WP_REST_Controller {
 
         $sanitized = array();
 
-        // `seo_title` alongside `weight`/`length`/etc. - a plain scalar
-        // field, same "already allowlisted, just unused until now"
-        // reasoning `weight`'s own docblock documents. Authored by
-        // vulocart-pro's CatalogAi module (`generate_seo()`), but the
-        // allowlist itself has to live here regardless of which module
-        // ends up writing to it - the same reason `weight` isn't
-        // allowlisted only when Fulfillment happens to be active.
+        // Plain text fields. `seo_title` (and `seo_description` below) come from vulocart-pro's Ai module
+        // (`CatalogAiService::generate_seo()`) and must be allowed here, or the next save from the edit screen would
+        // drop them.
         $text_fields = array( 'weight', 'length', 'width', 'height', 'shipping_class', 'related_products', 'addon_products', 'seo_title' );
 
         foreach ( $text_fields as $key ) {
@@ -948,19 +904,12 @@ class Products extends \WP_REST_Controller {
             $sanitized['categories'] = array_values( array_map( 'sanitize_key', $meta['categories'] ) );
         }
 
-        // Catalog\Taxonomy::TAG - same slug-in-meta reference as
-        // categories/brand/collections just below (Taxonomy::TAG's own
-        // docblock explains the freetext-to-taxonomy promotion and its
-        // backward-compat tradeoff).
+        // Tags (Catalog\Term\Taxonomy::TAG), stored as term slugs like the categories.
         if ( isset( $meta['tags'] ) && is_array( $meta['tags'] ) ) {
             $sanitized['tags'] = array_values( array_map( 'sanitize_key', $meta['tags'] ) );
         }
 
-        // Brand/Collections - Catalog\Taxonomy::BRAND/COLLECTION,
-        // referenced by slug the same way `categories`/`tags` already are
-        // above (WPDBTermRepository::count_products_for_term()'s own
-        // docblock explains why a slug-in-meta reference, not a join
-        // table).
+        // Brand and collections (Catalog\Term\Taxonomy::BRAND, COLLECTION), stored as term slugs too.
         if ( array_key_exists( 'brand', $meta ) ) {
             $sanitized['brand'] = ( '' === $meta['brand'] || null === $meta['brand'] ) ? null : sanitize_key( (string) $meta['brand'] );
         }
@@ -981,13 +930,8 @@ class Products extends \WP_REST_Controller {
             $sanitized['type_details'] = $this->sanitize_type_details( $type, $meta['type_details'] );
         }
 
-        // Catalog AI's own generated fields (vulocart-pro's CatalogAi
-        // module) - allowlisted here for the same reason `seo_title`/
-        // `seo_description` are above: a value CatalogAi wrote via
-        // `ProductService::update_product()` directly must still
-        // survive a later, unrelated save through this REST controller's
-        // own wholesale-meta-replace PATCH, or it's silently wiped the
-        // next time a merchant edits anything else about this product.
+        // Written by vulocart-pro's Ai module (specifications, FAQs, translations): allowed here because a save from
+        // the edit screen sends the whole meta, and anything not allowed would be wiped.
         if ( isset( $meta['specifications'] ) && is_array( $meta['specifications'] ) ) {
             $sanitized['specifications'] = array_values(
                 array_map(
@@ -1063,12 +1007,8 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
-     * Sanitizes `meta.type_details` against TYPE_DETAIL_FIELDS' whitelist
-     * for this specific product type - a field the current type doesn't
-     * declare (e.g. `download_url` submitted for a `service` product,
-     * which has no such field) is silently dropped rather than stored,
-     * same "whitelist, not generic sanitize-whatever-shows-up" posture
-     * sanitize_product_meta() already documents.
+     * Sanitizes `meta.type_details` against the fields TYPE_DETAIL_FIELDS lists for the product's type; anything else
+     * (a `download_url` on a service, say) is dropped.
      *
      * @param string               $type    One of ProductType's constants.
      * @param array<string, mixed> $details Raw `type_details` payload.

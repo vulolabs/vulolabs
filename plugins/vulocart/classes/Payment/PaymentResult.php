@@ -12,18 +12,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment PaymentResult.
  *
- * What every `PaymentGatewayInterface` method returns - a plain value
- * object, never a raw gateway SDK response, so `PaymentService` and its
- * callers never branch on a gateway-specific shape. `$status` is one of
- * this class's own constants, deliberately richer than
- * `Order\PaymentStatus`'s four values (an authorized-but-not-
- * captured payment and a captured one are different gateway states, even
- * though this app's simpler Order-level status only distinguishes
- * pending/paid/failed/refunded) - `to_order_payment_status()` is where
- * that collapse happens, kept here (not in Order\PaymentStatus)
- * so the Payment module never needs a `use VuloCart\Order\...` import for
- * something that's really "how does a payment-level state read as an
- * order-level one," not order business logic.
+ * What every `PaymentGatewayInterface` method returns: a plain value object, never a raw gateway SDK response, so
+ * `PaymentService` and its callers never branch on a gateway's own shape. `$status` is one of this class's constants,
+ * richer than `Order\PaymentStatus`'s four values (authorized-but-not-captured and captured are different gateway
+ * states, while an order only knows pending/paid/failed/refunded). `to_order_payment_status()` maps one onto the
+ * other, here rather than in Order\PaymentStatus, so the Payment code needs no `use VuloCart\Order\...`.
  *
  * @since 1.0.0
  */
@@ -121,10 +114,8 @@ class PaymentResult {
     public $refunded_amount;
 
     /**
-     * An opaque client-side handle a storefront widget needs to finish a
-     * `REQUIRES_ACTION` result - a Stripe `client_secret`, a PayPal/
-     * Razorpay order id to hand to that gateway's own JS SDK. Null once
-     * a payment is past that stage.
+     * An opaque handle a storefront widget needs to finish a `REQUIRES_ACTION` result (a Stripe `client_secret`, a
+     * PayPal order id for its JS SDK). Null once a payment is past that stage.
      *
      * @var string|null
      */
@@ -148,15 +139,15 @@ class PaymentResult {
     /**
      * PaymentResult constructor.
      *
-     * @param bool                  $success                Whether the gateway call itself succeeded.
-     * @param string                $status                 One of this class's own constants.
-     * @param string|null           $gateway_transaction_id The gateway's own reference for this payment.
-     * @param float                 $authorized_amount      Amount currently authorized, after this call.
-     * @param float                 $captured_amount        Amount currently captured/settled, after this call.
-     * @param float                 $refunded_amount        Amount refunded, after this call.
-     * @param string|null           $client_secret          Opaque client-side handle for a `REQUIRES_ACTION` result.
-     * @param string|null           $error_message          Human-readable failure reason.
-     * @param array<string, mixed>  $raw                    The gateway's raw response.
+     * @param bool                 $success                Whether the gateway call itself succeeded.
+     * @param string               $status                 One of this class's own constants.
+     * @param string|null          $gateway_transaction_id The gateway's own reference for this payment.
+     * @param float                $authorized_amount      Amount currently authorized, after this call.
+     * @param float                $captured_amount        Amount currently captured/settled, after this call.
+     * @param float                $refunded_amount        Amount refunded, after this call.
+     * @param string|null          $client_secret          Opaque client-side handle for a `REQUIRES_ACTION` result.
+     * @param string|null          $error_message          Human-readable failure reason.
+     * @param array<string, mixed> $raw                    The gateway's raw response.
      */
     public function __construct(
         bool $success,

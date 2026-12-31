@@ -16,9 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * Sends the order emails: a confirmation when an order is created, and a status update when its payment or
  * fulfillment status changes.
  *
- * It only listens to the events the Order module dispatches (`vulocart_order_created`,
- * `vulocart_order_payment_status_changed`, `vulocart_order_fulfillment_status_changed`) and holds no order logic. It
- * is registered whether or not the Order module is active; the events simply never fire without it.
+ * It only listens to the order events (`vulocart_order_created`, `vulocart_order_payment_status_changed`,
+ * `vulocart_order_fulfillment_status_changed`) and holds no order logic.
  *
  * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`).
  * They are read on every send, not cached. Mailer sends them.
@@ -141,11 +140,8 @@ class OrderEmails {
     }
 
     /**
-     * Sends the buyer a confirmation email right after an order is placed.
-     * Silently does nothing for orders with no email on file - a cart
-     * checked out with no customer_email is a valid, real state
-     * (Rest::create_item()'s `customer_email` param is optional), not an
-     * error to log.
+     * Sends the buyer a confirmation right after an order is placed. An order may have no email (`customer_email` is
+     * optional when placing it); then nothing is sent.
      *
      * @param array{order: object} $payload Order\Order under the 'order' key.
      * @return void
@@ -188,11 +184,9 @@ class OrderEmails {
     }
 
     /**
-     * Sends the buyer a notice whenever an admin changes their order's
-     * fulfillment status (Rest::update_item()/bulk_update_fulfillment_status())
-     * - never fires for the initial pending status, since
-     * create_from_cart() sets that directly rather than going through
-     * update_fulfillment_status().
+     * Sends the buyer a notice when their order's fulfillment status changes
+     * (OrderService::update_fulfillment_status(), from the admin or a module). Not for an order's first status, which
+     * is set without that event.
      *
      * @param array{order: object} $payload Order\Order under the 'order' key.
      * @return void
@@ -225,9 +219,8 @@ class OrderEmails {
     }
 
     /**
-     * Sends the buyer a notice whenever an admin changes their order's
-     * payment status (Rest::update_item()/bulk_update_payment_status()/
-     * refund_item()) - never fires for the initial pending status.
+     * Sends the buyer a notice when their order's payment status changes: an admin's change or refund, a gateway's
+     * result, or a module's (a renewal, a booking balance). Not for an order's first status.
      *
      * @param array{order: object} $payload Order\Order under the 'order' key.
      * @return void
@@ -243,11 +236,8 @@ class OrderEmails {
     }
 
     /**
-     * Shared body for send_fulfillment_status_update()/
-     * send_payment_status_update() - same settings gate, same
-     * silent-no-op-without-an-email rule, only the (already fully
-     * translated, %1$s/%2$s/%3$s-placeholdered) body sentence and status
-     * word differ.
+     * Sends a status update email, unless the order has no email or Settings → Email turns them off
+     * (`send_status_update_email`).
      *
      * @param object $order         Order\Order.
      * @param string $body_template Translated body string with %1$s/%2$s/%3$s placeholders for name/order number/status.

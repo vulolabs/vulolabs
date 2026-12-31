@@ -117,9 +117,9 @@ class Dashboard extends \WP_REST_Controller {
             'order_value'   => 0.0,
             'new_customers' => 0,
         );
-        $current  = $empty_period;
-        $previous = $empty_period;
-        $series   = array();
+        $current      = $empty_period;
+        $previous     = $empty_period;
+        $series       = array();
         // Filled below when the orders table exists.
         $previous_series = array();
         $month           = array(
@@ -254,7 +254,7 @@ class Dashboard extends \WP_REST_Controller {
 
                 return round( $sum - $held_paid( $from, $to ), 4 );
             };
-            $month = array(
+            $month        = array(
                 'revenue'          => $paid_between( $month_start, $today->modify( '+1 day' ) ),
                 'previous_to_date' => $paid_between( $last_month_start, $last_month_same ),
                 'previous_total'   => $paid_between( $last_month_start, $month_start ),
@@ -452,7 +452,7 @@ class Dashboard extends \WP_REST_Controller {
         }
         unset( $top_product );
 
-        // The Payment module registers the service; the container throws for a service nobody registered.
+        // A gateway that fails to answer must not break the dashboard.
         try {
             $payment_methods = wp_list_pluck( VuloCart()->payment_service->get_available_methods(), 'id' );
             // A module's own offline method is for special carts (a pre-order paid on release); it does not sell the rest.

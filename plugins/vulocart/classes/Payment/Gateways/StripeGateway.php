@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * calls `POST /payment/intent` again with the intent id. Stripe's webhook (`payment_intent.*`) is the source of truth
  * after that; see `handle_webhook()`.
  *
- * Saving a card for later off-session charges (subscription renewals) is VuloCart Pro's: its Stripe module extends
+ * Saving a card for later off-session charges (subscription renewals) is VuloCart Pro's: its Stripe gateway extends
  * this class and adds the customer and saved card in `intent_body()`.
  *
  * @since 1.0.0
@@ -82,7 +82,7 @@ class StripeGateway implements PaymentGatewayInterface {
     /**
      * {@inheritDoc}
      *
-     * Free charges a card once. VuloCart Pro's Stripe module keeps the card for renewals and answers true.
+     * Free charges a card once. VuloCart Pro's Stripe gateway keeps the card for renewals and answers true.
      */
     public function supports_recurring(): bool {
         return false;
@@ -180,7 +180,7 @@ class StripeGateway implements PaymentGatewayInterface {
     }
 
     /**
-     * The PaymentIntent to create, before it is sent. VuloCart Pro's Stripe module adds the Stripe customer and a
+     * The PaymentIntent to create, before it is sent. VuloCart Pro's Stripe gateway adds the Stripe customer and a
      * saved card here.
      *
      * @param array<string, mixed> $body    PaymentIntent fields.

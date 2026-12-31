@@ -12,8 +12,12 @@ use VuloCart\RestAPI\Routes;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Confirmation REST controller. Public: the buyer who just placed the order already has the order number and access
- * token from the `POST /orders` response, and no WordPress session.
+ * Confirmation, part of the store core (not a module): the "Thank you" step shown after an order is placed. Public:
+ * the buyer who just placed the order already has the order number and access token from the `POST /orders`
+ * response, and no WordPress session.
+ *
+ * Has no tables or service of its own. `GET /confirmation/{order_number}` returns the same order data as order
+ * tracking, so the confirmation step and the separate order-tracking block can change independently.
  *
  * @since 1.0.0
  */
@@ -22,15 +26,37 @@ class ConfirmationRest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'confirmation';
 
     /**
-     * Rest constructor.
+     * Registers the confirmation route and the checkout's Confirmation step.
      */
     public function __construct() {
         add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+        add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
+    }
+
+    /**
+     * Registers its own checkout step. `order = 100` leaves a wide gap after Review's `50`: confirmation is
+     * the terminal state after an order is placed, not a step that anything should slot into the middle of the
+     * sequence.
+     *
+     * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.
+     * @return array<int, array<string, mixed>>
+     */
+    public function register_checkout_step( $steps ) {
+        $steps[] = array(
+            'id'        => 'confirmation',
+            'label'     => __( 'Confirmation', 'vulocart' ),
+            'order'     => 100,
+            'rest_base' => 'confirmation',
+        );
+
+        return $steps;
     }
 
     /**
@@ -47,9 +73,8 @@ class ConfirmationRest extends \WP_REST_Controller {
     }
 
     /**
-     * Returns the confirmation-step view of a just-placed order - the
-     * order number plus its access token, both required, are the
-     * authorization check (Order\Rest::track_item()'s own docblock).
+     * The confirmation step's view of a just-placed order. The order number and its access token are both required, as
+     * for order tracking (`Order\Rest::track_item()`).
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error

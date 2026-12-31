@@ -28,6 +28,8 @@ class Rest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'customers';
@@ -131,7 +133,7 @@ class Rest extends \WP_REST_Controller {
             if ( null !== $request->get_param( $field ) ) {
                 $data[ $field ] = sanitize_text_field( (string) $request->get_param( $field ) );
             }
-		}
+        }
 
         if ( null !== $request->get_param( 'is_default_billing' ) ) {
             $data['is_default_billing'] = $request->get_param( 'is_default_billing' ) ? 1 : 0;

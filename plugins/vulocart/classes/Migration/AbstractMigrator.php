@@ -216,8 +216,8 @@ abstract class AbstractMigrator implements MigratorInterface {
 		}
 
 		foreach ( VuloCart()->term_service->list_terms( $taxonomy ) as $existing ) {
-			if ( $existing->slug === $term->slug ) {
-				return (int) $existing->id;
+			if ( $existing['slug'] === $term->slug ) {
+				return (int) $existing['id'];
 			}
 		}
 
@@ -246,7 +246,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 			$data['description'] = self::text( (string) $term->description );
 		}
 
-		return (int) VuloCart()->term_service->create_term( $data )->id;
+		return (int) VuloCart()->term_service->create_term( $data )['id'];
 	}
 
 	/**
@@ -268,7 +268,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 
 			if ( ! isset( $this->term_slugs[ $target ] ) ) {
 				$term                        = VuloCart()->term_service->get_term( $target );
-				$this->term_slugs[ $target ] = $term ? (string) $term->slug : '';
+				$this->term_slugs[ $target ] = $term ? (string) $term['slug'] : '';
 			}
 
 			if ( '' !== $this->term_slugs[ $target ] ) {
@@ -421,12 +421,12 @@ abstract class AbstractMigrator implements MigratorInterface {
 
 		$order = $repository->find( (int) $order->id );
 
-		if ( '' !== $data['email'] && VuloCart()->modules->is_active( 'customer' ) ) {
+		if ( '' !== $data['email'] ) {
 			VuloCart()->customer_service->record_order( $order );
 		}
 
 		// Not for a refunded order: a refund takes the links away.
-		if ( 'paid' === $data['payment_status'] && ! $data['no_downloads'] && VuloCart()->modules->is_active( 'downloads' ) ) {
+		if ( 'paid' === $data['payment_status'] && ! $data['no_downloads'] ) {
 			VuloCart()->download_service->grant_order( $order );
 			VuloCart()->download_service->revoke_lines( $refunded );
 		}

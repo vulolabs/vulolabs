@@ -12,12 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Cart CartItem entity.
  *
- * Plain domain object, same shape/rules as VuloCart\Product\Product -
- * no `$wpdb`, no WordPress function calls. `unit_price`/`currency` are a
- * snapshot taken from the Product at the moment it was added
- * (CartService), not a live join - so a later price change on
- * the Product doesn't silently reprice items already sitting in someone's
- * cart.
+ * A cart line. `unit_price` and `currency` are copied from the product when the line is added (CartService), so a later
+ * price change does not reprice a cart; only a change of the cart's currency prices its lines again
+ * (`CartService::follow_shopper()`).
  *
  * @since 1.0.0
  */

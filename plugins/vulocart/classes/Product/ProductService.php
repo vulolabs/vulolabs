@@ -300,11 +300,7 @@ class ProductService {
     }
 
     /**
-     * Deletes a product and broadcasts `product_deleted`. Does not touch
-     * any order line item that already references this product's id -
-     * same "additive, never silently rewrite other records" posture
-     * Catalog\TermService::delete_term()'s own docblock documents for
-     * a deleted category/brand/collection/tag.
+     * Deletes a product and broadcasts `product_deleted`. Order lines that reference it are left as they are.
      *
      * @param int $id Product id.
      * @return bool True if a product was found and deleted.
@@ -326,12 +322,8 @@ class ProductService {
     }
 
     /**
-     * Bulk-updates status across several products - the Products list
-     * screen's bulk-actions dropdown. Reuses update_product() per id
-     * rather than a dedicated bulk SQL statement: this is an occasional
-     * admin action on at most a page of selected rows, not a hot path, and
-     * reusing update_product() keeps `product_updated` firing once per
-     * product exactly like a normal single-item edit would.
+     * Sets the status of several products (the products list's bulk actions), through update_product() for each so
+     * `product_updated` fires per product as for a single edit.
      *
      * @param int[]  $ids    Product ids.
      * @param string $status New status.
@@ -350,14 +342,8 @@ class ProductService {
     }
 
     /**
-     * Bulk-sets price and/or sale price across several products -
-     * "Bulk Price Update". `$price` writes Product::$price directly (a
-     * real column); `$sale_price` merges into the existing `meta` bag
-     * (Products.php's own `sanitize_product_meta()` already stores it
-     * there) rather than replacing `meta` wholesale the way
-     * update_product()'s own `$data['meta']` handling does - a bulk price
-     * pass must never clobber a product's other meta (categories,
-     * stock, description, ...).
+     * Sets the price and/or sale price of several products. Only those change, in the column and in the default price
+     * entry (Product::set_default_price()); the rest of `meta` is kept.
      *
      * @param int[]      $ids        Product ids.
      * @param float|null $price      New price, or null to leave price untouched.
@@ -395,11 +381,8 @@ class ProductService {
     }
 
     /**
-     * Bulk-sets stock status and/or stock quantity across several
-     * products - "Bulk Inventory Update". Same meta-merge reasoning as
-     * bulk_update_price() above: both fields already live in `meta`
-     * (`stock_status`/`stock_quantity`, per sanitize_product_meta()), so
-     * this merges into the existing bag rather than replacing it.
+     * Sets the stock status and/or quantity of several products. Only `meta.stock_status` and `meta.stock_quantity`
+     * change; the rest of `meta` is kept.
      *
      * @param int[]       $ids            Product ids.
      * @param string|null $stock_status   New stock status, or null to leave it untouched.

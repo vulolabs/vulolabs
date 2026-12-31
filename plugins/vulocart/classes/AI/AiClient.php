@@ -13,30 +13,24 @@ use VuloCart\Utill;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The single entry point every VuloCart AI feature calls -
- * `VuloCart()->ai_client`. Requests go to the VuloCloud AI gateway via
- * VuloCloudConnection and run on the connected Organization's key and
- * credits; callers never see a provider, model or API key.
+ * The one entry point for every VuloCart AI feature (`VuloCart()->ai_client`). Requests go to the VuloCloud AI gateway
+ * through VuloCloudConnection and run on the connected organization's key and credits; callers never see a provider,
+ * model or API key.
  *
- * The gateway takes one prompt string, so `$system` and `$user_message`
- * are joined, and `$temperature`/`$max_tokens` (kept so existing callers
- * don't change) are not forwarded. Image generation and embeddings have no
- * gateway endpoint yet and throw.
+ * The gateway takes one prompt, so `$system` and `$user_message` are joined, and `$temperature`/`$max_tokens` are
+ * accepted but not sent. Image generation and embeddings have no gateway endpoint yet and throw.
  *
- * This class also owns the insert-only usage log in
- * `vulocart_ai_usage_log`: every call above writes one row per attempt,
- * successful or not (`success` distinguishes), and the AI top-level menu's
- * own Usage view reads them back through get_summary()/list_recent().
- * `feature` is a short dotted tag the caller supplies (e.g.
- * `'catalog.description'`, `'checkout.fraud'`, `'support.merchant'`) - the
- * only per-feature attribution the table carries, since usage isn't split
- * into a table-per-module.
+ * Every attempt writes one row to `vulocart_ai_usage_log`, successful or not; the AI menu's Usage view reads them
+ * through get_summary() and list_recent(). `feature` is a short dotted tag from the caller (`'catalog.description'`,
+ * `'checkout.fraud'`), the only per-feature attribution the table has.
  *
  * @since 2.1.0
  */
 class AiClient {
 
 	/**
+	 * The VuloCloud connection every request goes through.
+	 *
 	 * @var VuloCloudConnection
 	 */
 	private $connection;
@@ -79,7 +73,7 @@ class AiClient {
 	 * @return string
 	 * @throws VuloCartException When not connected, or VuloCloud rejects/fails the request.
 	 */
-	public function prompt( string $feature, string $system, string $user_message, $temperature = null, $max_tokens = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	public function prompt( string $feature, string $system, string $user_message, $temperature = null, $max_tokens = null ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 		$prompt = '' === trim( $system )
 			? $user_message
 			: "Instructions:\n" . $system . "\n\nRequest:\n" . $user_message;
@@ -128,7 +122,7 @@ class AiClient {
 	 * @return string
 	 * @throws VuloCartException Always - not available through VuloCloud AI yet.
 	 */
-	public function generate_image( string $feature, string $prompt ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	public function generate_image( string $feature, string $prompt ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 		$message = __( 'Image generation is not available through VuloCloud AI yet.', 'vulocart' );
 
 		$this->log( $feature, false, $message );
@@ -145,7 +139,7 @@ class AiClient {
 	 * @return array
 	 * @throws VuloCartException Always - not available through VuloCloud AI yet.
 	 */
-	public function embed( string $feature, string $text ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	public function embed( string $feature, string $text ): array { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 		$message = __( 'Embeddings are not available through VuloCloud AI yet.', 'vulocart' );
 
 		$this->log( $feature, false, $message );

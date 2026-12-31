@@ -91,19 +91,19 @@ class Rest {
     public function register_routes(): void {
         $this->controllers = array(
             'products'      => new Controllers\Products(),
-            'modules'        => new Controllers\Modules(),
-            'settings'       => new Controllers\Settings(),
-            'setup'          => new Controllers\Setup(),
-            'terms'          => new Controllers\Terms(),
-            'attributes'     => new Controllers\Attributes(),
-            'inventory'      => new Controllers\Inventory(),
-            'dashboard'      => new Controllers\Dashboard(),
-            'reports'        => new Controllers\Reports(),
+            'modules'       => new Controllers\Modules(),
+            'settings'      => new Controllers\Settings(),
+            'setup'         => new Controllers\Setup(),
+            'terms'         => new Controllers\Terms(),
+            'attributes'    => new Controllers\Attributes(),
+            'inventory'     => new Controllers\Inventory(),
+            'dashboard'     => new Controllers\Dashboard(),
+            'reports'       => new Controllers\Reports(),
             'product_types' => new Controllers\ProductTypes(),
-            'checkout'       => new Controllers\Checkout(),
-            'sdk'            => new Controllers\Sdk(),
-            'migration'      => new \VuloCart\Migration\Rest(),
-            'logs'           => new LogsController( \VuloCart()->logger, \VuloCart()->rest_namespace ),
+            'checkout'      => new Controllers\Checkout(),
+            'sdk'           => new Controllers\Sdk(),
+            'migration'     => new \VuloCart\Migration\Rest(),
+            'logs'          => new LogsController( \VuloCart()->logger, \VuloCart()->rest_namespace ),
         );
 
         $extra_controllers = apply_filters( 'vulocart_rest_controllers', array() );

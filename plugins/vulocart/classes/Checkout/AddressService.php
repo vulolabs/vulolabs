@@ -7,20 +7,32 @@
 
 namespace VuloCart\Checkout;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
- * VuloCart Address AddressService.
+ * VuloCart AddressService.
  *
- * Where Address business logic lives - Rest calls only this class, same
- * as every other module's own Application service. An address here is a
- * plain, open-shape bag (full_name/phone/address_1/address_2/city/state/
- * postcode/country) snapshotted directly onto an Order, not a separate
- * persisted entity of its own.
+ * Address, part of the store core (not a module): sanitizing and validating the billing and shipping address of an
+ * order (`VuloCart()->address_service`). An address is a plain array of FIELDS copied onto the order, not a stored
+ * record of its own; saved addresses are the customer's address book (`Customer\WPDBAddressRepository`). Its own
+ * `POST /address/validate` route only validates, so the Address step can tell the buyer about a missing field, or a
+ * postcode that does not fit the country, before they reach Review. The address that is saved goes through
+ * Order\Rest::create_item(), which uses this same class when the order is created.
  *
  * @since 1.0.0
  */
-class AddressService {
+class AddressService extends \WP_REST_Controller {
+
+    use Routes;
+
+    /**
+     * REST base for this controller's routes.
+     *
+     * @var string
+     */
+    protected $rest_base = 'address';
 
     /**
      * Every field an address bag may carry, in a stable order - sanitize()
@@ -82,10 +94,8 @@ class AddressService {
     );
 
     /**
-     * Fields validate() treats as required, besides the state and postcode in the countries that use them (see
-     * required_fields()) - `address_2` (apartment/suite,
-     * genuinely optional) and `phone` (Customer's own field, already
-     * captured at the wizard's Customer step) are deliberately excluded.
+     * Fields validate() requires, besides the state and postcode in the countries that use them (see
+     * required_fields()). `address_2` is optional, and `phone` belongs to the checkout's Customer step.
      *
      * @var string[]
      */
@@ -98,6 +108,83 @@ class AddressService {
      * @var string[]
      */
     const BILLING_ONLY_REQUIRED_FIELDS = array( 'country' );
+
+    /**
+     * Creates the address service, the validation route and the checkout's Address step.
+     */
+    public function __construct() {
+        VuloCart()->address_service = $this;
+
+        add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+        add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
+    }
+
+    /**
+     * Registers its own checkout step - see Customer/CustomerManager.php's own
+     * docblock on register_checkout_step() for what this mechanism is.
+     *
+     * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.
+     * @return array<int, array<string, mixed>>
+     */
+    public function register_checkout_step( $steps ) {
+        $steps[] = array(
+            'id'        => 'address',
+            'label'     => __( 'Address', 'vulocart' ),
+            'order'     => 20,
+            'rest_base' => 'address',
+        );
+
+        return $steps;
+    }
+
+    /**
+     * Registers its REST routes.
+     *
+     * @return void
+     */
+    public function register_routes(): void {
+        $this->add_routes(
+            array(
+                array( \WP_REST_Server::CREATABLE, '/address/validate', 'validate_address', '__return_true' ),
+            )
+        );
+    }
+
+    /**
+     * Sanitizes and validates a posted address bag.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @return \WP_REST_Response
+     */
+    public function validate_address( $request ) {
+        $params  = $request->get_json_params();
+        $address = $this->sanitize( is_array( $params ) ? $params : array() );
+        $valid   = $this->validate( $address );
+
+        $missing = array();
+        $invalid = array();
+
+        if ( ! $valid ) {
+            foreach ( self::required_fields( $address['country'] ) as $field ) {
+                if ( empty( $address[ $field ] ) ) {
+                    $missing[] = $field;
+                }
+            }
+
+            if ( ! self::is_valid_postcode( $address['postcode'], $address['country'] ) ) {
+                $invalid[] = 'postcode';
+            }
+        }
+
+        return rest_ensure_response(
+            array(
+                'valid'          => $valid,
+                'missing_fields' => $missing,
+                'invalid_fields' => $invalid,
+                'address'        => $address,
+            )
+        );
+    }
 
     /**
      * The countries an address may be in (Settings → General → Where you sell): `only` lists them, or is null for

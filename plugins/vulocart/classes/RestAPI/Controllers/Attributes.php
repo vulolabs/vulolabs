@@ -7,8 +7,6 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Catalog\ProductAttribute as AttributeEntity;
-use VuloCart\Catalog\AttributeValue;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 
@@ -17,10 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Attributes REST controller.
  *
- * Backs the Products menu's "Attributes" admin page
- * (`src/pages/Attributes/`). Listing/reading is public (same posture as
- * Terms.php/Products.php's own public GET); every mutation is
- * `manage_options`-gated.
+ * The Products → Attributes admin page (`src/pages/Attributes/`). Reading is public, like terms and products; every
+ * change is for admins.
  *
  * @since 1.0.0
  */
@@ -56,32 +52,32 @@ class Attributes extends \WP_REST_Controller {
     }
 
     /**
-     * Converts a domain AttributeValue into the REST response shape.
+     * Converts a domain value array into the REST response shape.
      *
-     * @param AttributeValue $value Value to convert to a REST response shape.
+     * @param array{id: int, value: string} $value Value to convert to a REST response shape.
      * @return array<string, mixed>
      */
-    private function format_value_for_response( AttributeValue $value ): array {
+    private function format_value_for_response( array $value ): array {
         return array(
-            'id'    => $value->id,
-            'value' => $value->value,
+            'id'    => $value['id'],
+            'value' => $value['value'],
         );
     }
 
     /**
-     * Converts a domain ProductAttribute into the REST response shape.
+     * Converts a domain attribute array into the REST response shape.
      *
-     * @param AttributeEntity $attribute ProductAttribute to convert to a REST response shape.
+     * @param array{id: int, name: string, slug: string, values: array, created_at: ?string, updated_at: ?string} $attribute Attribute to convert to a REST response shape.
      * @return array<string, mixed>
      */
-    private function prepare_attribute_for_response( AttributeEntity $attribute ): array {
+    private function prepare_attribute_for_response( array $attribute ): array {
         return array(
-            'id'         => $attribute->id,
-            'name'       => $attribute->name,
-            'slug'       => $attribute->slug,
-            'values'     => array_map( array( $this, 'format_value_for_response' ), $attribute->values ),
-            'created_at' => $attribute->created_at,
-            'updated_at' => $attribute->updated_at,
+            'id'         => $attribute['id'],
+            'name'       => $attribute['name'],
+            'slug'       => $attribute['slug'],
+            'values'     => array_map( array( $this, 'format_value_for_response' ), $attribute['values'] ),
+            'created_at' => $attribute['created_at'],
+            'updated_at' => $attribute['updated_at'],
         );
     }
 

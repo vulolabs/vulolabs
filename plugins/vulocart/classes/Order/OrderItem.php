@@ -12,12 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Order OrderItem entity.
  *
- * Plain domain object, same shape/rules as VuloCart\Cart\CartItem -
- * but `title` is snapshotted here too (CartItem doesn't store one; its
- * Rest layer resolves it live from the Product on every read), because an
- * Order is a permanent historical record: if the Product's title changes or
- * the Product is later deleted, the order still needs to show what the
- * buyer actually bought.
+ * A plain object like VuloCart\Cart\CartItem, except that `title` is snapshotted too (a cart line looks its title up
+ * from the product on every read). An order is a permanent record: if the product's title changes or the product is
+ * deleted, the order still shows what the buyer bought.
  *
  * @since 1.0.0
  */
@@ -110,14 +107,14 @@ class OrderItem {
         $meta = array(),
         $created_at = null
     ) {
-        $this->id          = $id;
-        $this->order_id    = $order_id;
+        $this->id         = $id;
+        $this->order_id   = $order_id;
         $this->product_id = $product_id;
-        $this->title       = $title;
-        $this->quantity    = $quantity;
-        $this->unit_price  = $unit_price;
-        $this->currency    = $currency;
-        $this->meta        = $meta;
-        $this->created_at  = $created_at;
+        $this->title      = $title;
+        $this->quantity   = $quantity;
+        $this->unit_price = $unit_price;
+        $this->currency   = $currency;
+        $this->meta       = $meta;
+        $this->created_at = $created_at;
     }
 }

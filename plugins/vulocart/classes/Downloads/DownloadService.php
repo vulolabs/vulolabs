@@ -423,19 +423,19 @@ class DownloadService {
     public function present( array $grant, bool $with_link ): array {
         $limit = null === $grant['download_limit'] ? null : (int) $grant['download_limit'];
         $out   = array(
-            'id'             => (int) $grant['id'],
-            'order_id'       => (int) $grant['order_id'],
-            'product_id'     => (int) $grant['product_id'],
-            'kind'           => (string) $grant['kind'],
-            'title'          => (string) $grant['title'],
-            'file_name'      => 'access' !== $grant['kind'] ? PrivateFiles::display_name( self::file_ref( $grant ) ) : '',
-            'download_count' => (int) $grant['download_count'],
-            'download_limit' => $limit,
-            'remaining'      => null === $limit ? null : max( 0, $limit - (int) $grant['download_count'] ),
-            'expires_at'     => $grant['expires_at'] ? (string) $grant['expires_at'] : null,
+            'id'               => (int) $grant['id'],
+            'order_id'         => (int) $grant['order_id'],
+            'product_id'       => (int) $grant['product_id'],
+            'kind'             => (string) $grant['kind'],
+            'title'            => (string) $grant['title'],
+            'file_name'        => 'access' !== $grant['kind'] ? PrivateFiles::display_name( self::file_ref( $grant ) ) : '',
+            'download_count'   => (int) $grant['download_count'],
+            'download_limit'   => $limit,
+            'remaining'        => null === $limit ? null : max( 0, $limit - (int) $grant['download_count'] ),
+            'expires_at'       => $grant['expires_at'] ? (string) $grant['expires_at'] : null,
             'last_download_at' => $grant['last_download_at'] ? (string) $grant['last_download_at'] : null,
-            'available'      => null === $this->unavailable_reason( $grant ),
-            'status_text'    => $this->status_text( $grant ),
+            'available'        => null === $this->unavailable_reason( $grant ),
+            'status_text'      => $this->status_text( $grant ),
         );
 
         if ( $with_link && $out['available'] ) {
@@ -461,7 +461,7 @@ class DownloadService {
         $parts = array();
 
         if ( null !== $grant['download_limit'] ) {
-            $left    = max( 0, (int) $grant['download_limit'] - (int) $grant['download_count'] );
+            $left = max( 0, (int) $grant['download_limit'] - (int) $grant['download_count'] );
             /* translators: %d: downloads left. */
             $parts[] = sprintf( _n( '%d download left', '%d downloads left', $left, 'vulocart' ), $left );
         }

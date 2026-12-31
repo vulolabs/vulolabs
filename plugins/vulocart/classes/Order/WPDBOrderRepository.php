@@ -15,13 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Order WPDBOrderRepository.
  *
- * The only class in this codebase that runs SQL against `vulocart_orders`/
- * `vulocart_order_items`, bound in OrderManager::wire_services() (via
- * ServiceContainer, so the storage engine can be swapped without touching
- * OrderService). Table names are hardcoded here rather
- * than added to the free plugin's `Utill::TABLES` - same "module owns its
- * own table names" convention `vulocart-pro`'s Passport module already
- * establishes.
+ * The only class that runs SQL against `vulocart_orders`/`vulocart_order_items`, bound in OrderManager::wire_services()
+ * (through ServiceContainer, so the storage engine can be swapped without touching OrderService).
  *
  * @since 1.0.0
  */
@@ -152,10 +147,8 @@ class WPDBOrderRepository {
     }
 
     /**
-     * Finds the most recent order placed with a given customer email -
-     * vulocart-pro's One-Click Checkout uses this to source a returning
-     * (or repeat-guest) buyer's last-used address/payment as their
-     * one-click default.
+     * Finds the most recent order placed with a given customer email. vulocart-pro's one-click checkout uses it for a
+     * returning buyer's last address and payment method.
      *
      * @param string $customer_email Customer email to match.
      * @return Order|null Null if no order has ever been placed with this email.
@@ -259,10 +252,8 @@ class WPDBOrderRepository {
     }
 
     /**
-     * Counts orders in each FulfillmentStatus bucket, in one query -
-     * backs the admin grid's "saved view" tabs (TableCard's
-     * `categoryCounts`, OrdersList.tsx), which need real per-status
-     * counts rather than assuming every status is present.
+     * Counts orders in each FulfillmentStatus, in one query, for the orders list's status tabs (`categoryCounts`,
+     * OrdersList.tsx), which need real per-status counts.
      *
      * @return array<string, int> Status value => count.
      */
@@ -271,10 +262,8 @@ class WPDBOrderRepository {
     }
 
     /**
-     * Persists a new order, then stamps its `order_number` from the
-     * resulting auto-increment id (e.g. 'VC-000042') - a second update in
-     * the same spirit as WPDBProductRepository::insert()'s find-after-insert,
-     * since the number can't be known before the row exists.
+     * Saves a new order, then sets its `order_number` from the new auto-increment id (e.g. 'VC-000042'): a second
+     * update, because the number cannot be known before the row exists.
      *
      * @param Order $order An order with $id === null.
      * @return Order The same order, with $id (and timestamps) populated.
@@ -287,30 +276,30 @@ class WPDBOrderRepository {
             array(
                 // The number needs the row's id. Until then a value of its own: the column is unique, so two orders
                 // placed at the same moment must not both start out blank.
-                'order_number'       => 'new-' . wp_generate_password( 28, false ),
-                'access_token'       => $order->access_token,
-                'cart_token'         => $order->cart_token,
-                'customer_email'     => $order->customer_email,
-                'customer_name'      => $order->customer_name,
-                'customer_phone'     => $order->customer_phone,
-                'customer_user_id'   => $order->customer_user_id,
-                'status'             => $order->fulfillment_status,
-                'payment_status'     => $order->payment_status,
-                'fulfillment_status' => $order->fulfillment_status,
-                'currency'           => $order->currency,
-                'exchange_rate'      => $order->exchange_rate,
-                'subtotal'           => $order->subtotal,
-                'shipping_method'    => $order->shipping_method,
-                'shipping_cost'      => $order->shipping_cost,
-                'tax_amount'         => $order->tax_amount,
-                'payment_method'     => $order->payment_method,
+                'order_number'           => 'new-' . wp_generate_password( 28, false ),
+                'access_token'           => $order->access_token,
+                'cart_token'             => $order->cart_token,
+                'customer_email'         => $order->customer_email,
+                'customer_name'          => $order->customer_name,
+                'customer_phone'         => $order->customer_phone,
+                'customer_user_id'       => $order->customer_user_id,
+                'status'                 => $order->fulfillment_status,
+                'payment_status'         => $order->payment_status,
+                'fulfillment_status'     => $order->fulfillment_status,
+                'currency'               => $order->currency,
+                'exchange_rate'          => $order->exchange_rate,
+                'subtotal'               => $order->subtotal,
+                'shipping_method'        => $order->shipping_method,
+                'shipping_cost'          => $order->shipping_cost,
+                'tax_amount'             => $order->tax_amount,
+                'payment_method'         => $order->payment_method,
                 'gateway_transaction_id' => $order->gateway_transaction_id,
-                'authorized_amount'  => $order->authorized_amount,
-                'captured_amount'    => $order->captured_amount,
-                'total'              => $order->total,
-                'billing_address'    => null === $order->billing_address ? null : wp_json_encode( $order->billing_address ),
-                'shipping_address'   => null === $order->shipping_address ? null : wp_json_encode( $order->shipping_address ),
-                'meta'               => wp_json_encode( $order->meta ),
+                'authorized_amount'      => $order->authorized_amount,
+                'captured_amount'        => $order->captured_amount,
+                'total'                  => $order->total,
+                'billing_address'        => null === $order->billing_address ? null : wp_json_encode( $order->billing_address ),
+                'shipping_address'       => null === $order->shipping_address ? null : wp_json_encode( $order->shipping_address ),
+                'meta'                   => wp_json_encode( $order->meta ),
             )
         );
 
@@ -334,21 +323,21 @@ class WPDBOrderRepository {
         $wpdb->update(
             $this->get_orders_table(),
             array(
-                'status'             => $order->fulfillment_status,
-                'payment_status'     => $order->payment_status,
-                'fulfillment_status' => $order->fulfillment_status,
-                'refunded_amount'    => $order->refunded_amount,
+                'status'                 => $order->fulfillment_status,
+                'payment_status'         => $order->payment_status,
+                'fulfillment_status'     => $order->fulfillment_status,
+                'refunded_amount'        => $order->refunded_amount,
                 'gateway_transaction_id' => $order->gateway_transaction_id,
-                'authorized_amount'  => $order->authorized_amount,
-                'captured_amount'    => $order->captured_amount,
-                'meta'               => wp_json_encode( $order->meta ),
-                'customer_email'     => $order->customer_email,
-                'customer_name'      => $order->customer_name,
-                'customer_phone'     => $order->customer_phone,
-                'billing_address'    => null === $order->billing_address ? null : wp_json_encode( $order->billing_address ),
-                'shipping_address'   => null === $order->shipping_address ? null : wp_json_encode( $order->shipping_address ),
-                'shipping_method'    => $order->shipping_method,
-                'payment_method'     => $order->payment_method,
+                'authorized_amount'      => $order->authorized_amount,
+                'captured_amount'        => $order->captured_amount,
+                'meta'                   => wp_json_encode( $order->meta ),
+                'customer_email'         => $order->customer_email,
+                'customer_name'          => $order->customer_name,
+                'customer_phone'         => $order->customer_phone,
+                'billing_address'        => null === $order->billing_address ? null : wp_json_encode( $order->billing_address ),
+                'shipping_address'       => null === $order->shipping_address ? null : wp_json_encode( $order->shipping_address ),
+                'shipping_method'        => $order->shipping_method,
+                'payment_method'         => $order->payment_method,
             ),
             array( 'id' => $order->id )
         );
@@ -383,13 +372,13 @@ class WPDBOrderRepository {
         $wpdb->insert(
             $this->get_order_items_table(),
             array(
-                'order_id'    => $item->order_id,
+                'order_id'   => $item->order_id,
                 'product_id' => $item->product_id,
-                'title'       => $item->title,
-                'quantity'    => $item->quantity,
-                'unit_price'  => $item->unit_price,
-                'currency'    => $item->currency,
-                'meta'        => wp_json_encode( $item->meta ),
+                'title'      => $item->title,
+                'quantity'   => $item->quantity,
+                'unit_price' => $item->unit_price,
+                'currency'   => $item->currency,
+                'meta'       => wp_json_encode( $item->meta ),
             )
         );
 

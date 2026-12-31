@@ -7,7 +7,7 @@
 
 namespace VuloCart\Migration;
 
-use VuloCart\Catalog\Taxonomy;
+use VuloCart\Catalog\Term\Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -136,8 +136,8 @@ class WooCommerceMigrator extends AbstractMigrator {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * Coupons, customers and orders are steps only while the VuloCart module that keeps them is on; brands only when
-	 * WooCommerce has its Brands taxonomy (WooCommerce 9.6 and later).
+	 * Coupons are a step only while the Marketing module is on; brands only when WooCommerce has its Brands taxonomy
+	 * (WooCommerce 9.6 and later).
 	 *
 	 * @return array<string, string>
 	 */
@@ -158,13 +158,8 @@ class WooCommerceMigrator extends AbstractMigrator {
 			$steps['coupons'] = __( 'Coupons', 'vulocart' );
 		}
 
-		if ( $modules->is_active( 'customer' ) ) {
-			$steps['customers'] = __( 'Customers', 'vulocart' );
-		}
-
-		if ( $modules->is_active( 'order' ) ) {
-			$steps['orders'] = __( 'Orders', 'vulocart' );
-		}
+		$steps['customers'] = __( 'Customers', 'vulocart' );
+		$steps['orders']    = __( 'Orders', 'vulocart' );
 
 		return $steps;
 	}
@@ -1106,22 +1101,22 @@ class WooCommerceMigrator extends AbstractMigrator {
 
 		if ( $billing ) {
 			$service->add_address(
-                (int) $customer->id,
-                $billing + array(
+				(int) $customer->id,
+				$billing + array(
 					'label'              => __( 'Billing', 'vulocart' ),
 					'is_default_billing' => 1,
-                )
-            );
+				)
+			);
 		}
 
 		if ( $shipping ) {
 			$service->add_address(
-                (int) $customer->id,
-                $shipping + array(
+				(int) $customer->id,
+				$shipping + array(
 					'label'               => __( 'Shipping', 'vulocart' ),
 					'is_default_shipping' => 1,
-                )
-            );
+				)
+			);
 		}
 
 		return (int) $customer->id;

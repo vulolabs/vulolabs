@@ -18,13 +18,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Inventory REST controller.
  *
- * Backs the Products menu's "Inventory" admin page
- * (`src/pages/Inventory/`) - a specialized, admin-only view over the
- * existing `vulocart_products` table (Product\ProductService), not a new
- * domain entity of its own: "inventory" is just "products of a
- * stock-trackable type, with their stock fields surfaced for quick bulk
- * editing". `manage_options`-gated throughout, same as every other
- * product-management route.
+ * The Products → Inventory admin page (`src/pages/Inventory/`): the products of a type that keeps stock, with their
+ * stock fields for quick editing. Admins only.
  *
  * @since 1.0.0
  */
@@ -41,11 +36,8 @@ class Inventory extends \WP_REST_Controller {
     protected $rest_base = 'inventory';
 
     /**
-     * Product types stock tracking is meaningful for - same
-     * hand-maintained list `ProductEdit.tsx`'s own `STOCK_TRACKED_TYPES`
-     * duplicates independently (small, stable, per-type distinction
-     * Product\ProductType's own docblock deliberately keeps out of
-     * that class).
+     * Product types that keep stock. The product editor decides the same per type and subtype (the `inventory` card in
+     * src/pages/Products/typeProfiles.ts), so keep the two in step.
      *
      * @var string[]
      */
@@ -71,7 +63,7 @@ class Inventory extends \WP_REST_Controller {
      * shape `Products::prepare_product_for_response()` returns.
      *
      * @param Product $product     Product to convert to a REST response shape.
-     * @param int      $threshold The Catalog tab's `low_stock_threshold` setting.
+     * @param int     $threshold The Catalog tab's `low_stock_threshold` setting.
      * @return array<string, mixed>
      */
     private function prepare_inventory_item_for_response( Product $product, int $threshold ): array {
@@ -132,7 +124,7 @@ class Inventory extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function update_item( $request ) {
-        $id       = absint( $request->get_param( 'id' ) );
+        $id      = absint( $request->get_param( 'id' ) );
         $product = VuloCart()->product_service->get_product( $id );
 
         if ( ! $product ) {

@@ -8,7 +8,7 @@
 namespace VuloCart\Migration;
 
 use VuloCart\Product\PriceCatalog;
-use VuloCart\Catalog\Taxonomy;
+use VuloCart\Catalog\Term\Taxonomy;
 use VuloCart\Downloads\PrivateFiles;
 
 defined( 'ABSPATH' ) || exit;
@@ -123,24 +123,16 @@ class SureCartMigrator extends AbstractMigrator {
 		$steps   = array(
 			'categories' => __( 'Collections', 'vulocart' ),
 			'products'   => __( 'Products', 'vulocart' ),
+			// Before the orders, whose buyers get links to them.
+			'files'      => __( 'Product files', 'vulocart' ),
 		);
-
-		// Before the orders, whose buyers get links to them.
-		if ( $modules->is_active( 'downloads' ) ) {
-			$steps['files'] = __( 'Product files', 'vulocart' );
-		}
 
 		if ( $modules->is_active( 'marketing' ) ) {
 			$steps['coupons'] = __( 'Discount codes', 'vulocart' );
 		}
 
-		if ( $modules->is_active( 'customer' ) ) {
-			$steps['customers'] = __( 'Customers', 'vulocart' );
-		}
-
-		if ( $modules->is_active( 'order' ) ) {
-			$steps['orders'] = __( 'Orders', 'vulocart' );
-		}
+		$steps['customers'] = __( 'Customers', 'vulocart' );
+		$steps['orders']    = __( 'Orders', 'vulocart' );
 
 		return $steps;
 	}
@@ -472,8 +464,8 @@ class SureCartMigrator extends AbstractMigrator {
 		$slug = '' !== $slug ? $slug : sanitize_title( $name );
 
 		foreach ( VuloCart()->term_service->list_terms( Taxonomy::CATEGORY ) as $existing ) {
-			if ( $existing->slug === $slug ) {
-				return (int) $existing->id;
+			if ( $existing['slug'] === $slug ) {
+				return (int) $existing['id'];
 			}
 		}
 
@@ -486,7 +478,7 @@ class SureCartMigrator extends AbstractMigrator {
 					'description' => self::text( (string) ( $collection->description ?? '' ) ),
 				)
 			)
-		)->id;
+		)['id'];
 	}
 
 	/**
@@ -646,7 +638,7 @@ class SureCartMigrator extends AbstractMigrator {
 			$term   = $target ? VuloCart()->term_service->get_term( $target ) : null;
 
 			if ( $term ) {
-				$slugs[] = (string) $term->slug;
+				$slugs[] = (string) $term['slug'];
 			}
 		}
 

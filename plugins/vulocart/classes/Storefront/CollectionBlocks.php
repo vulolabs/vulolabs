@@ -7,7 +7,7 @@
 
 namespace VuloCart\Storefront;
 
-use VuloCart\Catalog\Taxonomy;
+use VuloCart\Catalog\Term\Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -123,7 +123,7 @@ class CollectionBlocks {
 		$categories = array();
 		if ( $show_cats ) {
 			foreach ( \VuloCart()->term_service->list_terms( Taxonomy::CATEGORY ) as $term ) {
-				$categories[ $term->slug ] = $term->name;
+				$categories[ $term['slug'] ] = $term['name'];
 			}
 		}
 

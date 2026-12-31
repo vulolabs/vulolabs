@@ -14,10 +14,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * WordPress's Tools → Export Personal Data and Tools → Erase Personal Data look a person up by email address and ask
  * each registered exporter and eraser for what it holds. VuloCart keeps a customer's data in its own tables:
- * - `vulocart_customers`, `vulocart_customer_addresses` and `vulocart_customer_notes` (Customer module);
- * - `vulocart_orders` and `vulocart_order_items` (Order module);
- * - `vulocart_reviews`, `vulocart_checkout_sessions` (core) and `vulocart_download_grants` (Downloads module).
- * A table that does not exist (its module was never switched on) is skipped.
+ * `vulocart_customers`, `vulocart_customer_addresses`, `vulocart_customer_notes`, `vulocart_orders`,
+ * `vulocart_order_items`, `vulocart_reviews`, `vulocart_checkout_sessions` and `vulocart_download_grants`. A table
+ * that does not exist yet is skipped.
  *
  * Erasure removes the customer record, saved addresses, admin notes about the customer, unfinished checkouts, and the
  * name and email on reviews. **Orders are kept by default**, as WooCommerce does: a store usually has to keep its sales
@@ -295,7 +294,7 @@ class Privacy {
 			$media = $wpdb->get_col( $wpdb->prepare( 'SELECT media FROM %i WHERE customer_email = %s AND media IS NOT NULL', $wpdb->prefix . Utill::TABLES['reviews'], $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.
 
 			foreach ( $media as $ids ) {
-				\VuloCart\Catalog\ReviewMedia::delete( (array) json_decode( (string) $ids, true ) );
+				\VuloCart\Catalog\Review\ReviewMedia::delete( (array) json_decode( (string) $ids, true ) );
 			}
 
 			$changed = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- privacy request.

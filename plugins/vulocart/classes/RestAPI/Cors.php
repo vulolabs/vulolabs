@@ -25,12 +25,8 @@ class Cors {
      * Cors constructor.
      */
     public function __construct() {
-        // Priority 15 - after WP core's own `rest_send_cors_headers`
-        // (default priority 10, hooked in `rest_api_init`), so this
-        // plugin's own `Access-Control-Allow-Origin: *` overwrites core's
-        // more restrictive default rather than being overwritten by it
-        // (repeated `header()` calls for the same header name replace the
-        // previous value by default).
+        // After WP core's `rest_send_cors_headers` (priority 10), so this plugin's `Access-Control-Allow-Origin: *`
+        // replaces core's header instead of being replaced by it.
         add_filter( 'rest_pre_serve_request', array( $this, 'add_cors_headers' ), 15, 3 );
     }
 
@@ -54,15 +50,8 @@ class Cors {
         header( 'Access-Control-Allow-Headers: Content-Type, X-Cart-Token' );
         header( 'Access-Control-Max-Age: 600' );
 
-        // WP core's own default CORS handling (`rest_send_cors_headers`,
-        // already run at this point - see this method's own docblock on
-        // hook priority) sends `Access-Control-Allow-Credentials: true`.
-        // Wildcard origin + credentials:true is a combination browsers
-        // reject outright, and nothing calling this API needs credentialed
-        // (cookie-based) requests anyway - every route the SDK touches
-        // authenticates via `X-Cart-Token`/order access tokens, never a
-        // session cookie - so this explicitly overrides it to false rather
-        // than leaving an invalid, inconsistent pair of headers in place.
+        // Core sends `Access-Control-Allow-Credentials: true`, which browsers reject with a wildcard origin. Nothing
+        // here needs cookies (the SDK's routes use `X-Cart-Token` or order access tokens), so it is turned off.
         header( 'Access-Control-Allow-Credentials: false' );
 
         return $served;

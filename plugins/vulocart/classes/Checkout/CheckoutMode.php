@@ -26,19 +26,19 @@ class CheckoutMode {
     /** One step at a time, wizard-style - Checkout.tsx's existing behavior. */
     const MULTI_STEP = 'multi_step';
 
-    /** vulocart-pro: the same engine mounted in a modal/overlay rather than inline in page content. */
+    /** VuloCart Pro: the same engine mounted in a modal/overlay rather than inline in page content. */
     const POPUP = 'popup';
 
-    /** vulocart-pro: the same engine in a panel that slides in from the side. */
+    /** VuloCart Pro: the same engine in a panel that slides in from the side. */
     const DRAWER = 'drawer';
 
-    /** vulocart-pro: the same engine mounted via a standalone script into any container div, on any page (WP or not). */
+    /** VuloCart Pro: the same engine mounted by a standalone script into any container, on any page (WP or not). */
     const EMBEDDED = 'embedded';
 
-    /** vulocart-pro: served from a dedicated, non-WP-page URL a customer can be redirected to. */
+    /** VuloCart Pro: served from a dedicated, non-WP-page URL a customer can be redirected to. */
     const HOSTED = 'hosted';
 
-    /** vulocart-pro: bypasses the step sequence entirely for a returning customer with saved defaults. */
+    /** VuloCart Pro: bypasses the step sequence entirely for a returning customer with saved defaults. */
     const ONE_CLICK = 'one_click';
 
     /**

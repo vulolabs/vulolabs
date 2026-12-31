@@ -12,16 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment GatewayRegistry.
  *
- * Where every `PaymentGatewayInterface` implementation becomes known to
- * `PaymentService` - collected via the `vulocart_payment_gateways` filter
- * (fired once, lazily, on first use), the exact same "module contributes
- * an array entry to a filter this plugin's own core collects" shape
- * `vulocart_checkout_steps` already establishes for checkout wizard
- * steps. This plugin's own `Payment.php` registers the three offline
- * gateways this way; `vulocart-pro`'s Stripe/PayPal/Razorpay modules
- * (and Subscriptions, indirectly, by reusing an already-registered
- * gateway) hook the same filter with zero coupling to this class beyond
- * the filter name.
+ * Where every `PaymentGatewayInterface` implementation becomes known to `PaymentService`: collected from the
+ * `vulocart_payment_gateways` filter (applied once, lazily, on first use), the same shape `vulocart_checkout_steps`
+ * uses for checkout steps. PaymentManager registers this plugin's offline gateways and Stripe and PayPal this way;
+ * vulocart-pro's gateways (Square, Mollie, Razorpay and the rest) hook the same filter.
  *
  * @since 1.0.0
  */
@@ -58,10 +52,8 @@ class GatewayRegistry {
     }
 
     /**
-     * Every registered gateway, regardless of configuration state -
-     * backs the admin Payments settings tab (which needs to show an
-     * unconfigured gateway's own credential fields, not just active
-     * ones).
+     * Every registered gateway, configured or not: the Payments settings tab needs an unconfigured gateway's credential
+     * fields too.
      *
      * @return PaymentGatewayInterface[]
      */

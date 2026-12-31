@@ -12,14 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment PaymentContext.
  *
- * What `PaymentService` hands a gateway's `authorize()`/`capture()`/
- * `refund()`/`cancel()` - everything a gateway needs to act, without the
- * gateway ever touching a Cart/Order object directly (Payment has no
- * dependency on either module's namespace, by design - see
- * `PaymentGatewayInterface`'s own docblock). Built once per call by
- * `PaymentService`, from either a cart's current totals (payment-intent
- * step, before an order exists) or an already-placed order's own fields
- * (inline offline-gateway path, or an admin-triggered capture/refund).
+ * What `PaymentService` hands a gateway's `authorize()`/`capture()`/`refund()`/`cancel()`: everything the gateway
+ * needs, so it never touches a cart or order (see `PaymentGatewayInterface`'s docblock). `PaymentService` builds one
+ * per call, from a cart's totals (the payment-intent step, before an order exists) or from a placed order's fields
+ * (the inline offline path, or an admin's capture or refund).
  *
  * @since 1.0.0
  */
@@ -43,10 +39,8 @@ class PaymentContext {
     public $cart_token;
 
     /**
-     * Amount to authorize/capture/refund, in the site's decimal currency
-     * unit (matching every other money field in this codebase - never
-     * gateway "smallest unit"/cents; each gateway adapter converts at its
-     * own boundary).
+     * Amount to authorize, capture or refund, in the currency's decimal unit like every other money field here (never
+     * the gateway's smallest unit; each gateway converts at its own boundary).
      *
      * @var float
      */
@@ -92,11 +86,9 @@ class PaymentContext {
     public $capture_immediately;
 
     /**
-     * Whether the gateway should retain a reusable reference to this
-     * payment method (a Stripe Customer+PaymentMethod, a PayPal vaulted
-     * token) for later off-session charges - set true by the Subscriptions
-     * module (`vulocart-pro`) when starting a recurring plan's first
-     * charge.
+     * Whether the gateway should keep a reusable reference to this payment method (a Stripe Customer and PaymentMethod,
+     * a PayPal vaulted token) for later off-session charges. vulocart-pro's recurring billing sets it for a plan's
+     * first charge.
      *
      * @var bool
      */
@@ -112,10 +104,8 @@ class PaymentContext {
     public $saved_payment_method_ref;
 
     /**
-     * Gateway-specific data the storefront widget collected client-side
-     * before calling the server (a Stripe PaymentMethod id, a confirmed
-     * PayPal order id, a Razorpay payment id + signature) - an opaque bag
-     * only the resolved gateway's own adapter reads keys out of.
+     * Gateway-specific data the storefront widget collected in the browser (a Stripe PaymentMethod id, a confirmed
+     * PayPal order id): an opaque bag only the resolved gateway reads.
      *
      * @var array<string, mixed>
      */
@@ -133,18 +123,18 @@ class PaymentContext {
     /**
      * PaymentContext constructor.
      *
-     * @param float                 $amount                   Amount to authorize/capture/refund.
-     * @param string                $currency                 ISO 4217 currency code.
-     * @param string|null           $cart_token               The cart this payment was initiated from.
-     * @param int|null              $order_id                 The order this payment belongs to, once one exists.
-     * @param string|null           $customer_email           Buyer's email.
-     * @param string|null           $customer_name            Buyer's display name.
-     * @param string                $description              A short human-readable line item description.
-     * @param bool                  $capture_immediately      Whether to capture in the same call as authorizing.
-     * @param bool                  $save_payment_method      Whether to retain a reusable payment method reference.
-     * @param string|null           $saved_payment_method_ref A previously-saved payment method reference.
-     * @param array<string, mixed>  $payment_data             Gateway-specific client-collected data.
-     * @param array<string, mixed>  $metadata                 Free-form metadata attached to the gateway-side record.
+     * @param float                $amount                   Amount to authorize/capture/refund.
+     * @param string               $currency                 ISO 4217 currency code.
+     * @param string|null          $cart_token               The cart this payment was initiated from.
+     * @param int|null             $order_id                 The order this payment belongs to, once one exists.
+     * @param string|null          $customer_email           Buyer's email.
+     * @param string|null          $customer_name            Buyer's display name.
+     * @param string               $description              A short human-readable line item description.
+     * @param bool                 $capture_immediately      Whether to capture in the same call as authorizing.
+     * @param bool                 $save_payment_method      Whether to retain a reusable payment method reference.
+     * @param string|null          $saved_payment_method_ref A previously-saved payment method reference.
+     * @param array<string, mixed> $payment_data             Gateway-specific client-collected data.
+     * @param array<string, mixed> $metadata                 Free-form metadata attached to the gateway-side record.
      */
     public function __construct(
         float $amount,

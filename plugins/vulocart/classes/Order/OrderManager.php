@@ -28,10 +28,8 @@ class OrderManager {
         add_filter( 'vulocart_order_sections', array( Tracking::class, 'order_section' ), 10, 2 );
     }
 
-
     /**
-     * Builds the order Application/Rest layer. Deferred to
-     * `vulocart_loaded` - see class docblock for why.
+     * Binds the order repository and builds the order service, on `vulocart_loaded` (see the class docblock).
      *
      * @return void
      */

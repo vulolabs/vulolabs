@@ -12,12 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment CashOnDeliveryGateway.
  *
- * Same "no external call, merchant confirms by hand" shape as
- * BankTransferGateway - kept as its own gateway (rather than folding
- * into ManualGateway) so it has its own settings toggle
- * (`enable_cash_on_delivery`) and label, letting a merchant offer "pay on
- * delivery" and "any other offline settlement" as two visibly distinct
- * checkout options.
+ * Offline like BankTransferGateway: no external call, the merchant confirms by hand. It is its own gateway rather than
+ * part of ManualGateway so it has its own toggle (`enable_cash_on_delivery`) and label, and a store can offer "pay on
+ * delivery" and "any other offline payment" as two separate checkout options.
  *
  * @since 1.0.0
  */

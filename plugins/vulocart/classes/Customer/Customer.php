@@ -12,25 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer Customer entity.
  *
- * The persistent profile this module previously deliberately didn't have
- * (CustomerManager.php's own pre-existing docblock explained why a snapshot-only
- * model was enough until now) - every downstream feature this plugin
- * pair's own Customer Management pass adds (Addresses/Wishlist/Saved
- * Carts/Groups/Segments/Loyalty/Wallet/Communication History/Notes/
- * Analytics/Timeline) needs a stable id to attach to, which an
- * Order-row snapshot alone can't provide. Keyed by `email` (`UNIQUE KEY`,
- * `Install.php`) - not `wp_user_id` - since guest checkout is this app's
- * own default posture (`guest_checkout_enabled` setting) and a guest
- * still deserves a real Wishlist/order history; `wp_user_id` is an
- * optional, nullable upgrade once/if that same email logs in or
- * registers, resolved by `CustomerService::find_or_create_by_email()`.
- * `total_orders`/`total_spent`/`last_order_at` are maintained running
- * totals (updated on every `vulocart_order_created`), not computed live
- * on every read - the same "cache the aggregate, don't recompute it"
- * tradeoff `Order\Order`'s own docblocks never needed to make
- * (an Order's own totals are fixed at creation) but a Customer's own
- * totals, summed across a potentially large and growing order history,
- * genuinely do.
+ * One customer per email. Keyed by `email` (unique in the customers table) rather than by WP user, because guests can
+ * check out; `wp_user_id` is filled in once the email is used by a signed-in account. `total_orders`, `total_spent` and
+ * `last_order_at` are stored columns, recounted from the orders whenever one of them changes
+ * (`WPDBCustomerRepository::refresh_totals()`).
  *
  * @since 1.0.0
  */
@@ -51,49 +36,43 @@ class Customer {
     public $email;
 
     /**
-     * The WP user id this email currently belongs to, if any - resolved
-     * opportunistically (an order/registration under this email while
-     * logged in), never required.
+     * The WP user this email belongs to, if any: set whenever the email is used while signed in (an order, the account
+     * page).
      *
      * @var int|null
      */
     public $wp_user_id;
 
     /**
-     * Display name - most-recently-seen value, not locked to the first
-     * order's own name (a buyer's name can legitimately change).
+     * Display name: the most recent one given, since a buyer's name can change.
      *
      * @var string|null
      */
     public $name;
 
     /**
-     * Phone number - same "most-recently-seen" freshness as `$name`.
+     * Phone number: the most recent one given.
      *
      * @var string|null
      */
     public $phone;
 
     /**
-     * Running count of orders placed under this email - maintained by
-     * `CustomerService::record_order()`, not recomputed on read.
+     * Orders placed under this email, not counting drafts or cancelled ones.
      *
      * @var int
      */
     public $total_orders;
 
     /**
-     * Running sum of every associated order's own `$total` - same
-     * maintained-not-computed reasoning as `$total_orders`.
+     * What this customer has paid, less refunds, in the store's currency.
      *
      * @var float
      */
     public $total_spent;
 
     /**
-     * Most recent order's own `created_at`, mirrored here so "last
-     * ordered" is a plain column read, not a join, for the admin list
-     * screen's own sortable column.
+     * When their newest order was placed, kept here so the admin list can sort by it without a join.
      *
      * @var string|null MySQL datetime string.
      */
@@ -121,9 +100,9 @@ class Customer {
      * @param int|null    $wp_user_id    The WP user id this email currently belongs to, if any.
      * @param string|null $name          Display name.
      * @param string|null $phone         Phone number.
-     * @param int         $total_orders  Running count of orders placed under this email.
-     * @param float       $total_spent   Running sum of every associated order's own total.
-     * @param string|null $last_order_at Most recent order's own created_at.
+     * @param int         $total_orders  Orders placed under this email.
+     * @param float       $total_spent   What the customer has paid, less refunds.
+     * @param string|null $last_order_at When their newest order was placed.
      * @param string|null $created_at    First-seen timestamp.
      * @param string|null $updated_at    Last-updated timestamp.
      */

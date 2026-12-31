@@ -14,13 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment WPDBTransactionLedger.
  *
- * The only class in this codebase that runs SQL against
- * `vulocart_payment_transactions` - same "one repository owns the raw
- * SQL for its own table" convention `Order\Infrastructure\
- * WPDBOrderRepository` already establishes, kept plain-array-in/out
- * (no domain entity) since this table is an append-mostly audit log
- * `PaymentService` reads back in a couple of narrow shapes, not a
- * full aggregate root with its own business rules.
+ * The only class that runs SQL against `vulocart_payment_transactions`, as `Order\WPDBOrderRepository` is for orders.
+ * It takes and returns plain arrays (no entity): the table is an append-mostly audit log that `PaymentService` reads
+ * back in a few narrow shapes.
  *
  * @since 1.0.0
  */
@@ -37,8 +33,8 @@ class WPDBTransactionLedger {
     }
 
     /**
-     * Records one gateway call - see Install.php's own docblock for what
-     * `type` values are expected.
+     * Records one gateway call. `type` is one of intent/authorize/capture/refund/cancel/webhook (see
+     * Install::create_payment_table()).
      *
      * @param array{order_id?: int|null, cart_token?: string|null, gateway: string, type: string, gateway_transaction_id?: string|null, status: string, amount?: float, currency?: string|null, raw_response?: array<string, mixed>} $data Transaction fields.
      * @return int The new row's id.

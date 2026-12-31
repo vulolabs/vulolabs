@@ -149,21 +149,15 @@ class Order {
     public $updated_at;
 
     /**
-     * Buyer's phone number, captured by the Customer module's checkout
-     * step - optional, same "real field, only populated once the owning
-     * module is active/used" status every field below shares.
+     * Buyer's phone number from the checkout's Customer step, if given.
      *
      * @var string|null
      */
     public $customer_phone;
 
     /**
-     * The WP user id who placed this order, when logged in - null for a
-     * guest order. Resolved directly from `get_current_user_id()` at
-     * order-creation time (Order\Rest::create_item()), not through the
-     * Customer module, since attributing an order to a WP account is core
-     * Order behavior, not something Customer's own (optional, toggleable)
-     * module should gate.
+     * The WP user id who placed this order, or null for a guest order. Order\Rest::create_item() takes it from
+     * get_current_user_id() when the order is placed.
      *
      * @var int|null
      */
@@ -179,10 +173,8 @@ class Order {
     public $billing_address;
 
     /**
-     * Snapshotted shipping address - same shape as $billing_address, null
-     * when the buyer chose "same as billing" (Checkout.tsx resolves that
-     * client-side before submitting, so this column is never a proxy
-     * value that silently drifts from billing).
+     * Snapshotted shipping address, the same shape as $billing_address. Null when the buyer chose "same as billing"
+     * (Checkout.tsx resolves that before submitting, so this is never a copy that drifts from billing).
      *
      * @var array<string, mixed>|null
      */
@@ -197,8 +189,8 @@ class Order {
     public $shipping_method;
 
     /**
-     * Shipping cost, computed server-side by the Shipping module at
-     * order-creation time - never trusted from the client.
+     * Shipping cost, worked out on the server by the Shipping module when the order is created and never taken from the
+     * client.
      *
      * @var float
      */
@@ -213,42 +205,35 @@ class Order {
     public $tax_amount;
 
     /**
-     * Chosen payment method id, from the Payment module's
-     * `GET /payment/methods` list - one of the ids a registered
-     * `Payment\PaymentGatewayInterface` gateway exposes via
-     * `get_id()` ('manual', 'bank-transfer', 'cash-on-delivery', or a Pro
-     * gateway like 'stripe'/'paypal'/'razorpay').
+     * Chosen payment method id, from `GET /payment/methods`: the `get_id()` of a registered
+     * `Payment\PaymentGatewayInterface` gateway ('manual', 'bank-transfer', 'cash-on-delivery', 'stripe', 'paypal', or
+     * a vulocart-pro gateway's).
      *
      * @var string|null
      */
     public $payment_method;
 
     /**
-     * The gateway's own reference for this order's payment (Stripe
-     * PaymentIntent id, PayPal order id, Razorpay order id, etc.) - null
-     * for gateways that never call out to an external API (manual/bank
-     * transfer/COD), and null until `Payment\PaymentService`
-     * has actually authorized/finalized a payment against this order.
+     * The gateway's reference for this order's payment (a Stripe PaymentIntent id, a PayPal order id, ...). Null for
+     * gateways that never call an external API (manual, bank transfer, cash on delivery), and until
+     * `Payment\PaymentService` has authorized or finalized a payment for this order.
      *
      * @var string|null
      */
     public $gateway_transaction_id;
 
     /**
-     * Amount the gateway has authorized (held, not yet settled) -
-     * distinct from `$total` (what's owed) and `$refunded_amount`/
-     * `$captured_amount` (what's actually moved). Stays 0.0 for gateways
-     * that authorize and capture in the same step.
+     * Amount the gateway has authorized (held, not yet settled), as opposed to `$total` (what is owed) and
+     * `$captured_amount`/`$refunded_amount` (what has moved). Stays 0.0 for gateways that authorize and capture in one
+     * step.
      *
      * @var float
      */
     public $authorized_amount;
 
     /**
-     * Amount actually captured/settled so far - a running total, same
-     * "can be less than the authorized/total amount" partial-capture
-     * shape `$refunded_amount`'s own docblock already documents for
-     * partial refunds.
+     * Amount captured (settled) so far: a running total that can be less than the authorized amount or the total, after
+     * a partial capture.
      *
      * @var float
      */
@@ -257,33 +242,33 @@ class Order {
     /**
      * Order constructor.
      *
-     * @param int|null             $id             Null for an order not yet persisted.
-     * @param string|null          $order_number   Human-facing order identifier.
-     * @param string               $access_token   Opaque token letting the buyer look this order up.
-     * @param string|null          $cart_token     The Cart this order was created from.
-     * @param string|null          $customer_email     Buyer's email.
-     * @param string|null          $customer_name      Buyer's display name.
-     * @param string               $payment_status     One of PaymentStatus's constants.
-     * @param string               $fulfillment_status One of FulfillmentStatus's constants.
-     * @param string|null          $currency           ISO 4217 currency code.
-     * @param float                $subtotal           Sum of every line item's (unit_price * quantity).
-     * @param float                $total              `subtotal` + `$shipping_cost` + `$tax_amount`.
-     * @param float|null           $refunded_amount    Amount refunded so far, null if none.
-     * @param OrderItem[]          $items              Line items belonging to this order.
-     * @param array<string, mixed> $meta               Extensible, order-specific attributes.
-     * @param string|null          $created_at         MySQL datetime string, once persisted.
-     * @param string|null          $updated_at         MySQL datetime string, once persisted.
-     * @param string|null          $customer_phone     Buyer's phone number.
-     * @param int|null             $customer_user_id   The WP user id who placed this order, null for a guest order.
+     * @param int|null                  $id             Null for an order not yet persisted.
+     * @param string|null               $order_number   Human-facing order identifier.
+     * @param string                    $access_token   Opaque token letting the buyer look this order up.
+     * @param string|null               $cart_token     The Cart this order was created from.
+     * @param string|null               $customer_email     Buyer's email.
+     * @param string|null               $customer_name      Buyer's display name.
+     * @param string                    $payment_status     One of PaymentStatus's constants.
+     * @param string                    $fulfillment_status One of FulfillmentStatus's constants.
+     * @param string|null               $currency           ISO 4217 currency code.
+     * @param float                     $subtotal           Sum of every line item's (unit_price * quantity).
+     * @param float                     $total              `subtotal` + `$shipping_cost` + `$tax_amount`.
+     * @param float|null                $refunded_amount    Amount refunded so far, null if none.
+     * @param OrderItem[]               $items              Line items belonging to this order.
+     * @param array<string, mixed>      $meta               Extensible, order-specific attributes.
+     * @param string|null               $created_at         MySQL datetime string, once persisted.
+     * @param string|null               $updated_at         MySQL datetime string, once persisted.
+     * @param string|null               $customer_phone     Buyer's phone number.
+     * @param int|null                  $customer_user_id   The WP user who placed it, null for a guest order.
      * @param array<string, mixed>|null $billing_address  Snapshotted billing address.
      * @param array<string, mixed>|null $shipping_address Snapshotted shipping address, null if same as billing.
-     * @param string|null          $shipping_method    Chosen shipping method id.
-     * @param float                $shipping_cost      Shipping cost, computed server-side.
-     * @param float                $tax_amount         Tax amount, computed server-side.
-     * @param string|null          $payment_method     Chosen payment method id.
-     * @param string|null          $gateway_transaction_id The gateway's own reference for this order's payment.
-     * @param float                $authorized_amount  Amount the gateway has authorized (held, not yet settled).
-     * @param float                $captured_amount    Amount actually captured/settled so far.
+     * @param string|null               $shipping_method    Chosen shipping method id.
+     * @param float                     $shipping_cost      Shipping cost, computed server-side.
+     * @param float                     $tax_amount         Tax amount, computed server-side.
+     * @param string|null               $payment_method     Chosen payment method id.
+     * @param string|null               $gateway_transaction_id The gateway's own reference for this order's payment.
+     * @param float                     $authorized_amount  Amount the gateway has authorized (held, not yet settled).
+     * @param float                     $captured_amount    Amount actually captured/settled so far.
      */
     public function __construct(
         $id,
@@ -314,30 +299,30 @@ class Order {
         $authorized_amount = 0.0,
         $captured_amount = 0.0
     ) {
-        $this->id                 = $id;
-        $this->order_number       = $order_number;
-        $this->access_token       = $access_token;
-        $this->cart_token         = $cart_token;
-        $this->customer_email     = $customer_email;
-        $this->customer_name      = $customer_name;
-        $this->payment_status     = $payment_status;
-        $this->fulfillment_status = $fulfillment_status;
-        $this->currency           = $currency;
-        $this->subtotal           = $subtotal;
-        $this->total              = $total;
-        $this->refunded_amount    = $refunded_amount;
-        $this->items              = $items;
-        $this->meta               = $meta;
-        $this->created_at         = $created_at;
-        $this->updated_at         = $updated_at;
-        $this->customer_phone     = $customer_phone;
-        $this->customer_user_id   = $customer_user_id;
-        $this->billing_address    = $billing_address;
-        $this->shipping_address   = $shipping_address;
-        $this->shipping_method    = $shipping_method;
-        $this->shipping_cost      = $shipping_cost;
-        $this->tax_amount         = $tax_amount;
-        $this->payment_method     = $payment_method;
+        $this->id                     = $id;
+        $this->order_number           = $order_number;
+        $this->access_token           = $access_token;
+        $this->cart_token             = $cart_token;
+        $this->customer_email         = $customer_email;
+        $this->customer_name          = $customer_name;
+        $this->payment_status         = $payment_status;
+        $this->fulfillment_status     = $fulfillment_status;
+        $this->currency               = $currency;
+        $this->subtotal               = $subtotal;
+        $this->total                  = $total;
+        $this->refunded_amount        = $refunded_amount;
+        $this->items                  = $items;
+        $this->meta                   = $meta;
+        $this->created_at             = $created_at;
+        $this->updated_at             = $updated_at;
+        $this->customer_phone         = $customer_phone;
+        $this->customer_user_id       = $customer_user_id;
+        $this->billing_address        = $billing_address;
+        $this->shipping_address       = $shipping_address;
+        $this->shipping_method        = $shipping_method;
+        $this->shipping_cost          = $shipping_cost;
+        $this->tax_amount             = $tax_amount;
+        $this->payment_method         = $payment_method;
         $this->gateway_transaction_id = $gateway_transaction_id;
         $this->authorized_amount      = $authorized_amount;
         $this->captured_amount        = $captured_amount;

@@ -12,22 +12,27 @@ use VuloCart\EventDispatcher;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * VuloCart CheckoutService - the Checkout Engine's orchestration core.
+ * VuloCart CheckoutService.
  *
- * Where session lifecycle logic lives: creating a session the first time
- * a cart enters checkout, recording step progress, marking a session
- * completed once its Order exists, and finding stale ones for the
- * Abandoned Checkout feature. Backs
- * `classes/RestAPI/Controllers/Checkout.php`. Deliberately holds no
- * WordPress-page concept anywhere - every method here is keyed by
- * `cart_token`/session id, the same page-agnostic identity Cart/Order
- * already use, so this class works identically whether the checkout UI
- * consuming it is the free Gutenberg block or vulocart-pro's Embedded/
- * Hosted/Popup delivery modes.
+ * Checkout sessions (`VuloCart()->checkout_service`): one is started when a cart reaches the checkout, follows its
+ * steps, and is completed when the order is placed. Sessions are keyed by cart token, never by a WordPress page, so
+ * every delivery mode (the checkout block, and vulocart-pro's popup, drawer, embedded and hosted checkout) tracks them
+ * the same way. The checkout REST routes (`RestAPI\Controllers\Checkout`) call it; Pro's abandoned-checkout list reads
+ * find_abandoned(). A session (`array{id, cart_token, status, mode, current_step, customer_email, meta, created_at,
+ * updated_at}`) is one per cart that reached the checkout; browsing and adding to the cart create none. That makes
+ * "started checking out but did not finish" a stored fact (find_abandoned()) instead of a guess from whether an order
+ * exists. It's a plain array, built and read by this class and WPDBCheckoutSessionRepository only - neither has
+ * behavior of its own, so it doesn't need a class.
  *
  * @since 1.0.0
  */
 class CheckoutService {
+
+    /** No order yet. An ACTIVE session old enough is an abandoned checkout (find_abandoned()). */
+    const STATUS_ACTIVE = 'active';
+
+    /** An order was placed from the session's cart (handle_order_created()). */
+    const STATUS_COMPLETED = 'completed';
 
     /**
      * The bound repository implementation.
@@ -53,12 +58,7 @@ class CheckoutService {
         $this->repository = $repository;
         $this->events     = $events;
 
-        // Marks the session completed the moment its Order exists - the
-        // one place session lifecycle reacts to something outside this
-        // class's own API, via the same EventDispatcher transport every
-        // other cross-module reaction in this codebase already uses
-        // rather than Order\OrderService knowing this class
-        // exists.
+        // An order placed from this cart completes its session.
         add_action( 'vulocart_order_created', array( $this, 'handle_order_created' ) );
     }
 
@@ -66,24 +66,21 @@ class CheckoutService {
      * Finds a session by its cart token.
      *
      * @param string $cart_token Cart\Cart::$token.
-     * @return CheckoutSession|null
+     * @return array|null
      */
-    public function get_session( string $cart_token ): ?CheckoutSession {
+    public function get_session( string $cart_token ): ?array {
         return $this->repository->find_by_cart_token( $cart_token );
     }
 
     /**
-     * Finds a session by cart token, creating a new ACTIVE one if none
-     * exists yet - the entry point every checkout delivery mode calls the
-     * moment a shopper actually reaches checkout (not on every cart
-     * mutation; see CheckoutSession's own docblock for why that
-     * distinction matters for Abandoned Checkout).
+     * Finds the cart's session, or starts an ACTIVE one: called when the shopper reaches the checkout, not on every
+     * cart change, so a session means the checkout was really started.
      *
      * @param string $cart_token Cart\Cart::$token.
      * @param string $mode       One of CheckoutMode's constants.
-     * @return CheckoutSession
+     * @return array
      */
-    public function start_session( string $cart_token, string $mode ): CheckoutSession {
+    public function start_session( string $cart_token, string $mode ): array {
         $existing = $this->repository->find_by_cart_token( $cart_token );
 
         if ( $existing ) {
@@ -93,40 +90,45 @@ class CheckoutService {
         $mode = in_array( $mode, CheckoutMode::all(), true ) ? $mode : CheckoutMode::MULTI_STEP;
 
         return $this->repository->insert(
-            new CheckoutSession( null, $cart_token, CheckoutStatus::ACTIVE, $mode )
+            array(
+                'id'             => null,
+                'cart_token'     => $cart_token,
+                'status'         => self::STATUS_ACTIVE,
+                'mode'           => $mode,
+                'current_step'   => null,
+                'customer_email' => null,
+                'meta'           => array(),
+                'created_at'     => null,
+                'updated_at'     => null,
+            )
         );
     }
 
     /**
-     * Records step progress - called as the shopper moves through
-     * whichever steps `vulocart_checkout_steps` filter reports, so
-     * `current_step`/`customer_email` (once known) stay current for
-     * Abandoned Checkout's own listing.
+     * Records the step the shopper reached and their email once known, so an abandoned checkout shows how far it got
+     * and who to contact.
      *
      * @param string                                                                             $cart_token Cart\Cart::$token.
      * @param array{current_step?: string, customer_email?: string, meta?: array<string, mixed>} $data Partial update.
-     * @return CheckoutSession|null Null if no session with this cart_token exists yet.
+     * @return array|null Null if no session with this cart_token exists yet.
      */
-    public function update_progress( string $cart_token, array $data ): ?CheckoutSession {
+    public function update_progress( string $cart_token, array $data ): ?array {
         $session = $this->repository->find_by_cart_token( $cart_token );
 
         if ( ! $session ) {
             return null;
         }
 
-        $session->current_step   = isset( $data['current_step'] ) ? $data['current_step'] : $session->current_step;
-        $session->customer_email = isset( $data['customer_email'] ) ? $data['customer_email'] : $session->customer_email;
-        $session->meta           = isset( $data['meta'] ) ? array_merge( $session->meta, $data['meta'] ) : $session->meta;
+        $session['current_step']   = isset( $data['current_step'] ) ? $data['current_step'] : $session['current_step'];
+        $session['customer_email'] = isset( $data['customer_email'] ) ? $data['customer_email'] : $session['customer_email'];
+        $session['meta']           = isset( $data['meta'] ) ? array_merge( $session['meta'], $data['meta'] ) : $session['meta'];
 
         return $this->repository->update( $session );
     }
 
     /**
-     * `vulocart_order_created` listener - marks the session matching the
-     * new Order's `cart_token` COMPLETED, if one exists. A guest who
-     * never actually used the checkout UI (e.g. an order created directly
-     * via the REST API by a third party) has no session to complete,
-     * which is fine - this is a no-op in that case, not an error.
+     * Completes the session of the new order's cart (`vulocart_order_created`). An order placed without the checkout
+     * (the admin, the REST API) has no session, and nothing happens.
      *
      * @param array{order: \VuloCart\Order\Order} $payload EventDispatcher's own payload shape.
      * @return void
@@ -144,20 +146,20 @@ class CheckoutService {
             return;
         }
 
-        $session->status = CheckoutStatus::COMPLETED;
-        $this->repository->update( $session );
+        $session['status'] = self::STATUS_COMPLETED;
+        $session            = $this->repository->update( $session );
 
         $this->events->dispatch( 'checkout_session_completed', array( 'session' => $session ) );
     }
 
     /**
-     * Lists active sessions untouched for at least $minutes minutes -
-     * vulocart-pro's Abandoned Checkout feature's own data source.
+     * Active sessions not updated for at least $minutes minutes: the abandoned checkouts that vulocart-pro's Marketing
+     * module lists.
      *
      * @param int $minutes  How stale (in minutes) a still-ACTIVE session must be to count.
      * @param int $page     1-indexed page number.
      * @param int $per_page Rows per page.
-     * @return array{data: CheckoutSession[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function find_abandoned( int $minutes, int $page = 1, int $per_page = 20 ): array {
         $cutoff = gmdate( 'Y-m-d H:i:s', time() - ( max( 1, $minutes ) * MINUTE_IN_SECONDS ) );

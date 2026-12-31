@@ -15,10 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer WPDBCustomerRepository.
  *
- * The only class in this codebase that runs SQL against
- * `vulocart_customers` - same "one repository owns the raw SQL for its
- * own table" convention `Order\WPDBOrderRepository`
- * already establishes.
+ * The SQL for the customers table (`vulocart_customers`).
  *
  * @since 1.0.0
  */
@@ -70,8 +67,7 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Finds one customer by their email - the durable identity key
-     * (Customer's own docblock).
+     * Finds one customer by email, the key customers are stored under.
      *
      * @param string $email A candidate email.
      * @return Customer|null
@@ -91,13 +87,13 @@ class WPDBCustomerRepository {
      * @var array<string, string>
      */
     const VIEWS = array(
-        'new'          => 'created_at >= (NOW() - INTERVAL 30 DAY)',
-        'repeat'       => 'total_orders >= 2',
-        'high_value'   => 'total_spent >= %f',
-        'inactive'     => 'total_orders > 0 AND last_order_at < (NOW() - INTERVAL 90 DAY)',
+        'new'           => 'created_at >= (NOW() - INTERVAL 30 DAY)',
+        'repeat'        => 'total_orders >= 2',
+        'high_value'    => 'total_spent >= %f',
+        'inactive'      => 'total_orders > 0 AND last_order_at < (NOW() - INTERVAL 90 DAY)',
         'never_ordered' => 'total_orders = 0',
-        'registered'   => 'wp_user_id IS NOT NULL',
-        'guest'        => 'wp_user_id IS NULL',
+        'registered'    => 'wp_user_id IS NOT NULL',
+        'guest'         => 'wp_user_id IS NULL',
     );
 
     /**
@@ -139,10 +135,8 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Every column a `$criteria` entry (below) is allowed to filter on -
-     * a deliberate allowlist, not "whatever field name a caller passes,"
-     * since `find_matching()`'s own `$field` ultimately becomes a raw SQL
-     * identifier (can't be parameterized the way a value can).
+     * The columns find_matching() may filter on: an allowlist, because the field name goes into the SQL as an
+     * identifier, which cannot be a placeholder.
      *
      * @var string[]
      */
@@ -156,19 +150,12 @@ class WPDBCustomerRepository {
     const CRITERIA_OPERATORS = array( '>', '>=', '<', '<=', '=' );
 
     /**
-     * Counts (or, when `$args['data'] = true`, fetches) every customer
-     * matching a small set of AND-combined criteria - the query engine
-     * behind `vulocart-pro`'s own Segments feature ("spent over $500",
-     * "3+ orders", "hasn't ordered since a date"). Deliberately generic
-     * (lives here, on Free's own repository, rather than Pro reaching
-     * into this table with raw SQL of its own) since computing "which of
-     * my own customers match a simple rule" is squarely this repository's
-     * own job, not a cross-plugin boundary violation for Pro to work
-     * around - Pro's `SegmentUtil` calls `CustomerService::find_matching()`,
-     * never this table directly.
+     * Counts or fetches the customers matching every entry of `$criteria`: the query behind Pro's customer segments
+     * ("spent over $500", "3+ orders", "no order since a date"). An entry with an unknown field or operator is skipped,
+     * so a mistyped segment matches more customers instead of failing.
      *
-     * @param array<int, array{field: string, operator: string, value: mixed}> $criteria Each entry AND-combined; unknown fields/operators are silently skipped, not errors - a merchant-typo'd segment definition should degrade to "matches everyone," not 500.
-     * @param bool $only_count Whether to return just the count (segment "member count" display) or the full row set (segment "view members" list).
+     * @param array<int, array{field: string, operator: string, value: mixed}> $criteria Each entry AND-combined.
+     * @param bool                                                             $only_count Return only the count, without the rows.
      * @return array{data: Customer[], total: int}
      */
     public function find_matching( array $criteria, bool $only_count = false ): array {

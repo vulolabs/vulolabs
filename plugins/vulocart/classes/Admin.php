@@ -58,12 +58,10 @@ class Admin {
             56.8
         );
 
-        $tabs = array( 'dashboard' => __( 'Dashboard', 'vulocart' ) );
-
-        // Reports reads orders, so its tab exists while the Order module is on.
-        if ( VuloCart()->modules->is_active( 'order' ) ) {
-            $tabs['reports'] = __( 'Reports', 'vulocart' );
-        }
+        $tabs = array(
+            'dashboard' => __( 'Dashboard', 'vulocart' ),
+            'reports'   => __( 'Reports', 'vulocart' ),
+        );
 
         // Reviews is the ProductReviews module: its tab exists while the module is on.
         if ( VuloCart()->modules->is_active( 'product-reviews' ) ) {

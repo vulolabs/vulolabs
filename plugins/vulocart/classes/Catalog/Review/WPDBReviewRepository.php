@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Review;
 
 use VuloCart\Utill;
 use VuloCart\Database\Rows;
@@ -15,9 +15,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBReviewRepository.
  *
- * The only class that runs SQL against `vulocart_reviews`, bound in
- * VuloCart::init_classes() (via ServiceContainer, so the storage engine
- * can be swapped without touching ReviewService).
+ * The SQL for the reviews table (`vulocart_reviews`). VuloCart::init_classes() registers it in the service container.
+ * A review is a plain array (ReviewService's own docblock explains why) - this is the only class that builds it from
+ * a `$wpdb` row.
  *
  * @since 1.0.0
  */
@@ -34,25 +34,25 @@ class WPDBReviewRepository {
     }
 
     /**
-     * Converts a raw `$wpdb` row into a domain Review object.
+     * Converts a raw `$wpdb` row into a review array.
      *
      * @param array<string, mixed> $row A raw `vulocart_reviews` row.
-     * @return Review
+     * @return array
      */
-    private function hydrate( $row ) {
-        return new Review(
-            (int) $row['id'],
-            (int) $row['product_id'],
-            $row['customer_name'],
-            $row['customer_email'],
-            (int) $row['rating'],
-            $row['title'],
-            $row['content'],
-            $row['status'],
-            $row['created_at'],
-            $row['updated_at'],
-            isset( $row['user_id'] ) ? (int) $row['user_id'] : null,
-            ! empty( $row['media'] ) ? (array) json_decode( $row['media'], true ) : array()
+    private function hydrate( $row ): array {
+        return array(
+            'id'             => (int) $row['id'],
+            'product_id'     => (int) $row['product_id'],
+            'customer_name'  => $row['customer_name'],
+            'customer_email' => $row['customer_email'],
+            'rating'         => (int) $row['rating'],
+            'title'          => $row['title'],
+            'content'        => $row['content'],
+            'status'         => $row['status'],
+            'created_at'     => $row['created_at'],
+            'updated_at'     => $row['updated_at'],
+            'user_id'        => isset( $row['user_id'] ) ? (int) $row['user_id'] : null,
+            'media'          => ! empty( $row['media'] ) ? (array) json_decode( $row['media'], true ) : array(),
         );
     }
 
@@ -60,9 +60,9 @@ class WPDBReviewRepository {
      * Finds one review by id.
      *
      * @param int $id Review id.
-     * @return Review|null Null if no review with this id exists.
+     * @return array|null Null if no review with this id exists.
      */
-    public function find( int $id ): ?Review {
+    public function find( int $id ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -77,7 +77,7 @@ class WPDBReviewRepository {
      * Returns a page of reviews, optionally filtered.
      *
      * @param array{page?: int, per_page?: int, product_id?: int, status?: string} $args Pagination/filter args.
-     * @return array{data: Review[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function paginate( array $args = array() ): array {
         $where_clauses = array();
@@ -104,24 +104,24 @@ class WPDBReviewRepository {
     /**
      * Persists a new review.
      *
-     * @param Review $review A review with $id === null.
-     * @return Review The same review, with $id (and timestamps) populated.
+     * @param array $review A review with `id` === null.
+     * @return array The same review, with `id` (and timestamps) populated.
      */
-    public function insert( Review $review ): Review {
+    public function insert( array $review ): array {
         global $wpdb;
 
         $wpdb->insert(
             $this->get_table(),
             array(
-                'product_id'    => $review->product_id,
-                'customer_name'  => $review->customer_name,
-                'customer_email' => $review->customer_email,
-                'rating'         => $review->rating,
-                'title'          => $review->title,
-                'content'        => $review->content,
-                'status'         => $review->status,
-                'user_id'        => $review->user_id,
-                'media'          => $review->media ? wp_json_encode( $review->media ) : null,
+                'product_id'     => $review['product_id'],
+                'customer_name'  => $review['customer_name'],
+                'customer_email' => $review['customer_email'],
+                'rating'         => $review['rating'],
+                'title'          => $review['title'],
+                'content'        => $review['content'],
+                'status'         => $review['status'],
+                'user_id'        => $review['user_id'],
+                'media'          => $review['media'] ? wp_json_encode( $review['media'] ) : null,
             )
         );
 
@@ -131,21 +131,21 @@ class WPDBReviewRepository {
     /**
      * Persists changes to an existing review.
      *
-     * @param Review $review A review with a non-null $id.
-     * @return Review The same review, with $updated_at refreshed.
+     * @param array $review A review with a non-null `id`.
+     * @return array The same review, with `updated_at` refreshed.
      */
-    public function update( Review $review ): Review {
+    public function update( array $review ): array {
         global $wpdb;
 
         $wpdb->update(
             $this->get_table(),
             array(
-                'status' => $review->status,
+                'status' => $review['status'],
             ),
-            array( 'id' => $review->id )
+            array( 'id' => $review['id'] )
         );
 
-        return $this->find( $review->id );
+        return $this->find( $review['id'] );
     }
 
     /**
@@ -161,7 +161,7 @@ class WPDBReviewRepository {
     }
 
     /**
-     * Counts reviews in each ReviewStatus bucket - backs the admin
+     * Counts reviews in each status bucket - backs the admin
      * grid's "saved view" tabs, same pattern Order's own
      * `count_by_fulfillment_status()` establishes.
      *

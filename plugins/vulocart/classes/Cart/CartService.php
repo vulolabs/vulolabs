@@ -19,11 +19,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Cart CartService.
  *
- * Where Cart business logic actually lives - Rest calls only this class,
- * mirroring VuloCart\Product\ProductService's role for Products. Depends
- * on the core plugin's ProductService (not the product repository directly)
- * so an added line item's price/currency is snapshotted through the same
- * business rules any other Product consumer goes through.
+ * The cart's rules (`VuloCart()->cart_service`): adding, changing and removing lines, pricing them through
+ * ProductService, the cart's currency, totals and shipping needs, and the expired-cart cleanup.
  *
  * @since 1.0.0
  */
@@ -64,9 +61,7 @@ class CartService {
     }
 
     /**
-     * Finds a cart by token without creating one - used for read-only
-     * lookups (e.g. GET /cart for a token that was never actually used to
-     * add anything) so an anonymous page view doesn't write a row.
+     * Finds a cart by token without creating one, so a page view that reads an empty cart writes no row.
      *
      * @param string $token Opaque client-held cart identity.
      * @return Cart|null
@@ -95,13 +90,11 @@ class CartService {
     }
 
     /**
-     * Adds a quantity of a product to a cart, or increments an existing
-     * line item for the same product. Throws if the product doesn't exist -
-     * the caller (Rest) turns that into a 400 WP_Error rather than
-     * silently adding a bogus line item.
+     * Adds a quantity of a product to a cart, or to its existing line for the same product and price. Cart\Rest turns
+     * the exceptions below into a 400 or 409 response.
      *
      * @param string      $token       Opaque client-held cart identity.
-     * @param int         $product_id VuloCart\Product\Product id.
+     * @param int         $product_id  VuloCart\Product\Product id.
      * @param int         $quantity    Quantity to add (must be >= 1).
      * @param string|null $price_id    Which of the product's prices to buy; null/'' means its default price.
      * @param array       $item_data   Shopper choices for this line (a booking's slot, ...). Free reads none of it;
@@ -446,10 +439,8 @@ class CartService {
     }
 
     /**
-     * Deletes carts that haven't been touched in over $days days - see
-     * WPDBCartRepository::delete_expired()'s own docblock for the
-     * batching rationale. Called by CartManager's
-     * daily cron, using the Settings screen's `cart_expiry_days`.
+     * Deletes carts not changed for more than $days days: CartManager's daily cron, with the `cart_expiry_days`
+     * setting.
      *
      * @param int $days Age threshold, in days.
      * @return int Total number of carts deleted.
