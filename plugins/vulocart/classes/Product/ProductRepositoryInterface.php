@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * never referenced by class name anywhere else. This is what makes the
  * storage engine replaceable in practice, not just in principle.
  *
- * @class       ProductRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface ProductRepositoryInterface {
 

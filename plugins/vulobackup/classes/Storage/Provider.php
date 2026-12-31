@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * until the deadline, records where it got to in `$state`, and is called again.
  *
  * A provider never logs its configuration, and returns errors that are safe to show.
+ *
+ * @since 1.0.0
  */
 interface Provider {
 

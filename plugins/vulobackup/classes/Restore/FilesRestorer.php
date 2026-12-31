@@ -27,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The rest of wp-content and WordPress's own files are restored by copying over what is there.
  * That cannot be undone file by file, which the restore screen says before it starts.
+ *
+ * @since 1.0.0
  */
 class FilesRestorer {
 

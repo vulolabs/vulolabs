@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags substantial published content with no `h2`-`h6` tags anywhere in it.
  *
- * @class       HeadingStructureScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HeadingStructureScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

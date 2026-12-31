@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * `url` is a link (a download) and one with a `value` is a fact (a code, a date). Emails render the same sections as
  * plain text.
  *
- * @class       OrderSections class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderSections {
 

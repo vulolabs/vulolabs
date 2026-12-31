@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX's starter template for the store registration form, added via VuloForm's
  * `vuloform_templates` filter.
+ *
+ * @since 5.0.0
  */
 class Templates {
 

@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * It extends `\RuntimeException` so the `catch ( \RuntimeException )` blocks in vulocart-pro's AI features keep working
  * without naming this class.
  *
- * @class       VuloCartException class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloCartException extends \RuntimeException {
 }

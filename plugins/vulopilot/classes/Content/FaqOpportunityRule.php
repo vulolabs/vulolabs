@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns Geo\Scanners\GeoFaqOpportunityScanner's "no FAQ-style questions" Finding into a recommendation to draft one with AI.
  *
- * @class       FaqOpportunityRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FaqOpportunityRule extends AbstractBasicRule {
 

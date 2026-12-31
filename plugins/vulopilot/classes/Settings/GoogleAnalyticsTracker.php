@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Outputs `gtag.js` on the front end, honoring the Analytics panel toggles.
  *
- * @class       GoogleAnalyticsTracker class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleAnalyticsTracker {
 

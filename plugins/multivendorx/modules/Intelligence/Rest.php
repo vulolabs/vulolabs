@@ -11,6 +11,11 @@ use MultiVendorX\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Rest class.
+ *
+ * @since 5.0.0
+ */
 class Rest extends \WP_REST_Controller {
 
     protected $rest_base = 'intelligence';

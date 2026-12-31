@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Lists that REST routes answer one page at a time. Free's and Pro's controllers use it.
  *
- * @class       Paged class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Paged {
 

@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real Mobile/Desktop performance scores for "Performance" Overview's PerformanceScoreCard.tsx, via Google's real PageSpeed Insights API.
  *
- * @class       PageSpeedInsightsFetcher class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PageSpeedInsightsFetcher {
 

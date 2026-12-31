@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Outcome of one delivery attempt through one provider.
+ *
+ * @since 1.0.0
  */
 class Result {
 

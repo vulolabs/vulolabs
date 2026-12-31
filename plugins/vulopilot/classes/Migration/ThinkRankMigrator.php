@@ -89,9 +89,7 @@ defined( 'ABSPATH' ) || exit;
  *   Pro-gated feature (Custom Schema, multi-location Local SEO, Rank Tracker, Broken Link
  *   Checker, News/Video sitemaps) - none has a VuloPilot equivalent to receive the data.
  *
- * @class       ThinkRankMigrator
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ThinkRankMigrator implements MigratorInterface {
 

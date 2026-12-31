@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts and pages under a minimum word count, a cheap proxy for thin content.
  *
- * @class       ThinContentScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ThinContentScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

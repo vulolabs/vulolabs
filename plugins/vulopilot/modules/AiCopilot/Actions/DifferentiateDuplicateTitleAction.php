@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fixes DuplicateContentScanner's finding.
  *
- * @class       DifferentiateDuplicateTitleAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DifferentiateDuplicateTitleAction extends AbstractCloudAction {
 

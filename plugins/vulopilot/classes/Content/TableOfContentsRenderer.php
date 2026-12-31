@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Render logic for the `vulopilot/table-of-contents` block.
  *
- * @class       TableOfContentsRenderer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class TableOfContentsRenderer {
 

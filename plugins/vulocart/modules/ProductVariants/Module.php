@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Has no admin page of its own, because variants only exist inside a product.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

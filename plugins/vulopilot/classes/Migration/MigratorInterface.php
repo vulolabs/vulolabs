@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Contract for a single "import SEO data from another plugin" migrator.
  *
- * @class       MigratorInterface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface MigratorInterface {
 

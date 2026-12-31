@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * An automation action.
  *
- * @class       ActionInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface ActionInterface {
 

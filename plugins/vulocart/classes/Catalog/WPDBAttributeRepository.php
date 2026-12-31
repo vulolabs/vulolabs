@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Catalog\AttributeRepositoryInterface, bound in
  * VuloCart::init_classes().
  *
- * @class       WPDBAttributeRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBAttributeRepository implements AttributeRepositoryInterface {
 

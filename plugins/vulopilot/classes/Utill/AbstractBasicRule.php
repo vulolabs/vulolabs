@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Base class for free-tier rules, with defaults for tags, fixability, AI requirement, impact and estimated time.
  *
- * @class       AbstractBasicRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class AbstractBasicRule implements RuleInterface {
 

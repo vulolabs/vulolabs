@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Injects `id="..."` onto every real `h1`-`h6` a `vulopilot/table-of- contents` block's own links point to.
  *
- * @class       HeadingAnchorInjector class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HeadingAnchorInjector {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * postcode/country) snapshotted directly onto an Order, not a separate
  * persisted entity of its own.
  *
- * @class       AddressService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AddressService {
 

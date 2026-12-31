@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns Geo\Scanners\GeoSummaryBlockScanner's "no upfront summary" Finding into a recommendation to draft one with AI.
  *
- * @class       MissingSummaryBlockRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MissingSummaryBlockRule extends AbstractBasicRule {
 

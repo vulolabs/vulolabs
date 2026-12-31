@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Registers Notifima's transactional emails with VuloMail (`vulomail_email_templates`), so their
  * subject/content are editable there -- the single source of truth `Mailer::send()` reads from,
  * instead of a `WC_Email` template file.
+ *
+ * @since 3.0.0
  */
 class Templates {
 

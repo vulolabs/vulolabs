@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * customer (never shown to the customer themselves), same role
  * `vulocart-pro`'s order notes (classes/Orders/Notes) play for an Order.
  *
- * @class       WPDBNoteRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBNoteRepository {
 

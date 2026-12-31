@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * the Product doesn't silently reprice items already sitting in someone's
  * cart.
  *
- * @class       CartItem class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CartItem {
 

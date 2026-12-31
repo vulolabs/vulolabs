@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Generates a GeoScore for one post.
  *
- * @class       GeoAnalyzer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoAnalyzer {
 

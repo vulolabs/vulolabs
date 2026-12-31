@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Addresses are replaced value by value with SerializedReplacer, never across the dump as text. The
  * `guid` column of posts is left alone, as WordPress asks: it is an identifier, not a link.
+ *
+ * @since 1.0.0
  */
 class Migrator {
 

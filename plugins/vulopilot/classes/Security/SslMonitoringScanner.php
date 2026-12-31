@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags the site not being served over HTTPS at all, and - when it is.
  *
- * @class       SslMonitoringScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SslMonitoringScanner extends ScannerUtil {
 

@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Writes one delivery log row per message, applying the site's privacy settings, and prunes old rows.
+ *
+ * @since 1.0.0
  */
 class Logger {
 

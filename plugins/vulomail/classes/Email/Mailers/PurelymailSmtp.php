@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Purelymail over SMTP, host and encryption fixed to Purelymail's own.
+ *
+ * @since 1.0.0
  */
 class PurelymailSmtp extends Smtp {
 

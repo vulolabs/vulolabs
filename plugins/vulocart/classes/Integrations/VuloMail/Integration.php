@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * Unlike other plugins, VuloCart does not use the shared `send()`: its emails are written by the code that sends them,
  * and a merchant's template is put around that text.
  *
- * @class       Integration class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Integration extends VuloMailIntegration {
 

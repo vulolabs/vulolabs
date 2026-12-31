@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * so a term's assignment to products is derived from that existing data
  * rather than a second, easy-to-drift source of truth.
  *
- * @class       WPDBTermRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBTermRepository implements TermRepositoryInterface {
 

@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * What needs VuloCart Pro (bundles, recurring prices) stays a draft until the module that sells it is on. Running
  * subscriptions and license keys stay with SureCart: `reasons_to_keep()` says so.
  *
- * @class       SureCartMigrator
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SureCartMigrator extends AbstractMigrator {
 

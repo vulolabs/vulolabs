@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * own CRUD (ProductAttribute/AttributeValue), not a flat
  * name/slug/description record.
  *
- * @class       Taxonomy class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Taxonomy {
 

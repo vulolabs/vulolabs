@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET vulomail/v1/overview - the Dashboard tab's data in one request.
+ *
+ * @since 1.0.0
  */
 class Overview extends Controller {
 

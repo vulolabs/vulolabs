@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real-time "Performance" telemetry.
  *
- * @class       PerformanceRequestLogger class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceRequestLogger {
 

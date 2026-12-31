@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Scanning → Instant Indexing tab's "Auto-submit post types" setting.
  *
- * @class       IndexNowAutoSubmitter class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class IndexNowAutoSubmitter {
 

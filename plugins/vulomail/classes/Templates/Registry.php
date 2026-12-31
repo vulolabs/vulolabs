@@ -7,6 +7,11 @@ namespace VuloMail\Templates;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Registry class.
+ *
+ * @since 1.0.0
+ */
 class Registry {
 
 	/**

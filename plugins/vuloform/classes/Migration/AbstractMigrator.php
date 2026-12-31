@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * What every "import forms from another plugin" migrator does identically: skip-already-migrated
  * bookkeeping, per-form error reporting, and rewriting embeds (`EmbedReplacer`). A subclass supplies only what
  * differs - detecting the plugin, listing its forms, and turning one into a VuloForm schema.
+ *
+ * @since 1.0.0
  */
 abstract class AbstractMigrator implements MigratorInterface {
 

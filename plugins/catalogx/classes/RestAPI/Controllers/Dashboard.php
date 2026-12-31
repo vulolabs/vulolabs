@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * REST API controller for the admin dashboard: which features are on, enquiry and quote figures for the chosen period
  * (7, 30 or 90 days, against the period before it), the most requested products, the latest requests, and the counts
  * the dashboard turns into "needs your attention" items.
+ *
+ * @since 6.0.0
  */
 class Dashboard extends \WP_REST_Controller {
 

@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET/POST vuloform/v1/settings - the site-wide settings.
+ *
+ * @since 1.0.0
  */
 class Settings extends Controller {
 

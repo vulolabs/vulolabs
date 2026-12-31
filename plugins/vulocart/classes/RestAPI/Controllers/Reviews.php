@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * `manage_options`-gated moderation, matching Order\Rest's own admin-only
  * listing/update posture.
  *
- * @class       Reviews class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Reviews extends \WP_REST_Controller {
 

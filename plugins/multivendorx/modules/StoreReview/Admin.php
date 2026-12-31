@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Admin class for Store Review Elementor integration.
+ *
+ * @since 5.0.0
  */
 class Admin {
 

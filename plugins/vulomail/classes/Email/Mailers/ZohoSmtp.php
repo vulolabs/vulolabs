@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Zoho Mail over SMTP, host and encryption fixed to Zoho's own.
+ *
+ * @since 1.0.0
  */
 class ZohoSmtp extends Smtp {
 

@@ -14,8 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice.
  *
- * @version     5.0.0
- * @package     MultiVendorX
+ * @since 5.0.0
  */
 class Communications {
 

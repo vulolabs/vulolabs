@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Revenue counts paid orders less what was refunded, including part refunds; order counts leave drafts out. Dates are
  * grouped in the site's timezone.
  *
- * @class       Dashboard class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Dashboard extends \WP_REST_Controller {
 

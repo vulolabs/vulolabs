@@ -13,8 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * The `permission_callback` of the REST routes only the store's administrators may use. Free's and Pro's controllers
  * use it.
  *
- * @version 1.0.0
- * @author  VuloLabs
+ * @since 1.0.0
  */
 trait AdminOnly {
 

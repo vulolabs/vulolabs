@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Subscriber rows only record when they were created (`create_time`), not when their status changed, so "emails sent"
  * and "failed" are all-time totals; only new subscriptions are compared period on period.
+ *
+ * @since 3.0.0
  */
 class Dashboard extends \WP_REST_Controller {
 

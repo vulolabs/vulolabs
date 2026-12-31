@@ -35,9 +35,7 @@ defined( 'ABSPATH' ) || exit;
  * shipping and tax (coupons, and gift cards with Pro). Deposits that go back to the customer are left out of all figures
  * (`HeldCharges`).
  *
- * @class       Reports class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Reports extends \WP_REST_Controller {
 

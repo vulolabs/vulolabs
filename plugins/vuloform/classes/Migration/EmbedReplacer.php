@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A shortcode becomes `[vuloform id="M"]`, a block becomes VuloForm's own `vuloform/form` block.
  * An embed whose form was not migrated is left exactly as it is.
+ *
+ * @since 1.0.0
  */
 class EmbedReplacer {
 

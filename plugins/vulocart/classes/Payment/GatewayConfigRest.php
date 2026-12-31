@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * and PayPal's client id with the store currency and whether the card is charged now or later (PayPal's button
  * script is loaded with both, and refuses an order that doesn't match them). Empty values while a gateway is off.
  *
- * @class       GatewayConfigRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GatewayConfigRest extends \WP_REST_Controller {
 

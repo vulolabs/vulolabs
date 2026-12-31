@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Store Review Abilities. Registered on the shared 'multivendorx' category, only while this module is active.
  *
- * @class       Abilities class
- * @version     5.0.22
- * @author      VuloLabs
+ * @since 5.0.22
  */
 class Abilities {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Gives a per-post scanner a one-line way to record every post it actually considered during scan().
  *
- * @class       ScannedPostsTrait trait
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 trait ScannedPostsTrait {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for `/efficiency-checks`, backing "Protect My Site" → Performance tab.
  *
- * @class       EfficiencyChecks controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class EfficiencyChecks extends \WP_REST_Controller {
 

@@ -20,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * web requests (.htaccess, web.config, index.php), and nothing in it is ever served by a URL. A
  * download always goes through an authenticated REST route. An administrator can point it at a
  * folder outside the web root instead, which is better where the host allows it.
+ *
+ * @since 1.0.0
  */
 class Vault {
 

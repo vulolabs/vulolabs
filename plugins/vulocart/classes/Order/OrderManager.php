@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The service is created on `vulocart_loaded`, after the modules have been loaded, as other order code expects.
  *
- * @class       OrderManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderManager {
 

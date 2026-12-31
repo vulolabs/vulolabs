@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages with no featured image set.
  *
- * @class       SeoImagesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SeoImagesScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * CatalogX's starter template for the enquiry form, added via VuloForm's `vuloform_templates` filter.
+ *
+ * @since 6.0.0
  */
 class Templates {
 

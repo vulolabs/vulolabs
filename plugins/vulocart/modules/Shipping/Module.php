@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * shows as free shipping). Adds the Shipping step to the checkout. The cost is always calculated on the server when
  * the order is created. vulocart-pro's Fulfillment module adds live carrier quotes to the same list.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

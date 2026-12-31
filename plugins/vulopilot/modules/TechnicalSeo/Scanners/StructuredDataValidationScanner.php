@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Extracts every JSON-LD block on the homepage and flags any that fail to parse as valid JSON.
  *
- * @class       StructuredDataValidationScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class StructuredDataValidationScanner extends ScannerUtil {
 

@@ -26,9 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * editing". `manage_options`-gated throughout, same as every other
  * product-management route.
  *
- * @class       Inventory class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Inventory extends \WP_REST_Controller {
 

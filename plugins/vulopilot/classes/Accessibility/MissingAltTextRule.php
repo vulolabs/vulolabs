@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The flagship example: turns ImagesScanner's "image missing alt text" Finding into a concrete "generate an ALT text suggestion" recommendation.
  *
- * @class       MissingAltTextRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MissingAltTextRule extends AbstractBasicRule {
 

@@ -3,6 +3,11 @@ namespace MultiVendorX\Intelligence;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Util class.
+ *
+ * @since 5.0.0
+ */
 class Util {
 
     /**

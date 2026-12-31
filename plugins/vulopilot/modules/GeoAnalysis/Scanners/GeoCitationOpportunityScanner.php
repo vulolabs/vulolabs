@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages that contain a statistic-shaped claim but link out to zero external sources anywhere in the content.
  *
- * @class       GeoCitationOpportunityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoCitationOpportunityScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

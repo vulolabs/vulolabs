@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * with no behavior of its own, same reasoning `Payment\Infrastructure\
  * WPDBTransactionLedger` gives for skipping a domain entity on its table.
  *
- * @class       WPDBAddressRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBAddressRepository {
 

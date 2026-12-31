@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloBackup creates no database tables: its records live beside the backups (see Jobs\Store), so
  * there is no schema to migrate. Installing only records the version.
  *
- * @class       Install class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Install {
 

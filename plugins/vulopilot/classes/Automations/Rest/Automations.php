@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for automations: list, enable/disable, and run-now.
  *
- * @class       Automations controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Automations extends \WP_REST_Controller {
 

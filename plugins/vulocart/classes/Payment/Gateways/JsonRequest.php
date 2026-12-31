@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Sends a request to a payment provider that answers in JSON. Free's and Pro's gateways use it.
  *
- * @class       JsonRequest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class JsonRequest {
 

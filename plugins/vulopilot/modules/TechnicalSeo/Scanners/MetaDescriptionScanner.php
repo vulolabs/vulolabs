@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages with no excerpt set.
  *
- * @class       MetaDescriptionScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MetaDescriptionScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

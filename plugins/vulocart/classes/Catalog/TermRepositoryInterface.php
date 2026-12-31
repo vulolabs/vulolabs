@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * implementation only in VuloCart::init_classes(), same seam
  * Product\ProductRepositoryInterface already establishes.
  *
- * @class       TermRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface TermRepositoryInterface {
 

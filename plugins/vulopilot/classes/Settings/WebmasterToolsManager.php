@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Scanning → Webmaster Tools tab's real backing.
  *
- * @class       WebmasterToolsManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WebmasterToolsManager {
 

@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * `FrmField::get_all_for_form()`) rather than querying its `frm_forms`/`frm_fields` tables directly.
  * Notifications come from `FrmFormAction` when present; otherwise they're reported, not guessed at.
  * Safe to re-run, like the other migrators.
+ *
+ * @since 1.0.0
  */
 class FormidableMigrator extends AbstractMigrator {
 

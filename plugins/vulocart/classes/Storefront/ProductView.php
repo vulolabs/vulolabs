@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns a domain Product into the flat array the storefront blocks print - one place decides what a shopper sees
  * (price, sale state, stock, call-to-action), so every block (image badge, price, add-to-cart) agrees.
+ *
+ * @since 1.0.0
  */
 class ProductView {
 

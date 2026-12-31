@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * consuming it is the free Gutenberg block or vulocart-pro's Embedded/
  * Hosted/Popup delivery modes.
  *
- * @class       CheckoutService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CheckoutService {
 

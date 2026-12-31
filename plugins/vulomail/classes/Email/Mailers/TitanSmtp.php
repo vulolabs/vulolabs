@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Titan Email over SMTP, host and encryption fixed to Titan's own.
+ *
+ * @since 1.0.0
  */
 class TitanSmtp extends Smtp {
 

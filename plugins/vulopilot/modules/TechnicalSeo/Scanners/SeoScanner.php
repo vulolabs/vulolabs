@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published post/page titles outside the length search engines reliably display in full.
  *
- * @class       SeoScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SeoScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

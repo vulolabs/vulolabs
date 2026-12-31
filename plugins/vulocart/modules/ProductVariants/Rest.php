@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * - `GET /products/{id}/product-variants` - the stored variant rows.
  * - `PUT|DELETE /product-variants/{id}` - one variant's price, stock and SKU.
  *
- * @class       Rest class
- * @version     1.2.0
- * @author      VuloLabs
+ * @since 1.2.0
  */
 class Rest extends \WP_REST_Controller {
 

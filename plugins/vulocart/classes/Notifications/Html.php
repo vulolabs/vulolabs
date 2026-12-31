@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns the text of an email into HTML and back. Mail programs read little CSS, so every style is inline.
  *
- * @class       Html class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Html {
 

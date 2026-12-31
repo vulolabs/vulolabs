@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * delivery" and "any other offline settlement" as two visibly distinct
  * checkout options.
  *
- * @class       CashOnDeliveryGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CashOnDeliveryGateway extends OfflineGateway {
 

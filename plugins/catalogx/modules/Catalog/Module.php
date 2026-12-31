@@ -10,9 +10,7 @@ namespace CatalogX\Catalog;
 /**
  * CatalogX Catalog Module class
  *
- * @class       Module class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Module {
     /**

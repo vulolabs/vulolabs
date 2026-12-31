@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Tails WordPress's own debug.log for recent PHP warnings/notices/deprecated/fatal messages, deduped by message text.
  *
- * @class       PhpWarningScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PhpWarningScanner extends ScannerUtil {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `/migration/sources` and `/migration/run` - backs the Settings → Migration tab.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

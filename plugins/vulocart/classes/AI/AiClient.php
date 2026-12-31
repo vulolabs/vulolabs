@@ -32,9 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * only per-feature attribution the table carries, since usage isn't split
  * into a table-per-module.
  *
- * @class       AiClient class
- * @version     2.1.0
- * @author      VuloLabs
+ * @since 2.1.0
  */
 class AiClient {
 

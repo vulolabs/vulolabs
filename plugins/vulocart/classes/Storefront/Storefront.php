@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * the shopper's choices (`vc_q`, `vc_cat`, `vc_sort`, `vc_page`), so every state is linkable and needs no JavaScript;
  * public/js/view.js only adds auto-submitting filters and the add-to-cart button.
  *
- * @class Storefront
+ * @since 1.0.0
  */
 class Storefront {
 

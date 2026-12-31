@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Vonage (formerly Nexmo) SMS API.
+ *
+ * @since 1.0.0
  */
 class Vonage extends AbstractGateway {
 

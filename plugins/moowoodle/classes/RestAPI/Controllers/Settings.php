@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle REST API Settings controller.
  *
- * @version     3.4.0
+ * @since 3.4.0
  */
 class Settings extends \WP_REST_Controller {
 

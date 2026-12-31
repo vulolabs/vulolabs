@@ -32,9 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * WordPress session at all must be able to use every delivery mode this
  * engine supports.
  *
- * @class       Checkout class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Checkout extends \WP_REST_Controller {
 

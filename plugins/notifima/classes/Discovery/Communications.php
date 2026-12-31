@@ -14,8 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice.
  *
- * @version     3.1.9
- * @package     Notifima
+ * @since 3.1.9
  */
 class Communications {
 

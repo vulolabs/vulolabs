@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * register themselves instead. The `vulocart_rest_controllers` filter lets anything else add a controller to this
  * dispatcher.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest {
 

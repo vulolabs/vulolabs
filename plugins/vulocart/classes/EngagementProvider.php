@@ -16,6 +16,8 @@ use VuloLabs\Engagement\VuloCloudTracker;
  * Registers VuloCart with the shared Engagement Framework: its admin notices and its opt-in usage diagnostics.
  * The diagnostics credential is separate from the AI connection (AI\VuloCloudConnection), so accepting or declining
  * one never touches the other.
+ *
+ * @since 1.0.0
  */
 class EngagementProvider {
 

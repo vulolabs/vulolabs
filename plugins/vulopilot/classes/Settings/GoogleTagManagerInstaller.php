@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * picked after connecting Google Tag Manager, honoring the "Install tracking code" toggle
  * the same way GoogleAnalyticsTracker does for Analytics.
  *
- * @class       GoogleTagManagerInstaller class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleTagManagerInstaller {
 

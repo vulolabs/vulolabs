@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * For sites that have an About page, checks it has enough words and a contact signal.
  *
- * @class       AboutPageAnalysisScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AboutPageAnalysisScanner extends ScannerUtil {
 

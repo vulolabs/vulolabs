@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * What does not carry over is reported as a warning on the record it concerns; see `docs/user/MIGRATE-FROM-WOOCOMMERCE.md`.
  *
- * @class       WooCommerceMigrator
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WooCommerceMigrator extends AbstractMigrator {
 

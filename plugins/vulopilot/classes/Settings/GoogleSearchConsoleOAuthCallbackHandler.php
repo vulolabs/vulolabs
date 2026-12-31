@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Handles Google's real OAuth redirect back to this site (`admin- post.php?action=vulopilot_gsc_oauth_callback` - GoogleServicesConnection::get_redirect_uri()'s own exact URL).
  *
- * @class       GoogleSearchConsoleOAuthCallbackHandler class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleSearchConsoleOAuthCallbackHandler {
 

@@ -10,9 +10,9 @@ namespace VuloPilot\Sdk;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       VersionGuard class
- * @version     1.0.0
- * @author      VuloLabs
+ * Checks PHP, WordPress and WooCommerce versions against a required minimum.
+ *
+ * @since 1.0.0
  */
 class VersionGuard {
 

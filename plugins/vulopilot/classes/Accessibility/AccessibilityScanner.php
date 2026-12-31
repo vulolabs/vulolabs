@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published content that contains its own `h1` tag.
  *
- * @class       AccessibilityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AccessibilityScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

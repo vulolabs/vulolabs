@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Outlook.com / Hotmail over SMTP, host and encryption fixed to Microsoft's own.
+ *
+ * @since 1.0.0
  */
 class OutlookSmtp extends Smtp {
 

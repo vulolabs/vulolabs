@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Readme.txt's "Redirects & 404s".
  *
- * @class       RedirectManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RedirectManager {
 

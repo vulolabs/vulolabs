@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX REST API Settings controller.
  *
- * @class       Settings
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Settings extends \WP_REST_Controller {
 

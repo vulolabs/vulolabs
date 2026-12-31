@@ -10,9 +10,9 @@ namespace VuloPilot\Utill;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       TriggerInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * Interface for an automation trigger.
+ *
+ * @since 1.0.0
  */
 interface TriggerInterface {
 

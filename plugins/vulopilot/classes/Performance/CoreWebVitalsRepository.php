@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for `vulopilot_performance_samples`.
  *
- * @class       CoreWebVitalsRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreWebVitalsRepository extends RepositoryUtil {
 

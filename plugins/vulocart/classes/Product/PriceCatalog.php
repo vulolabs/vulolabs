@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * - `vulocart_purchasable_price_types` the ids the cart will actually sell; default `one_time` only. A price whose
  *   type is not in this list (its plugin was deactivated) is kept on the product, untouched, but cannot be bought.
  *
- * @class       PriceCatalog class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PriceCatalog {
 

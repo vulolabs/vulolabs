@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * GeoAnalysis abilities. Registered on the shared `vulopilot` category, only while this module is active.
  *
- * @class       Abilities class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Abilities {
 

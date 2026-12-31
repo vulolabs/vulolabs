@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for the AI Copilot page's History tab.
  *
- * @class       History controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class History extends \WP_REST_Controller {
 

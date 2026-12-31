@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Where a product's page lives: `/shop/blue-bottle/` (on the shop page), `/product/blue-bottle/` (a base of your
  * choice) or the plain `?product=12`. Chosen under Settings → Permalinks, like WooCommerce. The plain form keeps
  * working whatever is chosen and sends the visitor on to the pretty address.
+ *
+ * @since 1.0.0
  */
 class Permalinks {
 

@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Not migrated: Redirects/404 Monitor - free AIOSEO ships none to migrate from.
  *
- * @class       AllInOneSeoMigrator
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class AllInOneSeoMigrator implements MigratorInterface {
 

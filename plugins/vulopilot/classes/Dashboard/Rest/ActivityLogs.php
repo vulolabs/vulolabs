@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/activity-logs`, backing src/pages/Activity/Activity.tsx's table.
  *
- * @class       ActivityLogs controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ActivityLogs extends \WP_REST_Controller {
 

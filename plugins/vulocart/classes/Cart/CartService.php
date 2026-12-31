@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * so an added line item's price/currency is snapshotted through the same
  * business rules any other Product consumer goes through.
  *
- * @class       CartService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CartService {
 

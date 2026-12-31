@@ -16,7 +16,7 @@ use VuloLabs\Engagement\VuloCloudTracker;
  * Registers MultiVendorX as a consumer of the shared MultivendorX Engagement Framework - same
  * pattern as CatalogX's/Notifima's/MooWoodle's own EngagementProvider.
  *
- * @package MultiVendorX
+ * @since 5.0.0
  */
 class EngagementProvider {
 

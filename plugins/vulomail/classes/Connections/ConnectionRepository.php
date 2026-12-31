@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Stores the site's email and SMS connections in one option, with secret fields encrypted.
+ *
+ * @since 1.0.0
  */
 class ConnectionRepository {
 

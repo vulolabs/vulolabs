@@ -14,9 +14,7 @@ use MooWoodle\Util;
 /**
  * MooWoodle Product class
  *
- * @class       Product class
- * @version     3.3.0
- * @author      DualCube
+ * @since 3.3.0
  */
 class Product {
 

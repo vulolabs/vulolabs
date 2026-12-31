@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * REST controller for vulomail/v1/tools - test sends and diagnostics.
+ *
+ * @since 1.0.0
  */
 class Tools extends Controller {
 

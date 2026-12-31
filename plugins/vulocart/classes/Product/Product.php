@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * throughout, matching every other class in this codebase despite
  * composer.json's own `>=8.0` platform requirement.
  *
- * @class       Product class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Product {
 

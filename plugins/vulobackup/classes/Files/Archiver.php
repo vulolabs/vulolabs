@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Each file is read from disk by the zip library as a stream, so a large file does not need to fit
  * in memory.
+ *
+ * @since 1.0.0
  */
 class Archiver {
 

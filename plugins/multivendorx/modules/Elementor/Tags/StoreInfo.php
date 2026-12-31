@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * StoreInfo Dynamic Tag.
  *
  * Retrieves store address, email, and phone for Elementor.
+ *
+ * @since 5.0.0
  */
 class StoreInfo extends Tag {
     use StoreHelper;

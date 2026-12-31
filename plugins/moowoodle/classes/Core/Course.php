@@ -15,9 +15,7 @@ use MooWoodle\FrontendScripts;
 /**
  * MooWoodle Course class
  *
- * @class       Course class
- * @version     3.3.0
- * @author      DualCube
+ * @since 3.3.0
  */
 class Course {
 	/**

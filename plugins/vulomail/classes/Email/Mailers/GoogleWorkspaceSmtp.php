@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Google Workspace over SMTP - runs on the same servers as Gmail, so this is GmailSmtp under its own label/connection name.
+ *
+ * @since 1.0.0
  */
 class GoogleWorkspaceSmtp extends GmailSmtp {
 

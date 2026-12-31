@@ -31,9 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * - **Providers and exemptions.** `vulocart_tax_calculation` lets a provider (vulocart-pro's Stripe Tax) return the
  *   whole result; `vulocart_tax_exempt` lets a module (tax-ID / reverse charge) zero the tax for a buyer.
  *
- * @class       TaxService class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class TaxService {
 

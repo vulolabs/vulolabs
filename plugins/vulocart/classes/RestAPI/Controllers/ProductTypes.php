@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * switch a type off, which only stops it being offered when creating a product; the option
  * `vulocart_disabled_product_types` stores the switched-off types.
  *
- * @class       ProductTypes class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ProductTypes extends \WP_REST_Controller {
 

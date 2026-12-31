@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for live fetch-and-parse of this site's `/robots.txt` and sitemap index, backing RobotsSitemapSection.tsx's "Robots.txt Analysis"/"XML Sitemap Overview" cards.
  *
- * @class       RobotsSitemap controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RobotsSitemap extends \WP_REST_Controller {
 

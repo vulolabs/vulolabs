@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * tables directly: `Ninja_Forms()->form( $id )->get()` gives the form's settings, and the factory's
  * `->get_fields()` and `->get_actions()` its fields and actions. Safe to re-run, like the other
  * migrators.
+ *
+ * @since 1.0.0
  */
 class NinjaFormsMigrator extends AbstractMigrator {
 

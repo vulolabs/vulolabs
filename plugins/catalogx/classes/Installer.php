@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Install class
  *
- * @class       Install class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Installer {
     const VERSION_KEY = 'catalogx_plugin_version';

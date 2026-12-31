@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * `Utill::MULTIVENDORX_SETTINGS['registration']`) keeps those fields instead of starting over from
  * the starter template. `maybe_migrate()` is version-gated from `Install.php`'s `do_migration()`;
  * `ensure_form()` is also called on demand from the sibling `Integration::get_admin_localize_data()`.
+ *
+ * @since 5.0.0
  */
 class Migration {
 

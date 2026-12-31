@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Shared plumbing for HTTP SMS gateways.
+ *
+ * @since 1.0.0
  */
 abstract class AbstractGateway implements GatewayInterface {
 

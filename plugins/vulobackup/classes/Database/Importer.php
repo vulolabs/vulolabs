@@ -24,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Every line of the dump is checked by SqlGuard before it is run. See that class for what is
  * accepted.
+ *
+ * @since 1.0.0
  */
 class Importer {
 

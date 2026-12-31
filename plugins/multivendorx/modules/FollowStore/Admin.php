@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Admin class.
  *
  * Handles Elementor widget registration and tag overrides for Follow Store.
+ *
+ * @since 5.0.0
  */
 class Admin {
 

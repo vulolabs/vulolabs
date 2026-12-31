@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * that already has an account gets a link to set a new password instead, and the answer is the same either way, so
  * the form does not tell who has an account.
  *
- * @class       Registration class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Registration {
 

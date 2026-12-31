@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mailercloud Email API.
+ *
+ * @since 1.0.0
  */
 class Mailercloud extends AbstractApiMailer {
 

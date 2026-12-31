@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * These are starting points on the standard class, not tax advice: rates change, reduced rates and thresholds
  * differ, and the merchant is responsible for what they charge. Applying one replaces the standard-class rates.
  *
- * @class       Presets class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Presets {
 

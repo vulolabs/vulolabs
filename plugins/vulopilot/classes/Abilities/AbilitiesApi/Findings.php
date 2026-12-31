@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Finding abilities controller.
  *
- * @class       Findings class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Findings {
 

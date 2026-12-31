@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * can never cause older, good ones to be deleted. Local and remote copies are counted separately.
  * Backups that were imported are the administrator's to manage and are never pruned; the safety
  * backups taken before a restore are kept two deep.
+ *
+ * @since 1.0.0
  */
 class Retention {
 

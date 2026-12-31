@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * more addresses, comma-separated; the site's admin email when empty). They are sent in VuloCart's own words through
  * Mailer::to_store(), once per address.
  *
- * @class       StoreEmails class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class StoreEmails {
 

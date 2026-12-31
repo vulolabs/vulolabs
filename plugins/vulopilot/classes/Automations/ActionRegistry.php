@@ -12,9 +12,9 @@ use VuloPilot\Utill\ActionInterface;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       ActionRegistry class
- * @version     1.0.0
- * @author      VuloLabs
+ * Registry of the actions an automation can run.
+ *
+ * @since 1.0.0
  */
 class ActionRegistry {
 

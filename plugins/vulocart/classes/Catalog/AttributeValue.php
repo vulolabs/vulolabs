@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * One value belonging to an Attribute (e.g. "Red" under "Color").
  *
- * @class       AttributeValue class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AttributeValue {
 

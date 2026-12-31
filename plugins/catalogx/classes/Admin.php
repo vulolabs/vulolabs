@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Admin class
  *
- * @class       Admin class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Admin {
 

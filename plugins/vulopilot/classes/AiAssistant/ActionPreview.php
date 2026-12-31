@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The human-facing preview an AIActionInterface::build_preview() returns, shown to the user before they approve an ActionRunner::propose() call.
  *
- * @class       ActionPreview class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class ActionPreview {
 

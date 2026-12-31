@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Confirmation REST controller. Public: the buyer who just placed the order already has the order number and access
  * token from the `POST /orders` response, and no WordPress session.
  *
- * @class       ConfirmationRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ConfirmationRest extends \WP_REST_Controller {
 

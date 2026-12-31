@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns FirewallGuard's block log into one summary Finding when there was activity in the last 7 days.
  *
- * @class       FirewallScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FirewallScanner extends ScannerUtil {
 

@@ -10,9 +10,9 @@ namespace VuloPilot\Utill;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       RuleInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * Interface for a rule that turns findings into recommendations.
+ *
+ * @since 1.0.0
  */
 interface RuleInterface {
 

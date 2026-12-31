@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * `vulocart_migrator_classes` lets another plugin add a migrator (a class implementing `MigratorInterface`).
  *
- * @class       MigrationManager
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MigrationManager {
 

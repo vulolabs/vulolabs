@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_reports.
  *
- * @class       ReportRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReportRepository extends RepositoryUtil {
 

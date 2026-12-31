@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Controller for Follow Store.
  *
- * @class       Follow Store class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Rest extends \WP_REST_Controller {
 

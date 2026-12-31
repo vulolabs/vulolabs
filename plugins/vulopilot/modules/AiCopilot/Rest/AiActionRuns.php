@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/ai-action-runs` to back the Dashboard's "Pending Approval" widget.
  *
- * @class       AiActionRuns controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiActionRuns extends \WP_REST_Controller {
 

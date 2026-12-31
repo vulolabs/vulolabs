@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Cron class
  *
- * @class       Cron class
- * @version     3.1.10
- * @author      VuloLabs
+ * @since 3.1.10
  */
 class Cron {
 

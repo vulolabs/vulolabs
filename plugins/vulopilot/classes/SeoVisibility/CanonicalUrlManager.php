@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Outputs and overrides canonical URL tags.
  *
- * @class       CanonicalUrlManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CanonicalUrlManager {
 

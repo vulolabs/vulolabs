@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shared $wpdb CRUD implementation for every VuloPilot custom table.
  *
- * @class       RepositoryUtil class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class RepositoryUtil implements RepositoryInterface {
 

@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Walks the homepage's own redirect chain (if any), manually following `Location` headers.
  *
- * @class       RedirectAnalysisScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RedirectAnalysisScanner extends ScannerUtil {
 

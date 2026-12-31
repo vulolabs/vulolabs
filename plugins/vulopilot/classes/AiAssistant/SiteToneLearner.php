@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Keeps `vulopilot_site_tone` learned automatically from the site's own recent content instead of starting permanently empty.
  *
- * @class       SiteToneLearner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SiteToneLearner {
 

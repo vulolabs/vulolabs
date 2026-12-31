@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * a database restore. The write/read/trim/redact mechanics are the shared VuloLabs\Logging\Logger's;
  * this class keeps VuloBackup's own public API (and the backup/restore-specific bits: job logs, the
  * activity log's own path, retention pruning, failure notification emails) unchanged.
+ *
+ * @since 1.0.0
  */
 class Logger {
 

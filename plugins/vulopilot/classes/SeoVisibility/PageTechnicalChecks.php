@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shared, stateless technical-page checks that both `Seo::get_page_analysis()` and `SeoScoreEngine` need.
  *
- * @class       PageTechnicalChecks class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PageTechnicalChecks {
 

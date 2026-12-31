@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Exposes Moodle course synchronization through the Abilities API.
+ *
+ * @since 3.3.0
  */
 class Synchronization {
 

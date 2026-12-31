@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Backs the Instant Indexing tab's "Submit URLs" and "History" cards.
  *
- * @class       IndexNow controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class IndexNow extends \WP_REST_Controller {
 

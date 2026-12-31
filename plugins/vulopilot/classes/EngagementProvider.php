@@ -15,6 +15,8 @@ use VuloLabs\Engagement\Engagement;
  * Registers VuloPilot as a provider of the shared Engagement Framework's admin notices.
  * VuloPilot already runs its own VuloCloud account/telemetry connection (AiAssistant\VuloCloudAccountConnection,
  * AiAssistant\SiteTelemetryReporter), so this only registers the notices channel - no VuloCloudTracker here.
+ *
+ * @since 1.0.0
  */
 class EngagementProvider {
 

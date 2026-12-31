@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A person's submissions are those they sent while logged in, plus any that contain their email
  * address.
+ *
+ * @since 1.0.0
  */
 class Privacy {
 

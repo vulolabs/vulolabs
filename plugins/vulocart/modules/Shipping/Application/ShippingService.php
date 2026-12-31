@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * `vulocart_shipping_methods` can add more (vulocart-pro's carriers add live quotes). The cost is always worked out
  * again on the server when the order is placed, from the method id and the same context (`context_for_cart()`).
  *
- * @class       ShippingService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ShippingService {
 

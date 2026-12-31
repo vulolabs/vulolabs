@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * License keys are not made here: Software & keys needs VuloCart Pro's Software Licensing module
  * (`ProductTypes::SUBTYPE_MODULES`), which has this one deliver the file.
  *
- * @class       DownloadsManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DownloadsManager {
 

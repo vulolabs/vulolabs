@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/findings`, backing the shared FindingsTable component.
  *
- * @class       Findings controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Findings extends \WP_REST_Controller {
 

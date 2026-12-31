@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a problem with automatic backups.
  *
- * @class       BackupHealthScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BackupHealthScanner extends ScannerUtil {
 

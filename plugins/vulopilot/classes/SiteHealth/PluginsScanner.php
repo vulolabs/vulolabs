@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags plugins that are installed but not active.
  *
- * @class       PluginsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PluginsScanner extends ScannerUtil {
 

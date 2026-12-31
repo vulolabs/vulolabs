@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Evaluates a field's conditional logic against submitted values. form.js applies the same rules
  * client-side, but this class is the authority: a hidden field's value and "required" are ignored.
+ *
+ * @since 1.0.0
  */
 class Conditions {
 

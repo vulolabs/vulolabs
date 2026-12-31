@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * A module is a whole package (`Module.php` plus `Rest.php`, `Install.php`, `src/` and so on), which is why modules
  * use folder scanning rather than a plain class-name filter like the smaller extension points.
  *
- * @class       Modules class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Modules {
 

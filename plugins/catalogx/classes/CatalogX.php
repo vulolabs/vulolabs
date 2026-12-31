@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX class main function
  *
- * @class       CatalogX class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 final class CatalogX {
 

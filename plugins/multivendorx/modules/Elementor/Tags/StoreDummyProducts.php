@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * StoreDummyProducts Dynamic Tag.
  *
  * Displays 12 WooCommerce products using shortcode.
+ *
+ * @since 5.0.0
  */
 class StoreDummyProducts extends Tag {
 

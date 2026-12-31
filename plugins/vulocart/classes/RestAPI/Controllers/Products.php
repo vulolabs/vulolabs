@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * It calls only `VuloCart()->product_service`, never the repository.
  *
- * @class       Products class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Products extends \WP_REST_Controller {
 

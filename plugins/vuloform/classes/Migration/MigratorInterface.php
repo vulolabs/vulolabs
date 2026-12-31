@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Contract for a single "import forms from another plugin" migrator, registered in
  * `MigrationManager::MIGRATOR_CLASSES`.
+ *
+ * @since 1.0.0
  */
 interface MigratorInterface {
 

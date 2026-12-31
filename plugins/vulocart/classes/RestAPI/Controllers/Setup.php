@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * - `POST /setup/pages`: creates the missing pages named in `pages`.
  * - `POST /setup/done`: marks setup finished, so the Dashboard stops offering the wizard.
  *
- * @class       Setup class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Setup extends \WP_REST_Controller {
 

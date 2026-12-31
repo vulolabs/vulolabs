@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * an order is calculated on the server when the order is created. Adds no checkout step: tax has nothing for the shopper
  * to enter, and the result appears in the Review step's summary.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

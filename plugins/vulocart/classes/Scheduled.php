@@ -16,8 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * (seconds until the first run). It adds maybe_schedule() to `init` and unschedule() to the action of its module being
  * switched off.
  *
- * @version 1.0.0
- * @author  VuloLabs
+ * @since 1.0.0
  */
 trait Scheduled {
 

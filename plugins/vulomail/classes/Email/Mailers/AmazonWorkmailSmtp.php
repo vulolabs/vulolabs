@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Amazon WorkMail over SMTP.
+ *
+ * @since 1.0.0
  */
 class AmazonWorkmailSmtp extends Smtp {
 

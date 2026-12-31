@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real Google Analytics Admin API client.
  *
- * @class       GoogleAnalyticsClient class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleAnalyticsClient {
 

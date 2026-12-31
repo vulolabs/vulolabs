@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * misleading. The bank details and `bank_transfer_instructions` from Settings → Payments are shown to the buyer on the
  * thank-you page and in the order email (order_section()), and with an unpaid order in their account.
  *
- * @class       BankTransferGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BankTransferGateway extends OfflineGateway {
 

@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * client with no WordPress session (a Next.js app, a mobile app, an MCP client) can address it. The caller stores the
  * token itself.
  *
- * @class       Cart class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Cart {
 

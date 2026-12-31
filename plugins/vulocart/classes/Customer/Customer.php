@@ -32,9 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * totals, summed across a potentially large and growing order history,
  * genuinely do.
  *
- * @class       Customer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Customer {
 

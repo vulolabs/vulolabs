@@ -11,9 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Only flags modified/missing files.
  *
- * @class       CoreFileIntegrityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreFileIntegrityScanner extends ScannerUtil {
 

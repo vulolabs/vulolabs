@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Loads the Core Web Vitals beacon on front-end pages.
  *
- * @class       CoreWebVitalsBeacon class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreWebVitalsBeacon {
 

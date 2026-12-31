@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * form-tags (`[text* your-name]`) in the `_form` postmeta, parsed with a tag scanner built from
  * CF7's own documented syntax. Mail settings come from `_mail` postmeta; CF7 has no redirect-on-
  * submit, so confirmations always migrate as a message. Safe to re-run, like the other migrators.
+ *
+ * @since 1.0.0
  */
 class ContactForm7Migrator extends AbstractMigrator {
 

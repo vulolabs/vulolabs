@@ -7,9 +7,9 @@ use VuloPilot\Automations\AutomationsRunRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       AutomationDashboardStats controller
- * @version     1.0.0
- * @author      VuloLabs
+ * REST controller for the automation dashboard stats.
+ *
+ * @since 1.0.0
  */
 class AutomationDashboardStats extends \WP_REST_Controller {
 

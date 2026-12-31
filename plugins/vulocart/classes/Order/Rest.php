@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * checking on it has no WordPress session. Every other route (listing, reading and updating an order, manual orders,
  * refunds, bulk actions) requires `manage_options`: managing orders is for the store owner only.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

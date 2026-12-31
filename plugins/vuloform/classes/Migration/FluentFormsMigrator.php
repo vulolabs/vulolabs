@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * `element` type, column containers nesting more); `fluentform_form_meta` holds notifications and
  * formSettings. Shapes checked against Fluent Forms 7.0.1. A notification routed by the answers is
  * reported instead of guessed at. Safe to re-run.
+ *
+ * @since 1.0.0
  */
 class FluentFormsMigrator extends AbstractMigrator {
 

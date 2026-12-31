@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * postmeta. Notifications (`recipients`, `email-subject`, `email-editor`) were confirmed against
  * Forminator 1.59; one that routes by the answers is reported, not guessed at.
  * Safe to re-run, like the other migrators.
+ *
+ * @since 1.0.0
  */
 class ForminatorMigrator extends AbstractMigrator {
 

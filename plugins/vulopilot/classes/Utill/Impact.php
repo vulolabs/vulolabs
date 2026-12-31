@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A rule's estimated impact if its recommendation is resolved.
  *
- * @class       Impact class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class Impact {
 

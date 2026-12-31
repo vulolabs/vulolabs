@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a positive `tabindex` (`tabindex="1"` and above) in published content.
  *
- * @class       KeyboardAccessibilityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class KeyboardAccessibilityScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

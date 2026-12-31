@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Stripe Connect payment gateway.
  *
- * @class       Module class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class StripeConnect {
 

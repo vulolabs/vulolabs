@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Catalog\ReviewRepositoryInterface, bound in
  * VuloCart::init_classes().
  *
- * @class       WPDBReviewRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBReviewRepository implements ReviewRepositoryInterface {
 

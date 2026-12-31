@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * one that talks to ProductRepositoryInterface. Anything else that creates or lists products (an MCP tool, a future
  * GraphQL resolver) should use this service too, instead of the repository.
  *
- * @class       ProductService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ProductService {
 

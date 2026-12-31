@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Handles CatalogX communications, including promotional notices and plugin listing links.
  *
- * @class Communications
+ * @since 6.0.0
  */
 class Communications {
 

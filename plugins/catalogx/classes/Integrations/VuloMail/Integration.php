@@ -11,7 +11,11 @@ use VuloLabs\Integrations\VuloMailIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Wires VuloMail in as the enquiry email's editor when active, falling back to `wp_mail()` otherwise. */
+/**
+ * Wires VuloMail in as the enquiry email's editor when active, falling back to `wp_mail()` otherwise.
+ *
+ * @since 6.0.0
+ */
 class Integration extends VuloMailIntegration {
 
     /**

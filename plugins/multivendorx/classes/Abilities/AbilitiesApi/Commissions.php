@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Commission Abilities controller.
  *
- * @class       Commissions class
- * @version     5.0.22
- * @author      VuloLabs
+ * @since 5.0.22
  */
 class Commissions {
 

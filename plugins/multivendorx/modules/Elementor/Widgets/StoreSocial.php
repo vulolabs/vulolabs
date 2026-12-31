@@ -14,6 +14,8 @@ use MultiVendorX\Elementor\StoreHelper;
 
 /**
  * Store Social widget class
+ *
+ * @since 5.0.0
  */
 class StoreSocial extends Widget_Social_Icons {
 

@@ -19,8 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Values are stored as they are given: clean them first.
  *
- * @version 1.0.0
- * @author  VuloLabs
+ * @since 1.0.0
  */
 trait Table {
 

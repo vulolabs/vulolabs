@@ -25,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * where the message itself pointed (no open redirect) and still works after the log row is pruned.
  * The redirect endpoint itself (`handle_request()`/`resolve_click()`) has nothing email-specific
  * about it - `Sms\Dispatcher` shares this same instance for its own click tracking.
+ *
+ * @since 1.0.0
  */
 class Tracking {
 

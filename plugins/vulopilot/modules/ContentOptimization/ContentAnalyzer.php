@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Generates a ContentScore for one post - "Topic Authority".
  *
- * @class       ContentAnalyzer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ContentAnalyzer {
 

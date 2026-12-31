@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * Store Rating tag class
  *
  * Renders the store rating in Elementor dynamic tags
+ *
+ * @since 5.0.0
  */
 class StoreRating extends Tag {
     use StoreHelper;

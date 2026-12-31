@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Apple's iCloud Mail over SMTP, host and encryption fixed to Apple's own.
+ *
+ * @since 1.0.0
  */
 class IcloudSmtp extends Smtp {
 

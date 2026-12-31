@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a site with no detectable CDN/asset-offloading.
  *
- * @class       CdnScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CdnScanner extends ScannerUtil {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns SeoImagesScanner's "no featured image" Finding into a recommendation.
  *
- * @class       MissingFeaturedImageRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MissingFeaturedImageRule extends AbstractBasicRule {
 

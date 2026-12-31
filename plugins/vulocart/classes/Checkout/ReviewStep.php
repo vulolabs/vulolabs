@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * the final totals (items, shipping and tax) without saving anything, so the shopper sees the real total before
  * pressing "Place order".
  *
- * @class       ReviewStep class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReviewStep {
 

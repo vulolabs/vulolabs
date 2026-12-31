@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * The key is derived from `wp_salt('auth')` and is not stored anywhere, so a secret can only be decrypted on the site
  * that saved it. AES-256-CBC with a random IV per call; the IV is prepended to the ciphertext.
  *
- * @class       CredentialEncryption class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CredentialEncryption {
 

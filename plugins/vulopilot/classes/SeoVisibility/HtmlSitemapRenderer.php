@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Renders the `[vulopilot_html_sitemap]` shortcode.
  *
- * @class       HtmlSitemapRenderer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HtmlSitemapRenderer {
 

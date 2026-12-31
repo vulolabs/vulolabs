@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * An AI action that runs an AI-service feature.
  *
- * @class       CloudAIActionInterface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface CloudAIActionInterface extends AIActionInterface {
 

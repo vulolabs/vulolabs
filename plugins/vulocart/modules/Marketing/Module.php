@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * With vulocart-pro, Pro's own `modules/Marketing` (pricing rules, abandoned checkouts, checkout links, upsells, gift
  * cards) starts with it.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

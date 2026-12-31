@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * GET/POST /redirects, POST /redirects/{id}, POST /redirects/{id}/delete.
  *
- * @class       Redirects controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Redirects extends \WP_REST_Controller {
 

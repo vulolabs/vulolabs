@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Questions Answers Util class
  *
- * @class       Util class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Util {
 

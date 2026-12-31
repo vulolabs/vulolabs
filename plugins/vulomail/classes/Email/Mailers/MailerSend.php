@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * MailerSend Email API.
+ *
+ * @since 1.0.0
  */
 class MailerSend extends AbstractApiMailer {
 

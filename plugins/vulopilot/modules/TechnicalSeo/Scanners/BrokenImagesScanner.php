@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * BrokenLinksScanner's own sibling for `img` instead of `a`.
  *
- * @class       BrokenImagesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BrokenImagesScanner extends ScannerUtil implements TracksScannedObjectsInterface, SupportsForceRunInterface {
 

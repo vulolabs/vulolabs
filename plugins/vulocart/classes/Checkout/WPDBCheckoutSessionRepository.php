@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart::init_classes(). Same `$wpdb->prepare()` discipline every
  * other repository here already follows.
  *
- * @class       WPDBCheckoutSessionRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBCheckoutSessionRepository implements CheckoutSessionRepositoryInterface {
 

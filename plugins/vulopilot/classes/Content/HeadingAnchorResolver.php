@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The one real heading-slug algorithm both the `vulopilot/table-of-contents` block and `HeadingAnchorInjector` build on.
  *
- * @class       HeadingAnchorResolver class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HeadingAnchorResolver {
 

@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * (`modules/ProductVariants/Util.php`, which owns that data for as long as the module is on) and
  * `vulocart_migration_map` (`classes/Migration/AbstractMigrator.php`, created when an import first writes to it).
  *
- * @class       Install class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Install {
 

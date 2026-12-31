@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_scans.
  *
- * @class       ScanRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ScanRepository extends RepositoryUtil {
 

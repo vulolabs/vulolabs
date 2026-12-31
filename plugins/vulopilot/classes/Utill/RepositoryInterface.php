@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Generic CRUD contract so Free's repositories are swappable/mockable in tests.
  *
- * @class       RepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface RepositoryInterface {
 

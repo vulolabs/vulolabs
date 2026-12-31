@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for the AI Copilot chat.
  *
- * @class       Copilot controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Copilot extends \WP_REST_Controller {
 

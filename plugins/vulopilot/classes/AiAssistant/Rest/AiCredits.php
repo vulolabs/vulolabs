@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Backs the AI credits indicator.
  *
- * @class       AiCredits controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiCredits extends \WP_REST_Controller {
 

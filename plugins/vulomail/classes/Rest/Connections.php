@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * REST controller for vulomail/v1/connections - list, create/update, delete. Secret fields always come back masked.
+ *
+ * @since 1.0.0
  */
 class Connections extends Controller {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_activity_logs.
  *
- * @class       ActivityLogRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ActivityLogRepository extends RepositoryUtil {
 

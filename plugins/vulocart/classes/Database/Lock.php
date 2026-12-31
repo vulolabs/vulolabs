@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * A lock shared by every request, so two of them cannot do the same thing at once: place an order for one cart, refund
  * one order. The database releases it if PHP stops.
  *
- * @class       Lock class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class Lock {
 

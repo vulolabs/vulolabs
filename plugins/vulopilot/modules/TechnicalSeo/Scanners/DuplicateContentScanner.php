@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages that share an identical title with at least one other post.
  *
- * @class       DuplicateContentScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DuplicateContentScanner extends ScannerUtil {
 

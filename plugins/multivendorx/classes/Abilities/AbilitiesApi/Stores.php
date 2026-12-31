@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Store Abilities controller.
  *
- * @class       Stores class
- * @version     5.0.22
- * @author      VuloLabs
+ * @since 5.0.22
  */
 class Stores {
 

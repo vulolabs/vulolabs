@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot Class.
  *
- * @class       VuloPilot class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class VuloPilot {
 
