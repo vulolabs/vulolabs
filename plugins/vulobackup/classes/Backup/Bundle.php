@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Importing reverses that. An uploaded bundle may hold a manifest and the archives the manifest
  * names, and nothing else; anything else in it is refused and nothing is kept.
+ *
+ * @since 1.0.0
  */
 class Bundle {
 

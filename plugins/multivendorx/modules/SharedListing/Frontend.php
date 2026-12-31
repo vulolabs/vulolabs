@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Frontend SharedListing controller.
  *
- * @class       Frontend class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Frontend {
 

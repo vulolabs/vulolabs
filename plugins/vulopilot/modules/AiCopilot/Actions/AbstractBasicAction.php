@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Base class for every free-tier action under AiCopilot/Actions/.
  *
- * @class       AbstractBasicAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class AbstractBasicAction implements AIActionInterface {
 

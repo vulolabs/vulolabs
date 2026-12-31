@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Yahoo Mail over SMTP, host and encryption fixed to Yahoo's own.
+ *
+ * @since 1.0.0
  */
 class YahooSmtp extends Smtp {
 

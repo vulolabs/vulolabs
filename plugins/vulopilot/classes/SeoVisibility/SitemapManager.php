@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Settings-driven filters over WordPress core's native sitemap at /wp-sitemap.xml.
  *
- * @class       SitemapManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SitemapManager {
 

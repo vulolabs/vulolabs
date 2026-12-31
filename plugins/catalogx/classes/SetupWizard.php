@@ -12,10 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX SetupWizard class
  *
- * @class       SetupWizard
- * @version     5.0.0
- * @package     CatalogX
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class SetupWizard {
 

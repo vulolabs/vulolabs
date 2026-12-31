@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Blocks built from `src/blocks/` register their own scripts through their block.json (Block.php), which also prints
  * the storefront's `vulocartFrontendData`.
  *
- * @class       FrontendScripts class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FrontendScripts {
 

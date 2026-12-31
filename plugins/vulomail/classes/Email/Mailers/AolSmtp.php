@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * AOL Mail over SMTP, host and encryption fixed to AOL's own.
+ *
+ * @since 1.0.0
  */
 class AolSmtp extends Smtp {
 

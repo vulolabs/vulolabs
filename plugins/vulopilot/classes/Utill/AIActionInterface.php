@@ -14,9 +14,9 @@ use VuloPilot\AiAssistant\ActionExecutionResult;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       AIActionInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * Interface for an action the AI assistant can run.
+ *
+ * @since 1.0.0
  */
 interface AIActionInterface {
 

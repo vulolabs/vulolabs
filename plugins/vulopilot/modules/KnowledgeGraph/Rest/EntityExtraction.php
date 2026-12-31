@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /entities` backs src/pages/KnowledgeGraph/KnowledgeGraph.tsx.
  *
- * @class       EntityExtraction controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class EntityExtraction extends \WP_REST_Controller {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real Google AdSense Management API client.
  *
- * @class       GoogleAdSenseClient class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleAdSenseClient {
 

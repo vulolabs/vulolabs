@@ -4,9 +4,8 @@
  *
  * Override this template by copying it to yourtheme/woocommerce-catalog-enquiry/quote-button-template.php
  *
- * @author    MultiVendorX
  * @package   woocommerce-catalog-enquiry/templates
- * @version   6.0.0
+ * @since     6.0.0
  */
 
 defined( 'ABSPATH' ) || exit;

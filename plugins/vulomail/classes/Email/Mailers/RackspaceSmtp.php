@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Rackspace Email over SMTP, host and encryption fixed to Rackspace's own.
+ *
+ * @since 1.0.0
  */
 class RackspaceSmtp extends Smtp {
 

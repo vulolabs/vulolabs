@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Puts forms on the public site: the shortcode, the block, the assets, and the fallback that
  * handles a form posted without JavaScript.
+ *
+ * @since 1.0.0
  */
 class Frontend {
 

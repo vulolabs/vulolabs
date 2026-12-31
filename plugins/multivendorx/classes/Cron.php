@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Cron class
  *
- * @class       Cron class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Cron {
 

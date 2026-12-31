@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Zoho ZeptoMail Email API.
+ *
+ * @since 1.0.0
  */
 class ZeptoMail extends AbstractApiMailer {
 

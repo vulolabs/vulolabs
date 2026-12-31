@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * delivery) on the `vulocart_payment_gateways` filter, and creates the payment service that charges, captures, voids and
  * refunds through them. Online gateways (Stripe, PayPal, Razorpay in vulocart-pro) add themselves to the same filter.
  *
- * @class       PaymentManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaymentManager {
 

@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * can have tens of thousands of orders. A record the migrator leaves out on purpose (a product type VuloCart has no
  * equivalent for) is recorded with target 0, so it counts as handled and is not offered again.
  *
- * @class       AbstractMigrator
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class AbstractMigrator implements MigratorInterface {
 

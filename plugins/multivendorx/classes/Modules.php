@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Modules Class
  *
- * @class       Modules class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Modules {
 

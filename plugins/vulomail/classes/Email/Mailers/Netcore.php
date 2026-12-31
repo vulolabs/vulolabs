@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Netcore Email API v5 (formerly Pepipost).
+ *
+ * @since 1.0.0
  */
 class Netcore extends AbstractApiMailer {
 

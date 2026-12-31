@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Scanning → SEO's "Add Open Graph & Twitter Card tags" toggle.
  *
- * @class       SocialMetaTagsManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SocialMetaTagsManager {
 

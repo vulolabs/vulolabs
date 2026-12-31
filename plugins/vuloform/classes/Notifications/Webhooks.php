@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Posts a submission to the form's webhook URLs, in the background so a slow endpoint never holds
  * up the visitor. Retries a fixed number of times; every attempt shares one delivery id for dedup.
+ *
+ * @since 1.0.0
  */
 class Webhooks {
 

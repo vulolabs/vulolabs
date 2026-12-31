@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * gateway) hook the same filter with zero coupling to this class beyond
  * the filter name.
  *
- * @class       GatewayRegistry class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GatewayRegistry {
 

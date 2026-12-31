@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Sales, earnings and orders are read from the commissions table the same way Reports reads them
  * (CommissionUtil): sales are the order totals, earnings are sales less what the stores are paid.
+ *
+ * @since 5.0.0
  */
 class AdminDashboard extends \WP_REST_Controller {
 

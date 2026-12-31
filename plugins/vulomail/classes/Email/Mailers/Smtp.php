@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Sends through any SMTP server, using the PHPMailer copy bundled with WordPress.
+ *
+ * @since 1.0.0
  */
 class Smtp implements MailerInterface {
 

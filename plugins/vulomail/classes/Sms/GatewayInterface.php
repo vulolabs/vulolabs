@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Contract for an SMS gateway adapter. Constructed with `( array $config, \VuloMail\Security\HttpClient $http )`, $config holding the connection's settings with secrets already decrypted.
+ *
+ * @since 1.0.0
  */
 interface GatewayInterface {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot ScannerRegistry class.
  *
- * @class       ScannerRegistry class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ScannerRegistry {
 

@@ -10,9 +10,7 @@ namespace CatalogX\Quote;
 /**
  * CatalogX Quote Module Admin class
  *
- * @class       Admin class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 class Admin {
     /**

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle ExternalService class
  *
- * @version     3.3.0
- * @package     MooWoodle
- * @author      DualCube
+ * @since 3.3.0
  */
 class ExternalService {
 

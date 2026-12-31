@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * pagination and the empty state. Registered by Storefront::register(); the query and URL helpers stay on
  * Storefront and are called statically from here.
  *
- * @class CollectionBlocks
+ * @since 1.0.0
  */
 class CollectionBlocks {
 

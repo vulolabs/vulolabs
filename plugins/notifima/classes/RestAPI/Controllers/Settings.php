@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima RestAPI settings class
  *
- * @class       RestAPI class
- * @version     PRODUCT_VERSION
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Settings extends \WP_REST_Controller {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Install class
  *
- * @class       Install class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Install {
 

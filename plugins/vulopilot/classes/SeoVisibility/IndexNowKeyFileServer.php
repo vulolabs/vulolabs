@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Serves this site's IndexNow key file at `/{key}.txt`.
  *
- * @class       IndexNowKeyFileServer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class IndexNowKeyFileServer {
 

@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * This is the single list the builder palette, the schema validator, the renderer and the
  * submission processor all read, so a type can't exist in one of them and not the others.
+ *
+ * @since 1.0.0
  */
 class Registry {
 

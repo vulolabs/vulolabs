@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Readme.txt's "Redirects & 404s" - the `log_404s` setting's own implementation.
  *
- * @class       NotFoundLogger class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class NotFoundLogger {
 

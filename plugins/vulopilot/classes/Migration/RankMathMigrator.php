@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Imports everything VuloPilot can read from a Rank Math SEO install, in one migrator.
  *
- * @class       RankMathMigrator
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class RankMathMigrator implements MigratorInterface {
 

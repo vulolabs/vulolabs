@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a site with no reachable XML sitemap.
  *
- * @class       SitemapScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SitemapScanner extends ScannerUtil {
 

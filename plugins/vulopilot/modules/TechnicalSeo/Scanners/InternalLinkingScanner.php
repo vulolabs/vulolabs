@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages whose content contains zero links back to the site's own domain.
  *
- * @class       InternalLinkingScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class InternalLinkingScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

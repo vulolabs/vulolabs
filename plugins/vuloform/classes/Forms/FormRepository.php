@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Database access for forms. A form is a title, a status and a schema (Forms\Schema).
+ *
+ * @since 1.0.0
  */
 class FormRepository {
 

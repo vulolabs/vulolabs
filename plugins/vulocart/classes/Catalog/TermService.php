@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * sets. Same "controller never touches a repository directly" convention
  * Product\ProductService/OrderService already establish.
  *
- * @class       TermService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class TermService {
 

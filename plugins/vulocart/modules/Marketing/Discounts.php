@@ -34,9 +34,7 @@ defined( 'ABSPATH' ) || exit;
  * subscription need (vulocart-pro's Subscriptions): the coupon's own discount, how many payments it lowers, and which
  * part of it each line got.
  *
- * @class       Discounts class
- * @version     1.1.0
- * @author      VuloLabs
+ * @since 1.1.0
  */
 class Discounts {
 

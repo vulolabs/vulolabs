@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages containing a single paragraph over MAX_PARAGRAPH_WORD_COUNT words.
  *
- * @class       GeoChunkingScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoChunkingScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

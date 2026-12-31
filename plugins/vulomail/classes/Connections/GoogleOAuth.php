@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * (VULOMAIL_GOOGLE_CONNECT_URL, client credentials never reach the site); `own` is the site owner's
  * Google Cloud OAuth client talking to Google directly. Only `gmail.send` + `openid email` is requested.
  * Refresh token stored encrypted on the connection; access tokens cached encrypted until just before expiry.
+ *
+ * @since 1.0.0
  */
 class GoogleOAuth {
 

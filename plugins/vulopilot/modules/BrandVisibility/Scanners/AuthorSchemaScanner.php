@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Brand Intelligence's own new check.
  *
- * @class       AuthorSchemaScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AuthorSchemaScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

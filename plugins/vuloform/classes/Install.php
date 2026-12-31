@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Creates and upgrades VuloForm's tables, and removes its data on uninstall when asked to.
+ *
+ * @since 1.0.0
  */
 class Install {
 

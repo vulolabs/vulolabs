@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Block class
  *
- * @class       Block class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Block {
     /**

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages showing neither of two real.
  *
- * @class       GeoEeatSignalsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoEeatSignalsScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

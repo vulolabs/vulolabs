@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * same extensible-JSON-bag pattern `Product::$meta` already uses, rather
  * than adding columns only one taxonomy would ever populate.
  *
- * @class       Term class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Term {
 

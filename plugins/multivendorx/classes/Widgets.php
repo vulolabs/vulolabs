@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Widgets handler.
+ *
+ * @since 5.0.0
  */
 class Widgets {
 

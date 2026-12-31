@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX REST API Quote controller.
  *
- * @class       Module class
- * @version     PRODUCT_VERSION
- * @author      catalogx
+ * @since 6.0.0
  */
 class Quotes extends \WP_REST_Controller {
 

@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * The grant keeps the file reference from the time of purchase, so a later change to the product does not change
  * what an earlier buyer receives, unless a module says otherwise (`vulocart_download_file_ref`).
  *
- * @class       DownloadService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DownloadService {
 

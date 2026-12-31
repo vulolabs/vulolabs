@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for the composite, deterministic "Content Score", scoped to a fixed scanner_id list spanning content and seo categories, using the same weighting as Controllers\Dashboard::calculate_category_score().
  *
- * @class       ContentIntelligence controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ContentIntelligence extends \WP_REST_Controller {
 

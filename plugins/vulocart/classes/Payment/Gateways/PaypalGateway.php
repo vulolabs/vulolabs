@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * approves it in PayPal's window; the button calls `POST /payment/intent` again with `payment_data.order_id`, and
  * `authorize()` captures it, or only authorizes it when Settings → Payments says to charge later.
  *
- * @class       PaypalGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaypalGateway implements PaymentGatewayInterface {
 

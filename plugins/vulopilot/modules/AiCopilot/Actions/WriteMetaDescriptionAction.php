@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * one-click fix for RuleEngine\Rules\MissingMetaDescriptionRule's recommendations.
  *
- * @class       WriteMetaDescriptionAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WriteMetaDescriptionAction extends AbstractCloudAction {
 

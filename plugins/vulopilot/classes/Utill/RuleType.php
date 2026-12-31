@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The kind of recommendation a rule produces.
  *
- * @class       RuleType class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class RuleType {
 

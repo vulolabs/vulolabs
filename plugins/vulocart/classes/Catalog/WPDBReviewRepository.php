@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart::init_classes() (via ServiceContainer, so the storage engine
  * can be swapped without touching ReviewService).
  *
- * @class       WPDBReviewRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBReviewRepository {
 

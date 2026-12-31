@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real, always-on brute-force login protection - Protect My Site's "Login Protection" tile.
  *
- * @class       LoginProtectionGuard class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LoginProtectionGuard {
 

@@ -26,9 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * Variants keep their own stock (ProductVariants\Checkout). A module that keeps stock elsewhere (vulocart-pro's
  * Inventory, per warehouse) answers `vulocart_take_product_stock`.
  *
- * @class       ProductStock class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ProductStock {
 

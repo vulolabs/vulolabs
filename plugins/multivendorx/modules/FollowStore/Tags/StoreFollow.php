@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * StoreFollow tag class.
  *
  * Renders store follow button text dynamically for Elementor widgets.
+ *
+ * @since 5.0.0
  */
 class StoreFollow extends Tag {
     use StoreHelper;

@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The keys are set once under VuloForm → Settings; each form switches the check on for itself.
  * Nothing is loaded from Google for a form that does not use it.
+ *
+ * @since 1.0.0
  */
 class Recaptcha {
 

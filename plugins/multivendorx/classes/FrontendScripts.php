@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX FrontendScripts class
  *
- * @class       FrontendScripts class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class FrontendScripts {
 

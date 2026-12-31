@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Bird (formerly MessageBird) Email API.
+ *
+ * @since 1.0.0
  */
 class Bird extends AbstractApiMailer {
 

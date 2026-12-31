@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Templates receive their data as plain variables and do their own escaping - the render callbacks hand over already
  * prepared values, never raw input.
  *
- * @class Template
+ * @since 1.0.0
  */
 class Template {
 

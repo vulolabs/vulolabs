@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Rewrites a post's entire `post_content` for readability.
  *
- * @class       ImproveReadabilityAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ImproveReadabilityAction extends AbstractCloudAction {
 

@@ -11,9 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Checks every administrator's password hash against a small, fixed dictionary of the most commonly used passwords.
  *
- * @class       WeakPasswordScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WeakPasswordScanner extends ScannerUtil {
 

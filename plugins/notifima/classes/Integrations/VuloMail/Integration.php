@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The send mechanics all live in the shared `VuloMailIntegration`; only Notifima's own template
  * defaults and source tag are supplied here.
+ *
+ * @since 3.0.0
  */
 class Integration extends VuloMailIntegration {
 

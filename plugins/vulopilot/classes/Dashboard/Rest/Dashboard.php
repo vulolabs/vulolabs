@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for `/dashboard`.
  *
- * @class       Dashboard controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Dashboard extends \WP_REST_Controller {
 

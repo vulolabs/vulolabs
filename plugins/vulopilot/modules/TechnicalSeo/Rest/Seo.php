@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for the SEO tab.
  *
- * @class       Seo controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Seo extends \WP_REST_Controller {
 

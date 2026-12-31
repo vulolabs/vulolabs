@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Postmark Email API.
+ *
+ * @since 1.0.0
  */
 class Postmark extends AbstractApiMailer {
 

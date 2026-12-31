@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Subscribers REST API controller.
  *
- * @class       RESTAPI class
- * @version     PRODUCT_VERSION
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Subscribers extends \WP_REST_Controller {
 

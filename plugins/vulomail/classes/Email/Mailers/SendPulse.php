@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SendPulse SMTP API. Authenticates via OAuth2 client credentials exchanged for a short-lived token before every send - no long-lived API key exists for this endpoint.
+ *
+ * @since 1.0.0
  */
 class SendPulse extends AbstractApiMailer {
 

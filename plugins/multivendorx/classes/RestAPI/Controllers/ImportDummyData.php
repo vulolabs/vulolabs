@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API ImportDummyData Controller.
  *
- * @class       ImportDummyData class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class ImportDummyData extends \WP_REST_Controller {
 

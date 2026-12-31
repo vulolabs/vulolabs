@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Customer Queries Admin class
  *
- * @class       Admin class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Admin {
 

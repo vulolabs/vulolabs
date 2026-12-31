@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Stateless on-page SEO checklist for the post-editor metabox (RestAPI\Controllers\PostSeo::analyze_item()).
  *
- * @class       OnPageAnalyzer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OnPageAnalyzer {
 

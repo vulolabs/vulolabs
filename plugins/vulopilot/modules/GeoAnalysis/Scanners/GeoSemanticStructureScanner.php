@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages whose heading levels skip a level.
  *
- * @class       GeoSemanticStructureScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoSemanticStructureScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a site with no detectable caching layer.
  *
- * @class       CacheDetectionScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CacheDetectionScanner extends ScannerUtil {
 

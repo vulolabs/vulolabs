@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Migration Controller.
  *
- * @class       Migration class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Migrations extends \WP_REST_Controller {
 

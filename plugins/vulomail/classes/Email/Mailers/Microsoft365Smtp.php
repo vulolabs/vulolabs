@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Microsoft 365 / Office 365 business mail over SMTP, host and encryption fixed to Microsoft's own.
+ *
+ * @since 1.0.0
  */
 class Microsoft365Smtp extends Smtp {
 

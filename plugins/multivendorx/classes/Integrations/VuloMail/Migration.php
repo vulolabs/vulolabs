@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * nothing to migrate, `maybe_migrate()` is then a no-op (VuloMail is still installed regardless,
  * by the sibling `Integration`'s `PluginInstaller`). Version-gated from `Install.php`'s
  * `do_migration()`, same pattern as `Integrations\VuloForm\Migration`.
+ *
+ * @since 5.0.0
  */
 class Migration {
 

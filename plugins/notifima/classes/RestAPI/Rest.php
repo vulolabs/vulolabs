@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Main Rest class
  *
- * @version     PRODUCT_VERSION
- * @class       Rest class
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Rest {
 

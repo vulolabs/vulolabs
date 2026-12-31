@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX MVX migration class
  *
- * @class       MVX class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class MVX {
     const BATCH_SIZE = 100;

@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * StoreSocial Dynamic Tag
+ *
+ * @since 5.0.0
  */
 class StoreSocial extends Tag {
     use StoreHelper;

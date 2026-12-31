@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * The manifest: a small JSON file that says what a backup holds, where it came from and what every
  * one of its files should hash to. It is what lets a backup be inspected, verified and restored on
  * any site. It holds no password, key, cookie or other secret.
+ *
+ * @since 1.0.0
  */
 class Manifest {
 

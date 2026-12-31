@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/llms-txt/regenerate`, backing the "Regenerate" button on Crawl & URLs → Robots & Sitemap.
  *
- * @class       LlmsTxt controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LlmsTxt extends \WP_REST_Controller {
 

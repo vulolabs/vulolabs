@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle Enrollment class
  *
- * @class       Enrollment class
- * @version     3.3.0
- * @author      DualCube
+ * @since 3.3.0
  */
 class Enrollment {
 

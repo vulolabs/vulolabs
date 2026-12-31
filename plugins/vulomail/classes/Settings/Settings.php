@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Reads, validates and stores the single `vulomail_settings` option.
  *
  * Every key has a default and a type, and anything not listed in DEFAULTS is dropped on save.
+ *
+ * @since 1.0.0
  */
 class Settings {
 

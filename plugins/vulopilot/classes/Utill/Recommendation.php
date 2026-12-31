@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * What RuleEngine\RuleEngine turns a Finding into, via a matching RuleInterface::get_recommendation().
  *
- * @class       Recommendation class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class Recommendation {
 

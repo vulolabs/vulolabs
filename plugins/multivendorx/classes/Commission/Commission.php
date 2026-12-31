@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Commission class
  *
- * @version     5.0.0
- * @package     MultiVendorX
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Commission {
     /**

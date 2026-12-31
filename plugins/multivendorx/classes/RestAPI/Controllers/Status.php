@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Status Controller.
  *
- * @class       Status class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Status extends \WP_REST_Controller {
 

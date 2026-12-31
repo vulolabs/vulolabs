@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * cache), so repeated find() calls for the same id within one request
  * don't re-query.
  *
- * @class       WPDBProductRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBProductRepository {
 

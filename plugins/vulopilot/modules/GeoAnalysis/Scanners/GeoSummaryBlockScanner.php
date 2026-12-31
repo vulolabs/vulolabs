@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags long-form published posts/pages with no upfront summary.
  *
- * @class       GeoSummaryBlockScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoSummaryBlockScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

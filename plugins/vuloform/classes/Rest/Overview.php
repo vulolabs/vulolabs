@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET /overview: everything the Dashboard tab shows, in one response.
+ *
+ * @since 1.0.0
  */
 class Overview extends Controller {
 

@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * hashes to the recorded SHA-256, and every remote copy is still there at the right size.
  *
  * Hashing large archives takes time, so it works in slices like everything else.
+ *
+ * @since 1.0.0
  */
 class Verifier {
 

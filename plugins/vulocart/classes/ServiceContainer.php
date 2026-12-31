@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * It is kept small on purpose: no autowiring, no reflection, no tagging.
  *
- * @class       ServiceContainer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ServiceContainer {
 

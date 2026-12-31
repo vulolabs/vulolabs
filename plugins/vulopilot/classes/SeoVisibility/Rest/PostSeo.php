@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `POST /post-seo/{id}/analyze`.
  *
- * @class       PostSeo controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PostSeo extends \WP_REST_Controller {
 

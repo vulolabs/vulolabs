@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * `Order\Rest::create_item()`, need no changes); everything below them is
  * new.
  *
- * @class       CustomerService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CustomerService {
 

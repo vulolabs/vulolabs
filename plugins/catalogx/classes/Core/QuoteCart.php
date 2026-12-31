@@ -16,9 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * CatalogX QuoteCart class
  *
- * @class       QuoteCart class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 class QuoteCart {
 

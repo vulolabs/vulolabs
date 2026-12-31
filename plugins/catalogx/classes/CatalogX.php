@@ -8,15 +8,14 @@
 namespace CatalogX;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * CatalogX class main function
  *
- * @class       CatalogX class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 final class CatalogX {
 
@@ -67,6 +66,15 @@ final class CatalogX {
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
+
+        // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
+        $this->services['upgrade_protection'] = new UpgradeProtection(
+            array(
+                'version_constant' => 'CATALOGX_PRO_PLUGIN_VERSION',
+                'required'         => CATALOGX_REQUIRED_PRO_VERSION,
+                'pro_class'        => 'CatalogXPro\CatalogXPro',
+            )
+        );
 
         add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
         add_action( 'woocommerce_loaded', array( $this, 'load_plugin' ) );

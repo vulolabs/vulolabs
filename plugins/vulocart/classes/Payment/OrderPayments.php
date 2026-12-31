@@ -27,9 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * customer's browser never came back. A payment that can no longer be used, because the order was paid in another
  * window or changed, is returned.
  *
- * @class       OrderPayments class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderPayments {
 

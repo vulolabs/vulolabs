@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Class WidgetLoader
  *
  * Registers Elementor widgets, categories, and dynamic tags for MultiVendorX.
+ *
+ * @since 5.0.0
  */
 class WidgetLoader {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
  * versions) is already captured once, at connect time, by the VuloCloud connect broker itself;
  * this daily ping is only for the issue counts that change over time.
  *
- * @class       SiteTelemetryReporter class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SiteTelemetryReporter {
 

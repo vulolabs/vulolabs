@@ -6,9 +6,9 @@ use VuloPilot\Automations\AutomationsRunRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       StoreReadiness controller
- * @version     1.0.0
- * @author      VuloLabs
+ * REST controller for the store readiness check.
+ *
+ * @since 1.0.0
  */
 class StoreReadiness extends \WP_REST_Controller {
 

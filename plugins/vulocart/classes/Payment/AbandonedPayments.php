@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * Returns the money of shoppers who paid and never got an order: the page was closed, or the connection dropped, between
  * the payment and the order. An hourly `wp_cron` event looks for such payments.
  *
- * @class       AbandonedPayments class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AbandonedPayments {
 

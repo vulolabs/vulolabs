@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * State is deliberately kept out of the database: a restore replaces the database, a migration
  * brings another site's, and in both cases the record of what was backed up and what a running
  * restore has done so far has to survive.
+ *
+ * @since 1.0.0
  */
 class Store {
 

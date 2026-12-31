@@ -10,9 +10,7 @@ namespace CatalogX\Enquiry;
 /**
  * CatalogX Enquiry Module class
  *
- * @class       Module class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 class Module {
     /**

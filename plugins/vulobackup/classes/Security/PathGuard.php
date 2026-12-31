@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Decides whether a path that came from somewhere untrusted (an archive entry, a manifest, a
  * request) may be used. Everything that writes or deletes files goes through here.
+ *
+ * @since 1.0.0
  */
 class PathGuard {
 

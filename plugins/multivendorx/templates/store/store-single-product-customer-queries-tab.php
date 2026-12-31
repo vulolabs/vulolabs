@@ -3,8 +3,7 @@
  * Q&A tab container - all content loaded via AJAX
  *
  * @package     MultiVendorX/Templates
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since       5.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

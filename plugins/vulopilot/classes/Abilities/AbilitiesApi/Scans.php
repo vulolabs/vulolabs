@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Scan abilities controller.
  *
- * @class       Scans class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Scans {
 

@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * An order starts as authorized (still to be paid), whatever the Payments tab's `default_payment_status` says. A method
  * that starts another way has its own authorize().
  *
- * @class       OfflineGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class OfflineGateway implements PaymentGatewayInterface {
 

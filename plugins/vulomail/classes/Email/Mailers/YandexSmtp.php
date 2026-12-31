@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Yandex Mail over SMTP, host and encryption fixed to Yandex's own.
+ *
+ * @since 1.0.0
  */
 class YandexSmtp extends Smtp {
 

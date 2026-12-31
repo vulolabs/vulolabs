@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Controller for Commission.
  *
- * @class       Module class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Commissions extends \WP_REST_Controller {
 

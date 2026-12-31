@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * notes) require `manage_options`. The `/customer/me/*` address book routes require a logged-in user, because an
  * address book is managed over many visits and needs a real login rather than a per-resource token.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

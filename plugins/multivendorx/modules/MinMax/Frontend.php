@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX MinMax Frontend class
  *
- * @class       Frontend class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Frontend {
     /**

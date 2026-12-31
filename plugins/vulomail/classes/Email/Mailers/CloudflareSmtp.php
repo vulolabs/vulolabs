@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Cloudflare Email Sending over SMTP. Relay auth is fixed: username "api_token", password the API token - only the token is asked for.
+ *
+ * @since 1.0.0
  */
 class CloudflareSmtp extends Smtp {
 

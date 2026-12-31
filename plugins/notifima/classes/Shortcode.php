@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Shortcode class
  *
- * @class       Shortcode class
- * @version     3.0.0
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Shortcode {
 

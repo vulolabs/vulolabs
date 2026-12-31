@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * (a network administrator on multisite). WordPress's REST cookie authentication checks the
  * `wp_rest` nonce before the permission callback runs, so another site cannot make an
  * administrator's browser start, download or restore a backup.
+ *
+ * @since 1.0.0
  */
 abstract class Controller extends \WP_REST_Controller {
 

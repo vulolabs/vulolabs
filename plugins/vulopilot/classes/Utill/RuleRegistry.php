@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot RuleRegistry class.
  *
- * @class       RuleRegistry class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RuleRegistry {
 

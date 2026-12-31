@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * VuloForm Class - the plugin singleton and its service container.
+ *
+ * @since 1.0.0
  */
 final class VuloForm {
 

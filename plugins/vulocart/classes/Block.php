@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * This class `glob()`s that built directory at runtime instead of listing blocks by hand, so a new block folder is
  * picked up after a build with no PHP change. The storefront's server-rendered blocks are left to Storefront.
  *
- * @class       Block class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Block {
 

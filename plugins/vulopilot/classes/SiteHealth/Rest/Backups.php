@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Backups REST routes: list, start a manual backup, download, delete and restore.
  *
- * @class       Backups controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Backups extends \WP_REST_Controller {
 

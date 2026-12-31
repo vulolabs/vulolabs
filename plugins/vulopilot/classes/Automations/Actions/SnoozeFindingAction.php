@@ -15,9 +15,9 @@ use VuloPilot\Utill\FindingRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       SnoozeFindingAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * Automation action that snoozes a finding.
+ *
+ * @since 1.0.0
  */
 class SnoozeFindingAction implements ActionInterface {
 

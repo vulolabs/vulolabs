@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *   because a guest has no WordPress session; they only act on the cart whose token is sent, and only change which
  *   codes that cart uses. Each answers with the codes applied and what each takes off.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

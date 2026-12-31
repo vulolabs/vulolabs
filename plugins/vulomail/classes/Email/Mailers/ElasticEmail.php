@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Elastic Email transactional API v4.
+ *
+ * @since 1.0.0
  */
 class ElasticEmail extends AbstractApiMailer {
 

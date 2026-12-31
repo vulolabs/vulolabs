@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * The server itself is provided by vulocart-pro's McpServer module, which switches on and off with this one. Turning
  * this module on unlocks the "MCP API key" field in Settings → MCP.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * What a module notes in the order's `meta.charges_kept` (a deposit kept for damage) is the store's, and stays in the
  * sales. A refund counts against the deposit first.
  *
- * @class       HeldCharges class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HeldCharges {
 

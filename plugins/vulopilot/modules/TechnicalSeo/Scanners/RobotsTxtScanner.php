@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/robots.txt` and flags two real, high-impact problems.
  *
- * @class       RobotsTxtScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RobotsTxtScanner extends ScannerUtil {
 

@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Sends a Message through the primary email connection, then the backup if the primary fails.
+ *
+ * @since 1.0.0
  */
 class Dispatcher {
 

@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags unused image attachments the same way real media-cleaner plugins define "orphaned".
  *
- * @class       ImageCleanupScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ImageCleanupScanner extends ScannerUtil {
 

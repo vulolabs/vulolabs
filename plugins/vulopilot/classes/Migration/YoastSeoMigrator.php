@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Imports everything VuloPilot can read from a free Yoast SEO install, in one migrator.
  *
- * @class       YoastSeoMigrator
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class YoastSeoMigrator implements MigratorInterface {
 

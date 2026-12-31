@@ -10,9 +10,9 @@ namespace VuloPilot\Sdk;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       ExtensionInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * Interface for a third-party extension registered through the SDK.
+ *
+ * @since 1.0.0
  */
 interface ExtensionInterface {
 

@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Amazon SES over SMTP. Needs SES's own SMTP username/password ("SMTP settings" → "Create SMTP credentials"), not the AWS Access/Secret Key pair.
+ *
+ * @since 1.0.0
  */
 class AmazonSesSmtp extends Smtp {
 

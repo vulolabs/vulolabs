@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Enquiry Module cron class
  *
- * @class       Frontend class
- * @version     6.2.0
- * @author      MultiVendorX
+ * @since 6.2.0
  */
 class Cron {
 

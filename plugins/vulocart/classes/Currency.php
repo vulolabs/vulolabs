@@ -24,9 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * `vulocart_currency_rate` listener (VuloCart Pro's Multi-currency) every amount stays as it is. While a shopper uses
  * another currency, `scope()` holds it, and `ProductService` hands out products converted to it (`localize()`).
  *
- * @class       Currency class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Currency {
 

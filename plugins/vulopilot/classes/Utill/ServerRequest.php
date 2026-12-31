@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads web-server-provided request values that WordPress core has no accessor for.
  *
- * @class       ServerRequest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ServerRequest {
 

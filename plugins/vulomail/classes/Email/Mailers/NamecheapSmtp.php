@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Namecheap Private Email over SMTP, host and encryption fixed to Namecheap's own.
+ *
+ * @since 1.0.0
  */
 class NamecheapSmtp extends Smtp {
 

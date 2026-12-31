@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Store Privacy Util class
  *
- * @class       Util class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Util {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_redirects.
  *
- * @class       RedirectRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RedirectRepository extends RepositoryUtil {
 

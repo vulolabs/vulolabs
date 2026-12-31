@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST route vulobackup/v1/settings - read and update the settings, set the encryption password,
  * and preview what the retention rule would remove.
+ *
+ * @since 1.0.0
  */
 class Settings extends Controller {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for `vulopilot_backups`.
  *
- * @class       BackupRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BackupRepository extends RepositoryUtil {
 

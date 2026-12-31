@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a published post/page that no other post among the same sampled batch links to.
  *
- * @class       OrphanPageScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrphanPageScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

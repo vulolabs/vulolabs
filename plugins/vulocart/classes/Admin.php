@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * Shipping, AI and Workflows of the "VuloCart" menu, each with its own page slug (they are separate screens, not tabs).
  * Analytics has no menu entry of its own: it is part of the dashboard. See the add_*_menu() methods below.
  *
- * @class       Admin class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Admin {
 

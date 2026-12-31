@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Extracts links from the most recently published posts/pages and checks each one for a non-2xx/3xx HTTP response, flagging ones that appear broken.
  *
- * @class       BrokenLinksScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BrokenLinksScanner extends ScannerUtil implements TracksScannedObjectsInterface, SupportsForceRunInterface {
 

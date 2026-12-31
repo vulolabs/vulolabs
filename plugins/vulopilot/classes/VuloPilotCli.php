@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real WP-CLI commands - `wp vulopilot scan run|list`, `wp vulopilot report generate`, `wp vulopilot extensions list`, `wp vulopilot settings get|set|reset`.
  *
- * @class       VuloPilotCli class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloPilotCli {
 

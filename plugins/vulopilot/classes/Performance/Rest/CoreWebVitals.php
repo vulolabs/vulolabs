@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /core-web-vitals` - backs "Performance" Overview's PerformanceScoreCard.tsx Core Web Vitals tiles.
  *
- * @class       CoreWebVitals controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreWebVitals extends \WP_REST_Controller {
 

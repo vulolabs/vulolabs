@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages whose author has no bio set (`get_the_author_meta('description')`).
  *
- * @class       GeoAuthorInfoScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoAuthorInfoScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

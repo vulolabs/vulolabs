@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET/POST vulomail/v1/settings.
+ *
+ * @since 1.0.0
  */
 class Settings extends Controller {
 

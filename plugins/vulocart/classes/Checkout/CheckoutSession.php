@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * post id, session, or cookie, so this stays meaningful for a delivery
  * mode with no WordPress page at all (Embedded/Hosted/Popup Checkout).
  *
- * @class       CheckoutSession class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CheckoutSession {
 

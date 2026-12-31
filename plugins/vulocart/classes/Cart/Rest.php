@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * session: a headless storefront, a mobile app or an MCP client. The cart token is the access control, in the same
  * way as a session id.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

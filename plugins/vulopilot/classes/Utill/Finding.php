@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A single issue surfaced by a Scanner.
  *
- * @class       Finding class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class Finding {
 

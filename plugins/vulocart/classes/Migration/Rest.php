@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *   `done` and `next_page`.
  * - `POST /migration/deactivate-source` `{source}`: deactivates the old plugin, once the user asks.
  *
- * @class       Rest
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

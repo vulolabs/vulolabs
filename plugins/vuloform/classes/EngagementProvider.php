@@ -12,7 +12,11 @@ defined( 'ABSPATH' ) || exit;
 use VuloLabs\Engagement\Engagement;
 use VuloLabs\Engagement\VuloCloudTracker;
 
-/** Registers VuloForm as a consumer of the shared Engagement Framework's telemetry opt-in. */
+/**
+ * Registers VuloForm as a consumer of the shared Engagement Framework's telemetry opt-in.
+ *
+ * @since 1.0.0
+ */
 class EngagementProvider {
 
 	/**

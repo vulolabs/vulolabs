@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Migadu over SMTP, host and encryption fixed to Migadu's own.
+ *
+ * @since 1.0.0
  */
 class MigaduSmtp extends Smtp {
 

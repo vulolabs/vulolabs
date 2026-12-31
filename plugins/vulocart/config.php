@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'VULOCART_PLUGIN_TEXTDOMAIN', 'vulocart' );
 define( 'VULOCART_PLUGIN_VERSION', '1.0.0' );
+define( 'VULOCART_REQUIRED_PRO_VERSION', '1.0.0' );
 define( 'VULOCART_PLUGIN_SLUG', 'vulocart' );
 define( 'VULOCART_PLUGIN_NAME', 'VuloCart' );
 define( 'VULOCART_PRO_SHOP_URL', 'https://vulocart.com/pricing/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=vulocart' );

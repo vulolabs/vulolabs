@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle FrontendScripts class
  *
- * @class       FrontendScripts class
- * @version     3.3.0
- * @author      MooWoodle
+ * @since 3.3.0
  */
 class FrontendScripts {
 

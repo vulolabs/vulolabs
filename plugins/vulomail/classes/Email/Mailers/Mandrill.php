@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mandrill (Mailchimp Transactional) API.
+ *
+ * @since 1.0.0
  */
 class Mandrill extends AbstractApiMailer {
 

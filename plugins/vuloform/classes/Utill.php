@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * VuloForm Utill class - shared constants and small helpers.
+ *
+ * @since 1.0.0
  */
 class Utill {
 

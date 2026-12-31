@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The post-editor metabox's General tab noindex/nofollow toggles.
  *
- * @class       PostRobotsMetaManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PostRobotsMetaManager {
 

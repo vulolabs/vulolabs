@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Parses `/robots.txt` into per-user-agent Disallow groups, scoped to the known AI bot tokens (CrawlerTrafficLogger::get_bot_signatures()).
  *
- * @class       RobotsTxtBotAccess class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RobotsTxtBotAccess {
 

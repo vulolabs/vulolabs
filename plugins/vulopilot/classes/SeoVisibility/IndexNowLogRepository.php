@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persists IndexNow submissions to the shared activity log (`indexnow.submitted`).
  *
- * @class       IndexNowLogRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class IndexNowLogRepository {
 

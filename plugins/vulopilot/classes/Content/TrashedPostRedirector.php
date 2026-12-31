@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Queues a one-time admin notice, via the shared Engagement Framework, when a post/page is trashed, pointing to the Redirects tab to add one manually rather than guessing a target.
  *
- * @class       TrashedPostRedirector class
- * @version     3.0.0
- * @author      VuloLabs
+ * @since 3.0.0
  */
 class TrashedPostRedirector {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * that does not fit the country, before they reach Review. The address that is saved goes through
  * Order\Rest::create_item(), which uses the same AddressService when the order is created.
  *
- * @class       AddressRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AddressRest extends \WP_REST_Controller {
 

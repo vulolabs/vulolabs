@@ -14,8 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice.
  *
- * @version     1.0.0
- * @package     CatalogX
+ * @since 1.0.0
  */
 class Communications {
 
@@ -115,7 +114,8 @@ class Communications {
 	}
 
 	/**
-	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Requests a notice when the installed Pro plugin version is below the required minimum, which
+	 * is when the UpgradeProtection set up in the main plugin class turns Pro off.
 	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
 	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
 	 * different required version makes it eligible again with a new id (below).
@@ -141,10 +141,10 @@ class Communications {
 				'type'    => 'operational',
 				'source'  => 'catalogx',
 				'content' => array(
-					'title'       => __( 'CatalogX Pro needs an update', 'woocommerce-catalog-enquiry' ),
+					'title'       => __( 'CatalogX Pro is turned off', 'woocommerce-catalog-enquiry' ),
 					'description' => sprintf(
 						/* translators: %s: Minimum required CatalogX Pro version. */
-						__( 'This version of CatalogX needs CatalogX Pro %s or later. Update Pro to keep every feature working.', 'woocommerce-catalog-enquiry' ),
+						__( 'This version of CatalogX needs CatalogX Pro %s or later. Update CatalogX Pro to turn it back on.', 'woocommerce-catalog-enquiry' ),
 						CATALOGX_REQUIRED_PRO_VERSION
 					),
 					'layout'      => 'inline',

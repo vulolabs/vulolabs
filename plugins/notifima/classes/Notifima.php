@@ -12,13 +12,12 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Notifima\Discovery\Communications as DiscoveryCommunications;
 use Notifima\RestAPI\Rest;
 use VuloLabs\Engagement\Engagement;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 /**
  * Notifima Main class
  *
- * @class       Main class
- * @version     3.0.0
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Notifima {
 
@@ -69,6 +68,15 @@ class Notifima {
         register_activation_hook( $file, array( $this, 'activate' ) );
         // Deactivation Hooks.
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
+
+        // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
+        $this->container['upgrade_protection'] = new UpgradeProtection(
+            array(
+                'version_constant' => 'NOTIFIMA_PRO_PLUGIN_VERSION',
+                'required'         => NOTIFIMA_REQUIRED_PRO_VERSION,
+                'pro_class'        => 'NotifimaPro\NotifimaPro',
+            )
+        );
 
         add_filter( 'plugin_action_links_' . plugin_basename( $file ), array( $this, 'notifima_settings' ) );
         add_action( 'admin_notices', array( $this, 'database_migration_notice' ) );

@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for Brand Intelligence's deterministic scores.
  *
- * @class       BrandIntelligence controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BrandIntelligence extends \WP_REST_Controller {
 

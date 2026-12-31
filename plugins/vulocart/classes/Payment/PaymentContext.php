@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * step, before an order exists) or an already-placed order's own fields
  * (inline offline-gateway path, or an admin-triggered capture/refund).
  *
- * @class       PaymentContext class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaymentContext {
 

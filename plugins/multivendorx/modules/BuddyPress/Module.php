@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX BuddyPress Module class
  *
- * @class       Module class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Module {
     /**

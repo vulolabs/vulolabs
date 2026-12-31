@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Shared plumbing for HTTP API email providers.
+ *
+ * @since 1.0.0
  */
 abstract class AbstractApiMailer implements MailerInterface {
 

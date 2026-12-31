@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The outcome of running a single ScannerInterface.
  *
- * @class       ScanResult class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class ScanResult {
 

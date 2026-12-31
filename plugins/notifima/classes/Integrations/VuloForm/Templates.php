@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Notifima's starter templates, added via VuloForm's `vuloform_templates` filter.
+ *
+ * @since 3.0.0
  */
 class Templates {
 

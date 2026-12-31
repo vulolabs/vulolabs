@@ -15,6 +15,8 @@ use Elementor\Group_Control_Typography;
 use MultiVendorX\Elementor\StoreHelper;
 /**
  * Store Rating widget class.
+ *
+ * @since 5.0.0
  */
 class StoreRating extends Widget_Base {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Rewrites WordPress core's native sitemap URLs from `/wp-sitemap.xml`/`/wp- sitemap-{provider}-{subtype}-{page}.xml` to the more familiar `/sitemap_index.xml`/`/{subtype}-sitemap{page}.xml`.
  *
- * @class       SitemapUrlRewriter class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SitemapUrlRewriter {
 

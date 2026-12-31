@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * "WCAG Scanner" (readme.txt Phase 8) - flags links whose entire visible text is a generic.
  *
- * @class       WcagScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WcagScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

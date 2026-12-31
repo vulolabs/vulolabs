@@ -19,6 +19,8 @@ use MultiVendorX\Elementor\StoreHelper;
  *
  * Extends Elementor's Widget_Button and renders a follow/unfollow button
  * for stores, including follower count.
+ *
+ * @since 5.0.0
  */
 class StoreFollow extends Widget_Button {
 

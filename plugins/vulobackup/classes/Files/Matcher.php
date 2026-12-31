@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * within one folder or file name, `**` matches across folders and `?` matches one character. A
  * pattern without a slash is compared with the file or folder name alone, so `*.zip` leaves out
  * every zip file.
+ *
+ * @since 1.0.0
  */
 class Matcher {
 

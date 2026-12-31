@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX WCFM migration class
  *
- * @class       WCFM class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class WCFMMarketplace {
 

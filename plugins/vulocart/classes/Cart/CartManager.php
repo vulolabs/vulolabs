@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * concerns: the daily cleanup of abandoned carts, and the currency products are shown and sold in. It cannot be
  * switched off.
  *
- * @class       CartManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CartManager {
 

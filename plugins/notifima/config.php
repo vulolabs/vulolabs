@@ -9,9 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'NOTIFIMA_PRO_SHOP_URL', 'https://notifima.com/pricing/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima' );
 
-define( 'NOTIFIMA_PLUGIN_VERSION', '3.2.3' );
+define( 'NOTIFIMA_PLUGIN_VERSION', '3.2.4' );
 
-define( 'NOTIFIMA_REQUIRED_PRO_VERSION', '1.2.1' );
+define( 'NOTIFIMA_REQUIRED_PRO_VERSION', '1.2.2' );
 
 define( 'NOTIFIMA_PLUGIN_SLUG', 'woocommerce-product-stock-alert' );
 

@@ -7,9 +7,9 @@ use VuloPilot\Utill\ScoreSnapshotRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       SecurityScoreSnapshotRecorder class
- * @version     1.0.0
- * @author      VuloLabs
+ * Records a daily snapshot of the security score.
+ *
+ * @since 1.0.0
  */
 class SecurityScoreSnapshotRecorder {
 

@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Creates the content a completed chat request describes.
  *
- * @class       ContentCreationOrchestrator class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ContentCreationOrchestrator {
 

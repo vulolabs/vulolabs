@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API tour controller.
  *
- * @class       Tour class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Tour extends \WP_REST_Controller {
 

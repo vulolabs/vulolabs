@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * vulocart-pro modules that build on `views_for()` and `cards_html()`.) Each is a block (registered here, drawn in PHP, enhanced by public/js/view.js) and the public routes the
  * script needs.
  *
- * @class       Discovery class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Discovery {
 

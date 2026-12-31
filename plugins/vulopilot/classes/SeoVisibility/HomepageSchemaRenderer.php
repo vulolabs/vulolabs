@@ -11,9 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * built from the site's own WP data so a fresh install still carries sitewide schema out of the
  * box (same baseline Rank Math's Global Identity provides, without requiring that step).
  *
- * @class       HomepageSchemaRenderer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HomepageSchemaRenderer {
 

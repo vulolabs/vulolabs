@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * subject/content are editable there instead of a `WC_Email` template file -- the single source
  * of truth `Integration::send()` reads from. Each template is plain HTML; VuloMail owns turning
  * that into its own block-based preview/editor.
+ *
+ * @since 6.0.0
  */
 class Templates {
 

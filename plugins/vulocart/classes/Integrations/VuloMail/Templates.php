@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * switches it on or off there. The words themselves stay in the code that sends the email, because most depend on the
  * order; in a template they are `{text}`.
  *
- * @class       Templates class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Templates {
 

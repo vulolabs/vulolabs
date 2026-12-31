@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Setting API class
  *
- * @class       Setting class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 class Setting {
     /**

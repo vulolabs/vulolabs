@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real HTTP client for the IndexNow protocol (indexnow.org).
  *
- * @class       IndexNowClient class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class IndexNowClient {
 

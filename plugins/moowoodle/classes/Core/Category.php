@@ -14,9 +14,7 @@ use MooWoodle\Util;
 /**
  * MooWoodle Category class
  *
- * @class       Category class
- * @version     3.3.0
- * @author      DualCube
+ * @since 3.3.0
  */
 class Category {
 

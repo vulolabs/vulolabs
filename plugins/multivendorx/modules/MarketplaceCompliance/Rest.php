@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST Marketplace Compliance Controller.
  *
- * @class       Module class
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since 5.0.0
  */
 class Rest extends \WP_REST_Controller {
 

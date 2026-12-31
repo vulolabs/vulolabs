@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches the homepage and flags a missing `twitter:card` meta tag.
  *
- * @class       TwitterCardScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class TwitterCardScanner extends ScannerUtil {
 

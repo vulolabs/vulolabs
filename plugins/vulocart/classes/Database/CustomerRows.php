@@ -15,8 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Rows that belong to a customer, for a class that owns a table with a `customer_id` column. Goes with the `Table`
  * trait. Free's and Pro's modules use it.
  *
- * @version 1.0.0
- * @author  VuloLabs
+ * @since 1.0.0
  */
 trait CustomerRows {
 

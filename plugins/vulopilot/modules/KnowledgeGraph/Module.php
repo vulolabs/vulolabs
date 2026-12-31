@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot KnowledgeGraph module.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

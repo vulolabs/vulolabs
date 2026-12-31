@@ -24,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * Requests go to the configured endpoint only, over HTTPS, never follow redirects (a redirect
  * would carry signed headers elsewhere), and use wp_safe_remote_request(), which refuses private
  * and loopback addresses.
+ *
+ * @since 1.0.0
  */
 class S3 implements Provider {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Finding severity levels.
  *
- * @class       Severity class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class Severity {
 

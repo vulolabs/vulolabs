@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * vuloform/v1/migration - detect forms in other plugins and import them. Mirrors VuloPilot's own
  * `/migration/sources` + `/migration/run` pair (its SEO-plugin migration tab).
+ *
+ * @since 1.0.0
  */
 class Migration extends Controller {
 

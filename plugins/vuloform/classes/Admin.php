@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * VuloForm Admin class - the menu and the admin app's assets.
+ *
+ * @since 1.0.0
  */
 class Admin {
 

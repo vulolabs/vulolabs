@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Reads and writes the shipping zones (`vulocart_shipping_zones`) and their rates (`vulocart_shipping_rates`), and
  * finds the zone an address falls in.
  *
- * @class       ZoneRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ZoneRepository {
 

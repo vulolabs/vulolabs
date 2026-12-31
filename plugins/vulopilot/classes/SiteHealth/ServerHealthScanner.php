@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Same `WP_Site_Health`-wrapping approach WordPressHealthScanner uses.
  *
- * @class       ServerHealthScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ServerHealthScanner extends ScannerUtil {
 

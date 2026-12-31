@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST route vulobackup/v1/backups - create, list, inspect, verify, download, import and delete
  * backups, and the route the admin screen calls to move the running job forward.
+ *
+ * @since 1.0.0
  */
 class Backups extends Controller {
 

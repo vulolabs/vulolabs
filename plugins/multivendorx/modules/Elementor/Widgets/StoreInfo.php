@@ -20,6 +20,8 @@ use MultiVendorX\Elementor\StoreHelper;
  * Class Store_Info
  *
  * Elementor widget to display MultiVendorX store information.
+ *
+ * @since 5.0.0
  */
 class StoreInfo extends Widget_Icon_List {
 

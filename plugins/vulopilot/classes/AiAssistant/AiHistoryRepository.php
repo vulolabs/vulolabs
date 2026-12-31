@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_ai_history.
  *
- * @class       AiHistoryRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiHistoryRepository extends RepositoryUtil {
 

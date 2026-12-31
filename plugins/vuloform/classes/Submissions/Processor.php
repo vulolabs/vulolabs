@@ -20,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Takes a posted form from request to stored submission. Nothing the browser says about the form
  * is trusted - required, visibility and calculations are all worked out here from the stored schema.
+ *
+ * @since 1.0.0
  */
 class Processor {
 

@@ -8,8 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reports the AI connection status and starts the connect flow.
  *
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloCloudAiConnection extends \WP_REST_Controller {
 

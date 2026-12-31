@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SendLayer Email API.
+ *
+ * @since 1.0.0
  */
 class SendLayer extends AbstractApiMailer {
 

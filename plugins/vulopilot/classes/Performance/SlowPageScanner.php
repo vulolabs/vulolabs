@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Times a real request to the site's own homepage and flags a slow response.
  *
- * @class       SlowPageScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SlowPageScanner extends ScannerUtil {
 

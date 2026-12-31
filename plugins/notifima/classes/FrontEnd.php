@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Frontend class
  *
- * @class       Frontend class
- * @version     3.0.0
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class FrontEnd {
 

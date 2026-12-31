@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Stores and manages this site's AI credits connection.
  *
- * @class       AiCreditsConnection class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiCreditsConnection {
 

@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Emailit Email API.
+ *
+ * @since 1.0.0
  */
 class Emailit extends AbstractApiMailer {
 

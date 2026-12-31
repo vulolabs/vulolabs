@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags externally-hosted Google Fonts on the homepage.
  *
- * @class       FontsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FontsScanner extends ScannerUtil {
 

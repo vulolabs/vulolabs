@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Catalog Module Admin class
  *
- * @class       Admin class
- * @version     6.0.5
- * @author      MultiVendorX
+ * @since 6.0.5
  */
 class Admin {
     /**

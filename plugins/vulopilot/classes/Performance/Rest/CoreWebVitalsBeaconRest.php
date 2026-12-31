@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `POST /performance-vitals-beacon` - this codebase's first public, anonymous REST route.
  *
- * @class       CoreWebVitalsBeaconRest controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreWebVitalsBeaconRest extends \WP_REST_Controller {
 

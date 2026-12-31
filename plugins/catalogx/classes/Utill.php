@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Utill class
  *
- * @class       Utill class
- * @version     6.0.0
- * @author      MultiVendorX
+ * @since 6.0.0
  */
 class Utill {
     /**

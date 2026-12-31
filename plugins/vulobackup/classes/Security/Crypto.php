@@ -25,6 +25,8 @@ defined( 'ABSPATH' ) || exit;
  * The password is kept on this site (encrypted, in the database) so that scheduled backups can run.
  * It is never written to a backup, a manifest or a log. An encrypted backup is therefore only as
  * private as the places it is copied to; and without the password it cannot be restored anywhere.
+ *
+ * @since 1.0.0
  */
 class Crypto {
 

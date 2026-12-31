@@ -44,6 +44,8 @@ defined( 'ABSPATH' ) || exit;
  * The job record says which of the three happened (`changed`: nothing, partial or all), and every
  * message to the administrator is written from that, so a failed restore never claims to have
  * done nothing when it has, or the reverse.
+ *
+ * @since 1.0.0
  */
 class Engine {
 

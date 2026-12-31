@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloForm's and VuloPilot's migrators, except that a store is migrated in steps (categories, products, orders and so
  * on) and each step in batches, because a store can hold thousands of orders and one request would time out.
  *
- * @class       MigratorInterface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface MigratorInterface {
 

@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * - `GET|POST /shipping/zones/{id}/rates`: one zone's rates.
  * - `GET|POST /shipping/rates`, `PATCH|DELETE /shipping/rates/{id}`: every rate; a new one names its `zone_id`.
  *
- * @class       ZonesRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ZonesRest extends \WP_REST_Controller {
 

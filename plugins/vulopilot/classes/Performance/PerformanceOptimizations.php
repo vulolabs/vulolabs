@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Applies the lazy-loading and preload Quick Actions' effects on the front end.
  *
- * @class       PerformanceOptimizations class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceOptimizations {
 

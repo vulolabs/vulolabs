@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * GET/POST /dashboard-layout backs the Dashboard page's drag-and-drop widget grid.
  *
- * @class       DashboardLayout controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DashboardLayout extends \WP_REST_Controller {
 

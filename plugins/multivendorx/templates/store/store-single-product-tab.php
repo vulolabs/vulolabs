@@ -5,8 +5,7 @@
  * Override this template by copying it to yourtheme/dc-woocommerce-multi-vendor/store/store-single-product-tab.php
  *
  * @package     MultiVendorX/Templates
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since       5.0.0
  */
 
 use MultiVendorX\Store\Store;

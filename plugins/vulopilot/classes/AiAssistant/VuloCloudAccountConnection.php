@@ -6,8 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Read-only account connection state.
  *
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloCloudAccountConnection {
 

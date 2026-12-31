@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns UpdatesScanner's WordPress-core-update Finding into a recommendation to update now.
  *
- * @class       CoreUpdateAvailableRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CoreUpdateAvailableRule extends AbstractBasicRule {
 

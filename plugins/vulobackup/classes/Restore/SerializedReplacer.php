@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  * It never calls unserialize(), so no object is ever created from data in a backup, and it follows
  * serialized data nested inside serialized strings. Anything it cannot fully parse is returned
  * unchanged rather than guessed at.
+ *
+ * @since 1.0.0
  */
 class SerializedReplacer {
 

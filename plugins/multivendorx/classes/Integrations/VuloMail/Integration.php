@@ -22,6 +22,8 @@ defined( 'ABSPATH' ) || exit;
  * MultiVendorX sends the two admin emails that were still reaching for it -- those send mechanics
  * live in the shared `VuloMailIntegration`, so only MultiVendorX's own template defaults and
  * source tag are supplied here.
+ *
+ * @since 5.0.0
  */
 class Integration extends VuloMailIntegration {
 

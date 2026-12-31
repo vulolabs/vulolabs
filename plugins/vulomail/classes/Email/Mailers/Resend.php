@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Resend Email API.
+ *
+ * @since 1.0.0
  */
 class Resend extends AbstractApiMailer {
 

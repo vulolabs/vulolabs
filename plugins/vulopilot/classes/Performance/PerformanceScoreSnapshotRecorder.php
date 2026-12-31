@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Writes today's real performance-category score into `vulopilot_score_snapshots`.
  *
- * @class       PerformanceScoreSnapshotRecorder class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceScoreSnapshotRecorder {
 

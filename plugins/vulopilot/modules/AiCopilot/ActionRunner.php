@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Orchestrates every AIAction through its full lifecycle.
  *
- * @class       ActionRunner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ActionRunner {
 

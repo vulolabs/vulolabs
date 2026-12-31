@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Settings → Site Identity → Title Formats' real backing.
  *
- * @class       TitleFormatter class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class TitleFormatter {
 

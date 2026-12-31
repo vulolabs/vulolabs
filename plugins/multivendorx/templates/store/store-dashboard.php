@@ -5,8 +5,7 @@
  * Override this template by copying it to yourtheme/dc-woocommerce-multi-vendor/store/store-dashboard.php
  *
  * @package     MultivendorX/Templates
- * @version     5.0.0
- * @author      MultiVendorX
+ * @since       5.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

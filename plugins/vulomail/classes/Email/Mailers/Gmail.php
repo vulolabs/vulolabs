@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * Gmail, with a choice of sign-in method: "Sign in with Google" (`oneclick`/`own`) sends through the
  * Gmail API as a raw RFC 822 message built by PHPMailer (so `phpmailer_init` still applies); `app_password`
  * hands off to GmailSmtp. Either way Gmail sends from the signed-in account or a verified "Send mail as" address.
+ *
+ * @since 1.0.0
  */
 class Gmail extends AbstractApiMailer {
 

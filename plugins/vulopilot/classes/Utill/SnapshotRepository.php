@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Daily-snapshot storage shared by every "score history" feature.
  *
- * @class       SnapshotRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SnapshotRepository extends RepositoryUtil {
 

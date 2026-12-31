@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * REST controller for vulomail/v1/logs - list, view, delete and resend delivery log entries.
+ *
+ * @since 1.0.0
  */
 class Logs extends Controller {
 

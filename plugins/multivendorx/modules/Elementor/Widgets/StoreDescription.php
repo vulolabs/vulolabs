@@ -17,6 +17,8 @@ use MultiVendorX\Elementor\StoreHelper;
 
 /**
  * Store_Description Widget Class.
+ *
+ * @since 5.0.0
  */
 class StoreDescription extends Widget_Heading {
 

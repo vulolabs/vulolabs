@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Outputs the saved per-post schema as JSON-LD.
  *
- * @class       SchemaJsonLdRenderer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SchemaJsonLdRenderer {
 

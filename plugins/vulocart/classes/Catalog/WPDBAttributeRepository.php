@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * ServiceContainer, so the storage engine can be swapped without touching
  * AttributeService).
  *
- * @class       WPDBAttributeRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBAttributeRepository {
 

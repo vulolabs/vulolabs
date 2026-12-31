@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SparkPost Transmissions API.
+ *
+ * @since 1.0.0
  */
 class SparkPost extends AbstractApiMailer {
 

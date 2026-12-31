@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Encrypts/decrypts third-party secrets before they're stored.
  *
- * @class       CredentialEncryption class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CredentialEncryption {
 

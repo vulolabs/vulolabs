@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * own table names" convention `vulocart-pro`'s Passport module already
  * establishes.
  *
- * @class       WPDBOrderRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBOrderRepository {
 

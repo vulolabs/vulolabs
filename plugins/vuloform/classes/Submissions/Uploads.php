@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Validates and stores files sent through a file field. Kept out of the media library, under
  * random names, in a directory that refuses direct requests; served only via an admin-only route.
+ *
+ * @since 1.0.0
  */
 class Uploads {
 

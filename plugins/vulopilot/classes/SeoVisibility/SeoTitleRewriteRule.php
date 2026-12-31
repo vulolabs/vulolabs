@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns SeoScanner's title-length Finding into a recommendation to rewrite the title.
  *
- * @class       SeoTitleRewriteRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SeoTitleRewriteRule extends AbstractBasicRule {
 

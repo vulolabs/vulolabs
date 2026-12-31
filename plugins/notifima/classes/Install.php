@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Install class
  *
- * @class       Install class
- * @version     3.0.0
- * @author      MultiVendorX
+ * @since 3.0.0
  */
 class Install {
 

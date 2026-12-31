@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Abilities main class.
  *
- * @class       Abilities class
- * @version     5.0.22
- * @author      MultiVendorX
+ * @since 5.0.22
  */
 class Abilities {
 

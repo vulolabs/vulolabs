@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Starter forms. Each one is an ordinary schema: creating a form from a template copies it, and the
  * result is edited like any other form.
+ *
+ * @since 1.0.0
  */
 class Templates {
 
