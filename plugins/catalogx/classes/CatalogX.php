@@ -8,7 +8,7 @@
 namespace CatalogX;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
-use VuloLabs\PluginLifecycle\ProGuard;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -70,7 +70,7 @@ final class CatalogX {
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
         // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
-        $this->services['pro_guard'] = new ProGuard(
+        $this->services['upgrade_protection'] = new UpgradeProtection(
             array(
                 'version_constant' => 'CATALOGX_PRO_PLUGIN_VERSION',
                 'required'         => CATALOGX_REQUIRED_PRO_VERSION,

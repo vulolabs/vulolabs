@@ -7,7 +7,7 @@
 
 namespace VuloPilot;
 
-use VuloLabs\PluginLifecycle\ProGuard;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -64,7 +64,7 @@ final class VuloPilot {
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
 		// Turns off an outdated Pro instead of letting it fatal.
-		$this->container['pro_guard'] = new ProGuard(
+		$this->container['upgrade_protection'] = new UpgradeProtection(
 			array(
 				'version_constant' => 'VULOPILOT_PRO_PLUGIN_VERSION',
 				'required'         => VULOPILOT_REQUIRED_PRO_VERSION,

@@ -1,5 +1,5 @@
 === CatalogX Product Catalog, Product Enquiry & Quotes for WooCommerce ===
-Contributors: wcmp, vulolabs
+Contributors: vulolabs
 Tags: product catalog mode, product enquiry for woocommerce, request a quote, b2b, wholesale pricing
 Donate link: https://vulolabs.com/donate?utm_source=wporg&utm_medium=plugindescription&utm_campaign=catalogxwporg
 Requires at least: 6.4

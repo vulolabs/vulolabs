@@ -12,7 +12,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Notifima\Discovery\Communications as DiscoveryCommunications;
 use Notifima\RestAPI\Rest;
 use VuloLabs\Engagement\Engagement;
-use VuloLabs\PluginLifecycle\ProGuard;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 /**
  * Notifima Main class
@@ -72,7 +72,7 @@ class Notifima {
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
         // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
-        $this->container['pro_guard'] = new ProGuard(
+        $this->container['upgrade_protection'] = new UpgradeProtection(
             array(
                 'version_constant' => 'NOTIFIMA_PRO_PLUGIN_VERSION',
                 'required'         => NOTIFIMA_REQUIRED_PRO_VERSION,

@@ -10,7 +10,7 @@ namespace MooWoodle;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use MooWoodle\Abilities\Abilities;
 use MooWoodle\RestAPI\Rest;
-use VuloLabs\PluginLifecycle\ProGuard;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -77,7 +77,7 @@ final class MooWoodle {
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
         // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
-        $this->services['pro_guard'] = new ProGuard(
+        $this->services['upgrade_protection'] = new UpgradeProtection(
             array(
                 'version_constant' => 'MOOWOODLE_PRO_PLUGIN_VERSION',
                 'required'         => MOOWOODLE_REQUIRED_PRO_VERSION,

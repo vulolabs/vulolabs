@@ -30,7 +30,7 @@ use VuloCart\Product\ProductRepositoryInterface;
 use VuloCart\Product\ProductService;
 use VuloCart\Product\ProductStock;
 use VuloCart\Product\WPDBProductRepository;
-use VuloLabs\PluginLifecycle\ProGuard;
+use VuloLabs\PluginLifecycle\UpgradeProtection;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -99,7 +99,7 @@ final class VuloCart {
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
         // Turns off an outdated Pro instead of letting it fatal.
-        $this->container['pro_guard'] = new ProGuard(
+        $this->container['upgrade_protection'] = new UpgradeProtection(
             array(
                 'version_constant' => 'VULOCART_PRO_PLUGIN_VERSION',
                 'required'         => VULOCART_REQUIRED_PRO_VERSION,

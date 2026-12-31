@@ -1,6 +1,6 @@
 <?php
 /**
- * ProGuard class file.
+ * UpgradeProtection class file.
  *
  * @package VuloLabs\PluginLifecycle
  */
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * boots, it unhooks every callback defined in Pro's own code (Pro's vendor/ is kept, so its license
  * and updater still work) and, if given one, shows a notice asking for the update.
  */
-class ProGuard {
+class UpgradeProtection {
 
 	/** @var array{version_constant: string, required: string, pro_class: string, notice?: callable} */
 	private $args;
