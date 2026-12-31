@@ -30,6 +30,7 @@ use VuloCart\Product\ProductRepositoryInterface;
 use VuloCart\Product\ProductService;
 use VuloCart\Product\ProductStock;
 use VuloCart\Product\WPDBProductRepository;
+use VuloLabs\PluginLifecycle\ProGuard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -96,6 +97,22 @@ final class VuloCart {
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
+
+        // Turns off an outdated Pro instead of letting it fatal.
+        $this->container['pro_guard'] = new ProGuard(
+            array(
+                'version_constant' => 'VULOCART_PRO_PLUGIN_VERSION',
+                'required'         => VULOCART_REQUIRED_PRO_VERSION,
+                'pro_class'        => 'VuloCartPro\VuloCartPro',
+                'notice'           => static function () {
+                    return array(
+                        /* translators: %s: Minimum required VuloCart Pro version. */
+                        'message' => sprintf( __( 'VuloCart Pro is turned off: this version of VuloCart needs VuloCart Pro %s or later. Update VuloCart Pro to turn it back on.', 'vulocart' ), VULOCART_REQUIRED_PRO_VERSION ),
+                        'button'  => __( 'Update now', 'vulocart' ),
+                    );
+                },
+            )
+        );
 
         // uninstall.php isn't in the shared release script's file list, so the routine is registered as a hook.
         register_uninstall_hook( $file, array( Install::class, 'uninstall' ) );

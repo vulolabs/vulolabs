@@ -7,6 +7,8 @@
 
 namespace VuloPilot;
 
+use VuloLabs\PluginLifecycle\ProGuard;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -60,6 +62,22 @@ final class VuloPilot {
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
+
+		// Turns off an outdated Pro instead of letting it fatal.
+		$this->container['pro_guard'] = new ProGuard(
+			array(
+				'version_constant' => 'VULOPILOT_PRO_PLUGIN_VERSION',
+				'required'         => VULOPILOT_REQUIRED_PRO_VERSION,
+				'pro_class'        => 'VuloPilotPro\VuloPilotPro',
+				'notice'           => static function () {
+					return array(
+						/* translators: %s: Minimum required VuloPilot Pro version. */
+						'message' => sprintf( __( 'VuloPilot Pro is turned off: this version of VuloPilot needs VuloPilot Pro %s or later. Update VuloPilot Pro to turn it back on.', 'vulopilot' ), VULOPILOT_REQUIRED_PRO_VERSION ),
+						'button'  => __( 'Update now', 'vulopilot' ),
+					);
+				},
+			)
+		);
 
 		add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
 	}

@@ -12,6 +12,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use MultiVendorX\Utill;
 use MultiVendorX\Abilities\Abilities;
 use VuloLabs\PluginLifecycle\PluginLifecycle;
+use VuloLabs\PluginLifecycle\ProGuard;
 
 /**
  * MultiVendorX Class.
@@ -74,6 +75,15 @@ final class MultiVendorX {
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
+
+        // Turns off an outdated Pro instead of letting it fatal; Discovery\Communications shows the notice.
+        $this->container['pro_guard'] = new ProGuard(
+            array(
+                'version_constant' => 'MULTIVENDORX_PRO_PLUGIN_VERSION',
+                'required'         => MULTIVENDORX_REQUIRED_PRO_VERSION,
+                'pro_class'        => 'MultiVendorXPro\MultiVendorXPro',
+            )
+        );
 
         add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
         add_action( 'woocommerce_loaded', array( $this, 'init_plugin' ) );
