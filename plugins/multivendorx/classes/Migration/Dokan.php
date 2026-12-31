@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Dokan class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Dokan {
 	/**

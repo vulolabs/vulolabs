@@ -19,7 +19,7 @@ use VuloLabs\PluginLifecycle\UpgradeProtection;
  *
  * @class       Main class
  * @version     3.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Notifima {
 

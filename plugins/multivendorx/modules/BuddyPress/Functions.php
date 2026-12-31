@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * MultiVendorX
  *
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Functions {
 

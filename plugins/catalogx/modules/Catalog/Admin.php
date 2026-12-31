@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Admin class
  * @version     6.0.5
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Admin {
     /**

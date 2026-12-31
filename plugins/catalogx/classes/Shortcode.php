@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Shortcode class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Shortcode {
     /**

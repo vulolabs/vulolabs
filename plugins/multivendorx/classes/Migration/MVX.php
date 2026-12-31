@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       MVX class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class MVX {
     const BATCH_SIZE = 100;

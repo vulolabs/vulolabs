@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Setting class
  * @version     3.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Setting {
     /**

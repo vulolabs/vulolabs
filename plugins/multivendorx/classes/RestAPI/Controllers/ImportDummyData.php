@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       ImportDummyData class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class ImportDummyData extends \WP_REST_Controller {
 

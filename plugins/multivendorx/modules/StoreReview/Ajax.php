@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @class       Module class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Ajax {
 

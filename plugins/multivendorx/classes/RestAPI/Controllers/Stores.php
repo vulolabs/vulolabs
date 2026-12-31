@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Store class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Stores extends \WP_REST_Controller {
 

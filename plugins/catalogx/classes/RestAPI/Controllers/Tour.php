@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Tour
  * @version     1.0.0
- * @author      CatalogX
+ * @author      VuloLabs
  */
 class Tour extends \WP_REST_Controller {
 

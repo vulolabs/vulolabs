@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Cron class
  * @version     3.1.10
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Cron {
 

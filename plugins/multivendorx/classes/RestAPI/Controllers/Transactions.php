@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Transaction class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Transactions extends \WP_REST_Controller {
 

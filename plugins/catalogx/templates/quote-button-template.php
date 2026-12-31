@@ -4,7 +4,7 @@
  *
  * Override this template by copying it to yourtheme/woocommerce-catalog-enquiry/quote-button-template.php
  *
- * @author    MultiVendorX
+ * @author    VuloLabs
  * @package   woocommerce-catalog-enquiry/templates
  * @version   6.0.0
  */

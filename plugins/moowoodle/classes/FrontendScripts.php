@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       FrontendScripts class
  * @version     3.3.0
- * @author      MooWoodle
+ * @author      DualCube
  */
 class FrontendScripts {
 

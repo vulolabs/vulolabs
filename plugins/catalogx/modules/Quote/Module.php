@@ -12,7 +12,7 @@ namespace CatalogX\Quote;
  *
  * @class       Module class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Module {
     /**
