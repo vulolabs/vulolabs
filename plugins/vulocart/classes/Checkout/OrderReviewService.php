@@ -8,27 +8,126 @@
 namespace VuloCart\Checkout;
 
 use VuloCart\Order\CheckoutTotal;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * VuloCart Review OrderReviewService.
  *
- * Recomputes exactly what `Order\OrderService::
- * create_from_cart()` would charge - same subtotal-from-cart, same
- * Shipping/Taxes cost resolution - without persisting anything, so the
- * checkout wizard's Review step shows the real final total before the
- * buyer commits.
+ * Review, part of the store core (not a module): the "Review your order" step of the checkout
+ * (`VuloCart()->order_review_service`). Not the same as product reviews (see ProductReviews). Works out the final
+ * totals (items, shipping and tax) without saving anything, so the shopper sees the real total before pressing
+ * "Place order" - what the order will cost, worked out as `Order\OrderService::create_from_cart()` charges it (the
+ * cart's subtotal, shipping, then `Order\CheckoutTotal` for tax, charges and discounts). Its own `POST /review/summary`
+ * route backs the checkout's Review step, and `Payment\Rest` charges its total.
  *
  * @since 1.0.0
  */
-class OrderReviewService {
+class OrderReviewService extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
-     * Builds a full order preview for a cart plus in-progress checkout
-     * selections - everything the wizard's Review step needs to render,
-     * matching `Order\Rest`'s own response shape closely enough that the
-     * UI can reuse most of its rendering.
+     * REST base for this controller's routes.
+     *
+     * @var string
+     */
+    protected $rest_base = 'review';
+
+    /**
+     * Creates the order review service, its route and the checkout's Review step.
+     */
+    public function __construct() {
+        VuloCart()->order_review_service = $this;
+
+        add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+        add_filter( 'vulocart_checkout_steps', array( $this, 'register_checkout_step' ) );
+    }
+
+    /**
+     * Registers its own checkout step - see Customer/CustomerService.php's own
+     * docblock on register_checkout_step() for what this mechanism is.
+     *
+     * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.
+     * @return array<int, array<string, mixed>>
+     */
+    public function register_checkout_step( $steps ) {
+        $steps[] = array(
+            'id'        => 'review',
+            'label'     => __( 'Review', 'vulocart' ),
+            'order'     => 50,
+            'rest_base' => 'review',
+        );
+
+        return $steps;
+    }
+
+    /**
+     * Registers its REST routes.
+     *
+     * @return void
+     */
+    public function register_routes(): void {
+        $this->add_routes(
+            array(
+                array( \WP_REST_Server::CREATABLE, '/review/summary', 'get_summary', '__return_true' ),
+            )
+        );
+    }
+
+    /**
+     * Builds and returns a full order preview for the current cart plus
+     * in-progress checkout selections.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    public function get_summary( $request ) {
+        $token = CartToken::of( $request );
+
+        if ( '' === $token ) {
+            return new \WP_Error( 'vulocart_missing_cart_token', esc_html__( 'A cart_token (or X-Cart-Token header) is required.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        $billing_address  = $request->get_param( 'billing_address' );
+        $shipping_address = $request->get_param( 'shipping_address' );
+        $shipping_method  = $request->get_param( 'shipping_method' ) ? sanitize_key( (string) $request->get_param( 'shipping_method' ) ) : null;
+        $payment_method   = $request->get_param( 'payment_method' ) ? sanitize_key( (string) $request->get_param( 'payment_method' ) ) : null;
+
+        try {
+            $address_service = VuloCart()->address_service;
+
+            if ( is_array( $billing_address ) ) {
+                $billing_address = $address_service->sanitize( $billing_address );
+            }
+
+            if ( is_array( $shipping_address ) ) {
+                $shipping_address = $address_service->sanitize( $shipping_address );
+            }
+        } catch ( \Exception $e ) {
+            $billing_address  = is_array( $billing_address ) ? $billing_address : null;
+            $shipping_address = is_array( $shipping_address ) ? $shipping_address : null;
+        }
+
+        try {
+            $summary = $this->build_summary(
+                $token,
+                is_array( $billing_address ) ? $billing_address : null,
+                is_array( $shipping_address ) ? $shipping_address : null,
+                $shipping_method,
+                $payment_method
+            );
+        } catch ( \InvalidArgumentException $exception ) {
+            return new \WP_Error( 'vulocart_review_unavailable', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
+        }
+
+        return rest_ensure_response( $summary );
+    }
+
+    /**
+     * A preview of the order for a cart and the checkout choices made so far: everything the Review step shows.
      *
      * @param string                    $cart_token       Opaque client-held cart identity.
      * @param array<string, mixed>|null $billing_address  Sanitized billing address, if given.
@@ -37,7 +136,7 @@ class OrderReviewService {
      * @param string|null               $payment_method   Chosen payment method id.
      * @param string|null               $customer_email   The buyer's email, when known (a tax exemption can depend on it).
      * @return array<string, mixed>
-     * @throws \InvalidArgumentException If the Cart module isn't active, or the cart doesn't exist/is empty.
+     * @throws \InvalidArgumentException If the cart does not exist or is empty.
      */
     public function build_summary(
         string $cart_token,
@@ -47,13 +146,8 @@ class OrderReviewService {
         $payment_method = null,
         $customer_email = null
     ): array {
-        $cart_service = VuloCart()->cart_service ?? null;
-
-        if ( ! $cart_service ) {
-            throw new \InvalidArgumentException( 'The Cart module is not active.' );
-        }
-
-        $cart = $cart_service->find_cart( $cart_token );
+        $cart_service = VuloCart()->cart_service;
+        $cart         = $cart_service->find_cart( $cart_token );
 
         if ( ! $cart || empty( $cart->items ) ) {
             throw new \InvalidArgumentException( 'Cart is empty or does not exist.' );
@@ -85,11 +179,11 @@ class OrderReviewService {
 
             $items[] = array(
                 'product_id' => $item->product_id,
-                'title'       => $product ? $product->title : '',
-                'quantity'    => $item->quantity,
-                'unit_price'  => $item->unit_price,
-                'currency'    => $item->currency,
-                'subtotal'    => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
+                'title'      => $product ? $product->title : '',
+                'quantity'   => $item->quantity,
+                'unit_price' => $item->unit_price,
+                'currency'   => $item->currency,
+                'subtotal'   => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
             );
         }
 

@@ -1,6 +1,6 @@
 # Catalog: Products, Prices and Taxonomies
 
-The catalog is part of the always-on core (it is not a module). Products are in `classes/Product/` and categories, brands, collections, attributes and reviews in `classes/Catalog/` (entities, `*Service` rules and `WPDB*Repository` storage side by side); the routes are in `RestAPI/Controllers/`.
+The catalog is part of the always-on core (it is not a module). Products are in `classes/Product/` and categories, brands, collections, attributes and reviews in `classes/Catalog/` (`Term/`, `Attribute/`, `Review/`: entities, `*Service` rules and `WPDB*Repository` storage side by side); the routes are in `RestAPI/Controllers/`.
 
 ## Products
 
@@ -61,13 +61,13 @@ A product can have several prices, stored in `meta['prices']` and normalised by 
 
 ## Taxonomies
 
-Categories, brands, collections and tags share one table, `vulocart_terms`, told apart by the `taxonomy` column (`Catalog\Taxonomy`: `category`, `brand`, `collection`, `tag`). Categories can be nested through `parent_id`. A brand can carry a logo reference in `meta`. One controller, `Controllers\Terms`, serves all four under `/categories`, `/brands`, `/collections` and `/tags`.
+Categories, brands, collections and tags share one table, `vulocart_terms`, told apart by the `taxonomy` column (`Catalog\Term\Taxonomy`: `category`, `brand`, `collection`, `tag`). Categories can be nested through `parent_id`. A brand can carry a logo reference in `meta`. One controller, `Controllers\Terms`, serves all four under `/categories`, `/brands`, `/collections` and `/tags`.
 
 Events: `term_created`, `term_updated`, `term_deleted`.
 
 ## Attributes
 
-`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Catalog\AttributeService` manages them; the `/attributes` routes expose them. The Product Variants module can start a Variable product's options from them.
+`vulocart_attributes` (for example Color) and `vulocart_attribute_values` (Red, Blue). `Catalog\Attribute\AttributeService` manages them; the `/attributes` routes expose them. The Product Variants module can start a Variable product's options from them.
 
 Events: `attribute_created`, `attribute_updated`, `attribute_deleted`.
 

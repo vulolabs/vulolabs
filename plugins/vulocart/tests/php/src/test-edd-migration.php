@@ -657,9 +657,9 @@ class Test_Edd_Migration extends TestCase {
 		$this->migrate();
 
 		$customer  = VuloCart()->customer_service->get_by_email( 'grace@example.com' );
-		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer->id );
+		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer['id'] );
 
-		$this->assertSame( 'Grace Hopper', $customer->name );
+		$this->assertSame( 'Grace Hopper', $customer['name'] );
 		$this->assertCount( 1, $addresses );
 		$this->assertSame( array( '1 Main St', 'TX', '78701' ), array( $addresses[0]['address_1'], $addresses[0]['state'], $addresses[0]['postcode'] ) );
 	}

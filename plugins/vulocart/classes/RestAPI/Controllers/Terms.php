@@ -7,8 +7,7 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Catalog\Taxonomy;
-use VuloCart\Catalog\Term as TermEntity;
+use VuloCart\Catalog\Term\Taxonomy;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Routes;
 
@@ -16,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Terms REST controller: registers one set of CRUD routes per taxonomy in ROUTE_TAXONOMIES (`/categories`, `/brands`,
- * `/collections`, `/tags`), each bound to a Catalog\Taxonomy constant. They back the Categories, Brands,
+ * `/collections`, `/tags`), each bound to a Catalog\Term\Taxonomy constant. They back the Categories, Brands,
  * Collections and Tags pages (`src/pages/Terms/`).
  *
  * Listing and reading are public, because these are harmless reference data; every change requires `manage_options`.
@@ -94,23 +93,23 @@ class Terms extends \WP_REST_Controller {
     }
 
     /**
-     * Converts a domain Term into the REST response shape.
+     * Converts a term array into the REST response shape.
      *
-     * @param TermEntity $term Term to convert to a REST response shape.
+     * @param array $term Term to convert to a REST response shape.
      * @return array<string, mixed>
      */
-    private function prepare_term_for_response( TermEntity $term ): array {
+    private function prepare_term_for_response( array $term ): array {
         return array(
-            'id'             => $term->id,
-            'taxonomy'       => $term->taxonomy,
-            'name'           => $term->name,
-            'slug'           => $term->slug,
-            'parent_id'      => $term->parent_id,
-            'description'    => $term->description,
-            'meta'           => $term->meta,
+            'id'            => $term['id'],
+            'taxonomy'      => $term['taxonomy'],
+            'name'          => $term['name'],
+            'slug'          => $term['slug'],
+            'parent_id'     => $term['parent_id'],
+            'description'   => $term['description'],
+            'meta'          => $term['meta'],
             'product_count' => VuloCart()->term_service->count_products_for_term( $term ),
-            'created_at'     => $term->created_at,
-            'updated_at'     => $term->updated_at,
+            'created_at'    => $term['created_at'],
+            'updated_at'    => $term['updated_at'],
         );
     }
 

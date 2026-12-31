@@ -37,10 +37,7 @@ class ProductTypes extends \WP_REST_Controller {
     protected $rest_base = 'product-types';
 
     /**
-     * One short, merchant-facing description per ProductType constant -
-     * same hand-maintained-list convention every other small, stable
-     * lookup table in this codebase already uses (e.g.
-     * src/components/Modules/index.ts's module descriptions).
+     * One short, merchant-facing description per ProductType constant.
      *
      * @var array<string, string>
      */
@@ -61,7 +58,7 @@ class ProductTypes extends \WP_REST_Controller {
 
     /**
      * The types the free plugin sells; every other type needs VuloCart Pro. Digital is free because Free delivers the
-     * file itself (the Downloads module); license keys stay in Pro (see SUBTYPE_MODULES).
+     * file itself (Downloads); license keys stay in Pro (see SUBTYPE_MODULES).
      *
      * @var string[]
      */
@@ -75,7 +72,7 @@ class ProductTypes extends \WP_REST_Controller {
     /**
      * Types that cannot be sold without a vulocart-pro module: type => the module and the page that manages it.
      *
-     * A product of one of these types cannot be added to a cart while its module is off (see `type_block_reason()`),
+     * A product of one of these types cannot be added to a cart while its module is off (see purchase_block_reason()),
      * so a store never sells something nothing will deliver. A module without a page of its own has `page` null.
      *
      * @var array<string, array{module: string, label: string, page: string|null, view: string|null}>
@@ -425,15 +422,15 @@ class ProductTypes extends \WP_REST_Controller {
         $types    = array_map(
             function ( $type ) use ( $counts, $disabled ) {
                 return array(
-                    'type'           => $type,
-                    'description'    => self::DESCRIPTIONS[ $type ] ?? '',
+                    'type'          => $type,
+                    'description'   => self::DESCRIPTIONS[ $type ] ?? '',
                     'product_count' => isset( $counts[ $type ] ) ? $counts[ $type ] : 0,
-                    'enabled'        => ! in_array( $type, $disabled, true ),
-                    'pro_only'       => self::is_pro_type( $type ),
-                    'pro'            => self::PRO_REQUIRED[ $type ] ?? null,
-                    'coming_soon'    => self::is_coming_soon( $type ),
-                    'pro_extras'     => self::pro_extras( $type ),
-                    'settings'       => self::SETTINGS[ $type ] ?? null,
+                    'enabled'       => ! in_array( $type, $disabled, true ),
+                    'pro_only'      => self::is_pro_type( $type ),
+                    'pro'           => self::PRO_REQUIRED[ $type ] ?? null,
+                    'coming_soon'   => self::is_coming_soon( $type ),
+                    'pro_extras'    => self::pro_extras( $type ),
+                    'settings'      => self::SETTINGS[ $type ] ?? null,
                 );
             },
             ProductType::all()

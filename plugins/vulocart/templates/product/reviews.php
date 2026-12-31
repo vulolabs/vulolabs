@@ -51,14 +51,14 @@ defined( 'ABSPATH' ) || exit;
 		<ul class="vulocart-reviews__list">
 			<?php foreach ( $reviews as $review ) : ?>
 				<li class="vulocart-review">
-					<?php echo \VuloCart\Storefront\Storefront::stars( $review->rating ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in stars(). ?>
-					<?php if ( $review->title ) : ?>
-						<h3><?php echo esc_html( $review->title ); ?></h3>
+					<?php echo \VuloCart\Storefront\Storefront::stars( $review['rating'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in stars(). ?>
+					<?php if ( $review['title'] ) : ?>
+						<h3><?php echo esc_html( $review['title'] ); ?></h3>
 					<?php endif; ?>
-					<?php if ( $review->content ) : ?>
-						<p><?php echo esc_html( $review->content ); ?></p>
+					<?php if ( $review['content'] ) : ?>
+						<p><?php echo esc_html( $review['content'] ); ?></p>
 					<?php endif; ?>
-					<?php $review_media = \VuloCart\Catalog\ReviewMedia::of_review( $review ); ?>
+					<?php $review_media = \VuloCart\Catalog\Review\ReviewMedia::of_review( $review ); ?>
 					<?php if ( $review_media ) : ?>
 						<ul class="vulocart-review__media">
 							<?php foreach ( $review_media as $item ) : ?>
@@ -76,8 +76,8 @@ defined( 'ABSPATH' ) || exit;
 					<?php endif; ?>
 					<p class="vulocart-muted">
 						<?php
-						$when = $review->created_at ? mysql2date( get_option( 'date_format' ), $review->created_at ) : '';
-						echo esc_html( trim( ( $review->customer_name ? $review->customer_name : __( 'Customer', 'vulocart' ) ) . ( $when ? ' · ' . $when : '' ) ) );
+						$when = $review['created_at'] ? mysql2date( get_option( 'date_format' ), $review['created_at'] ) : '';
+						echo esc_html( trim( ( $review['customer_name'] ? $review['customer_name'] : __( 'Customer', 'vulocart' ) ) . ( $when ? ' · ' . $when : '' ) ) );
 						?>
 					</p>
 				</li>
@@ -111,18 +111,18 @@ defined( 'ABSPATH' ) || exit;
 				<p><label><?php esc_html_e( 'Headline', 'vulocart' ); ?><input type="text" name="title" maxlength="160" /></label></p>
 				<p><label><?php esc_html_e( 'Your review', 'vulocart' ); ?><textarea name="content" rows="5" maxlength="3000"></textarea></label></p>
 				<p>
-					<label><?php esc_html_e( 'Photos or videos (optional)', 'vulocart' ); ?><input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple data-max-files="<?php echo esc_attr( (string) \VuloCart\Catalog\ReviewMedia::MAX_FILES ); ?>" data-max-bytes="<?php echo esc_attr( (string) \VuloCart\Catalog\ReviewMedia::MAX_BYTES ); ?>" /></label>
+					<label><?php esc_html_e( 'Photos or videos (optional)', 'vulocart' ); ?><input type="file" name="media[]" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple data-max-files="<?php echo esc_attr( (string) \VuloCart\Catalog\Review\ReviewMedia::MAX_FILES ); ?>" data-max-bytes="<?php echo esc_attr( (string) \VuloCart\Catalog\Review\ReviewMedia::MAX_BYTES ); ?>" /></label>
 					<span class="vulocart-muted">
 						<?php
 						/* translators: 1: most files, 2: largest file size, e.g. 10 MB. */
-						echo esc_html( sprintf( __( 'Up to %1$d photos or videos, %2$s each.', 'vulocart' ), \VuloCart\Catalog\ReviewMedia::MAX_FILES, size_format( \VuloCart\Catalog\ReviewMedia::MAX_BYTES ) ) );
+						echo esc_html( sprintf( __( 'Up to %1$d photos or videos, %2$s each.', 'vulocart' ), \VuloCart\Catalog\Review\ReviewMedia::MAX_FILES, size_format( \VuloCart\Catalog\Review\ReviewMedia::MAX_BYTES ) ) );
 						?>
 					</span>
 				</p>
 				<ul class="vulocart-review-form__previews" hidden></ul>
 				<p class="vulocart-review-form__trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
 				<button type="submit" class="wp-element-button"><?php esc_html_e( 'Submit review', 'vulocart' ); ?></button>
-				<p class="vulocart-review-form__status" role="status" data-sent="<?php esc_attr_e( 'Thank you! Your review will appear once it has been approved.', 'vulocart' ); ?>" data-error="<?php esc_attr_e( 'Your review could not be sent. Please try again.', 'vulocart' ); ?>" data-too-many="<?php echo esc_attr( sprintf( /* translators: %d: most files allowed. */ __( 'Add at most %d photos or videos.', 'vulocart' ), \VuloCart\Catalog\ReviewMedia::MAX_FILES ) ); ?>" data-too-big="<?php echo esc_attr( sprintf( /* translators: %s: largest file size, e.g. 10 MB. */ __( 'Each file can be at most %s.', 'vulocart' ), size_format( \VuloCart\Catalog\ReviewMedia::MAX_BYTES ) ) ); ?>"></p>
+				<p class="vulocart-review-form__status" role="status" data-sent="<?php esc_attr_e( 'Thank you! Your review will appear once it has been approved.', 'vulocart' ); ?>" data-error="<?php esc_attr_e( 'Your review could not be sent. Please try again.', 'vulocart' ); ?>" data-too-many="<?php echo esc_attr( sprintf( /* translators: %d: most files allowed. */ __( 'Add at most %d photos or videos.', 'vulocart' ), \VuloCart\Catalog\Review\ReviewMedia::MAX_FILES ) ); ?>" data-too-big="<?php echo esc_attr( sprintf( /* translators: %s: largest file size, e.g. 10 MB. */ __( 'Each file can be at most %s.', 'vulocart' ), size_format( \VuloCart\Catalog\Review\ReviewMedia::MAX_BYTES ) ) ); ?>"></p>
 			</form>
 		</details>
 	<?php endif; ?>

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * What a buyer receives with an order, beyond the line items: download links, gift card codes, booking details,
- * license keys. Free's Downloads module and vulocart-pro's modules add to it through two filters, and every place a
+ * license keys. Free's downloads and vulocart-pro's modules add to it through two filters, and every place a
  * buyer sees their order reads it from here: the order emails (OrderEmails), the checkout's confirmation step and the
  * confirmation route (`POST /orders`, `GET /confirmation/{number}`), order tracking and the customer account.
  *

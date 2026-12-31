@@ -130,12 +130,9 @@ class OrderService {
     }
 
     /**
-     * Converts a cart into a placed order: snapshots every line item
-     * (title, price, currency), computes shipping/tax via the Shipping/
-     * Taxes modules when active (0.0 either way when they're not -
-     * checkout still works with just Cart+Order, same graceful-absence
-     * rule every other optional module in this plugin follows), persists
-     * the order, clears the source cart, and broadcasts `order_created`.
+     * Converts a cart into a placed order: snapshots every line (title, price, currency), works out shipping and tax
+     * through the Shipping and Taxes modules when they are on (0.0 when they are off, so checkout still works with just
+     * the cart and order), saves the order, clears the cart and broadcasts `order_created`.
      *
      * @param string                    $cart_token       Opaque client-held cart identity.
      * @param string|null               $customer_email   Buyer's email, if given.
@@ -409,9 +406,9 @@ class OrderService {
 
         $order = $this->repository->find( $order->id );
 
-        // Charge the gateway now that the order, its id and its total exist (see Payment\PaymentService
-        // for the inline versus intent-first flows this branches on). When the Payment module is not active, the
-        // status stays at $initial_payment_status, the default from Settings → Payments.
+        // Charge the gateway now that the order, its id and its total exist (Payment\PaymentService explains the inline
+        // and intent-first paths). A free order, or one with nothing to charge, keeps $initial_payment_status, the
+        // default from Settings → Payments.
         if ( ! $is_free && $payment_service && ( $payment_intent_id || $payment_method ) ) {
             $result = $payment_intent_id
                 ? $payment_service->finalize_intent_for_order( $order->id, (string) $payment_intent_id )
@@ -421,8 +418,8 @@ class OrderService {
                     $order->total,
                     (string) $order->currency,
                     array(
-						'customer_email' => $customer_email,
-						'customer_name'  => $customer_name,
+                        'customer_email' => $customer_email,
+                        'customer_name'  => $customer_name,
                     )
                 );
 
@@ -486,16 +483,11 @@ class OrderService {
     }
 
     /**
-     * Persists an Order object whose payment-related fields
-     * (`payment_status`/`gateway_transaction_id`/`authorized_amount`/
-     * `captured_amount`) a caller has already mutated directly (an
-     * admin-triggered capture/cancel, `Payment\Rest`'s own
-     * `capture_order_payment()`/`cancel_order_payment()`) - and
-     * broadcasts `order_payment_status_changed`. Kept generic (accepts
-     * an already-mutated Order rather than a status string) since a
-     * gateway capture can change `authorized_amount`/`captured_amount`
-     * without necessarily changing `payment_status` itself (a partial
-     * capture stays 'pending' until the full amount is settled).
+     * Saves an order whose payment fields (`payment_status`, `gateway_transaction_id`, `authorized_amount`,
+     * `captured_amount`) a caller has already changed (an admin's capture or cancel:
+     * `Payment\Rest::capture_order_payment()` and `cancel_order_payment()`), and broadcasts
+     * `order_payment_status_changed`. It takes the changed order rather than a status because a capture can change the
+     * amounts without changing `payment_status` (a partial capture stays `pending` until the full amount is settled).
      *
      * @param Order $order An order with already-mutated payment fields.
      * @return Order The same order, freshly re-read from storage.
@@ -509,13 +501,10 @@ class OrderService {
     }
 
     /**
-     * Issues a refund, going through the order's own linked payment
-     * gateway first (when one exists) before recording the resulting
-     * amount - the gateway-aware entrypoint `Order\Rest::refund_item()`
-     * calls; refund_order() itself stays the plain "just record these
-     * numbers" primitive for orders with no gateway to call (pre-Payment-
-     * Framework orders, or a merchant recording an out-of-band
-     * adjustment). When the gateway refuses, nothing on the order changes.
+     * Issues a refund through the order's payment gateway first (when it has one), then records the amount: what
+     * `Order\Rest::refund_item()` calls. refund_order() stays the plain "record these numbers" step for an order with
+     * no gateway to call, or a merchant recording an adjustment made elsewhere. When the gateway refuses, nothing on
+     * the order changes.
      *
      * @param int   $id     Order id.
      * @param float $amount Amount to refund.
@@ -678,13 +667,9 @@ class OrderService {
     }
 
     /**
-     * Creates a draft order directly from a merchant-picked list of
-     * products - no cart involved. Backs the admin grid's "Add New" page
-     * (OrderAdd.tsx) and the "Draft Orders" submenu
-     * (`FulfillmentStatus::DRAFT`) - an admin building an order on a
-     * customer's behalf (phone/email order) before it's actually placed.
-     * Same item-snapshotting shape as create_from_cart(), just sourced
-     * from a plain `{product_id, quantity}[]` array instead of a Cart.
+     * Creates a draft order from products the merchant picked, with no cart involved: the admin's "Add new" order page
+     * (OrderAdd.tsx), for an order taken on a customer's behalf (by phone or email) before it is placed. Lines are
+     * snapshotted as in create_from_cart(), from a plain `{product_id, quantity}[]` list instead of a cart.
      *
      * @param array{product_id: int, quantity: int, unit_price?: float, title?: string, meta?: array}[] $items Products and quantities to snapshot onto the order. `unit_price`, `title` and `meta` are for internal callers (a subscription renewal bills its own snapshotted amount, not today's product price); the admin REST route never passes them.
      * @param string|null                                                                               $customer_email Buyer's email, if given.
@@ -1078,11 +1063,9 @@ class OrderService {
     }
 
     /**
-     * Issues a refund: sets payment_status to 'refunded' and records the
-     * refunded amount (partial or full - not validated against $total
-     * here, since a merchant may legitimately record a refund alongside a
-     * restocking fee or other adjustment that changes the effective
-     * amount).
+     * Records a refund: sets payment_status to 'refunded' and stores the refunded amount, partial or full. It is not
+     * checked against the total, because a merchant may record a refund together with a restocking fee or another
+     * adjustment.
      *
      * @param int   $id     Order id.
      * @param float $amount Amount refunded.
@@ -1108,12 +1091,9 @@ class OrderService {
     }
 
     /**
-     * Transitions many orders to the same new fulfillment status in one
-     * call - backs the admin grid's bulk-action dropdown (OrdersList.tsx).
-     * Reuses update_fulfillment_status() per id, same reasoning
-     * update_status() used to document: every transition goes through the
-     * exact same single-order code path regardless of how it was
-     * triggered.
+     * Moves many orders to the same fulfillment status in one call (the bulk action on the orders list,
+     * OrdersList.tsx), through update_fulfillment_status() for each id, so every change takes the same single-order
+     * path.
      *
      * @param int[]  $ids    Order ids to transition.
      * @param string $status One of FulfillmentStatus's constants.

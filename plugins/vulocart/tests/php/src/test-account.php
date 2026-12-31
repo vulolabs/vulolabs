@@ -156,7 +156,7 @@ class Test_Account extends TestCase {
 
 		$order( null );
 		$guest = VuloCart()->customer_service->get_by_email( 'buyer@example.test' );
-		$this->assertSame( array(), VuloCart()->customer_service->list_addresses( (int) $guest->id ) );
+		$this->assertSame( array(), VuloCart()->customer_service->list_addresses( (int) $guest['id'] ) );
 
 		$user = $this->as_customer();
 		$order( $user );

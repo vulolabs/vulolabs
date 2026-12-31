@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * Owns `vulocart_product_variants` - one row per attribute-value combination
  * (e.g. `{"Color":"Red","Size":"M"}`) a product is sold in, each with
  * its own optional SKU/price/stock override. Builds on top of the
- * existing Attribute *definitions* (Catalog\ProductAttribute,
+ * existing Attribute *definitions* (Catalog\Attribute\AttributeService,
  * `GET /attributes`) rather than duplicating them - this module only ever
  * reads that list (via the REST layer, same as any other client), never
  * writes to it.

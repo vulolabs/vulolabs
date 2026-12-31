@@ -62,12 +62,7 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Resolves the cart token for a request: the `X-Cart-Token` header
-     * takes precedence (the convention a headless client is expected to
-     * use), falling back to a `cart_token` body/query param for simpler
-     * same-origin callers. Sanitized to a safe, bounded token shape rather
-     * than trusted as-is, even though it's only ever used in a `%s`
-     * prepared placeholder.
+     * The request's cart token (`RestAPI\CartToken::of()`), or a new one when it names no cart.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return string
@@ -99,10 +94,8 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Converts a domain CartItem into the REST response shape, including
-     * a display title from its Product - bounded by cart size (a handful of
-     * items), and ProductService's own in-request cache-by-id
-     * (performance.md) means this never re-queries the same product twice.
+     * Converts a CartItem into the REST response shape, with its product's title, type and image. WPDBProductRepository
+     * caches products for the request, so each product is read once.
      *
      * @param CartItem $item Cart item to convert to a REST response shape.
      * @return array<string, mixed>
@@ -172,10 +165,8 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Returns a cart, without creating a row for a token nothing has been
-     * added to yet - an anonymous page view shouldn't write a DB row just
-     * because a client sent a freshly-generated token along with its
-     * first, empty GET /cart.
+     * Returns the cart. A token nothing was added to yet gets an empty cart without a row being written, so a page view
+     * never creates one.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response

@@ -18,13 +18,9 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\SetupWizard` | `classes/SetupWizard.php` | First-time setup: opens the setup wizard once after a new install (`vulocart_activation_redirect`), creates the Shop, Cart, Checkout and My account pages that are missing, and remembers that setup is finished (`vulocart_setup_done`) |
 | `VuloCart\Admin` | `classes/Admin.php` | Registers VuloCart's admin menus and the pages the React admin app mounts on |
 | `VuloCart\FrontendScripts` | `classes/FrontendScripts.php` | Registers and enqueues the admin bundle (with `vulocartLocalizer`) and the storefront blocks' scripts and stylesheet |
-| `VuloCart\Catalog\AttributeService` | `classes/Catalog/AttributeService.php` | Where ProductAttribute business logic lives - backs `classes/RestAPI/Controllers/Attributes.php` |
-| `VuloCart\Checkout\CheckoutService` | `classes/Checkout/CheckoutService.php` | Where session lifecycle logic lives: creating a session the first time a cart enters checkout, recording step progress, marking a session completed once its Order exists, and finding stale ones for the Abandoned Checkout feature |
+| `VuloCart\Checkout\CheckoutService` | `classes/Checkout/CheckoutService.php` | Where session lifecycle logic lives: creating a session the first time a cart enters checkout, recording step progress, marking a session completed once its Order exists, and finding stale ones for the Abandoned Checkout feature. A session is a plain array, not an object, with its stored statuses as this class's own `STATUS_*` constants |
 | `VuloCart\Product\PriceCatalog` | `classes/Product/PriceCatalog.php` | The price types a product can be sold at, and cleaning/reconciling a product's price list |
 | `VuloCart\Product\ProductService` | `classes/Product/ProductService.php` | Where product business logic lives |
-| `VuloCart\Catalog\ReviewService` | `classes/Catalog/ReviewService.php` | Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php` |
-| `VuloCart\Catalog\ReviewMedia` | `classes/Catalog/ReviewMedia.php` | A review's photos and videos: uploads them as attachments of the reviewer (type checked, at most 5, 10 MB each), lists them for the storefront and the admin, and deletes them with the review |
-| `VuloCart\Catalog\TermService` | `classes/Catalog/TermService.php` | Where Category/Brand/Collection business logic lives - backs `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route sets |
 | `VuloCart\Currency` | `classes/Currency.php` | Decimals of a currency (0 for JPY, KRW and other zero-decimal currencies, 3 for BHD, KWD and others, else 2; filter `vulocart_currency_decimals`), `round()` to them, and `code()`, the store currency. Every total is rounded with it, and Stripe and PayPal amounts are converted with it. Also converts prices to the currency a shopper uses (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)) |
 | `VuloCart\Block` | `classes/Block.php` | Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside). Gives the storefront (`vulocartFrontendData`) and the editor's previews (`vulocartEditorData`) their settings |
 | `VuloCart\Migration\MigratorInterface` (interface) | `classes/Migration/MigratorInterface.php` | One "move a store from another plugin" migrator: id, label, whether the plugin is active, its plugin files, its ordered `steps()`, `count()` per step and `migrate_batch( step, page )`. Same shape as VuloForm's and VuloPilot's migrators, in batches |
@@ -34,23 +30,12 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Migration\SureCartMigrator` | `classes/Migration/SureCartMigrator.php` | Copies collections, products (variants, images, files, bundles, recurring prices), discount codes, customers and orders from SureCart. Reads SureCart's servers through the plugin's own `\SureCart::request()`, with GET only, one list request per batch. The `files` step downloads each product's files into the private folder; an order waits until the files of its products are there. Counts are kept for 10 minutes in the transient `vulocart_surecart_counts` |
 | `VuloCart\Migration\MigrationManager` | `classes/Migration/MigrationManager.php` | The migrators (`vulocart_migrator_classes`), the sources the migration card lists, and the source plugin's basename for deactivation (`vulolabs/plugin-lifecycle`) |
 | `VuloCart\Migration\Rest` | `classes/Migration/Rest.php` | `GET /migration/sources`, `POST /migration/run`, `POST /migration/deactivate-source` |
-| `VuloCart\Catalog\AttributeValue` | `classes/Catalog/AttributeValue.php` | One value belonging to an Attribute (e.g. "Red" under "Color") |
-| `VuloCart\Catalog\ProductAttribute` | `classes/Catalog/ProductAttribute.php` | A named property products can be described by (e.g. "Color", "Size") - deliberately NOT a Catalog\Term (Taxonomy's own docblock explains why): an attribute's whole purpose is its list of AttributeValue children, not a flat… |
 | `VuloCart\Checkout\CheckoutMode` | `classes/Checkout/CheckoutMode.php` | How the same pluggable step sequence is rendered or delivered |
-| `VuloCart\Checkout\CheckoutSession` | `classes/Checkout/CheckoutSession.php` | The Checkout Engine's own tracking record - one per cart that has actually entered checkout (not one per cart; browsing and adding to cart alone never creates one) |
-| `VuloCart\Checkout\CheckoutStatus` | `classes/Checkout/CheckoutStatus.php` | Only two real, stored values - "abandoned" is deliberately NOT a third one |
 | `VuloCart\Product\Product` | `classes/Product/Product.php` | Plain domain object - no `$wpdb`, no WordPress function calls, no REST request handling. `Product\WPDBProductRepository` is the only class that knows how a Product is actually stored; everything above it… |
 | `VuloCart\Product\ProductType` | `classes/Product/ProductType.php` | The closed set of product `type` values the `vulocart_products` table accepts: Physical, Digital, Subscription, Course, Service, Membership, Booking, Rental, Bundle, Donation, Gift Card and License |
-| `VuloCart\Catalog\Review` | `classes/Catalog/Review.php` | A customer's rating/comment on one Product |
-| `VuloCart\Catalog\ReviewStatus` | `classes/Catalog/ReviewStatus.php` | Every moderation state a Review can be in - same small, hand-maintained constant list convention Order\PaymentStatus/ FulfillmentStatus already establish |
-| `VuloCart\Catalog\Taxonomy` | `classes/Catalog/Taxonomy.php` | Categories/Brands/Collections share one table (`vulocart_terms`, discriminated by this `taxonomy` column) and one Catalog\Term shape - the same structural relationship WordPress core's own `wp_terms`/`wp_term_taxonomy`… |
-| `VuloCart\Catalog\Term` | `classes/Catalog/Term.php` | Plain domain object - same shape/rules as Product\Product |
 | `VuloCart\EventDispatcher` | `classes/EventDispatcher.php` | Broadcasts what happened (`vulocart_product_created`, `vulocart_order_created`, ...) as WordPress actions |
-| `VuloCart\Catalog\WPDBAttributeRepository` | `classes/Catalog/WPDBAttributeRepository.php` | The only class that runs SQL against `vulocart_attributes`/ `vulocart_attribute_values`, bound in VuloCart::init_classes() via ServiceContainer |
 | `VuloCart\Checkout\WPDBCheckoutSessionRepository` | `classes/Checkout/WPDBCheckoutSessionRepository.php` | The only class in this codebase that runs SQL against `vulocart_checkout_sessions`, bound in VuloCart::init_classes() via ServiceContainer |
 | `VuloCart\Product\WPDBProductRepository` | `classes/Product/WPDBProductRepository.php` | The only class in this codebase that runs SQL against `vulocart_products`, bound in VuloCart::init_classes() via ServiceContainer |
-| `VuloCart\Catalog\WPDBReviewRepository` | `classes/Catalog/WPDBReviewRepository.php` | The only class that runs SQL against `vulocart_reviews`, bound in VuloCart::init_classes() via ServiceContainer |
-| `VuloCart\Catalog\WPDBTermRepository` | `classes/Catalog/WPDBTermRepository.php` | The only class that runs SQL against `vulocart_terms`, bound in VuloCart::init_classes() via ServiceContainer. `count_products_for_term()` counts live against `vulocart_products.meta` (a… |
 | `VuloCart\Install` | `classes/Install.php` | Creates every table VuloCart Free owns, with dbDelta(). One installer for the whole plugin, core and modules alike, so switching a module on never has to touch the schema; also the uninstall routine |
 | `VuloCart\Modules` | `classes/Modules.php` | Module loader: finds, activates and boots the plugin's modules |
 | `VuloCart\Integrations\VuloMail\Integration` | `classes/Integrations/VuloMail/Integration.php` | With the VuloMail plugin active: puts the merchant's words in an email, fills in the tags, and hands it over for delivery. Without it, `wp_mail()` |
@@ -68,11 +53,11 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\RestAPI\Controllers\Modules` | `classes/RestAPI/Controllers/Modules.php` | `GET` / `POST /vulocart/v1/modules`: reads and changes which modules are active |
 | `VuloCart\RestAPI\Controllers\ProductTypes` | `classes/RestAPI/Controllers/ProductTypes.php` | Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`) |
 | `VuloCart\RestAPI\Controllers\Products` | `classes/RestAPI/Controllers/Products.php` | Products REST controller: list (paginated), read, create, update, delete, duplicate and bulk-edit products |
-| `VuloCart\RestAPI\Controllers\Reviews` | `classes/RestAPI/Controllers/Reviews.php` | Backs the Products menu's "Reviews" admin page (`src/pages/Reviews/`). `POST /reviews` (submit) is open to any signed-in shopper, with optional photos and videos (multipart `media[]`, Catalog\ReviewMedia); everything else is… |
+| `VuloCart\RestAPI\Controllers\Reviews` | `classes/RestAPI/Controllers/Reviews.php` | Backs the Products menu's "Reviews" admin page (`src/pages/Reviews/`). `POST /reviews` (submit) is open to any signed-in shopper, with optional photos and videos (multipart `media[]`, Catalog\Review\ReviewMedia); everything else is… |
 | `VuloCart\RestAPI\Controllers\Sdk` | `classes/RestAPI/Controllers/Sdk.php` | `GET /vulocart/v1/sdk/config`: the first call `@vulocart/sdk` makes to learn how the store is set up |
 | `VuloCart\RestAPI\Controllers\Setup` | `classes/RestAPI/Controllers/Setup.php` | `GET /setup`, `POST /setup/pages`, `POST /setup/done`: the setup wizard (src/pages/SetupWizard/SetupWizard.tsx) |
 | `VuloCart\RestAPI\Controllers\Settings` | `classes/RestAPI/Controllers/Settings.php` | `GET` / `POST /vulocart/v1/settings`: reads and saves the settings shown on src/pages/Settings/Settings.tsx |
-| `VuloCart\RestAPI\Controllers\Terms` | `classes/RestAPI/Controllers/Terms.php` | Terms REST controller: registers one set of CRUD routes per taxonomy in ROUTE_TAXONOMIES (`/categories`, `/brands`, `/collections`, `/tags`), each bound to a Catalog\Taxonomy constant |
+| `VuloCart\RestAPI\Controllers\Terms` | `classes/RestAPI/Controllers/Terms.php` | Terms REST controller: registers one set of CRUD routes per taxonomy in ROUTE_TAXONOMIES (`/categories`, `/brands`, `/collections`, `/tags`), each bound to a Catalog\Term\Taxonomy constant |
 | `VuloCart\RestAPI\Cors` | `classes/RestAPI/Cors.php` | Adds CORS headers to the plugin's own REST namespace (`vulocart/v1`) so `@vulocart/sdk` can run on a domain other than this WordPress site (a landing page, a separate app, plain HTML) |
 | `VuloCart\RestAPI\Rest` | `classes/RestAPI/Rest.php` | Plugin-level REST dispatcher: creates the core controllers and calls `register_routes()` on each at `rest_api_init` |
 | `VuloCart\ServiceContainer` | `classes/ServiceContainer.php` | It is separate from the plugin's own `VuloCart::$container` array, which only holds config values and eagerly built services (a service locator) |
@@ -93,13 +78,40 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\RestAPI\CartToken` | `classes/RestAPI/CartToken.php` | The cart a storefront request is about, from its `X-Cart-Token` header |
 | `VuloCart\Scheduled` (trait) | `classes/Scheduled.php` | A task WordPress runs again and again: scheduled on `init`, stopped with its module. The class sets `HOOK`, `EVERY` and `FIRST_RUN_IN` |
 
+## `classes/Catalog/Attribute`
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\Catalog\Attribute\AttributeService` | `classes/Catalog/Attribute/AttributeService.php` | Where attribute business logic lives - backs `classes/RestAPI/Controllers/Attributes.php`. An attribute and its values are plain arrays, not objects: neither has behavior of its own |
+| `VuloCart\Catalog\Attribute\WPDBAttributeRepository` | `classes/Catalog/Attribute/WPDBAttributeRepository.php` | The only class that runs SQL against `vulocart_attributes`/ `vulocart_attribute_values`, bound in VuloCart::init_classes() via ServiceContainer. Builds the attribute/value arrays from a `$wpdb` row |
+
+## `classes/Catalog/Review`
+
+Product reviews (not the checkout Review step - see `classes/Review` below).
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\Catalog\Review\ReviewService` | `classes/Catalog/Review/ReviewService.php` | Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php`. A review is a plain array, not an object, with its moderation states as this class's own `STATUS_*` constants |
+| `VuloCart\Catalog\Review\ReviewMedia` | `classes/Catalog/Review/ReviewMedia.php` | A review's photos and videos: uploads them as attachments of the reviewer (type checked, at most 5, 10 MB each), lists them for the storefront and the admin, and deletes them with the review |
+| `VuloCart\Catalog\Review\WPDBReviewRepository` | `classes/Catalog/Review/WPDBReviewRepository.php` | The only class that runs SQL against `vulocart_reviews`, bound in VuloCart::init_classes() via ServiceContainer. Builds the review array from a `$wpdb` row |
+
+## `classes/Catalog/Term`
+
+Categories, brands, collections and tags.
+
+| Class | File | Purpose |
+|---|---|---|
+| `VuloCart\Catalog\Term\TermService` | `classes/Catalog/Term/TermService.php` | Where Category/Brand/Collection business logic lives - backs `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route sets. A term and its values are plain arrays, not objects: neither has behavior of its own |
+| `VuloCart\Catalog\Term\Taxonomy` | `classes/Catalog/Term/Taxonomy.php` | Categories/Brands/Collections share one table (`vulocart_terms`, discriminated by this `taxonomy` column) and one term shape (TermService's own docblock) - the same structural relationship WordPress core's own `wp_terms`/`wp_term_taxonomy`… |
+| `VuloCart\Catalog\Term\WPDBTermRepository` | `classes/Catalog/Term/WPDBTermRepository.php` | The only class that runs SQL against `vulocart_terms`, bound in VuloCart::init_classes() via ServiceContainer. Builds the term array from a `$wpdb` row. `count_products_for_term()` counts live against `vulocart_products.meta` (a… |
+
 ## `classes/Address`
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Checkout\AddressService` | `classes/Checkout/AddressService.php` | Where Address business logic lives - Rest calls only this class, same as every other module's own Application service. `validate()` takes the fields to require: `REQUIRED_FIELDS` for an address that ships, `BILLING_ONLY_REQUIRED_FIELDS` (country) for the billing details of a cart with nothing to ship |
-| `VuloCart\Checkout\AddressStep` | `classes/Checkout/AddressStep.php` | Address, part of the store core (not a module): sanitizes and validates the billing and shipping address of an order |
-| `VuloCart\Checkout\AddressRest` | `classes/Checkout/AddressRest.php` | Address REST controller |
+| `VuloCart\Checkout\AddressService` | `classes/Checkout/AddressService.php` | Address, part of the store core (not a module): sanitizing and validating the billing and shipping address of an order, its REST controller and its checkout step registration, one class. `validate()` takes the fields to require: `REQUIRED_FIELDS` for an address that ships, `BILLING_ONLY_REQUIRED_FIELDS` (country) for the billing details of a cart with nothing to ship |
+| `VuloCart\Checkout\Address\AddressStep` | `classes/Checkout/Address/AddressStep.php` | Address, part of the store core (not a module): sanitizes and validates the billing and shipping address of an order |
+| `VuloCart\Checkout\Address\AddressRest` | `classes/Checkout/Address/AddressRest.php` | Address REST controller |
 
 ## `modules/Ai`
 
@@ -123,8 +135,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Checkout\ConfirmationStep` | `classes/Checkout/ConfirmationStep.php` | Confirmation, part of the store core (not a module): the "Thank you" step shown after an order is placed |
-| `VuloCart\Checkout\ConfirmationRest` | `classes/Checkout/ConfirmationRest.php` | Confirmation REST controller |
+| `VuloCart\Checkout\ConfirmationRest` | `classes/Checkout/ConfirmationRest.php` | Confirmation, part of the store core (not a module): the "Thank you" step shown after an order is placed, its REST controller and its checkout step registration, one class |
 
 ## `modules/Marketing`
 
@@ -140,12 +151,10 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | Class | File | Purpose |
 |---|---|---|
 | `VuloCart\Customer\AccountRest` | `classes/Customer/AccountRest.php` | The customer account page's routes: tabs, a tab's content, the customer's orders. For the signed-in customer only |
-| `VuloCart\Customer\CustomerService` | `classes/Customer/CustomerService.php` | Where Customer business logic lives - Rest calls only this class |
-| `VuloCart\Customer\Customer` | `classes/Customer/Customer.php` | The persistent profile this module previously deliberately didn't have (CustomerManager.php's own pre-existing docblock explained why a snapshot-only model was enough until now) - every downstream feature this plugin pair's own… |
+| `VuloCart\Customer\CustomerService` | `classes/Customer/CustomerService.php` | Customer, part of the store core (not a module): customer records, address books and notes. Every order dispatches `vulocart_order_created`; this class then finds or creates the customer and updates their order count and lifetime spend. A customer is a plain array, not an object: it has no behavior of its own |
 | `VuloCart\Customer\WPDBAddressRepository` | `classes/Customer/WPDBAddressRepository.php` | Owns `vulocart_customer_addresses` - the real address book `Checkout\AddressService`'s own docblock (pre-dating this pass) explicitly said this plugin didn't have yet |
 | `VuloCart\Customer\WPDBCustomerRepository` | `classes/Customer/WPDBCustomerRepository.php` | The only class in this codebase that runs SQL against `vulocart_customers` - same "one repository owns the raw SQL for its own table" convention `Order\WPDBOrderRepository` already establishes |
 | `VuloCart\Customer\WPDBNoteRepository` | `classes/Customer/WPDBNoteRepository.php` | Owns `vulocart_customer_notes` - admin-only internal notes about a customer (never shown to the customer themselves), same role `vulocart-pro`'s own order notes (classes/Orders/Notes) play for an Order |
-| `VuloCart\Customer\CustomerManager` | `classes/Customer/CustomerManager.php` | Every order dispatches `vulocart_order_created`; this module then finds or creates the customer and updates their order count and lifetime spend |
 | `VuloCart\Customer\Rest` | `classes/Customer/Rest.php` | `GET /customer/me` is public (it prefills the checkout) |
 
 ## `classes/Downloads`
@@ -224,9 +233,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\Checkout\OrderReviewService` | `classes/Checkout/OrderReviewService.php` | Recomputes exactly what `Order\OrderService:: create_from_cart()` would charge - same subtotal-from-cart, same Shipping/Taxes cost resolution - without persisting anything, so the checkout wizard's Review step… |
-| `VuloCart\Checkout\ReviewStep` | `classes/Checkout/ReviewStep.php` | Review, part of the store core (not a module): the "Review your order" step of the checkout |
-| `VuloCart\Checkout\ReviewRest` | `classes/Checkout/ReviewRest.php` | Review REST controller |
+| `VuloCart\Checkout\OrderReviewService` | `classes/Checkout/OrderReviewService.php` | Review, part of the store core (not a module): the "Review your order" step of the checkout, its REST controller and its checkout step registration, one class. Recomputes exactly what `Order\OrderService::create_from_cart()` would charge - same subtotal-from-cart, same Shipping/Taxes cost resolution - without persisting anything, so the checkout wizard's Review step… |
 
 ## `modules/Shipping`
 

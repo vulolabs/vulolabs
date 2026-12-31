@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Review;
 
 use VuloCart\EventDispatcher;
 use VuloCart\Product\ProductService;
@@ -15,12 +15,38 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart ReviewService.
  *
- * Where Review business logic lives - backs
- * `classes/RestAPI/Controllers/Reviews.php`.
+ * Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php`. A review
+ * (`array{id, product_id, customer_name, customer_email, rating, title, content, status, user_id, media,
+ * created_at, updated_at}`) is a customer's rating/comment on one Product, with optional photos and videos
+ * (ReviewMedia). Only a signed-in shopper can write one: its name and email are the account's. It is always created
+ * as `STATUS_PENDING` and never shown on the storefront until an admin approves it (`moderate_review()`). It's a
+ * plain array, built and read by this class and WPDBReviewRepository only - neither has behavior of its own, so it
+ * doesn't need a class.
  *
  * @since 1.0.0
  */
 class ReviewService {
+
+    /**
+     * Submitted, awaiting moderation - never shown on the storefront.
+     *
+     * @var string
+     */
+    const STATUS_PENDING = 'pending';
+
+    /**
+     * Moderated in, visible on the storefront.
+     *
+     * @var string
+     */
+    const STATUS_APPROVED = 'approved';
+
+    /**
+     * Moderated out - never shown.
+     *
+     * @var string
+     */
+    const STATUS_REJECTED = 'rejected';
 
     /**
      * The bound repository implementation.
@@ -51,23 +77,36 @@ class ReviewService {
      * @param EventDispatcher      $events         Broadcasts what happened; never decides what should happen.
      */
     public function __construct( WPDBReviewRepository $repository, ProductService $product_service, EventDispatcher $events ) {
-        $this->repository       = $repository;
+        $this->repository      = $repository;
         $this->product_service = $product_service;
-        $this->events           = $events;
+        $this->events          = $events;
+    }
+
+    /**
+     * Every known review status.
+     *
+     * @return string[]
+     */
+    public static function statuses(): array {
+        return array(
+            self::STATUS_PENDING,
+            self::STATUS_APPROVED,
+            self::STATUS_REJECTED,
+        );
     }
 
     /**
      * Returns a page of reviews, optionally filtered.
      *
      * @param array{page?: int, per_page?: int, product_id?: int, status?: string} $args Pagination/filter args, already sanitized by the caller.
-     * @return array{data: Review[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function list_reviews( $args = array() ) {
         return $this->repository->paginate( $args );
     }
 
     /**
-     * Counts reviews in each ReviewStatus bucket.
+     * Counts reviews in each status bucket.
      *
      * @return array<string, int>
      */
@@ -86,16 +125,14 @@ class ReviewService {
     }
 
     /**
-     * Submits a new review - public, no account required (class docblock).
-     * Always created as `ReviewStatus::PENDING` regardless of what the
-     * caller sends, so a review only ever appears on the storefront after
-     * an admin explicitly approves it (moderate_review()).
+     * Submits a review, always as `STATUS_PENDING` whatever the caller sends, so it shows on the storefront only
+     * once an admin approves it (moderate_review()). `POST /reviews` lets only signed-in shoppers call it.
      *
      * @param array{product_id: int, customer_name?: string, customer_email?: string, rating: int, title?: string, content?: string, user_id?: int, media?: int[]} $data Already-sanitized input.
-     * @return Review
+     * @return array
      * @throws \InvalidArgumentException If $data['product_id'] doesn't reference a real product, or $data['rating'] isn't 1-5.
      */
-    public function submit_review( array $data ): Review {
+    public function submit_review( array $data ): array {
         if ( ! $this->product_service->get_product( $data['product_id'] ) ) {
             throw new \InvalidArgumentException( 'Unknown product.' );
         }
@@ -106,22 +143,22 @@ class ReviewService {
             throw new \InvalidArgumentException( 'Rating must be between 1 and 5.' );
         }
 
-        $review = new Review(
-            null,
-            $data['product_id'],
-            isset( $data['customer_name'] ) ? $data['customer_name'] : null,
-            isset( $data['customer_email'] ) ? $data['customer_email'] : null,
-            $rating,
-            isset( $data['title'] ) ? $data['title'] : null,
-            isset( $data['content'] ) ? $data['content'] : null,
-            ReviewStatus::PENDING,
-            null,
-            null,
-            isset( $data['user_id'] ) ? (int) $data['user_id'] : null,
-            isset( $data['media'] ) ? $data['media'] : array()
+        $review = $this->repository->insert(
+            array(
+                'id'             => null,
+                'product_id'     => $data['product_id'],
+                'customer_name'  => isset( $data['customer_name'] ) ? $data['customer_name'] : null,
+                'customer_email' => isset( $data['customer_email'] ) ? $data['customer_email'] : null,
+                'rating'         => $rating,
+                'title'          => isset( $data['title'] ) ? $data['title'] : null,
+                'content'        => isset( $data['content'] ) ? $data['content'] : null,
+                'status'         => self::STATUS_PENDING,
+                'created_at'     => null,
+                'updated_at'     => null,
+                'user_id'        => isset( $data['user_id'] ) ? (int) $data['user_id'] : null,
+                'media'          => isset( $data['media'] ) ? array_values( array_map( 'intval', (array) $data['media'] ) ) : array(),
+            )
         );
-
-        $review = $this->repository->insert( $review );
 
         $this->events->dispatch( 'review_submitted', array( 'review' => $review ) );
 
@@ -133,12 +170,12 @@ class ReviewService {
      * `review_moderated`.
      *
      * @param int    $id     Review id.
-     * @param string $status One of ReviewStatus's constants.
-     * @return Review|null Null if no review with this id exists.
-     * @throws \InvalidArgumentException If $status isn't a known ReviewStatus.
+     * @param string $status One of `statuses()`'s values.
+     * @return array|null Null if no review with this id exists.
+     * @throws \InvalidArgumentException If $status isn't a known status.
      */
     public function moderate_review( $id, string $status ) {
-        if ( ! in_array( $status, ReviewStatus::all(), true ) ) {
+        if ( ! in_array( $status, self::statuses(), true ) ) {
             throw new \InvalidArgumentException( 'Unknown review status.' );
         }
 
@@ -148,8 +185,8 @@ class ReviewService {
             return null;
         }
 
-        $review->status = $status;
-        $review         = $this->repository->update( $review );
+        $review['status'] = $status;
+        $review            = $this->repository->update( $review );
 
         $this->events->dispatch( 'review_moderated', array( 'review' => $review ) );
 
@@ -165,8 +202,8 @@ class ReviewService {
     public function delete_review( $id ): bool {
         $review = $this->repository->find( (int) $id );
 
-        if ( $review && $review->media ) {
-            ReviewMedia::delete( $review->media );
+        if ( $review && $review['media'] ) {
+            ReviewMedia::delete( $review['media'] );
         }
 
         return $this->repository->delete( $id );

@@ -7,7 +7,6 @@
 
 namespace VuloCart\RestAPI\Controllers;
 
-use VuloCart\Catalog\Review as ReviewEntity;
 use VuloCart\RestAPI\AdminOnly;
 use VuloCart\RestAPI\Paged;
 use VuloCart\RestAPI\Routes;
@@ -17,11 +16,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Reviews REST controller.
  *
- * Backs the Products menu's "Reviews" admin page
- * (`src/pages/Reviews/`). `POST /reviews` (submit) is open to any signed-in
- * shopper, with optional photos and videos (multipart `media[]`, Catalog\ReviewMedia); everything else is
- * `manage_options`-gated moderation, matching Order\Rest's own admin-only
- * listing/update posture.
+ * The VuloCart → Reviews tab (`src/pages/Reviews/`). `POST /reviews` is open to any signed-in shopper, with optional
+ * photos and videos (multipart `media[]`, Catalog\Review\ReviewMedia); listing and moderating are for admins.
  *
  * @since 1.0.0
  */
@@ -63,28 +59,28 @@ class Reviews extends \WP_REST_Controller {
     }
 
     /**
-     * Converts a domain Review into the REST response shape.
+     * Converts a review array into the REST response shape.
      *
-     * @param ReviewEntity $review Review to convert to a REST response shape.
+     * @param array $review Review to convert to a REST response shape.
      * @return array<string, mixed>
      */
-    private function prepare_review_for_response( ReviewEntity $review ): array {
-        $product = VuloCart()->product_service->get_product( $review->product_id );
+    private function prepare_review_for_response( array $review ): array {
+        $product = VuloCart()->product_service->get_product( $review['product_id'] );
 
         return array(
-            'id'             => $review->id,
-            'product_id'    => $review->product_id,
-            'product_title' => $product ? $product->title : null,
-            'customer_name'  => $review->customer_name,
-            'customer_email' => $review->customer_email,
-            'rating'         => $review->rating,
-            'title'          => $review->title,
-            'content'        => $review->content,
-            'status'         => $review->status,
-            'user_id'        => $review->user_id,
-            'media'          => \VuloCart\Catalog\ReviewMedia::of_review( $review ),
-            'created_at'     => $review->created_at,
-            'updated_at'     => $review->updated_at,
+            'id'             => $review['id'],
+            'product_id'     => $review['product_id'],
+            'product_title'  => $product ? $product->title : null,
+            'customer_name'  => $review['customer_name'],
+            'customer_email' => $review['customer_email'],
+            'rating'         => $review['rating'],
+            'title'          => $review['title'],
+            'content'        => $review['content'],
+            'status'         => $review['status'],
+            'user_id'        => $review['user_id'],
+            'media'          => \VuloCart\Catalog\Review\ReviewMedia::of_review( $review ),
+            'created_at'     => $review['created_at'],
+            'updated_at'     => $review['updated_at'],
         );
     }
 
@@ -160,7 +156,7 @@ class Reviews extends \WP_REST_Controller {
         $files = $request->get_file_params();
 
         try {
-            $data['media'] = \VuloCart\Catalog\ReviewMedia::upload( $files['media'] ?? null, (int) $user->ID );
+            $data['media'] = \VuloCart\Catalog\Review\ReviewMedia::upload( $files['media'] ?? null, (int) $user->ID );
         } catch ( \InvalidArgumentException $exception ) {
             return new \WP_Error( 'vulocart_invalid_review_media', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
         }
@@ -168,7 +164,7 @@ class Reviews extends \WP_REST_Controller {
         try {
             $review = VuloCart()->review_service->submit_review( $data );
         } catch ( \InvalidArgumentException $exception ) {
-            \VuloCart\Catalog\ReviewMedia::delete( $data['media'] );
+            \VuloCart\Catalog\Review\ReviewMedia::delete( $data['media'] );
 
             return new \WP_Error( 'vulocart_invalid_review', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
         }

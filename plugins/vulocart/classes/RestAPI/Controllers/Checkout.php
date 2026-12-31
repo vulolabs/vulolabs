@@ -8,29 +8,19 @@
 namespace VuloCart\RestAPI\Controllers;
 
 use VuloCart\Checkout\CheckoutMode;
-use VuloCart\Checkout\CheckoutSession;
 use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * VuloCart Checkout REST controller - the Checkout Engine's own routes.
+ * VuloCart Checkout REST controller: the checkout's steps and sessions.
  *
- * `GET /checkout/steps` is the pluggability mechanism itself: rather than
- * any client hardcoding a step sequence (the old Checkout.tsx's own
- * `CheckoutStep` union type did exactly that), every step-owning module
- * (Customer/Address/Shipping/Taxes/Payment/Review/Confirmation, and any
- * future vulocart-pro one) registers its own descriptor into the
- * `vulocart_checkout_steps` filter, and this endpoint is the single place
- * that list is assembled and sorted - a checkout UI in ANY delivery mode
- * (block, popup, embedded, hosted) discovers what to render from this one
- * call instead of shipping its own copy of the step list.
+ * `GET /checkout/steps` is the step list every checkout UI renders, in any delivery mode, instead of keeping its own:
+ * whatever owns a step adds it to `vulocart_checkout_steps`, and this route sorts them.
  *
- * `/checkout/sessions/*` is Checkout\CheckoutService's own REST
- * surface - public, cart-token-authenticated the same way Cart's own
- * routes are (`X-Cart-Token`, never a nonce), since a guest with no
- * WordPress session at all must be able to use every delivery mode this
- * engine supports.
+ * `/checkout/sessions/*` exposes Checkout\CheckoutService. The routes are public and keyed by the cart token (in the
+ * URL, or `cart_token` when starting a session), never a nonce, so a guest with no WordPress session can use every
+ * delivery mode.
  *
  * @since 1.0.0
  */
@@ -55,43 +45,35 @@ class Checkout extends \WP_REST_Controller {
     }
 
     /**
-     * Converts a domain CheckoutSession into the REST response shape.
+     * Converts a session array into the REST response shape.
      *
-     * @param CheckoutSession $session Session to convert to a REST response shape.
+     * @param array $session Session to convert to a REST response shape.
      * @return array<string, mixed>
      */
-    private function prepare_session_for_response( CheckoutSession $session ): array {
+    private function prepare_session_for_response( array $session ): array {
         return array(
-            'cart_token'     => $session->cart_token,
-            'status'         => $session->status,
-            'mode'           => $session->mode,
-            'current_step'   => $session->current_step,
-            'customer_email' => $session->customer_email,
-            'meta'           => $session->meta,
-            'created_at'     => $session->created_at,
-            'updated_at'     => $session->updated_at,
+            'cart_token'     => $session['cart_token'],
+            'status'         => $session['status'],
+            'mode'           => $session['mode'],
+            'current_step'   => $session['current_step'],
+            'customer_email' => $session['customer_email'],
+            'meta'           => $session['meta'],
+            'created_at'     => $session['created_at'],
+            'updated_at'     => $session['updated_at'],
         );
     }
 
     /**
-     * Assembles every registered checkout step, sorted by its own
-     * declared `order` (ties broken by registration order - `usort()` is
-     * stable in PHP 8+, this codebase's own testVersion floor is 7.4, but
-     * a tie only ever affects display order of two steps declaring the
-     * exact same `order` value, which no step here does).
+     * Every registered checkout step, sorted by `order`. No two steps share an `order`, so usort() not being stable
+     * before PHP 8 does not matter.
      *
      * @return \WP_REST_Response
      */
     public function get_steps() {
         /**
-         * `vulocart_checkout_steps` - every checkout-step-owning module
-         * appends its own `{id, label, order, rest_base}` descriptor here.
-         * Free's own Customer/Address/Shipping/Taxes/Payment/Review/
-         * Confirmation modules each self-register (their own Module.php),
-         * gated on their own `is_active()` the same way any toggleable
-         * module already is - an inactive module's filter callback never
-         * runs, so it never appears here, no separate active-check needed
-         * by this endpoint itself.
+         * `vulocart_checkout_steps` - the checkout's steps, each `{id, label, order, rest_base}`. Core adds Customer
+         * (10), Address (20), Payment (40), Review (50) and Confirmation (100); the Shipping module adds Shipping (30)
+         * while it is on.
          *
          * @param array<int, array{id: string, label: string, order: int, rest_base: string}> $steps Registered step descriptors.
          */

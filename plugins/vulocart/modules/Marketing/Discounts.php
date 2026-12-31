@@ -333,22 +333,22 @@ class Discounts {
         $slugs   = $product && is_array( $product->meta ) && isset( $product->meta['categories'] ) && is_array( $product->meta['categories'] ) ? array_map( 'strval', $product->meta['categories'] ) : array();
 
         if ( $slugs ) {
-            $terms = VuloCart()->term_service->list_terms( \VuloCart\Catalog\Taxonomy::CATEGORY );
+            $terms = VuloCart()->term_service->list_terms( \VuloCart\Catalog\Term\Taxonomy::CATEGORY );
             $by_id = array();
             $ids   = array();
 
             foreach ( $terms as $term ) {
-                $by_id[ (int) $term->id ] = $term;
-                $ids[ $term->slug ]       = (int) $term->id;
+                $by_id[ (int) $term['id'] ] = $term;
+                $ids[ $term['slug'] ]       = (int) $term['id'];
             }
 
             foreach ( $slugs as $slug ) {
-                $parent = isset( $ids[ $slug ] ) ? $by_id[ $ids[ $slug ] ]->parent_id : null;
+                $parent = isset( $ids[ $slug ] ) ? $by_id[ $ids[ $slug ] ]['parent_id'] : null;
 
                 // Bounded, in case a category was ever made its own ancestor.
                 for ( $depth = 0; $parent && isset( $by_id[ (int) $parent ] ) && $depth < 20; $depth++ ) {
-                    $slugs[] = $by_id[ (int) $parent ]->slug;
-                    $parent  = $by_id[ (int) $parent ]->parent_id;
+                    $slugs[] = $by_id[ (int) $parent ]['slug'];
+                    $parent  = $by_id[ (int) $parent ]['parent_id'];
                 }
             }
         }

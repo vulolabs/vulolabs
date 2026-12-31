@@ -378,7 +378,7 @@ class Test_WooCommerce_Migration extends TestCase {
 		$customer = VuloCart()->customer_service->get_by_email( 'grace@example.com' );
 		$this->assertNotNull( $customer );
 
-		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer->id );
+		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer['id'] );
 		$this->assertCount( 1, $addresses );
 		$this->assertSame( 'Austin', $addresses[0]['city'] );
 	}

@@ -14,11 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBCheckoutSessionRepository.
  *
- * The only class in this codebase that runs SQL against
- * `vulocart_checkout_sessions`, bound in VuloCart::init_classes() (via
- * ServiceContainer, so the storage engine can be swapped without touching
- * CheckoutService). Same `$wpdb->prepare()` discipline every
- * other repository here already follows.
+ * The SQL for the checkout sessions table (`vulocart_checkout_sessions`). VuloCart::init_classes() registers it in the
+ * service container. A session is a plain array (CheckoutService's own docblock explains why) - this is the only
+ * class that builds it from a `$wpdb` row.
  *
  * @since 1.0.0
  */
@@ -35,39 +33,39 @@ class WPDBCheckoutSessionRepository {
     }
 
     /**
-     * Converts a raw `$wpdb` row into a domain CheckoutSession object.
+     * Converts a raw `$wpdb` row into a session array.
      *
      * @param array<string, mixed> $row A raw `vulocart_checkout_sessions` row.
-     * @return CheckoutSession
+     * @return array
      */
-    private function hydrate( array $row ): CheckoutSession {
-        return new CheckoutSession(
-            (int) $row['id'],
-            $row['cart_token'],
-            $row['status'],
-            $row['mode'],
-            $row['current_step'],
-            $row['customer_email'],
-            $row['meta'] ? (array) json_decode( $row['meta'], true ) : array(),
-            $row['created_at'],
-            $row['updated_at']
+    private function hydrate( array $row ): array {
+        return array(
+            'id'             => (int) $row['id'],
+            'cart_token'     => $row['cart_token'],
+            'status'         => $row['status'],
+            'mode'           => $row['mode'],
+            'current_step'   => $row['current_step'],
+            'customer_email' => $row['customer_email'],
+            'meta'           => $row['meta'] ? (array) json_decode( $row['meta'], true ) : array(),
+            'created_at'     => $row['created_at'],
+            'updated_at'     => $row['updated_at'],
         );
     }
 
     /**
-     * Converts a domain CheckoutSession object into a `$wpdb`-ready row.
+     * Converts a session array into a `$wpdb`-ready row.
      *
-     * @param CheckoutSession $session Session to convert to a `$wpdb`-ready row.
+     * @param array $session Session to convert to a `$wpdb`-ready row.
      * @return array<string, mixed>
      */
-    private function to_row( CheckoutSession $session ): array {
+    private function to_row( array $session ): array {
         return array(
-            'cart_token'     => $session->cart_token,
-            'status'         => $session->status,
-            'mode'           => $session->mode,
-            'current_step'   => $session->current_step,
-            'customer_email' => $session->customer_email,
-            'meta'           => wp_json_encode( $session->meta ),
+            'cart_token'     => $session['cart_token'],
+            'status'         => $session['status'],
+            'mode'           => $session['mode'],
+            'current_step'   => $session['current_step'],
+            'customer_email' => $session['customer_email'],
+            'meta'           => wp_json_encode( $session['meta'] ),
         );
     }
 
@@ -75,9 +73,9 @@ class WPDBCheckoutSessionRepository {
      * Finds a session by its cart token.
      *
      * @param string $cart_token Cart\Cart::$token.
-     * @return CheckoutSession|null
+     * @return array|null
      */
-    public function find_by_cart_token( string $cart_token ): ?CheckoutSession {
+    public function find_by_cart_token( string $cart_token ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -91,29 +89,29 @@ class WPDBCheckoutSessionRepository {
     /**
      * Persists a new session.
      *
-     * @param CheckoutSession $session A session with $id === null.
-     * @return CheckoutSession The same session, with $id (and timestamps) populated.
+     * @param array $session A session with `id` === null.
+     * @return array The same session, with `id` (and timestamps) populated.
      */
-    public function insert( CheckoutSession $session ): CheckoutSession {
+    public function insert( array $session ): array {
         global $wpdb;
 
         $wpdb->insert( $this->get_table(), $this->to_row( $session ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-        return $this->find_by_cart_token( $session->cart_token );
+        return $this->find_by_cart_token( $session['cart_token'] );
     }
 
     /**
      * Persists changes to an existing session.
      *
-     * @param CheckoutSession $session A session with a non-null $id.
-     * @return CheckoutSession The same session, with $updated_at refreshed.
+     * @param array $session A session with a non-null `id`.
+     * @return array The same session, with `updated_at` refreshed.
      */
-    public function update( CheckoutSession $session ): CheckoutSession {
+    public function update( array $session ): array {
         global $wpdb;
 
-        $wpdb->update( $this->get_table(), $this->to_row( $session ), array( 'id' => $session->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->update( $this->get_table(), $this->to_row( $session ), array( 'id' => $session['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-        return $this->find_by_cart_token( $session->cart_token );
+        return $this->find_by_cart_token( $session['cart_token'] );
     }
 
     /**
@@ -124,7 +122,7 @@ class WPDBCheckoutSessionRepository {
      * @param string $before   MySQL datetime string cutoff.
      * @param int    $page     1-indexed page number.
      * @param int    $per_page Rows per page.
-     * @return array{data: CheckoutSession[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function paginate_stale_active( string $before, int $page, int $per_page ): array {
         global $wpdb;
@@ -136,7 +134,7 @@ class WPDBCheckoutSessionRepository {
         $total = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $wpdb->prepare(
                 "SELECT COUNT(*) FROM {$table} WHERE status = %s AND updated_at < %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                CheckoutStatus::ACTIVE,
+                CheckoutService::STATUS_ACTIVE,
                 $before
             )
         );
@@ -144,7 +142,7 @@ class WPDBCheckoutSessionRepository {
         $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $wpdb->prepare(
                 "SELECT * FROM {$table} WHERE status = %s AND updated_at < %s ORDER BY updated_at DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                CheckoutStatus::ACTIVE,
+                CheckoutService::STATUS_ACTIVE,
                 $before,
                 $per_page,
                 $offset

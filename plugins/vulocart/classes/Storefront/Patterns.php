@@ -213,17 +213,17 @@ class Patterns {
 		}
 
 		$templates = array(
-			'page-shop'     => array(
+			'page-shop'       => array(
 				'title'       => __( 'Shop', 'vulocart' ),
 				'description' => __( 'The theme header and footer around a VuloCart shop: filters, product grid and pagination.', 'vulocart' ),
 				'markup'      => self::shop_markup( true ),
 			),
-			'page-cart'     => array(
+			'page-cart'       => array(
 				'title'       => __( 'Cart', 'vulocart' ),
 				'description' => __( 'The theme header and footer around the shopper\'s cart.', 'vulocart' ),
 				'markup'      => self::cart_markup( true ),
 			),
-			'page-checkout' => array(
+			'page-checkout'   => array(
 				'title'       => __( 'Checkout', 'vulocart' ),
 				'description' => __( 'The theme header and footer around the checkout.', 'vulocart' ),
 				'markup'      => self::checkout_markup( true ),

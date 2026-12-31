@@ -15,28 +15,19 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment PaymentService.
  *
- * The Payment Framework's own orchestrator - the only class that talks
- * to both `GatewayRegistry` (resolve which gateway) and
- * `WPDBTransactionLedger` (record what happened). Deliberately has no
- * `use VuloCart\Order\...` anywhere in this file: `Order\Application\
- * OrderService` calls into this class (via `VuloCart()->payment_service`,
- * resolved optionally - PaymentService.php's own docblock history) and
- * applies the resulting `PaymentResult` onto its own Order object itself
- * - this class only ever returns plain results/ints/floats, never
- * mutates an order.
+ * The Payment Framework's orchestrator, and the only class that talks to both `GatewayRegistry` (which gateway) and
+ * `WPDBTransactionLedger` (what happened). It has no `use VuloCart\Order\...`: `Order\OrderService` calls it through
+ * `VuloCart()->payment_service` and applies the returned `PaymentResult` to its own order, so this class only returns
+ * plain results and never changes an order.
  *
- * Two charge paths, matching `PaymentGatewayInterface`'s own docblock:
- * - **Inline** (`authorize_for_order()`): offline gateways with nothing
- *   to confirm client-side. Order already exists; charge happens in the
- *   same request that created it.
- * - **Intent-first** (`create_intent()` + `finalize_intent_for_order()`):
- *   real gateways. The storefront calls `POST /payment/intent` against
- *   the cart *before* placing the order, gets back a `client_secret`
- *   (or equivalent) to finish confirming directly with the gateway's own
- *   JS SDK, then places the order referencing that intent's
- *   `gateway_transaction_id` - `check_intent_for_order()` first makes sure
- *   the payment is this cart's, unused and large enough, and
- *   `finalize_intent_for_order()` then gives it to the new order.
+ * Two charge paths, matching `PaymentGatewayInterface`'s docblock:
+ * - **Inline** (`authorize_for_order()`): offline gateways with nothing to confirm in the browser. The order already
+ *   exists, and the charge happens in the request that created it.
+ * - **Intent-first** (`create_intent()` + `finalize_intent_for_order()`): real gateways. The storefront calls
+ *   `POST /payment/intent` against the cart before placing the order, finishes the payment with the gateway's JS SDK
+ *   using the returned `client_secret` (or equivalent), then places the order with that intent's
+ *   `gateway_transaction_id`. `check_intent_for_order()` makes sure the payment is this cart's, unused and large
+ *   enough, and `finalize_intent_for_order()` gives it to the new order.
  *
  * @since 1.0.0
  */
@@ -100,12 +91,8 @@ class PaymentService {
     }
 
     /**
-     * The payment status a new order starts at when no gateway ends up
-     * running at all (Payment module inactive from the order's
-     * perspective, or no payment method chosen) - the Payments tab's own
-     * `default_payment_status`, same fallback `Order\Application\
-     * OrderService::create_from_cart()` always had before this Framework
-     * existed.
+     * The payment status a new order starts at when no gateway runs at all (no payment method chosen, or the Payment
+     * module inactive for the order): the Payments tab's `default_payment_status`.
      *
      * @return string
      */
@@ -150,10 +137,9 @@ class PaymentService {
     }
 
     /**
-     * Creates (and, for gateways with nothing left to confirm, finishes)
-     * a payment intent against a cart - the entrypoint behind
-     * `POST /payment/intent`, called before an order exists. Records a
-     * `type: 'intent'` ledger row with `order_id` still null.
+     * Creates (and, for gateways with nothing left to confirm, finishes) a payment intent against a cart: the entry
+     * point behind `POST /payment/intent`, called before an order exists. Records a `type: 'intent'` ledger row with a
+     * null `order_id`.
      *
      * @param string               $gateway_id     A registered gateway's own id.
      * @param string               $cart_token     The cart this intent prices against.
@@ -509,13 +495,10 @@ class PaymentService {
     }
 
     /**
-     * Charges a previously-saved payment method with no cart/order
-     * involved at all - the entrypoint a recurring-billing engine
-     * (`vulocart-pro`'s Subscriptions module) uses, off-session, on its
-     * own schedule. Records a `type: 'authorize'` ledger row with both
-     * `order_id` and `cart_token` null; the caller links it to whatever
-     * order it creates from the result via `finalize_intent_for_order()`,
-     * same as the cart-based intent path.
+     * Charges a saved payment method with no cart or order involved: what vulocart-pro's recurring billing uses,
+     * off-session, on its own schedule. Records a `type: 'authorize'` ledger row with a null `order_id` and
+     * `cart_token`; the caller links it to the order it creates with `finalize_intent_for_order()`, as on the
+     * cart-based intent path.
      *
      * @param string               $gateway_id    A registered gateway's own id - must report `supports_recurring(): true`.
      * @param string               $currency      ISO 4217 currency code.
@@ -550,10 +533,8 @@ class PaymentService {
     }
 
     /**
-     * The inline charge path - an order already exists, its own
-     * `payment_method` resolves to an offline gateway with nothing to
-     * confirm client-side, so authorization happens synchronously in the
-     * same request that created the order.
+     * The inline charge path: the order already exists and its `payment_method` is an offline gateway with nothing to
+     * confirm in the browser, so authorization happens in the same request that created the order.
      *
      * @param string               $payment_method Order's own `payment_method` value.
      * @param int                  $order_id       Order id, already persisted.
@@ -590,12 +571,8 @@ class PaymentService {
     }
 
     /**
-     * Captures a previously-authorized order payment, in full or in part
-     * - the entrypoint behind an admin-triggered "Capture payment"
-     * action. Returns null (not a failed PaymentResult) when the order
-     * has no gateway to call - same "nothing to do" shape as an order
-     * placed before the Payment Framework existed, or one created with
-     * no payment method at all.
+     * Captures an authorized order payment, in full or in part: the admin's "Capture payment" action. Returns null (not
+     * a failed PaymentResult) when the order has no gateway to call, such as an order created without a payment method.
      *
      * @param string      $payment_method          Order's own `payment_method` value.
      * @param string|null $gateway_transaction_id  Order's own `gateway_transaction_id`.
@@ -698,15 +675,13 @@ class PaymentService {
     }
 
     /**
-     * Handles an inbound webhook - resolves the gateway by the route's
-     * own `{gateway}` segment, lets it verify+parse the payload, records
-     * the resulting state as a new `type: 'webhook'` ledger row (against
-     * whichever order that gateway_transaction_id is already linked to,
-     * when it is), and returns the result so `Rest::handle_webhook()`
-     * can reply 200 (acknowledge - stop retrying) or an error status.
+     * Handles an inbound webhook: resolves the gateway from the route's `{gateway}` segment, lets it verify and parse
+     * the payload, records the result as a `type: 'webhook'` ledger row (against the order that gateway_transaction_id
+     * is linked to, when there is one), and returns it so `Rest::handle_webhook()` can answer 200 (stop retrying) or an
+     * error status.
      *
-     * @param string            $gateway_id A registered gateway's own id, from the route.
-     * @param \WP_REST_Request  $request    The raw inbound webhook request.
+     * @param string           $gateway_id A registered gateway's own id, from the route.
+     * @param \WP_REST_Request $request    The raw inbound webhook request.
      * @return PaymentResult
      */
     public function handle_webhook( string $gateway_id, \WP_REST_Request $request ): PaymentResult {
@@ -774,11 +749,11 @@ class PaymentService {
      * @return PaymentResult
      */
     private function row_to_result( array $row ): PaymentResult {
-        $status          = (string) $row['status'];
-        $amount          = (float) $row['amount'];
-        $captured        = PaymentResult::CAPTURED === $status ? $amount : 0.0;
-        $authorized      = PaymentResult::AUTHORIZED === $status ? $amount : 0.0;
-        $refunded        = PaymentResult::REFUNDED === $status ? $amount : 0.0;
+        $status     = (string) $row['status'];
+        $amount     = (float) $row['amount'];
+        $captured   = PaymentResult::CAPTURED === $status ? $amount : 0.0;
+        $authorized = PaymentResult::AUTHORIZED === $status ? $amount : 0.0;
+        $refunded   = PaymentResult::REFUNDED === $status ? $amount : 0.0;
 
         return new PaymentResult(
             true,

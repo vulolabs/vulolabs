@@ -16,12 +16,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer WPDBAddressRepository.
  *
- * Owns `vulocart_customer_addresses` - the real address book
- * `Checkout\AddressService`'s own docblock (pre-dating this
- * pass) explicitly said this plugin didn't have yet. Kept plain-array-
- * in/out (no domain entity) - an address book entry is a flat record
- * with no behavior of its own, same reasoning `Payment\Infrastructure\
- * WPDBTransactionLedger` gives for skipping a domain entity on its table.
+ * The customers' address books (`vulocart_customer_addresses`), kept as plain array rows because an address has no
+ * behaviour of its own. The addresses on an order are copies (`Checkout\AddressService`), not rows of this table.
  *
  * @since 1.0.0
  */
@@ -40,10 +36,8 @@ class WPDBAddressRepository {
     const TABLE = Utill::TABLES['customer_addresses'];
 
     /**
-     * Clears an existing default-billing/default-shipping flag across
-     * every one of a customer's own addresses - called before setting a
-     * new default, so "default" always means exactly one row, never zero
-     * or several.
+     * Clears the default-billing or default-shipping flag on all of a customer's addresses before a new default is set,
+     * so there is only ever one.
      *
      * @param int    $customer_id Owning customer's id.
      * @param string $column      'is_default_billing' or 'is_default_shipping'.

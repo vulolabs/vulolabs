@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Term;
 
 use VuloCart\EventDispatcher;
 
@@ -14,10 +14,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart TermService.
  *
- * Where Category/Brand/Collection business logic lives - backs
- * `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route
- * sets. Same "controller never touches a repository directly" convention
- * Product\ProductService/OrderService already establish.
+ * Categories, brands, collections and tags (`VuloCart()->term_service`), for the Terms REST controller
+ * (`RestAPI\Controllers\Terms`). A term (`array{id, taxonomy, name, slug, parent_id, description, meta, created_at,
+ * updated_at}`) is a category, brand, collection or tag (see Taxonomy); `parent_id` is used by categories only, and
+ * `meta` holds what only one taxonomy needs, such as a brand's logo. It's a plain array, built and read by this class
+ * and WPDBTermRepository only - neither has behavior of its own, so it doesn't need a class.
  *
  * @since 1.0.0
  */
@@ -52,7 +53,7 @@ class TermService {
      * Fetches one term by id.
      *
      * @param int $id Term id.
-     * @return Term|null
+     * @return array|null
      */
     public function get_term( $id ) {
         return $this->repository->find( $id );
@@ -63,7 +64,7 @@ class TermService {
      *
      * @param string                                  $taxonomy One of Taxonomy's constants.
      * @param array{search?: string, parent_id?: int} $args     Filter args, already sanitized by the caller.
-     * @return Term[]
+     * @return array[]
      * @throws \InvalidArgumentException If $taxonomy isn't known.
      */
     public function list_terms( string $taxonomy, array $args = array() ): array {
@@ -75,18 +76,14 @@ class TermService {
     }
 
     /**
-     * Creates a new term and broadcasts `term_created`. Slug is derived
-     * from name (`sanitize_title()`, same as ProductService::create_product()
-     * does for Product::$slug) unless one was explicitly given, and
-     * de-duplicated within the taxonomy by appending `-2`/`-3`/etc - same
-     * "never silently overwrite an existing record by slug collision"
-     * rule Products' own slug handling follows.
+     * Creates a term and broadcasts `term_created`. The slug is made from the name (`sanitize_title()`) unless one is
+     * given, and gets `-2`, `-3`, ... while it is taken in the taxonomy, so no term is overwritten.
      *
      * @param array{taxonomy: string, name: string, slug?: string, parent_id?: int, description?: string, meta?: array<string, mixed>} $data Already-sanitized input.
-     * @return Term
+     * @return array
      * @throws \InvalidArgumentException If $data['taxonomy'] isn't known.
      */
-    public function create_term( array $data ): Term {
+    public function create_term( array $data ): array {
         if ( ! in_array( $data['taxonomy'], Taxonomy::all(), true ) ) {
             throw new \InvalidArgumentException( 'Unknown taxonomy.' );
         }
@@ -96,17 +93,16 @@ class TermService {
             ! empty( $data['slug'] ) ? $data['slug'] : sanitize_title( $data['name'] )
         );
 
-        $term = new Term(
-            null,
-            $data['taxonomy'],
-            $data['name'],
-            $slug,
-            isset( $data['parent_id'] ) ? $data['parent_id'] : null,
-            isset( $data['description'] ) ? $data['description'] : null,
-            isset( $data['meta'] ) ? $data['meta'] : array()
+        $term = $this->repository->insert(
+            array(
+                'taxonomy'    => $data['taxonomy'],
+                'name'        => $data['name'],
+                'slug'        => $slug,
+                'parent_id'   => isset( $data['parent_id'] ) ? $data['parent_id'] : null,
+                'description' => isset( $data['description'] ) ? $data['description'] : null,
+                'meta'        => isset( $data['meta'] ) ? $data['meta'] : array(),
+            )
         );
-
-        $term = $this->repository->insert( $term );
 
         $this->events->dispatch( 'term_created', array( 'term' => $term ) );
 
@@ -118,7 +114,7 @@ class TermService {
      *
      * @param int                                                                                      $id   Term id.
      * @param array{name?: string, slug?: string, parent_id?: int, description?: string, meta?: array} $data Already-sanitized partial update.
-     * @return Term|null Null if no term with this id exists.
+     * @return array|null Null if no term with this id exists.
      */
     public function update_term( $id, array $data ) {
         $term = $this->repository->find( $id );
@@ -127,15 +123,15 @@ class TermService {
             return null;
         }
 
-        if ( isset( $data['slug'] ) && $data['slug'] !== $term->slug ) {
-            $data['slug'] = $this->unique_slug( $term->taxonomy, $data['slug'], $id );
+        if ( isset( $data['slug'] ) && $data['slug'] !== $term['slug'] ) {
+            $data['slug'] = $this->unique_slug( $term['taxonomy'], $data['slug'], $id );
         }
 
-        $term->name        = isset( $data['name'] ) ? $data['name'] : $term->name;
-        $term->slug        = isset( $data['slug'] ) ? $data['slug'] : $term->slug;
-        $term->parent_id   = array_key_exists( 'parent_id', $data ) ? $data['parent_id'] : $term->parent_id;
-        $term->description = array_key_exists( 'description', $data ) ? $data['description'] : $term->description;
-        $term->meta        = isset( $data['meta'] ) ? $data['meta'] : $term->meta;
+        $term['name']        = isset( $data['name'] ) ? $data['name'] : $term['name'];
+        $term['slug']        = isset( $data['slug'] ) ? $data['slug'] : $term['slug'];
+        $term['parent_id']   = array_key_exists( 'parent_id', $data ) ? $data['parent_id'] : $term['parent_id'];
+        $term['description'] = array_key_exists( 'description', $data ) ? $data['description'] : $term['description'];
+        $term['meta']        = isset( $data['meta'] ) ? $data['meta'] : $term['meta'];
 
         $term = $this->repository->update( $term );
 
@@ -145,14 +141,8 @@ class TermService {
     }
 
     /**
-     * Deletes a term and broadcasts `term_deleted`. Does not touch any
-     * product that currently references this term's slug in its own
-     * `meta` bag - same "additive, never silently rewrite other records"
-     * posture the rest of this codebase takes; a product keeps
-     * whatever slug it had, which simply stops resolving to a real term
-     * (same class of harmless dangling reference `Modules::
-     * load_active_modules()`'s own stored-active-id cleanup already
-     * tolerates elsewhere in this codebase).
+     * Deletes a term and broadcasts `term_deleted`. Products that reference its slug in their meta keep it; it just no
+     * longer matches a term.
      *
      * @param int $id Term id.
      * @return bool True if a term was found and deleted.
@@ -176,10 +166,10 @@ class TermService {
     /**
      * Counts products referencing a term.
      *
-     * @param Term $term The term to count products for.
+     * @param array $term The term to count products for.
      * @return int
      */
-    public function count_products_for_term( Term $term ): int {
+    public function count_products_for_term( array $term ): int {
         return $this->repository->count_products_for_term( $term );
     }
 
@@ -198,7 +188,7 @@ class TermService {
         while ( true ) {
             $existing = $this->repository->find_by_slug( $taxonomy, $candidate );
 
-            if ( ! $existing || $existing->id === $exclude_id ) {
+            if ( ! $existing || $existing['id'] === $exclude_id ) {
                 return $candidate;
             }
 

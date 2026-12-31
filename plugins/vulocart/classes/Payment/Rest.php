@@ -29,6 +29,8 @@ class Rest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'payment';
@@ -81,11 +83,9 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Creates a payment intent against a cart - the step a real gateway's
-     * own storefront widget (`vulocart-pro`'s Stripe/PayPal/Razorpay
-     * modules) calls before the buyer finishes checkout, to get a
-     * `client_secret`/equivalent handle to confirm directly with that
-     * gateway's own JS SDK.
+     * Creates a payment intent against a cart: what a gateway's storefront widget (Stripe, PayPal, or one of
+     * vulocart-pro's gateways) calls before the buyer finishes checkout, to get a `client_secret` (or equivalent) to
+     * confirm with that gateway's JS SDK.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -256,12 +256,9 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Dispatches an inbound gateway webhook - public, see class docblock
-     * for why. Always replies 200 on a recognized-but-unlinked event
-     * (nothing this codebase needs to do yet) so the gateway doesn't
-     * retry a call it already delivered successfully; a genuinely
-     * unverifiable payload gets a 400 so the gateway's own dashboard
-     * flags it.
+     * Dispatches an inbound gateway webhook (public; the class docblock explains why). A recognized event that is not
+     * linked to anything still gets 200, so the gateway does not retry a call it delivered; a payload that does not
+     * verify gets 400, so the gateway's dashboard flags it.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error

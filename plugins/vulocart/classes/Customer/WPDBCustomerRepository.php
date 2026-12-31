@@ -15,10 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer WPDBCustomerRepository.
  *
- * The only class in this codebase that runs SQL against
- * `vulocart_customers` - same "one repository owns the raw SQL for its
- * own table" convention `Order\WPDBOrderRepository`
- * already establishes.
+ * The SQL for the customers table (`vulocart_customers`). A customer is a plain array (CustomerService's own docblock
+ * explains why) - this is the only class that builds it from a `$wpdb` row.
  *
  * @since 1.0.0
  */
@@ -35,23 +33,23 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Converts a raw row into a domain Customer object.
+     * Converts a raw row into a customer array.
      *
      * @param array<string, mixed> $row A raw row.
-     * @return Customer
+     * @return array
      */
-    private function hydrate( array $row ): Customer {
-        return new Customer(
-            (int) $row['id'],
-            $row['email'],
-            ! empty( $row['wp_user_id'] ) ? (int) $row['wp_user_id'] : null,
-            $row['name'],
-            $row['phone'],
-            (int) $row['total_orders'],
-            (float) $row['total_spent'],
-            $row['last_order_at'],
-            $row['created_at'],
-            $row['updated_at']
+    private function hydrate( array $row ): array {
+        return array(
+            'id'            => (int) $row['id'],
+            'email'         => $row['email'],
+            'wp_user_id'    => ! empty( $row['wp_user_id'] ) ? (int) $row['wp_user_id'] : null,
+            'name'          => $row['name'],
+            'phone'         => $row['phone'],
+            'total_orders'  => (int) $row['total_orders'],
+            'total_spent'   => (float) $row['total_spent'],
+            'last_order_at' => $row['last_order_at'],
+            'created_at'    => $row['created_at'],
+            'updated_at'    => $row['updated_at'],
         );
     }
 
@@ -59,9 +57,9 @@ class WPDBCustomerRepository {
      * Finds one customer by id.
      *
      * @param int $id Customer id.
-     * @return Customer|null
+     * @return array|null
      */
-    public function find( int $id ): ?Customer {
+    public function find( int $id ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -70,13 +68,12 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Finds one customer by their email - the durable identity key
-     * (Customer's own docblock).
+     * Finds one customer by email, the key customers are stored under.
      *
      * @param string $email A candidate email.
-     * @return Customer|null
+     * @return array|null
      */
-    public function find_by_email( string $email ): ?Customer {
+    public function find_by_email( string $email ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE email = %s", $email ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -91,13 +88,13 @@ class WPDBCustomerRepository {
      * @var array<string, string>
      */
     const VIEWS = array(
-        'new'          => 'created_at >= (NOW() - INTERVAL 30 DAY)',
-        'repeat'       => 'total_orders >= 2',
-        'high_value'   => 'total_spent >= %f',
-        'inactive'     => 'total_orders > 0 AND last_order_at < (NOW() - INTERVAL 90 DAY)',
+        'new'           => 'created_at >= (NOW() - INTERVAL 30 DAY)',
+        'repeat'        => 'total_orders >= 2',
+        'high_value'    => 'total_spent >= %f',
+        'inactive'      => 'total_orders > 0 AND last_order_at < (NOW() - INTERVAL 90 DAY)',
         'never_ordered' => 'total_orders = 0',
-        'registered'   => 'wp_user_id IS NOT NULL',
-        'guest'        => 'wp_user_id IS NULL',
+        'registered'    => 'wp_user_id IS NOT NULL',
+        'guest'         => 'wp_user_id IS NULL',
     );
 
     /**
@@ -105,7 +102,7 @@ class WPDBCustomerRepository {
      * Customers list screen.
      *
      * @param array{page?: int, per_page?: int, search?: string, view?: string} $args Pagination/filter args.
-     * @return array{data: Customer[], total: int}
+     * @return array{data: array[], total: int}
      */
     public function paginate( array $args = array() ): array {
         global $wpdb;
@@ -139,10 +136,8 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Every column a `$criteria` entry (below) is allowed to filter on -
-     * a deliberate allowlist, not "whatever field name a caller passes,"
-     * since `find_matching()`'s own `$field` ultimately becomes a raw SQL
-     * identifier (can't be parameterized the way a value can).
+     * The columns find_matching() may filter on: an allowlist, because the field name goes into the SQL as an
+     * identifier, which cannot be a placeholder.
      *
      * @var string[]
      */
@@ -156,20 +151,13 @@ class WPDBCustomerRepository {
     const CRITERIA_OPERATORS = array( '>', '>=', '<', '<=', '=' );
 
     /**
-     * Counts (or, when `$args['data'] = true`, fetches) every customer
-     * matching a small set of AND-combined criteria - the query engine
-     * behind `vulocart-pro`'s own Segments feature ("spent over $500",
-     * "3+ orders", "hasn't ordered since a date"). Deliberately generic
-     * (lives here, on Free's own repository, rather than Pro reaching
-     * into this table with raw SQL of its own) since computing "which of
-     * my own customers match a simple rule" is squarely this repository's
-     * own job, not a cross-plugin boundary violation for Pro to work
-     * around - Pro's `SegmentUtil` calls `CustomerService::find_matching()`,
-     * never this table directly.
+     * Counts or fetches the customers matching every entry of `$criteria`: the query behind Pro's customer segments
+     * ("spent over $500", "3+ orders", "no order since a date"). An entry with an unknown field or operator is skipped,
+     * so a mistyped segment matches more customers instead of failing.
      *
-     * @param array<int, array{field: string, operator: string, value: mixed}> $criteria Each entry AND-combined; unknown fields/operators are silently skipped, not errors - a merchant-typo'd segment definition should degrade to "matches everyone," not 500.
-     * @param bool $only_count Whether to return just the count (segment "member count" display) or the full row set (segment "view members" list).
-     * @return array{data: Customer[], total: int}
+     * @param array<int, array{field: string, operator: string, value: mixed}> $criteria Each entry AND-combined.
+     * @param bool                                                             $only_count Return only the count, without the rows.
+     * @return array{data: array[], total: int}
      */
     public function find_matching( array $criteria, bool $only_count = false ): array {
         global $wpdb;
@@ -212,22 +200,22 @@ class WPDBCustomerRepository {
     /**
      * Persists a new customer.
      *
-     * @param Customer $customer A customer with `$id === null`.
-     * @return Customer The same customer, with `$id`/timestamps populated.
+     * @param array $customer A customer with `id` === null.
+     * @return array The same customer, with `id`/timestamps populated.
      */
-    public function insert( Customer $customer ): Customer {
+    public function insert( array $customer ): array {
         global $wpdb;
 
         $wpdb->insert(
             $this->get_table(),
             array(
-                'email'         => $customer->email,
-                'wp_user_id'    => $customer->wp_user_id,
-                'name'          => $customer->name,
-                'phone'         => $customer->phone,
-                'total_orders'  => $customer->total_orders,
-                'total_spent'   => $customer->total_spent,
-                'last_order_at' => $customer->last_order_at,
+                'email'         => $customer['email'],
+                'wp_user_id'    => $customer['wp_user_id'],
+                'name'          => $customer['name'],
+                'phone'         => $customer['phone'],
+                'total_orders'  => $customer['total_orders'],
+                'total_spent'   => $customer['total_spent'],
+                'last_order_at' => $customer['last_order_at'],
             )
         );
 
@@ -237,26 +225,26 @@ class WPDBCustomerRepository {
     /**
      * Persists changes to an existing customer.
      *
-     * @param Customer $customer A customer with a non-null `$id`.
-     * @return Customer The same customer, freshly re-read from storage.
+     * @param array $customer A customer with a non-null `id`.
+     * @return array The same customer, freshly re-read from storage.
      */
-    public function update( Customer $customer ): Customer {
+    public function update( array $customer ): array {
         global $wpdb;
 
         $wpdb->update(
             $this->get_table(),
             array(
-                'wp_user_id'    => $customer->wp_user_id,
-                'name'          => $customer->name,
-                'phone'         => $customer->phone,
-                'total_orders'  => $customer->total_orders,
-                'total_spent'   => $customer->total_spent,
-                'last_order_at' => $customer->last_order_at,
+                'wp_user_id'    => $customer['wp_user_id'],
+                'name'          => $customer['name'],
+                'phone'         => $customer['phone'],
+                'total_orders'  => $customer['total_orders'],
+                'total_spent'   => $customer['total_spent'],
+                'last_order_at' => $customer['last_order_at'],
             ),
-            array( 'id' => $customer->id )
+            array( 'id' => $customer['id'] )
         );
 
-        return $this->find( $customer->id );
+        return $this->find( $customer['id'] );
     }
 
     /**

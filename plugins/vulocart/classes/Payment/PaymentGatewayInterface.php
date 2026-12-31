@@ -45,19 +45,17 @@ interface PaymentGatewayInterface {
     public function get_label(): string;
 
     /**
-     * Whether this gateway has everything it needs to run right now
-     * (required settings saved, feature toggle on). `GatewayRegistry`
-     * only ever offers configured gateways to the storefront -
-     * unconfigured ones stay invisible rather than erroring at checkout.
+     * Whether this gateway has everything it needs to run now (required settings saved, its toggle on).
+     * `GatewayRegistry` only offers configured gateways to the storefront, so an unconfigured one stays hidden rather
+     * than failing at checkout.
      *
      * @return bool
      */
     public function is_configured(): bool;
 
     /**
-     * Whether this gateway can charge a previously-saved payment method
-     * off-session - gates whether the Subscriptions module (`vulocart-
-     * pro`) offers this gateway on a recurring plan.
+     * Whether this gateway can charge a saved payment method off-session, which decides whether vulocart-pro's
+     * recurring billing offers it on a recurring plan.
      *
      * @return bool
      */
@@ -80,10 +78,8 @@ interface PaymentGatewayInterface {
     public function supports_partial_refund(): bool;
 
     /**
-     * Authorizes a payment - and, when `$context->capture_immediately`
-     * is true (the common case), captures it in the same call. See class
-     * docblock for how this also stands in as "create/confirm a payment
-     * intent."
+     * Authorizes a payment and, when `$context->capture_immediately` is true (the common case), captures it in the same
+     * call. The class docblock explains how this also stands in for "create or confirm a payment intent".
      *
      * @param PaymentContext $context What to charge and how.
      * @return PaymentResult
@@ -93,9 +89,9 @@ interface PaymentGatewayInterface {
     /**
      * Captures a previously-authorized payment, in full or in part.
      *
-     * @param string          $gateway_transaction_id The gateway's own reference, from a prior `authorize()` result.
-     * @param float|null      $amount                  Amount to capture; null = capture the full remaining authorized amount.
-     * @param PaymentContext  $context                 The same context shape `authorize()` takes, for gateways that need it (currency, metadata).
+     * @param string         $gateway_transaction_id The gateway's own reference, from a prior `authorize()` result.
+     * @param float|null     $amount                  Amount to capture; null = capture the full remaining authorized amount.
+     * @param PaymentContext $context                 The same context shape `authorize()` takes, for gateways that need it (currency, metadata).
      * @return PaymentResult
      */
     public function capture( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult;
@@ -103,9 +99,9 @@ interface PaymentGatewayInterface {
     /**
      * Refunds a previously-captured payment, in full or in part.
      *
-     * @param string          $gateway_transaction_id The gateway's own reference.
-     * @param float|null      $amount                  Amount to refund; null = refund the full remaining captured amount.
-     * @param PaymentContext  $context                 Same shape `authorize()` takes.
+     * @param string         $gateway_transaction_id The gateway's own reference.
+     * @param float|null     $amount                  Amount to refund; null = refund the full remaining captured amount.
+     * @param PaymentContext $context                 Same shape `authorize()` takes.
      * @return PaymentResult
      */
     public function refund( string $gateway_transaction_id, $amount, PaymentContext $context ): PaymentResult;
@@ -113,18 +109,16 @@ interface PaymentGatewayInterface {
     /**
      * Voids an authorized-but-not-yet-captured payment.
      *
-     * @param string          $gateway_transaction_id The gateway's own reference.
-     * @param PaymentContext  $context                 Same shape `authorize()` takes.
+     * @param string         $gateway_transaction_id The gateway's own reference.
+     * @param PaymentContext $context                 Same shape `authorize()` takes.
      * @return PaymentResult
      */
     public function cancel( string $gateway_transaction_id, PaymentContext $context ): PaymentResult;
 
     /**
-     * Handles an inbound webhook call from this gateway - verifies the
-     * request's own signature (never trusts an unsigned payload) and
-     * returns the resulting `PaymentResult` so `PaymentService` can
-     * reconcile its transaction ledger and, when the transaction is
-     * already linked to an order, that order's own payment state.
+     * Handles an inbound webhook from this gateway: verifies the request's signature (never trusting an unsigned
+     * payload) and returns the resulting `PaymentResult`, so `PaymentService` can update its ledger and, when the
+     * transaction is linked to an order, that order's payment state.
      *
      * @param \WP_REST_Request $request The raw inbound webhook request.
      * @return PaymentResult A failed() result (with no ledger side effects) when the payload doesn't verify.

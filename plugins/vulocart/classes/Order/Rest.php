@@ -33,6 +33,8 @@ class Rest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'orders';
@@ -77,25 +79,23 @@ class Rest extends \WP_REST_Controller {
      */
     private function format_order_item_for_response( OrderItem $item ): array {
         return array(
-            'id'          => $item->id,
+            'id'         => $item->id,
             'product_id' => $item->product_id,
-            'title'       => $item->title,
-            'quantity'    => $item->quantity,
-            'unit_price'  => $item->unit_price,
-            'currency'    => $item->currency,
-            'subtotal'    => round( $item->unit_price * $item->quantity, 2 ),
-            'price'       => PriceCatalog::line_price( $item->meta ),
-            'details'     => \VuloCart\Cart\Rest::line_details( $item->meta ),
+            'title'      => $item->title,
+            'quantity'   => $item->quantity,
+            'unit_price' => $item->unit_price,
+            'currency'   => $item->currency,
+            'subtotal'   => round( $item->unit_price * $item->quantity, 2 ),
+            'price'      => PriceCatalog::line_price( $item->meta ),
+            'details'    => \VuloCart\Cart\Rest::line_details( $item->meta ),
         );
     }
 
     /**
-     * Converts a domain Order into the REST response shape. `access_token`
-     * is included for the buyer right after checkout (create_item()) and on
-     * the admin's single-order responses (prepare_admin_order()), never in
-     * the admin order list or the guest lookup. `item_count` is
-     * the sum of every line item's quantity - the admin grid's "Items"
-     * column (OrdersList.tsx).
+     * Converts an Order into the REST response shape. `access_token` is included for the buyer right after checkout
+     * (create_item()) and on the admin's single-order responses (prepare_admin_order()), never in the admin order list
+     * or the guest lookup. `item_count` is the sum of the lines' quantities, the orders list's "Items" column
+     * (OrdersList.tsx).
      *
      * @param OrderEntity $order          Order to convert to a REST response shape.
      * @param bool        $include_token Whether to include access_token (only true right after creation).
@@ -103,51 +103,51 @@ class Rest extends \WP_REST_Controller {
      */
     private function prepare_order_for_response( OrderEntity $order, bool $include_token = false ): array {
         $response = array(
-            'id'                 => $order->id,
-            'order_number'       => $order->order_number,
-            'customer_email'     => $order->customer_email,
-            'customer_name'      => $order->customer_name,
-            'customer_phone'     => $order->customer_phone,
-            'customer_user_id'   => $order->customer_user_id,
-            'payment_status'     => $order->payment_status,
-            'fulfillment_status' => $order->fulfillment_status,
-            'refunded_amount'    => $order->refunded_amount,
-            'currency'           => $order->currency,
+            'id'                     => $order->id,
+            'order_number'           => $order->order_number,
+            'customer_email'         => $order->customer_email,
+            'customer_name'          => $order->customer_name,
+            'customer_phone'         => $order->customer_phone,
+            'customer_user_id'       => $order->customer_user_id,
+            'payment_status'         => $order->payment_status,
+            'fulfillment_status'     => $order->fulfillment_status,
+            'refunded_amount'        => $order->refunded_amount,
+            'currency'               => $order->currency,
             // One unit of the store currency in the order's; 1 when they are the same.
-            'exchange_rate'      => $order->exchange_rate,
-            'store_currency'     => \VuloCart\Currency::code(),
-            'store_total'        => $order->in_store_currency( (float) $order->total ),
-            'subtotal'           => $order->subtotal,
-            'shipping_method'    => $order->shipping_method,
+            'exchange_rate'          => $order->exchange_rate,
+            'store_currency'         => \VuloCart\Currency::code(),
+            'store_total'            => $order->in_store_currency( (float) $order->total ),
+            'subtotal'               => $order->subtotal,
+            'shipping_method'        => $order->shipping_method,
             // Its name, to show to people.
-            'shipping_label'     => $order->shipping_label(),
-            'shipping_cost'      => $order->shipping_cost,
-            'tax_amount'         => $order->tax_amount,
-            'payment_method'     => $order->payment_method,
+            'shipping_label'         => $order->shipping_label(),
+            'shipping_cost'          => $order->shipping_cost,
+            'tax_amount'             => $order->tax_amount,
+            'payment_method'         => $order->payment_method,
             'gateway_transaction_id' => $order->gateway_transaction_id,
-            'authorized_amount'  => $order->authorized_amount,
-            'captured_amount'    => $order->captured_amount,
-            'total'              => $order->total,
-            'billing_address'    => $order->billing_address,
-            'shipping_address'   => $order->shipping_address,
-            'item_count'         => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
-            'items'              => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
-            'discount_total'     => \VuloCart\Order\OrderCharges::discount( $order ),
+            'authorized_amount'      => $order->authorized_amount,
+            'captured_amount'        => $order->captured_amount,
+            'total'                  => $order->total,
+            'billing_address'        => $order->billing_address,
+            'shipping_address'       => $order->shipping_address,
+            'item_count'             => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
+            'items'                  => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
+            'discount_total'         => \VuloCart\Order\OrderCharges::discount( $order ),
             // Charged besides products, shipping and tax, e.g. a refundable deposit.
-            'charges'            => \VuloCart\Order\OrderCharges::of_order( $order ),
+            'charges'                => \VuloCart\Order\OrderCharges::of_order( $order ),
             // The coupon codes the order used and what each took off (Marketing module). `coupon` is the first, or null.
-            'coupons'            => \VuloCart\Marketing\Discounts::order_coupons( $order->meta ),
-            'coupon'             => \VuloCart\Marketing\Discounts::order_coupons( $order->meta )[0] ?? null,
-            'payment_requests'   => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
-            'tags'               => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
+            'coupons'                => \VuloCart\Marketing\Discounts::order_coupons( $order->meta ),
+            'coupon'                 => \VuloCart\Marketing\Discounts::order_coupons( $order->meta )[0] ?? null,
+            'payment_requests'       => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
+            'tags'                   => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
             // An order copied from another store (classes/Migration/): where from, and its number there.
-            'migrated_from'      => isset( $order->meta['migrated_from'] ) ? array(
+            'migrated_from'          => isset( $order->meta['migrated_from'] ) ? array(
                 'source'       => (string) $order->meta['migrated_from'],
                 'order_number' => (string) ( $order->meta[ $order->meta['migrated_from'] . '_order_number' ] ?? '' ),
             ) : null,
-            'customer'           => $this->customer_summary( $order ),
-            'created_at'         => $order->created_at,
-            'updated_at'         => $order->updated_at,
+            'customer'               => $this->customer_summary( $order ),
+            'created_at'             => $order->created_at,
+            'updated_at'             => $order->updated_at,
         );
 
         if ( $include_token ) {
@@ -176,10 +176,9 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Lists orders, paginated - admin only. Also returns per-
-     * fulfillment-status counts as response headers (`X-WP-Count-{status}`)
-     * so the admin grid can render real "saved view" tab counts (TableCard's
-     * `categoryCounts`, OrdersList.tsx) without a second request.
+     * Lists orders, paginated (admin only). The per-fulfillment-status counts come back as `X-WP-Count-{status}`
+     * headers, so the orders list can show its status tab counts (`categoryCounts`, OrdersList.tsx) without a second
+     * request.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response
@@ -267,15 +266,11 @@ class Rest extends \WP_REST_Controller {
     }
 
     /**
-     * Creates an order from a cart. Public - see class docblock.
+     * Creates an order from a cart. Public, see the class docblock.
      *
-     * Gated on the Checkout tab's `guest_checkout_enabled` setting: when
-     * disabled, a request from a visitor with no active WordPress session
-     * is rejected rather than silently placing a guest order - the same
-     * enforcement `src/blocks/checkout/Checkout.tsx` also applies
-     * client-side (hiding the "Place Order" button), duplicated here since
-     * a client-side-only check is not real enforcement (a direct API call
-     * would bypass it).
+     * With the Checkout tab's `guest_checkout_enabled` off, a visitor who is not signed in is refused rather than given
+     * a guest order. src/blocks/checkout/Checkout.tsx hides "Place order" in that case too, but only the server check
+     * stops a direct API call.
      *
      * @param \WP_REST_Request $request Full request object.
      * @return \WP_REST_Response|\WP_Error
@@ -306,10 +301,8 @@ class Rest extends \WP_REST_Controller {
         $customer_phone = $request->get_param( 'customer_phone' ) ? sanitize_text_field( (string) $request->get_param( 'customer_phone' ) ) : null;
         $user_id        = get_current_user_id();
 
-        // Checkout tab's `checkout_phone` set to `required` - same "client hint,
-        // server re-check" pattern `guest_checkout_enabled` above already
-        // uses, so a direct API call can't skip a field the wizard's own
-        // Customer step marks required.
+        // The Checkout tab's `checkout_phone` set to `required`: checked again here, like `guest_checkout_enabled`
+        // above, so a direct API call cannot skip a field the Customer step requires.
         if ( 'required' === $settings['checkout_phone'] && ! $customer_phone ) {
             return new \WP_Error(
                 'vulocart_missing_phone_number',
@@ -318,8 +311,7 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
-        // The Address module's own check, before the order: a wrong address is refused instead of half an order. The
-        // checkout works without that module.
+        // Addresses are checked before the order is written: a wrong one is refused instead of half an order.
         $address_service = VuloCart()->address_service ?? null;
 
         $billing_address_param  = $request->get_param( 'billing_address' );
@@ -400,7 +392,7 @@ class Rest extends \WP_REST_Controller {
             try {
                 VuloCart()->customer_service->remember_phone( $user_id, $customer_phone );
             } catch ( \Exception $e ) {
-                // Customer module not active - nothing to remember into.
+                // Remembering the phone number is a convenience; it must not fail the order.
                 unset( $e );
             }
         }
@@ -434,7 +426,7 @@ class Rest extends \WP_REST_Controller {
 
             $sanitized_items[] = array(
                 'product_id' => absint( $item['product_id'] ),
-                'quantity'    => isset( $item['quantity'] ) ? absint( $item['quantity'] ) : 1,
+                'quantity'   => isset( $item['quantity'] ) ? absint( $item['quantity'] ) : 1,
             );
         }
 
@@ -525,7 +517,7 @@ class Rest extends \WP_REST_Controller {
 
     /**
      * The order's customer as the order screen needs it - account type and lifetime numbers - or null when no
-     * customer record exists for the order's email (the Customer module is off, or a guest never checked out).
+     * customer record exists for the order's email (the order has no email, or its customer was deleted).
      *
      * @param OrderEntity $order The order.
      * @return array<string, mixed>|null
@@ -546,12 +538,12 @@ class Rest extends \WP_REST_Controller {
         }
 
         return array(
-            'id'            => $customer->id,
-            'is_registered' => ! empty( $customer->wp_user_id ),
-            'total_orders'  => $customer->total_orders,
-            'total_spent'   => $customer->total_spent,
-            'last_order_at' => $customer->last_order_at,
-            'since'         => $customer->created_at,
+            'id'            => $customer['id'],
+            'is_registered' => ! empty( $customer['wp_user_id'] ),
+            'total_orders'  => $customer['total_orders'],
+            'total_spent'   => $customer['total_spent'],
+            'last_order_at' => $customer['last_order_at'],
+            'since'         => $customer['created_at'],
         );
     }
 
@@ -614,7 +606,7 @@ class Rest extends \WP_REST_Controller {
         try {
             $transactions = VuloCart()->payment_service->get_transaction_history( $id );
         } catch ( \Exception $exception ) {
-            $transactions = array(); // The Payment module is off - there is no ledger to read.
+            $transactions = array(); // Without the ledger the timeline just shows no payments.
         }
 
         foreach ( $transactions as $transaction ) {

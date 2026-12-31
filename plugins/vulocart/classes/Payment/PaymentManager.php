@@ -10,11 +10,11 @@ namespace VuloCart\Payment;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Payment, part of the store core (not a module): the payment framework and the built-in offline gateways.
+ * Payment, part of the store core (not a module): the payment framework and the built-in gateways.
  *
  * Owns the `vulocart_payment_transactions` ledger, registers the offline gateways (manual, bank transfer, cash on
- * delivery) on the `vulocart_payment_gateways` filter, and creates the payment service that charges, captures, voids and
- * refunds through them. Online gateways (Stripe, PayPal, Razorpay in vulocart-pro) add themselves to the same filter.
+ * delivery) and Stripe and PayPal on the `vulocart_payment_gateways` filter, and creates the payment service that
+ * charges, captures, voids and refunds through them. vulocart-pro's gateways add themselves to the same filter.
  *
  * @since 1.0.0
  */
@@ -22,7 +22,7 @@ class PaymentManager {
 
     /**
      * Creates the payment service (`VuloCart()->payment_service`), registers the payment routes, the Payment
-     * checkout step and the offline gateways.
+     * checkout step and the gateways.
      */
     public function __construct() {
         $ledger   = new WPDBTransactionLedger();
@@ -46,7 +46,7 @@ class PaymentManager {
 
     /**
      * Registers Stripe and PayPal, for one-time payments. A gateway registered later with the same id replaces one
-     * of these (VuloCart Pro's Stripe module does, to keep cards for subscription renewals).
+     * of these (VuloCart Pro's Stripe gateway does, to keep cards for subscription renewals).
      *
      * @param array<int, PaymentGatewayInterface> $gateways Already-registered gateways.
      * @return array<int, PaymentGatewayInterface>
@@ -73,7 +73,7 @@ class PaymentManager {
     }
 
     /**
-     * Registers its own checkout step - see Customer/CustomerManager.php's own
+     * Registers its own checkout step - see Customer/CustomerService.php's own
      * docblock on register_checkout_step() for what this mechanism is.
      *
      * @param array<int, array<string, mixed>> $steps Already-registered step descriptors.

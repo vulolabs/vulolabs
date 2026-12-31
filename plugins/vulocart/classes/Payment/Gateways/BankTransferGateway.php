@@ -12,14 +12,11 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Payment BankTransferGateway.
  *
- * Distinct from ManualGateway even though both are offline: a bank
- * transfer always starts `AUTHORIZED` (never immediately `CAPTURED`,
- * regardless of the Payments tab's `default_payment_status`) since real
- * money hasn't moved yet - a merchant has to actually see the transfer
- * land before marking the order paid (Order\Rest's existing
- * payment-status route), so defaulting to "paid" here would be actively
- * misleading. The bank details and `bank_transfer_instructions` from Settings → Payments are shown to the buyer on the
- * thank-you page and in the order email (order_section()), and with an unpaid order in their account.
+ * Unlike ManualGateway, a bank transfer always starts `AUTHORIZED`, never `CAPTURED`, whatever the Payments tab's
+ * `default_payment_status` says: no money has moved yet, and the merchant marks the order paid once the transfer lands
+ * (Order\Rest's payment-status route). The bank details and `bank_transfer_instructions` from Settings → Payments are
+ * shown to the buyer on the thank-you page and in the order email (order_section()), and with an unpaid order in their
+ * account.
  *
  * @since 1.0.0
  */

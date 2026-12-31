@@ -28,6 +28,8 @@ class Rest extends \WP_REST_Controller {
     use Routes;
 
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'customers';
@@ -95,7 +97,7 @@ class Rest extends \WP_REST_Controller {
      * Finds-or-creates the logged-in requester's own customer record -
      * every `/customer/me/*` self-service route resolves through this.
      *
-     * @return \VuloCart\Customer\Customer
+     * @return array
      */
     private function resolve_my_customer() {
         $user = wp_get_current_user();
@@ -112,9 +114,9 @@ class Rest extends \WP_REST_Controller {
     public function get_my_addresses( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
         $customer = $this->resolve_my_customer();
 
-        VuloCart()->customer_service->import_order_addresses( wp_get_current_user(), (int) $customer->id );
+        VuloCart()->customer_service->import_order_addresses( wp_get_current_user(), (int) $customer['id'] );
 
-        return rest_ensure_response( VuloCart()->customer_service->list_addresses( (int) $customer->id ) );
+        return rest_ensure_response( VuloCart()->customer_service->list_addresses( (int) $customer['id'] ) );
     }
 
     /**
@@ -131,7 +133,7 @@ class Rest extends \WP_REST_Controller {
             if ( null !== $request->get_param( $field ) ) {
                 $data[ $field ] = sanitize_text_field( (string) $request->get_param( $field ) );
             }
-		}
+        }
 
         if ( null !== $request->get_param( 'is_default_billing' ) ) {
             $data['is_default_billing'] = $request->get_param( 'is_default_billing' ) ? 1 : 0;
@@ -177,7 +179,7 @@ class Rest extends \WP_REST_Controller {
      * @return string Empty when it is not theirs.
      */
     private function saved_country( int $address_id ): string {
-        foreach ( VuloCart()->customer_service->list_addresses( $this->resolve_my_customer()->id ) as $address ) {
+        foreach ( VuloCart()->customer_service->list_addresses( $this->resolve_my_customer()['id'] ) as $address ) {
             if ( (int) $address['id'] === $address_id ) {
                 return (string) $address['country'];
             }
@@ -200,7 +202,7 @@ class Rest extends \WP_REST_Controller {
             return $invalid;
         }
 
-        $address = VuloCart()->customer_service->add_address( $this->resolve_my_customer()->id, $data );
+        $address = VuloCart()->customer_service->add_address( $this->resolve_my_customer()['id'], $data );
 
         $response = rest_ensure_response( $address );
         $response->set_status( 201 );
@@ -224,7 +226,7 @@ class Rest extends \WP_REST_Controller {
 
         $address = VuloCart()->customer_service->update_address(
             absint( $request->get_param( 'address_id' ) ),
-            $this->resolve_my_customer()->id,
+            $this->resolve_my_customer()['id'],
             $data
         );
 
@@ -242,29 +244,29 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function delete_my_address( $request ) {
-        $deleted = VuloCart()->customer_service->delete_address( absint( $request->get_param( 'address_id' ) ), $this->resolve_my_customer()->id );
+        $deleted = VuloCart()->customer_service->delete_address( absint( $request->get_param( 'address_id' ) ), $this->resolve_my_customer()['id'] );
 
         return rest_ensure_response( array( 'deleted' => $deleted ) );
     }
 
     /**
-     * Converts a domain Customer into the REST response shape, with its
+     * Converts a customer array into the REST response shape, with its
      * own lifetime analytics merged in.
      *
-     * @param \VuloCart\Customer\Customer $customer A customer entity.
+     * @param array $customer A customer.
      * @return array<string, mixed>
      */
     private function prepare_for_response( $customer ): array {
         return array(
-            'id'            => $customer->id,
-            'email'         => $customer->email,
-            'wp_user_id'    => $customer->wp_user_id,
-            'name'          => $customer->name,
-            'phone'         => $customer->phone,
-            'total_orders'  => $customer->total_orders,
-            'total_spent'   => $customer->total_spent,
-            'last_order_at' => $customer->last_order_at,
-            'created_at'    => $customer->created_at,
+            'id'            => $customer['id'],
+            'email'         => $customer['email'],
+            'wp_user_id'    => $customer['wp_user_id'],
+            'name'          => $customer['name'],
+            'phone'         => $customer['phone'],
+            'total_orders'  => $customer['total_orders'],
+            'total_spent'   => $customer['total_spent'],
+            'last_order_at' => $customer['last_order_at'],
+            'created_at'    => $customer['created_at'],
             'analytics'     => VuloCart()->customer_service->get_analytics( $customer ),
         );
     }
@@ -382,7 +384,7 @@ class Rest extends \WP_REST_Controller {
         $page     = Paged::page( $request );
         $per_page = Paged::size( $request );
 
-        $result = VuloCart()->customer_service->get_order_history( $customer->email, $page, $per_page );
+        $result = VuloCart()->customer_service->get_order_history( $customer['email'], $page, $per_page );
 
         return rest_ensure_response( $result['data'] );
     }

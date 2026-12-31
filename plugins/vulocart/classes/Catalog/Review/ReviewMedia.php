@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Review;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -89,13 +89,13 @@ class ReviewMedia {
     /**
      * The media of a review, for the storefront and the admin: `{ id, type, url, thumb }`, leaving out deleted files.
      *
-     * @param Review $review The review.
+     * @param array $review The review.
      * @return array<int, array{id: int, type: string, url: string, thumb: string}>
      */
-    public static function of_review( Review $review ): array {
+    public static function of_review( array $review ): array {
         $media = array();
 
-        foreach ( (array) $review->media as $id ) {
+        foreach ( (array) $review['media'] as $id ) {
             $url = wp_get_attachment_url( (int) $id );
 
             if ( ! $url ) {

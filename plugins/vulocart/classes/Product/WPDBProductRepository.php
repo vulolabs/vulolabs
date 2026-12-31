@@ -15,14 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBProductRepository.
  *
- * The only class in this codebase that runs SQL against
- * `vulocart_products`, bound in VuloCart::init_classes() (via
- * ServiceContainer, so the storage engine can be swapped without touching
- * ProductService). Every query goes through
- * `$wpdb->prepare()` (database.md); a static in-request cache-by-id
- * follows the same pattern `database.md` already documents (Store.php's
- * cache), so repeated find() calls for the same id within one request
- * don't re-query.
+ * The SQL for the products table (`vulocart_products`). VuloCart::init_classes() registers it in the service container.
+ * Products found by find() are cached for the request, so the same id is read once.
  *
  * @since 1.0.0
  */
@@ -83,14 +77,14 @@ class WPDBProductRepository {
 
         return array(
             'published_at' => $product->published_at,
-            'type'     => $product->type,
-            'title'    => $product->title,
-            'slug'     => $product->slug,
-            'sku'      => $product->sku,
-            'status'   => $product->status,
-            'price'    => $product->price,
-            'currency' => $product->currency,
-            'meta'     => wp_json_encode( $product->meta ),
+            'type'         => $product->type,
+            'title'        => $product->title,
+            'slug'         => $product->slug,
+            'sku'          => $product->sku,
+            'status'       => $product->status,
+            'price'        => $product->price,
+            'currency'     => $product->currency,
+            'meta'         => wp_json_encode( $product->meta ),
         );
     }
 
@@ -169,15 +163,8 @@ class WPDBProductRepository {
             $where_values[]  = $like;
         }
 
-        // Product<->category is a slug reference inside the `meta` JSON
-        // bag, not a join table (WPDBTermRepository::
-        // count_products_for_term()'s own docblock explains the
-        // tradeoff), so filtering by category is a LIKE over that JSON
-        // text rather than a real join/index. Good enough for the
-        // "filter this list" use case at admin-catalog scale; a slug
-        // that happens to be a substring of another slug (e.g.
-        // "electronics" inside "electronics-2") can over-match - a known,
-        // documented limitation, not a silent bug.
+        // Categories are slugs in the `meta` JSON (no join table, see WPDBTermRepository), so this is a LIKE on the
+        // quoted slug. It also matches another meta value that is the same string, such as a tag with the same slug.
         if ( ! empty( $args['category'] ) ) {
             $where_clauses[] = 'meta LIKE %s';
             $where_values[]  = '%"' . $wpdb->esc_like( (string) $args['category'] ) . '"%';
@@ -216,7 +203,7 @@ class WPDBProductRepository {
         }
 
         // Whitelisted sort (never interpolates caller input): the storefront's sort control; the admin list keeps newest first.
-        $order_by = array(
+        $order_by  = array(
             'newest'     => 'id DESC',
             'oldest'     => 'id ASC',
             'title'      => 'title ASC',
@@ -305,10 +292,7 @@ class WPDBProductRepository {
     }
 
     /**
-     * Counts products in each ProductType bucket, in one query - backs the
-     * Products menu's "Product Types" reference page
-     * (`src/pages/ProductTypes/`), same pattern Order's own
-     * `count_by_fulfillment_status()` establishes.
+     * Counts the products of each ProductType in one query, for the Product Types page (`src/pages/ProductTypes/`).
      *
      * @return array<string, int> Type value => count.
      */

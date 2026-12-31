@@ -102,10 +102,8 @@ class Settings extends \WP_REST_Controller {
     public function update_item( $request ) {
         $fields = $request->get_param( 'setting' );
 
-        // Fall back to treating the whole body as the field set when no
-        // `setting` wrapper is present (a direct API call rather than
-        // InputRenderer's own auto-save) - still merged, never a
-        // wholesale replace either way.
+        // Without a `setting` wrapper (a direct API call rather than zyra's InputRenderer auto-save) the whole body is
+        // the field set. Either way it is merged, never a replacement.
         if ( ! is_array( $fields ) ) {
             $fields = $request->get_json_params();
         }
@@ -147,16 +145,9 @@ class Settings extends \WP_REST_Controller {
     }
 
     /**
-     * Sanitizes one posted field value, array-aware.
-     *
-     * `type: 'checkbox', look: 'toggle'` fields (src/components/Settings/*.ts) post an
-     * array (zyra's MultiCheckboxInput - the selected option's own value
-     * when on, `[]` when off; Utill::SETTINGS_DEFAULTS' docblock explains
-     * why this isn't a literal bool). Casting an array straight to string
-     * (the previous, scalar-only version of this method) silently
-     * corrupted every toggle field into the literal string `"Array"` on
-     * first save - caught live via a real save/reload round trip on the
-     * Email/MCP tabs.
+     * Sanitizes one posted field value, arrays included. A `type: 'checkbox', look: 'toggle'` field
+     * (src/components/Settings/*.ts) posts an array (zyra's MultiCheckboxInput: the option's value when on, `[]` when
+     * off; see Utill::SETTINGS_DEFAULTS), which a plain string cast would turn into `"Array"`.
      *
      * @param mixed $value Raw posted value for one field.
      * @return string|string[]

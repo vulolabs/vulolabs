@@ -8,7 +8,7 @@
 namespace VuloCart\Migration;
 
 use VuloCart\Product\PriceCatalog;
-use VuloCart\Catalog\Taxonomy;
+use VuloCart\Catalog\Term\Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -140,13 +140,8 @@ class EddMigrator extends AbstractMigrator {
 			$steps['coupons'] = __( 'Discount codes', 'vulocart' );
 		}
 
-		if ( $modules->is_active( 'customer' ) ) {
-			$steps['customers'] = __( 'Customers', 'vulocart' );
-		}
-
-		if ( $modules->is_active( 'order' ) ) {
-			$steps['orders'] = __( 'Orders', 'vulocart' );
-		}
+		$steps['customers'] = __( 'Customers', 'vulocart' );
+		$steps['orders']    = __( 'Orders', 'vulocart' );
 
 		return $steps;
 	}

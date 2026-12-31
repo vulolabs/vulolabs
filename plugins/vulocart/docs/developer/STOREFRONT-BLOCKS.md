@@ -47,7 +47,7 @@ What a shopper sees. There are two sets of blocks.
 | `vulocart/product-specs` | Details, specifications or shipping and returns as a card |
 | `vulocart/product-faqs` | Questions and answers |
 | `vulocart/product-rating` | Average stars and review count (card or product page); empty until a review is approved |
-| `vulocart/product-reviews` | Rating breakdown, latest approved reviews and the review form. Needs the Product Reviews module; the form, shown only to a signed-in shopper (a log-in link otherwise), posts to `POST /reviews` as multipart with the REST nonce (photos and videos as `media[]`, `Catalog\ReviewMedia`; honeypot field `website`, five reviews an hour per address) and a new review stays `pending` until approved |
+| `vulocart/product-reviews` | Rating breakdown, latest approved reviews and the review form. Needs the Product Reviews module; the form, shown only to a signed-in shopper (a log-in link otherwise), posts to `POST /reviews` as multipart with the REST nonce (photos and videos as `media[]`, `Catalog\Review\ReviewMedia`; honeypot field `website`, five reviews an hour per address) and a new review stays `pending` until approved |
 | `vulocart/product-related` | Other products: the ones picked on the product screen, then the same category, then (option) the newest. Attributes `heading`, `count`, `columns`, `fallback` |
 | `vulocart/product-recently-viewed` | The products this browser looked at last (kept in `localStorage`), filled in by `public/js/view.js` through `GET /storefront/cards`. Hidden until there is something to show |
 | `vulocart/product-share` | X, Facebook, WhatsApp and email links, copy-link and the device share sheet; no third-party script |

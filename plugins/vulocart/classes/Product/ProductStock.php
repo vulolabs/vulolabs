@@ -174,7 +174,7 @@ class ProductStock {
          * same here as in `vulocart_order_item_stock_lines`.
          *
          * @param array<int, array{product_id: int, quantity: int, variant_id: int}> $lines    Its own product, quantity and variant (0 for none).
-         * @param \VuloCart\Cart\CartItem                                     $item     The line.
+         * @param \VuloCart\Cart\CartItem                                            $item     The line.
          * @param int                                                                $quantity Units of the line.
          */
         return self::clean_lines( apply_filters( 'vulocart_cart_item_stock_lines', self::own_line( $item, $quantity ), $item, $quantity ) );

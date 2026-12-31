@@ -16,9 +16,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Customer WPDBNoteRepository.
  *
- * Owns `vulocart_customer_notes` - admin-only internal notes about a
- * customer (never shown to the customer themselves), same role
- * `vulocart-pro`'s order notes (classes/Orders/Notes) play for an Order.
+ * Admin notes about a customer (`vulocart_customer_notes`), never shown to the customer. Pro's order notes
+ * (`classes/Orders/Notes`) do the same for orders.
  *
  * @since 1.0.0
  */

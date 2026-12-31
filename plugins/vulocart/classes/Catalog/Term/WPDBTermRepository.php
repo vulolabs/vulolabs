@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Term;
 
 use VuloCart\Utill;
 
@@ -14,16 +14,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBTermRepository.
  *
- * The only class that runs SQL against `vulocart_terms`, bound in
- * VuloCart::init_classes() (via ServiceContainer, so the storage engine
- * can be swapped without touching TermService).
- * `count_products_for_term()` counts live against `vulocart_products.meta`
- * (a quoted-substring `LIKE` on the term's own slug) rather than a
- * maintained `term_relationships` join table - Product.meta already stores
- * `categories`/`brand`/`collections` as plain slug arrays/strings
- * (RestAPI\Controllers\Products.php's existing `sanitize_product_meta()`),
- * so a term's assignment to products is derived from that existing data
- * rather than a second, easy-to-drift source of truth.
+ * The SQL for the terms table (`vulocart_terms`). There is no product-term join table: a product's meta stores its term
+ * slugs (`categories`, `tags`, `brand`, `collections`; see RestAPI\Controllers\Products::sanitize_product_meta()), so
+ * count_products_for_term() counts with a `LIKE` on that meta and an assignment is stored in one place only. A term is
+ * a plain array (TermService's own docblock explains why) - this is the only class that builds it from a `$wpdb` row.
  *
  * @since 1.0.0
  */
@@ -51,22 +45,22 @@ class WPDBTermRepository {
     }
 
     /**
-     * Converts a raw `$wpdb` row into a domain Term object.
+     * Converts a raw `$wpdb` row into a term array.
      *
      * @param array<string, mixed> $row A raw `vulocart_terms` row.
-     * @return Term
+     * @return array
      */
-    private function hydrate( $row ) {
-        return new Term(
-            (int) $row['id'],
-            $row['taxonomy'],
-            $row['name'],
-            $row['slug'],
-            null === $row['parent_id'] ? null : (int) $row['parent_id'],
-            $row['description'],
-            $row['meta'] ? (array) json_decode( $row['meta'], true ) : array(),
-            $row['created_at'],
-            $row['updated_at']
+    private function hydrate( $row ): array {
+        return array(
+            'id'          => (int) $row['id'],
+            'taxonomy'    => $row['taxonomy'],
+            'name'        => $row['name'],
+            'slug'        => $row['slug'],
+            'parent_id'   => null === $row['parent_id'] ? null : (int) $row['parent_id'],
+            'description' => $row['description'],
+            'meta'        => $row['meta'] ? (array) json_decode( $row['meta'], true ) : array(),
+            'created_at'  => $row['created_at'],
+            'updated_at'  => $row['updated_at'],
         );
     }
 
@@ -74,9 +68,9 @@ class WPDBTermRepository {
      * Finds one term by id.
      *
      * @param int $id Term id.
-     * @return Term|null Null if no term with this id exists.
+     * @return array|null Null if no term with this id exists.
      */
-    public function find( int $id ): ?Term {
+    public function find( int $id ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -93,9 +87,9 @@ class WPDBTermRepository {
      *
      * @param string $taxonomy One of Taxonomy's constants.
      * @param string $slug     URL-safe slug.
-     * @return Term|null
+     * @return array|null
      */
-    public function find_by_slug( string $taxonomy, string $slug ): ?Term {
+    public function find_by_slug( string $taxonomy, string $slug ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -115,7 +109,7 @@ class WPDBTermRepository {
      *
      * @param string                                  $taxonomy One of Taxonomy's constants.
      * @param array{search?: string, parent_id?: int} $args     Filter args.
-     * @return Term[]
+     * @return array[]
      */
     public function list( string $taxonomy, array $args = array() ): array {
         global $wpdb;
@@ -149,21 +143,21 @@ class WPDBTermRepository {
     /**
      * Persists a new term.
      *
-     * @param Term $term A term with $id === null.
-     * @return Term The same term, with $id (and timestamps) populated.
+     * @param array $term A term with `id` === null.
+     * @return array The same term, with `id` (and timestamps) populated.
      */
-    public function insert( Term $term ): Term {
+    public function insert( array $term ): array {
         global $wpdb;
 
         $wpdb->insert(
             $this->get_table(),
             array(
-                'taxonomy'    => $term->taxonomy,
-                'name'        => $term->name,
-                'slug'        => $term->slug,
-                'parent_id'   => $term->parent_id,
-                'description' => $term->description,
-                'meta'        => wp_json_encode( $term->meta ),
+                'taxonomy'    => $term['taxonomy'],
+                'name'        => $term['name'],
+                'slug'        => $term['slug'],
+                'parent_id'   => $term['parent_id'],
+                'description' => $term['description'],
+                'meta'        => wp_json_encode( $term['meta'] ),
             )
         );
 
@@ -173,25 +167,25 @@ class WPDBTermRepository {
     /**
      * Persists changes to an existing term.
      *
-     * @param Term $term A term with a non-null $id.
-     * @return Term The same term, with $updated_at refreshed.
+     * @param array $term A term with a non-null `id`.
+     * @return array The same term, with `updated_at` refreshed.
      */
-    public function update( Term $term ): Term {
+    public function update( array $term ): array {
         global $wpdb;
 
         $wpdb->update(
             $this->get_table(),
             array(
-                'name'        => $term->name,
-                'slug'        => $term->slug,
-                'parent_id'   => $term->parent_id,
-                'description' => $term->description,
-                'meta'        => wp_json_encode( $term->meta ),
+                'name'        => $term['name'],
+                'slug'        => $term['slug'],
+                'parent_id'   => $term['parent_id'],
+                'description' => $term['description'],
+                'meta'        => wp_json_encode( $term['meta'] ),
             ),
-            array( 'id' => $term->id )
+            array( 'id' => $term['id'] )
         );
 
-        return $this->find( $term->id );
+        return $this->find( $term['id'] );
     }
 
     /**
@@ -207,23 +201,19 @@ class WPDBTermRepository {
     }
 
     /**
-     * Counts products whose `meta` bag references this term's slug - see
-     * class docblock for why this is a live `LIKE` count rather than a
-     * maintained join table. Matches the slug as a quoted JSON string
-     * (`"slug"`) so e.g. a "shoe" term never matches an unrelated
-     * "shoes" value - safe because two JSON-encoded string values can
-     * only share this exact quoted substring if they're equal.
+     * Counts the products whose meta references this term's slug. The slug is matched as a quoted JSON string
+     * (`"slug"`), so a "shoe" term never counts a "shoes" value.
      *
-     * @param Term $term The term to count products for.
+     * @param array $term The term to count products for.
      * @return int
      */
-    public function count_products_for_term( Term $term ): int {
+    public function count_products_for_term( array $term ): int {
         global $wpdb;
 
         return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $wpdb->prepare(
                 "SELECT COUNT(*) FROM {$this->get_products_table()} WHERE meta LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                '%"' . $wpdb->esc_like( $term->slug ) . '"%'
+                '%"' . $wpdb->esc_like( $term['slug'] ) . '"%'
             )
         );
     }

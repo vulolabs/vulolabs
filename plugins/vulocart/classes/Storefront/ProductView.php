@@ -235,33 +235,33 @@ class ProductView {
 		}
 
 		$view = array(
-			'id'        => (int) $product->id,
-			'type'      => (string) $product->type,
-			'title'     => (string) $product->title,
-			'url'       => Permalinks::product_url( (int) $product->id, (string) $product->slug, $base_url ),
-			'summary'   => isset( $meta['short_description'] ) ? wp_strip_all_tags( (string) $meta['short_description'] ) : '',
-			'image_id'  => $image && ! empty( $image['id'] ) ? (int) $image['id'] : 0,
-			'image_url' => $image && ! empty( $image['url'] ) ? (string) $image['url'] : '',
-			'has_price' => $has_price,
-			'on_sale'   => $on_sale,
-			'discount'  => $on_sale ? (int) round( ( 1 - $current / $regular ) * 100 ) : 0,
-			'regular'   => self::money( $regular, $currency ),
-			'current'   => self::money( $from ? $lowest : $current, $currency ),
-			'from'      => $from,
+			'id'           => (int) $product->id,
+			'type'         => (string) $product->type,
+			'title'        => (string) $product->title,
+			'url'          => Permalinks::product_url( (int) $product->id, (string) $product->slug, $base_url ),
+			'summary'      => isset( $meta['short_description'] ) ? wp_strip_all_tags( (string) $meta['short_description'] ) : '',
+			'image_id'     => $image && ! empty( $image['id'] ) ? (int) $image['id'] : 0,
+			'image_url'    => $image && ! empty( $image['url'] ) ? (string) $image['url'] : '',
+			'has_price'    => $has_price,
+			'on_sale'      => $on_sale,
+			'discount'     => $on_sale ? (int) round( ( 1 - $current / $regular ) * 100 ) : 0,
+			'regular'      => self::money( $regular, $currency ),
+			'current'      => self::money( $from ? $lowest : $current, $currency ),
+			'from'         => $from,
 			// `current` as a number, for a module that takes something off it.
-			'amount'    => $from ? $lowest : $current,
-			'per'       => $per,
+			'amount'       => $from ? $lowest : $current,
+			'per'          => $per,
 			// Settings → Tax → Display: text after the price, e.g. "incl. VAT".
-			'suffix'    => self::price_suffix(),
-			'sold_out'  => $sold_out,
-			'featured'  => ! empty( $meta['featured'] ),
-			'price_id'  => $default && isset( $default['id'] ) ? (string) $default['id'] : '',
-			'quick_add' => ! $unavailable && 1 === count( $buyable ) && in_array( $product->type, self::QUICK_ADD_TYPES, true ),
-			'cta'       => self::cta_label( (string) $product->type ),
+			'suffix'       => self::price_suffix(),
+			'sold_out'     => $sold_out,
+			'featured'     => ! empty( $meta['featured'] ),
+			'price_id'     => $default && isset( $default['id'] ) ? (string) $default['id'] : '',
+			'quick_add'    => ! $unavailable && 1 === count( $buyable ) && in_array( $product->type, self::QUICK_ADD_TYPES, true ),
+			'cta'          => self::cta_label( (string) $product->type ),
 			// Text of a card's link to the product when it cannot be added from there; '' for the usual one.
-			'link_label' => '',
+			'link_label'   => '',
 			// Shown but not sellable: its subtype needs a module that is off (ProductTypes::purchase_block_reason()).
-			'unavailable' => $unavailable,
+			'unavailable'  => $unavailable,
 			// Said instead of "In stock" when a module has something better to say ("Pre-order").
 			'availability' => '',
 		);
@@ -397,9 +397,9 @@ class ProductView {
 				continue;
 			}
 
-			$regular  = self::shown_price( (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 ), $product );
-			$current  = self::shown_price( Product::price_amount( $price ), $product );
-			$row      = array(
+			$regular = self::shown_price( (float) ( isset( $price['amount'] ) ? $price['amount'] : 0 ), $product );
+			$current = self::shown_price( Product::price_amount( $price ), $product );
+			$row     = array(
 				'id'      => (string) $price['id'],
 				'label'   => ! empty( $price['label'] ) ? (string) $price['label'] : __( 'Standard', 'vulocart' ),
 				'amount'  => self::money( $current, $currency ),

@@ -2,7 +2,7 @@
 
 `modules/` holds only the 7 modules a merchant can switch on and off from the Modules screen. The cart, orders and the checkout steps are the store itself: they live in `classes/`, beside the catalog, and `VuloCart::init_classes()` boots them before the modules. How modules are discovered and loaded is in [ARCHITECTURE](ARCHITECTURE.md#modules). For each part this page lists what it does, what it registers and which tables it owns.
 
-**Store core** (`classes/`, always on; each part is wired up by one class: `Cart\CartManager`, `Order\OrderManager`, `Customer\CustomerManager`, `Payment\PaymentManager`, `Downloads\DownloadsManager`, and `Checkout\AddressStep`, `Checkout\ReviewStep`, `Checkout\ConfirmationStep`):
+**Store core** (`classes/`, always on; each part is wired up by one class: `Cart\CartManager`, `Order\OrderManager`, `Customer\CustomerService`, `Payment\PaymentManager`, `Downloads\DownloadsManager`, and `Checkout\AddressService`, `Checkout\OrderReviewService`, `Checkout\ConfirmationRest`):
 
 | Folder | Registers on the container | Tables |
 |---|---|---|

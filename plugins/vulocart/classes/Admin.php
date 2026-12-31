@@ -58,12 +58,10 @@ class Admin {
             56.8
         );
 
-        $tabs = array( 'dashboard' => __( 'Dashboard', 'vulocart' ) );
-
-        // Reports reads orders, so its tab exists while the Order module is on.
-        if ( VuloCart()->modules->is_active( 'order' ) ) {
-            $tabs['reports'] = __( 'Reports', 'vulocart' );
-        }
+        $tabs = array(
+            'dashboard' => __( 'Dashboard', 'vulocart' ),
+            'reports'   => __( 'Reports', 'vulocart' ),
+        );
 
         // Reviews is the ProductReviews module: its tab exists while the module is on.
         if ( VuloCart()->modules->is_active( 'product-reviews' ) ) {
@@ -248,7 +246,7 @@ class Admin {
 
     /**
      * Registers Customers as its own top-level admin menu, separate from the "VuloCart" menu (a customer is a stored
-     * entity, `Customer\Customer`).
+     * record, `Customer\CustomerService`'s own docblock).
      *
      * Pro modules extend the customer detail view through the `vulocart_customer_detail_sections` filter
      * (`src/pages/Customers/CustomerDetail.tsx`). Wishlist, saved carts, groups, segments, loyalty and communication

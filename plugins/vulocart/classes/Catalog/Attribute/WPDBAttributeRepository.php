@@ -5,7 +5,7 @@
  * @package VuloCart
  */
 
-namespace VuloCart\Catalog;
+namespace VuloCart\Catalog\Attribute;
 
 use VuloCart\Utill;
 
@@ -14,10 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart WPDBAttributeRepository.
  *
- * The only class that runs SQL against `vulocart_attributes`/
- * `vulocart_attribute_values`, bound in VuloCart::init_classes() (via
- * ServiceContainer, so the storage engine can be swapped without touching
- * AttributeService).
+ * The SQL for the attributes and attribute values tables (`vulocart_attributes`, `vulocart_attribute_values`).
+ * VuloCart::init_classes() registers it in the service container. An attribute and a value are plain arrays
+ * (AttributeService's own docblock explains why) - this is the only class that builds them from a `$wpdb` row.
  *
  * @since 1.0.0
  */
@@ -44,10 +43,25 @@ class WPDBAttributeRepository {
     }
 
     /**
+     * Converts a raw `$wpdb` row into a value array.
+     *
+     * @param array<string, mixed> $row A raw `vulocart_attribute_values` row.
+     * @return array{id: int, attribute_id: int, value: string, created_at: ?string}
+     */
+    private function hydrate_value( $row ) {
+        return array(
+            'id'           => (int) $row['id'],
+            'attribute_id' => (int) $row['attribute_id'],
+            'value'        => $row['value'],
+            'created_at'   => $row['created_at'],
+        );
+    }
+
+    /**
      * Loads every value belonging to an attribute, in insertion order.
      *
      * @param int $attribute_id Owning attribute id.
-     * @return AttributeValue[]
+     * @return array[]
      */
     private function load_values( $attribute_id ) {
         global $wpdb;
@@ -60,38 +74,33 @@ class WPDBAttributeRepository {
             ARRAY_A
         );
 
-        return array_map(
-            function ( $row ) {
-                return new AttributeValue( (int) $row['id'], (int) $row['attribute_id'], $row['value'], $row['created_at'] );
-            },
-            $rows ? $rows : array()
-        );
+        return array_map( array( $this, 'hydrate_value' ), $rows ? $rows : array() );
     }
 
     /**
-     * Converts a raw `$wpdb` row into a domain ProductAttribute object.
+     * Converts a raw `$wpdb` row into a domain attribute array.
      *
      * @param array<string, mixed> $row A raw `vulocart_attributes` row.
-     * @return ProductAttribute
+     * @return array{id: int, name: string, slug: string, values: array, created_at: ?string, updated_at: ?string}
      */
     private function hydrate( $row ) {
-        return new ProductAttribute(
-            (int) $row['id'],
-            $row['name'],
-            $row['slug'],
-            $this->load_values( (int) $row['id'] ),
-            $row['created_at'],
-            $row['updated_at']
+        return array(
+            'id'         => (int) $row['id'],
+            'name'       => $row['name'],
+            'slug'       => $row['slug'],
+            'values'     => $this->load_values( (int) $row['id'] ),
+            'created_at' => $row['created_at'],
+            'updated_at' => $row['updated_at'],
         );
     }
 
     /**
      * Finds one attribute by id, with its values loaded.
      *
-     * @param int $id ProductAttribute id.
-     * @return ProductAttribute|null Null if no attribute with this id exists.
+     * @param int $id Attribute id.
+     * @return array|null Null if no attribute with this id exists.
      */
-    public function find( int $id ): ?ProductAttribute {
+    public function find( int $id ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -106,9 +115,9 @@ class WPDBAttributeRepository {
      * Finds one attribute by slug.
      *
      * @param string $slug URL/key-safe slug.
-     * @return ProductAttribute|null
+     * @return array|null
      */
-    public function find_by_slug( string $slug ): ?ProductAttribute {
+    public function find_by_slug( string $slug ): ?array {
         global $wpdb;
 
         $row = $wpdb->get_row(
@@ -122,7 +131,7 @@ class WPDBAttributeRepository {
     /**
      * Returns every attribute, with values loaded.
      *
-     * @return ProductAttribute[]
+     * @return array[]
      */
     public function list(): array {
         global $wpdb;
@@ -135,17 +144,17 @@ class WPDBAttributeRepository {
     /**
      * Persists a new attribute.
      *
-     * @param ProductAttribute $attribute An attribute with $id === null.
-     * @return ProductAttribute The same attribute, with $id (and timestamps) populated.
+     * @param array{name: string, slug: string} $attribute An attribute with no $id yet.
+     * @return array The same attribute, with $id (and timestamps) populated.
      */
-    public function insert( ProductAttribute $attribute ): ProductAttribute {
+    public function insert( array $attribute ): array {
         global $wpdb;
 
         $wpdb->insert(
             $this->get_attributes_table(),
             array(
-                'name' => $attribute->name,
-                'slug' => $attribute->slug,
+                'name' => $attribute['name'],
+                'slug' => $attribute['slug'],
             )
         );
 
@@ -155,28 +164,28 @@ class WPDBAttributeRepository {
     /**
      * Persists changes to an existing attribute.
      *
-     * @param ProductAttribute $attribute An attribute with a non-null $id.
-     * @return ProductAttribute The same attribute, with $updated_at refreshed.
+     * @param array{id: int, name: string, slug: string} $attribute An attribute with a non-null $id.
+     * @return array The same attribute, with $updated_at refreshed.
      */
-    public function update( ProductAttribute $attribute ): ProductAttribute {
+    public function update( array $attribute ): array {
         global $wpdb;
 
         $wpdb->update(
             $this->get_attributes_table(),
             array(
-                'name' => $attribute->name,
-                'slug' => $attribute->slug,
+                'name' => $attribute['name'],
+                'slug' => $attribute['slug'],
             ),
-            array( 'id' => $attribute->id )
+            array( 'id' => $attribute['id'] )
         );
 
-        return $this->find( $attribute->id );
+        return $this->find( $attribute['id'] );
     }
 
     /**
      * Deletes an attribute and every one of its values.
      *
-     * @param int $id ProductAttribute id.
+     * @param int $id Attribute id.
      * @return bool True if a row was deleted.
      */
     public function delete( int $id ): bool {
@@ -190,17 +199,17 @@ class WPDBAttributeRepository {
     /**
      * Persists a new value under an attribute.
      *
-     * @param AttributeValue $value A value with $id === null.
-     * @return AttributeValue The same value, with $id (and timestamps) populated.
+     * @param array{attribute_id: int, value: string} $value A value with no $id yet.
+     * @return array The same value, with $id (and timestamps) populated.
      */
-    public function insert_value( AttributeValue $value ): AttributeValue {
+    public function insert_value( array $value ): array {
         global $wpdb;
 
         $wpdb->insert(
             $this->get_values_table(),
             array(
-                'attribute_id' => $value->attribute_id,
-                'value'        => $value->value,
+                'attribute_id' => $value['attribute_id'],
+                'value'        => $value['value'],
             )
         );
 
@@ -209,7 +218,7 @@ class WPDBAttributeRepository {
             ARRAY_A
         );
 
-        return new AttributeValue( (int) $row['id'], (int) $row['attribute_id'], $row['value'], $row['created_at'] );
+        return $this->hydrate_value( $row );
     }
 
     /**

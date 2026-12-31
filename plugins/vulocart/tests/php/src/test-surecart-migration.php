@@ -828,8 +828,8 @@ class Test_SureCart_Migration extends TestCase {
 		$this->assertSame( 'surecart', $this->rest( 'GET', '/orders/' . $order->id )[1]['migrated_from']['source'] );
 
 		$customer  = VuloCart()->customer_service->get_by_email( 'grace@example.com' );
-		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer->id );
-		$this->assertSame( array( 'Grace Hopper', 1, 'TX' ), array( $customer->name, count( $addresses ), $addresses[0]['state'] ) );
+		$addresses = VuloCart()->customer_service->list_addresses( (int) $customer['id'] );
+		$this->assertSame( array( 'Grace Hopper', 1, 'TX' ), array( $customer['name'], count( $addresses ), $addresses[0]['state'] ) );
 		$this->assertNull( VuloCart()->customer_service->get_by_email( 'test@example.com' ) );
 	}
 

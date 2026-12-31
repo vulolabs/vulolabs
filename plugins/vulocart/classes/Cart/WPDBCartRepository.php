@@ -15,14 +15,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Cart WPDBCartRepository.
  *
- * The only class in this codebase that runs SQL against `vulocart_carts`/
- * `vulocart_cart_items`, bound in Cart\CartManager (via VuloCart's own
- * ServiceContainer, so a store can swap the storage engine without
- * touching CartService). Table names are hardcoded here rather than
- * added to the free plugin's `Utill::TABLES` - same "module owns its own
- * table names" convention `vulocart-pro`'s Passport module already
- * establishes (`Passport\Util::get_table()`), since this data belongs to
- * the cart, not the core plugin's shared registry.
+ * The SQL for the carts and cart lines tables (`vulocart_carts`, `vulocart_cart_items`). CartManager registers it in
+ * the service container.
  *
  * @since 1.0.0
  */
@@ -257,10 +251,7 @@ class WPDBCartRepository {
     }
 
     /**
-     * Bumps a cart's `updated_at` - called after any item mutation so a
-     * cart's own timestamp reflects its contents changing, without every
-     * caller needing to re-fetch and re-save the whole Cart entity just to
-     * touch one column.
+     * Sets a cart's `updated_at` to now, after any change to its lines.
      *
      * @param int $cart_id Cart id.
      * @return void
@@ -286,13 +277,8 @@ class WPDBCartRepository {
     }
 
     /**
-     * Deletes carts (and their items) whose `updated_at` is older than
-     * $days - backs the Settings screen's `cart_expiry_days`
-     * (CartManager). Batched (a bounded `LIMIT` per call, looped until
-     * nothing more matches) rather than one unbounded `DELETE`, per
-     * performance.md's batching guidance - a store with a very large
-     * abandoned-cart backlog shouldn't be able to time out a single cron
-     * run.
+     * Deletes carts, with their lines, whose `updated_at` is more than $days days old. Works through them 200 at a
+     * time, so a large backlog of abandoned carts cannot time out one cron run.
      *
      * @param int $days Age threshold, in days.
      * @return int Total number of carts deleted.

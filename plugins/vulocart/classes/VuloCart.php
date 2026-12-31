@@ -8,17 +8,17 @@
 namespace VuloCart;
 
 use VuloCart\Cart\CartManager;
-use VuloCart\Catalog\AttributeService;
-use VuloCart\Catalog\TermService;
-use VuloCart\Catalog\WPDBAttributeRepository;
-use VuloCart\Catalog\WPDBReviewRepository;
-use VuloCart\Catalog\WPDBTermRepository;
-use VuloCart\Checkout\AddressStep;
+use VuloCart\Catalog\Attribute\AttributeService;
+use VuloCart\Catalog\Term\TermService;
+use VuloCart\Catalog\Attribute\WPDBAttributeRepository;
+use VuloCart\Catalog\Review\WPDBReviewRepository;
+use VuloCart\Catalog\Term\WPDBTermRepository;
+use VuloCart\Checkout\AddressService;
 use VuloCart\Checkout\CheckoutService;
-use VuloCart\Checkout\ConfirmationStep;
-use VuloCart\Checkout\ReviewStep;
+use VuloCart\Checkout\ConfirmationRest;
+use VuloCart\Checkout\OrderReviewService;
 use VuloCart\Checkout\WPDBCheckoutSessionRepository;
-use VuloCart\Customer\CustomerManager;
+use VuloCart\Customer\CustomerService;
 use VuloCart\Downloads\DownloadsManager;
 use VuloCart\Order\OrderManager;
 use VuloCart\Payment\PaymentManager;
@@ -151,8 +151,8 @@ final class VuloCart {
     public function init_classes() {
         $this->container['util'] = new Utill();
 
-        // Every repository is bound here, and only here. Other classes ask the container for it, so switching storage
-        // engines is a change to this binding.
+        // The catalog, review and checkout session repositories are bound here; CartManager and OrderManager bind
+        // theirs. Other classes ask the container for them, so another storage engine is a change of binding.
         $this->container['service_container'] = new ServiceContainer();
         $this->container['service_container']->singleton(
             WPDBProductRepository::class,
@@ -219,11 +219,11 @@ final class VuloCart {
         // build on them.
         $this->container['cart']         = new CartManager();
         $this->container['order']        = new OrderManager();
-        $this->container['customer']     = new CustomerManager();
-        $this->container['address']      = new AddressStep();
+        $this->container['customer']     = new CustomerService();
+        $this->container['address']      = new AddressService();
         $this->container['payment']      = new PaymentManager();
-        $this->container['review']       = new ReviewStep();
-        $this->container['confirmation'] = new ConfirmationStep();
+        $this->container['review']       = new OrderReviewService();
+        $this->container['confirmation'] = new ConfirmationRest();
         $this->container['downloads']    = new DownloadsManager();
 
         // Shipping, Taxes, Marketing, Product Variants and Product Reviews are activated once on a new install. The flag

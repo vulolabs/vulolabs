@@ -7,8 +7,6 @@
 
 namespace VuloCart\Storefront;
 
-use VuloCart\Catalog\Taxonomy;
-
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -328,12 +326,9 @@ class Storefront {
 	 * Cart: the shell the cart script fills in (the cart lives under a token in the shopper's browser, so the
 	 * server cannot print it).
 	 *
-	 * @param array<string, mixed> $attributes Block attributes.
-	 * @param string               $content    Unused.
-	 * @param \WP_Block            $block      Block instance.
 	 * @return string
 	 */
-	public function render_cart( $attributes, $content, $block ) {
+	public function render_cart() {
 		$shop     = self::page_url_with( array( 'vulocart/product-collection' ) );
 		$checkout = self::page_url_with( array( 'vulocart/checkout' ) );
 		$classic  = self::classic_class();
@@ -350,12 +345,9 @@ class Storefront {
 	/**
 	 * Cart link: a bag icon with the item count, for a header or navigation.
 	 *
-	 * @param array<string, mixed> $attributes Block attributes.
-	 * @param string               $content    Unused.
-	 * @param \WP_Block            $block      Block instance.
 	 * @return string
 	 */
-	public function render_cart_link( $attributes, $content, $block ) {
+	public function render_cart_link() {
 		$cart = self::page_url_with( array( 'vulocart/cart', 'vulocart/checkout' ) );
 
 		return sprintf(
