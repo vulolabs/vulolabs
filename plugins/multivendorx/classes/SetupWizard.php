@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * @class       SetupWizard
  * @version     5.0.0
  * @package     MultiVendorX
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class SetupWizard {
 

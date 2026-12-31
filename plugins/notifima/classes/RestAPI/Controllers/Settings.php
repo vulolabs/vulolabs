@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       RestAPI class
  * @version     PRODUCT_VERSION
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Settings extends \WP_REST_Controller {
 

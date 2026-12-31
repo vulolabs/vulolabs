@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Rewrites class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Rewrites {
 

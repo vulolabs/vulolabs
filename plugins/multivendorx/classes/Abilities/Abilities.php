@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Abilities class
  * @version     5.0.22
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Abilities {
 

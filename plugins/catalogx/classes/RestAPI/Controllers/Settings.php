@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Settings
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Settings extends \WP_REST_Controller {
 

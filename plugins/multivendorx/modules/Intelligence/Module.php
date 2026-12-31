@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Module class
  * @version     5.0.0
- * @author      MultiVendorXPro
+ * @author      VuloLabs
  */
 class Module {
     /**

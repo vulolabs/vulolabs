@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Module class
  * @version     PRODUCT_VERSION
- * @author      catalogx
+ * @author      VuloLabs
  */
 class QuoteCart extends \WP_REST_Controller {
 

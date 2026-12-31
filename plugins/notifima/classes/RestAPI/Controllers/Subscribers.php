@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       RESTAPI class
  * @version     PRODUCT_VERSION
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Subscribers extends \WP_REST_Controller {
 

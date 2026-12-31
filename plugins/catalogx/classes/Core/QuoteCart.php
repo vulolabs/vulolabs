@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @class       QuoteCart class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class QuoteCart {
 

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Migration class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Migrations extends \WP_REST_Controller {
 

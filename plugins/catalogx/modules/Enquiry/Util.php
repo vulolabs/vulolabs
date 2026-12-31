@@ -15,7 +15,7 @@ use MultiVendorX\Store\Store;
  *
  * @class       Util class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Util {
 

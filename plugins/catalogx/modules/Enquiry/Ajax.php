@@ -12,7 +12,7 @@ namespace CatalogX\Enquiry;
  *
  * @class       Ajax class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Ajax {
     /**

@@ -6,7 +6,7 @@
  *
  * @package     MultivendorX/Templates
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

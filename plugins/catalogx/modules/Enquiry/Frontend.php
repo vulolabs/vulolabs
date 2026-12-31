@@ -15,7 +15,7 @@ use CatalogX\Utill;
  *
  * @class       Frontend class
  * @version     6.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Frontend {
     /**

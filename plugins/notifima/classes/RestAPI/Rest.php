@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @version     PRODUCT_VERSION
  * @class       Rest class
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Rest {
 

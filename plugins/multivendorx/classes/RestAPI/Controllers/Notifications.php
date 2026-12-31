@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       Notifications class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Notifications extends \WP_REST_Controller {
 

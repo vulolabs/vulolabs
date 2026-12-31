@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       WC Vendors class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class WCVendors {
     /**

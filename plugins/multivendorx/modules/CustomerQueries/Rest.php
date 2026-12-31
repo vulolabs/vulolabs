@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @class       REST class
  * @version     5.0.0
- * @author      MultiVendorX
+ * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
 
