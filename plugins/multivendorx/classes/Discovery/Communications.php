@@ -117,7 +117,8 @@ class Communications {
 	}
 
 	/**
-	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Requests a notice when the installed Pro plugin version is below the required minimum, which
+	 * is when the UpgradeProtection set up in the main plugin class turns Pro off.
 	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
 	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
 	 * different required version makes it eligible again with a new id (below).
@@ -143,10 +144,10 @@ class Communications {
 				'type'    => 'operational',
 				'source'  => 'multivendorx',
 				'content' => array(
-					'title'       => __( 'MultiVendorX Pro needs an update', 'dc-woocommerce-multi-vendor' ),
+					'title'       => __( 'MultiVendorX Pro is turned off', 'dc-woocommerce-multi-vendor' ),
 					'description' => sprintf(
 						/* translators: %s: Minimum required MultiVendorX Pro version. */
-						__( 'This version of MultiVendorX needs MultiVendorX Pro %s or later. Update Pro to keep every feature working.', 'dc-woocommerce-multi-vendor' ),
+						__( 'This version of MultiVendorX needs MultiVendorX Pro %s or later. Update MultiVendorX Pro to turn it back on.', 'dc-woocommerce-multi-vendor' ),
 						MULTIVENDORX_REQUIRED_PRO_VERSION
 					),
 					'layout'      => 'inline',

@@ -124,7 +124,8 @@ class Communications {
 	}
 
 	/**
-	 * Requests a notice when the installed Pro plugin version is below the required minimum.
+	 * Requests a notice when the installed Pro plugin version is below the required minimum, which
+	 * is when the UpgradeProtection set up in the main plugin class turns Pro off.
 	 * Re-evaluated every request - once dismissed, the framework's own per-id dismiss record
 	 * keeps it hidden until either Pro is updated (the condition itself goes false) or a
 	 * different required version makes it eligible again with a new id (below).
@@ -150,10 +151,10 @@ class Communications {
 				'type'    => 'operational',
 				'source'  => 'notifima',
 				'content' => array(
-					'title'       => __( 'Notifima Pro needs an update', 'woocommerce-product-stock-alert' ),
+					'title'       => __( 'Notifima Pro is turned off', 'woocommerce-product-stock-alert' ),
 					'description' => sprintf(
 						/* translators: %s: Minimum required Notifima Pro version. */
-						__( 'This version of Notifima needs Notifima Pro %s or later. Update Pro to keep every feature working.', 'woocommerce-product-stock-alert' ),
+						__( 'This version of Notifima needs Notifima Pro %s or later. Update Notifima Pro to turn it back on.', 'woocommerce-product-stock-alert' ),
 						NOTIFIMA_REQUIRED_PRO_VERSION
 					),
 					'layout'      => 'inline',
