@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Amounts added to an order besides its products, shipping and tax: a rental's refundable deposit. They are neither
  * taxed nor discounted. A module adds them with `vulocart_order_charges`; the order keeps them in `meta.charges`.
  *
- * @class       OrderCharges class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderCharges {
 

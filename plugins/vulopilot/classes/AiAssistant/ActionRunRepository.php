@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_ai_action_runs.
  *
- * @class       ActionRunRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ActionRunRepository extends RepositoryUtil {
 

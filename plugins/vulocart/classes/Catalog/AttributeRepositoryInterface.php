@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The contract AttributeService depends on.
  *
- * @class       AttributeRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface AttributeRepositoryInterface {
 

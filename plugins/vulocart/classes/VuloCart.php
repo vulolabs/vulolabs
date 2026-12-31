@@ -39,9 +39,7 @@ defined( 'ABSPATH' ) || exit;
  * `VuloCart()` accessor. VuloCart does not depend on WooCommerce (it keeps its own tables), so it boots on
  * `plugins_loaded`.
  *
- * @class       VuloCart class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class VuloCart {
 

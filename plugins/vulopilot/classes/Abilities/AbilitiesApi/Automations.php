@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Automation abilities controller.
  *
- * @class       Automations class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Automations {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Base class for every free-tier scanner across every tab folder.
  *
- * @class       ScannerUtil class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class ScannerUtil implements ScannerInterface {
 

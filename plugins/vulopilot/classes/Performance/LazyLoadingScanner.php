@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a site where WordPress core's own native lazy-loading has been disabled by a theme or plugin.
  *
- * @class       LazyLoadingScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LazyLoadingScanner extends ScannerUtil {
 

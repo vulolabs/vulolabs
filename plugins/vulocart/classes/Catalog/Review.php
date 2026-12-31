@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * shopper can write one: its name and email are the account's. It is always created as `ReviewStatus::PENDING` and
  * never shown on the storefront until an admin approves it (`Rest::update_item()`).
  *
- * @class       Review class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Review {
 

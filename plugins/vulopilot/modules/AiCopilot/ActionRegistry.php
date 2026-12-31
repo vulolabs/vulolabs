@@ -12,9 +12,9 @@ use VuloPilot\Utill\AIActionInterface;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       ActionRegistry class
- * @version     1.0.0
- * @author      VuloLabs
+ * Registry of the actions the AI Copilot can run.
+ *
+ * @since 1.0.0
  */
 class ActionRegistry {
 

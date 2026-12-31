@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * site keeps its customized fields instead of starting over. `maybe_migrate()` is triggered from
  * `Installer::do_migration()`; `ensure_form()` is also called on demand from the sibling
  * `Integration::get_admin_localize_data()`.
+ *
+ * @since 6.0.0
  */
 class Migration {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle Cron class
  *
- * @class       Cron class
- * @version     3.4.3
- * @author      DualCube
+ * @since 3.4.3
  */
 class Cron {
 	/**

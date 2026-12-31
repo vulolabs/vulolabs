@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Gmail over SMTP: host/port/encryption fixed to Google's own, only address + app password asked for.
  * GoogleWorkspaceSmtp extends this under its own provider entry; Gmail hands app-password connections here too.
+ *
+ * @since 1.0.0
  */
 class GmailSmtp extends Smtp {
 

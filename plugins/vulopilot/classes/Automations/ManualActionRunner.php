@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * ActionInterface::execute() takes a Recommendation, not a Finding.
  *
- * @class       ManualActionRunner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ManualActionRunner {
 

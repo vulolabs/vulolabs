@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * `state` parameters build a context (cart weight, from each product's `meta.weight`, and the shipping address) that
  * the `vulocart_shipping_methods` filter can use to match zone or weight rates.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Signed, time-stamped form tokens - used instead of a WordPress nonce, which breaks on cached
  * pages and embedded forms. The timestamp is what the time-based spam check reads.
+ *
+ * @since 1.0.0
  */
 class Token {
 

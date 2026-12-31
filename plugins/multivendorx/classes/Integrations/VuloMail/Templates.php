@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers MultiVendorX's remaining one-off admin emails with VuloMail.
+ *
+ * @since 5.0.0
  */
 class Templates {
 

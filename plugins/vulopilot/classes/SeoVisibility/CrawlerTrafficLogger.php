@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Detects known AI crawlers by User-Agent and logs each visit.
  *
- * @class       CrawlerTrafficLogger class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CrawlerTrafficLogger {
 

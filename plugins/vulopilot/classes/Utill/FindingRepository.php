@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_scan_findings. category/severity/status back the admin UI's FindingsTable filters;
  *
- * @class       FindingRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FindingRepository extends RepositoryUtil {
 

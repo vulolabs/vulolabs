@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Brevo (formerly Sendinblue) transactional email API v3.
+ *
+ * @since 1.0.0
  */
 class Brevo extends AbstractApiMailer {
 

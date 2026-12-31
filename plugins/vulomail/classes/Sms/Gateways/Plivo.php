@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Plivo Message API.
+ *
+ * @since 1.0.0
  */
 class Plivo extends AbstractGateway {
 

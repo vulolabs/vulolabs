@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Imports forms from WPForms (Lite or Pro). A form is a `wpforms` post; its definition is JSON in
  * `post_content` (`wpforms_decode()`), shaped `{fields, settings, meta}`. Only the form definition
  * migrates, never entries/submissions. Safe to re-run, like the other migrators.
+ *
+ * @since 1.0.0
  */
 class WpFormsMigrator extends AbstractMigrator {
 

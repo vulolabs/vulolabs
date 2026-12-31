@@ -9,9 +9,9 @@ use VuloPilot\Utill\ScanRunner;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       AutomationScheduler class
- * @version     1.0.0
- * @author      VuloLabs
+ * Schedules and runs the built-in automations.
+ *
+ * @since 1.0.0
  */
 class AutomationScheduler {
 

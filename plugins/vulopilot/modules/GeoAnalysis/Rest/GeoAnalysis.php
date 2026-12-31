@@ -13,9 +13,9 @@ use VuloPilot\GeoAnalysis\GeoAnalyzer;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       GeoAnalysis controller
- * @version     1.0.0
- * @author      VuloLabs
+ * REST controller for the GEO analysis.
+ *
+ * @since 1.0.0
  */
 class GeoAnalysis extends \WP_REST_Controller {
 

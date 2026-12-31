@@ -36,6 +36,8 @@ defined( 'ABSPATH' ) || exit;
  * A job is only "completed" after `finalize`: before that there is no manifest, and a backup
  * without a manifest is never offered for restore. Anything thrown along the way fails the job with
  * the message; a backup is never finished with a part of it missing.
+ *
+ * @since 1.0.0
  */
 class Engine {
 

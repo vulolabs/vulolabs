@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns LoginProtectionGuard's own real login-attempt log into real Finding rows.
  *
- * @class       LoginProtectionScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LoginProtectionScanner extends ScannerUtil {
 

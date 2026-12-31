@@ -34,9 +34,7 @@ defined( 'ABSPATH' ) || exit;
  * `..._variant_stock_log`). A store that used them gets them copied over once, with their ids, so carts and orders
  * that name a variant id still mean the same variant (`adopt_pro_tables()`).
  *
- * @class       Util class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Util {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Has no tables or service of its own. `GET /confirmation/{order_number}` returns the same order data as order tracking,
  * so the confirmation step and the separate order-tracking block can change independently.
  *
- * @class       ConfirmationStep class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ConfirmationStep {
 

@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * HTTP client for the Google connect broker.
  *
- * @class       GoogleOAuthBrokerClient class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleOAuthBrokerClient {
 

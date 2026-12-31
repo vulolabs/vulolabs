@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Central registry of table names, option keys and setting defaults used across the plugin.
  *
- * @class       Utill class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Utill {
 

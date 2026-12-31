@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Checks whether the site's own front end is actually reachable.
  *
- * @class       SiteAvailabilityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SiteAvailabilityScanner extends ScannerUtil {
 

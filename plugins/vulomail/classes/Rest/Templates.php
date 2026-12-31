@@ -6,6 +6,11 @@ use VuloMail\Templates\Registry;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Templates class.
+ *
+ * @since 1.0.0
+ */
 class Templates extends Controller {
 
 	protected $rest_base = 'templates';

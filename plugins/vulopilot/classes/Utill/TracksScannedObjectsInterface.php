@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Optional companion to ScannerInterface, implemented only by scanners that iterate individual posts/pages.
  *
- * @class       TracksScannedObjectsInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface TracksScannedObjectsInterface {
 

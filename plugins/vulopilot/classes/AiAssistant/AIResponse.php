@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The response returned by the AI API, including the credits consumed by the request.
  *
- * @class       AIResponse class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class AIResponse {
 

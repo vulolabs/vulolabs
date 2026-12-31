@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * AI Crawler Analytics' Free "Blocked Pages".
  *
- * @class       AiCrawlerBlockedPagesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiCrawlerBlockedPagesScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

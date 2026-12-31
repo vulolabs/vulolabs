@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * so "has it been paid?" and "has it been shipped?" are separate columns. The values match the options of
  * `default_payment_status` in `src/components/Settings/Payments.ts`; keep the two in sync.
  *
- * @class       PaymentStatus class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaymentStatus {
 

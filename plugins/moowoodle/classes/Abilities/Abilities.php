@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Registers the MooWoodle ability category and every ability controller
  * with the WordPress Abilities API.
  *
- * @package MooWoodle
+ * @since 3.3.0
  */
 class Abilities {
 

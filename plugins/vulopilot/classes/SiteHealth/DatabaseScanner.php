@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags excessive post-revision buildup.
  *
- * @class       DatabaseScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DatabaseScanner extends ScannerUtil {
 

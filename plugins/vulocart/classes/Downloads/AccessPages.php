@@ -20,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * sent with no-cache headers, so a page cache never keeps an unlocked copy.
  *
  * A URL on another site cannot be locked from here: the buyer is redirected to it and can see it.
+ *
+ * @since 1.0.0
  */
 class AccessPages {
 

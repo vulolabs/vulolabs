@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * "Entity Extraction" - the Free half of Phase 05's Knowledge Graph.
  *
- * @class       EntityExtractor class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class EntityExtractor {
 

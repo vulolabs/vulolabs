@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX Shortcode class
  *
- * @class       Shortcode class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Shortcode {
     /**

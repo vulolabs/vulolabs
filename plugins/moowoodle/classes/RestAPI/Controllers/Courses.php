@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle REST API Courses controller.
  *
- * @version     3.4.0
+ * @since 3.4.0
  */
 class Courses extends \WP_REST_Controller {
 

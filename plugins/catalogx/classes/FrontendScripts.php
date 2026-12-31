@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX FrontendScripts class
  *
- * @class       FrontendScripts class
- * @version     6.0.4
- * @author      VuloLabs
+ * @since 6.0.4
  */
 class FrontendScripts {
 

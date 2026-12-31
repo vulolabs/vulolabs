@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Single-page JSON-LD inspection for the "Schema & Knowledge" tab's Inspector section.
  *
- * @class       SchemaPageInspector class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SchemaPageInspector {
 

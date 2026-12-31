@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Discovers and registers every Gutenberg block VuloPilot ships.
  *
- * @class       BlockRegistrar class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BlockRegistrar {
 

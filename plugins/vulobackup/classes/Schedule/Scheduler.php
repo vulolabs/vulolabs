@@ -26,6 +26,8 @@ defined( 'ABSPATH' ) || exit;
  * a second one, because the first records its start before it begins.
  *
  * WP-Cron only runs when the site is visited, so the times are "not before", not exact.
+ *
+ * @since 1.0.0
  */
 class Scheduler {
 

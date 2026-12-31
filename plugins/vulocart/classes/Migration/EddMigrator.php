@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * sells it is on, so nobody can buy it at the wrong terms. Running subscriptions and license keys belong to EDD's paid
  * extensions and are not migrated: `reasons_to_keep()` tells the merchant before they switch EDD off.
  *
- * @class       EddMigrator
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class EddMigrator extends AbstractMigrator {
 

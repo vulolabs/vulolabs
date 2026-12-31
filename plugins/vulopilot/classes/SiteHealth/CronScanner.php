@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags overdue scheduled cron events, which mean WP-Cron is not firing.
  *
- * @class       CronScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CronScanner extends ScannerUtil {
 

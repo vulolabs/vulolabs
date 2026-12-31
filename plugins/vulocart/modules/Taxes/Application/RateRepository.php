@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Classes live in one option (slug => name) because a class is only a label products point at; the rates are rows.
  * `standard` always exists and cannot be removed.
  *
- * @class       RateRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RateRepository {
 

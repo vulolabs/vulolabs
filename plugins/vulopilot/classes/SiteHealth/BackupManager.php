@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real DB + file backups - Protect My Site's "Backups"/"Recovery" tiles.
  *
- * @class       BackupManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BackupManager {
 

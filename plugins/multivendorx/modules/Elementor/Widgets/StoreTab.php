@@ -15,6 +15,8 @@ use MultiVendorX\Elementor\StoreHelper;
 
 /**
  * Class Store_Tab
+ *
+ * @since 5.0.0
  */
 class StoreTab extends Widget_Base {
 

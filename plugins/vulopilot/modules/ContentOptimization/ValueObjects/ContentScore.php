@@ -10,9 +10,7 @@ namespace VuloPilot\ContentOptimization\ValueObjects;
 /**
  * A single post's Content Intelligence score, combining scanner findings with an AI-judged Topic Authority dimension.
  *
- * @class       ContentScore class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class ContentScore {
 

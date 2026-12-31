@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * establishes (`Passport\Util::get_table()`), since this data belongs to
  * the cart, not the core plugin's shared registry.
  *
- * @class       WPDBCartRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBCartRepository implements CartRepositoryInterface {
 

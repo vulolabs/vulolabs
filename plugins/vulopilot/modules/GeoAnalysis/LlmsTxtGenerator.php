@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Serves a virtual `/llms.txt`, a Markdown index of the site's key pages for AI systems.
  *
- * @class       LlmsTxtGenerator class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LlmsTxtGenerator {
 

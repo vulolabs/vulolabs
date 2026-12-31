@@ -16,9 +16,7 @@ use MooWoodle\Util;
 /**
  * MooWoodle Installer class
  *
- * @version     3.3.0
- * @package     MooWoodle
- * @author      DualCube
+ * @since 3.3.0
  */
 class Installer {
     /**

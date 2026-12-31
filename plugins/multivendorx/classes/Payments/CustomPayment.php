@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Custom payment class.
+ *
+ * @since 5.0.0
  */
 class CustomPayment {
 

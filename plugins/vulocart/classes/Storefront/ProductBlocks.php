@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Storefront::register(); shared helpers (the queried product, the current query, the classic-theme class) stay
  * on Storefront and are called statically from here.
  *
- * @class ProductBlocks
+ * @since 1.0.0
  */
 class ProductBlocks {
 

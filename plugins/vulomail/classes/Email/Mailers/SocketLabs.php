@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SocketLabs Injection API.
+ *
+ * @since 1.0.0
  */
 class SocketLabs extends AbstractApiMailer {
 

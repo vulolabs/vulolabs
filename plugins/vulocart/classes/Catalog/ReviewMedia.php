@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * stored as Media Library attachments owned by the reviewer, and their ids kept in the review's `media` column.
  * Deleting the review deletes them.
  *
- * @class       ReviewMedia class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReviewMedia {
 

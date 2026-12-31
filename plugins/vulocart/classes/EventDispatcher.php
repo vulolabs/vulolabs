@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * and then call it. A listener should react (send a webhook, clear a cache), never contain the logic that decided the
  * event.
  *
- * @class       EventDispatcher class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class EventDispatcher {
 

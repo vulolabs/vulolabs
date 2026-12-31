@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * `PaymentService` reads back in a couple of narrow shapes, not a
  * full aggregate root with its own business rules.
  *
- * @class       WPDBTransactionLedger class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WPDBTransactionLedger {
 

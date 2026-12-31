@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A restore is destructive, so starting one takes more than a click: the request must carry the
  * word the administrator was asked to type, and it is refused while anything else is running.
+ *
+ * @since 1.0.0
  */
 class Restores extends Controller {
 

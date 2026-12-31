@@ -18,8 +18,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Adds a "Store" column to the products list in admin.
  *
- * @class   Product
- * @version 5.0.0
+ * @since 5.0.0
  */
 class Product {
 

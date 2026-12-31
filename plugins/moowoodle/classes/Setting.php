@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Handle MooWoodle Global setting.
  * Use WordPress Option table to manage setting.
  * Cache The settings for a session.
+ *
+ * @since 3.3.0
  */
 class Setting {
 	/**

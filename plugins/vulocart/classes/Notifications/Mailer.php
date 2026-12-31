@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Sends VuloCart's emails. Those to a customer can be changed in two places: the merchant's words come from VuloMail
  * when that is active (Integrations\VuloMail\Integration), and the `vulocart_email` filter can change anything.
  *
- * @class       Mailer class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Mailer {
 

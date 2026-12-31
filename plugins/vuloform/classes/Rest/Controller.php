@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Base REST controller for VuloForm's own routes: the shared permission check (capability +
  * translated forbidden message), a `route()` helper for registering routes, and a shared
  * `not_found()` error.
+ *
+ * @since 1.0.0
  */
 abstract class Controller extends \WP_REST_Controller {
 

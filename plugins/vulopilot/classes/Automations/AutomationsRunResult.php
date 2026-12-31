@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The outcome of a single Contracts\Automations\ActionInterface::execute() call.
  *
- * @class       AutomationsRunResult class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class AutomationsRunResult {
 

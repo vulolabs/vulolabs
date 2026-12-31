@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Any error from the database stops the export with the table's name. A dump is never finished
  * with a table missing.
+ *
+ * @since 1.0.0
  */
 class Exporter {
 

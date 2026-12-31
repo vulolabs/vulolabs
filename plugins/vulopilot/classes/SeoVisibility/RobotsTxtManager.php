@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Scanning → SEO's "Auto-generate robots.txt" toggle, plus Crawl & URLs → Robots & Sitemap's own "Edit" action.
  *
- * @class       RobotsTxtManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RobotsTxtManager {
 

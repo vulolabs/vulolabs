@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Listing and reading are public, because these are harmless reference data; every change requires `manage_options`.
  *
- * @class       Terms class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Terms extends \WP_REST_Controller {
 

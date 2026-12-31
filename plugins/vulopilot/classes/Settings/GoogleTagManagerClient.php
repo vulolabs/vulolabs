@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real Google Tag Manager API v2 client (read-only).
  *
- * @class       GoogleTagManagerClient class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleTagManagerClient {
 

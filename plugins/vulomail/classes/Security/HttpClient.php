@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The one place provider adapters make outbound HTTP requests from. HTTPS-only, never follows redirects
  * (would forward the credential to another host), and goes through wp_safe_remote_request() so private/loopback addresses are refused.
+ *
+ * @since 1.0.0
  */
 class HttpClient {
 

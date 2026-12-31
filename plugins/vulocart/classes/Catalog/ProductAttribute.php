@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * attribute *definition* management layer (`src/pages/Attributes/`) that
  * a future variant system would build on top of.
  *
- * @class       ProductAttribute class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ProductAttribute {
 

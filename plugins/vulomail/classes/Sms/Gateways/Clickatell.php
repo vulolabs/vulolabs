@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Clickatell Platform (One API) messaging.
+ *
+ * @since 1.0.0
  */
 class Clickatell extends AbstractGateway {
 

@@ -13,9 +13,9 @@ use VuloPilot\Utill\RepositoryUtil;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       CrawlerVisitRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * Stores and reads AI crawler visits.
+ *
+ * @since 1.0.0
  */
 class CrawlerVisitRepository extends RepositoryUtil {
 

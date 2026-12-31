@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for "SEO & Visibility → Overview".
  *
- * @class       Visibility controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Visibility extends \WP_REST_Controller {
 

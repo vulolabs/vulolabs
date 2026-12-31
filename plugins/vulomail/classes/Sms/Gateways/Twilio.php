@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Twilio Programmable Messaging.
+ *
+ * @since 1.0.0
  */
 class Twilio extends AbstractGateway {
 

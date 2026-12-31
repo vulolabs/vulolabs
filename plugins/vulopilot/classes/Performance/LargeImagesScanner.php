@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags oversized image attachments.
  *
- * @class       LargeImagesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LargeImagesScanner extends ScannerUtil {
 

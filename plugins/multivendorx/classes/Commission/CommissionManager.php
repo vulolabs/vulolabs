@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Main Commission class
  *
- * @class       Module class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class CommissionManager {
 

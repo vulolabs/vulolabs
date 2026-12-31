@@ -12,6 +12,11 @@ use MultiVendorX\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * StoreHelper trait.
+ *
+ * @since 5.0.0
+ */
 trait StoreHelper {
     /**
      * Get store data for frontend or Elementor preview.

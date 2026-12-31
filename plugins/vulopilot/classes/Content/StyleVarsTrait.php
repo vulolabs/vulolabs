@@ -3,7 +3,11 @@ namespace VuloPilot\Content;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Shared `--name:value;` CSS custom-property collection helpers for block `build_style_attribute()` methods. */
+/**
+ * Shared `--name:value;` CSS custom-property collection helpers for block `build_style_attribute()` methods.
+ *
+ * @since 1.0.0
+ */
 trait StyleVarsTrait {
 
 	/**

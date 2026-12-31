@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Handles the Connect broker's real redirect back to this site (`admin- post.php?action=vulopilot_connect_broker_callback` - AiCreditsConnection::get_broker_redirect_uri()'s own exact URL).
  *
- * @class       ConnectBrokerCallbackHandler class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ConnectBrokerCallbackHandler {
 

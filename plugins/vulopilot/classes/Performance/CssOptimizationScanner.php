@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags un-minified same-host CSS on the homepage when no known minification-capable plugin is active.
  *
- * @class       CssOptimizationScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CssOptimizationScanner extends AbstractAssetOptimizationScanner {
 

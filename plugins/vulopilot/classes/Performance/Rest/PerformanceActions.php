@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `POST /performance-actions/{action_id}` - backs the Overview's Quick Actions card.
  *
- * @class       PerformanceActions controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceActions extends \WP_REST_Controller {
 

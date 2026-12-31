@@ -24,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * records for tax. The `vulocart_privacy_erase_order_data` filter (default false) turns on anonymising orders: the
  * name, email, phone, account link and addresses of finished orders are removed, and the email on their download
  * links. Orders still in progress keep theirs either way, so they can be delivered.
+ *
+ * @since 1.0.0
  */
 class Privacy {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Create Content's "AI Content Audit" quick action (QuickActionsCard.tsx).
  *
- * @class       AuditContentAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AuditContentAction extends AbstractCloudAction {
 

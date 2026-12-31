@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Optional SMS notifications for common site events. Every trigger is off until switched on.
+ *
+ * @since 1.0.0
  */
 class Triggers {
 

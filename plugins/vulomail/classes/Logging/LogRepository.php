@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Database access for the delivery log table.
+ *
+ * @since 1.0.0
  */
 class LogRepository {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Refund Frontend class
  *
- * @class       Frontend class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Frontend {
 

@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Handles deprecation notices and triggering of legacy action hooks.
+ *
+ * @since 3.0.0
  */
 class DeprecatedFilterHooks extends \WC_Deprecated_Hooks {
 

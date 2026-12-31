@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Dynamically registers all block patterns from classes/patterns directory.
  *
- * @package MultiVendorX
+ * @since 5.0.0
  */
 class Pattern {
 

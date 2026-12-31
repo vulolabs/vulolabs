@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima FrontendScripts class
  *
- * @class       FrontendScripts class
- * @version     3.0.0
- * @author      VuloLabs
+ * @since 3.0.0
  */
 class FrontendScripts {
 

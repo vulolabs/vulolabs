@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Turns RobotsTxtScanner's "robots.txt blocks every crawler" HIGH-severity Finding into a critical recommendation.
  *
- * @class       RobotsBlockingCrawlersRule class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class RobotsBlockingCrawlersRule extends AbstractBasicRule {
 

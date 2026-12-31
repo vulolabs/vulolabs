@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * buttons or a dropdown per option, as the product's "Show as" says.
  * The picker fills the hidden `variant_id` field the add-to-cart script sends as `item_data`; `Checkout` checks it.
  *
- * @class       Frontend class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Frontend {
 

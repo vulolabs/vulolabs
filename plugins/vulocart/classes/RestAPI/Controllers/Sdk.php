@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * flag per feature: the Buy Button, Embedded Cart and basic Embedded Checkout on every install, plus what other
  * plugins add through `vulocart_sdk_config`.
  *
- * @class       Sdk class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Sdk extends \WP_REST_Controller {
 

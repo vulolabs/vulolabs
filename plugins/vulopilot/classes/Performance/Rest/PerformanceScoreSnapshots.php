@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /performance-score-snapshots?days=N` - backs SpeedHistoryCard.tsx's trend chart.
  *
- * @class       PerformanceScoreSnapshots controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceScoreSnapshots extends \WP_REST_Controller {
 

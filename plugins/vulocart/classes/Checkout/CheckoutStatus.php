@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * flag, and it's always accurate rather than only as fresh as the last
  * cron run.
  *
- * @class       CheckoutStatus class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CheckoutStatus {
 

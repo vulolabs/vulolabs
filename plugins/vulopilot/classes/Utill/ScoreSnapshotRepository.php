@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The free tier's daily category score history behind the Performance "Speed History" and Security "Security Trend" cards.
  *
- * @class       ScoreSnapshotRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ScoreSnapshotRepository extends SnapshotRepository {
 

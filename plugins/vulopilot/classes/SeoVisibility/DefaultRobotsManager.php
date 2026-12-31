@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Settings → Scanning → SEO → Robots' sitewide robots-meta conditions.
  *
- * @class       DefaultRobotsManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DefaultRobotsManager {
 

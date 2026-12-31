@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * Base REST controller for VuloMail's own routes: the shared permission check (capability +
  * translated forbidden message), and `with_causes()`, used by delivery-log/diagnostics endpoints
  * to annotate which failed attempt is worth surfacing advice for.
+ *
+ * @since 1.0.0
  */
 abstract class Controller extends \WP_REST_Controller {
 

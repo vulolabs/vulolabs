@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Main Order class
  *
- * @version     5.0.0
- * @package     MultiVendorX
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class OrderManager {
 

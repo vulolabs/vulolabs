@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * vuloform/v1/forms - list, create, read, save, duplicate, delete, preview and export forms.
+ *
+ * @since 1.0.0
  */
 class Forms extends Controller {
 

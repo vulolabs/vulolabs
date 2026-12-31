@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * What a cart costs in the end: its products, shipping, tax and other charges, less any discount. The Review step (and
  * through it the payment) and the order itself both use it, so a shopper is charged what they were shown.
  *
- * @class       CheckoutTotal class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CheckoutTotal {
 

@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Knows which provider adapters exist for each channel and builds them from a saved connection.
+ *
+ * @since 1.0.0
  */
 class ProviderRegistry {
 

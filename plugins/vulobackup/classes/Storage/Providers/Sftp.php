@@ -24,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  * connection looks like.
  *
  * SFTP has no checksum of its own, so a finished upload is confirmed by its size on the server.
+ *
+ * @since 1.0.0
  */
 class Sftp implements Provider {
 

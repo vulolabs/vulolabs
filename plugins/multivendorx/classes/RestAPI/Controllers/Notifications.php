@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Notifications controller.
  *
- * @class       Notifications class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Notifications extends \WP_REST_Controller {
 

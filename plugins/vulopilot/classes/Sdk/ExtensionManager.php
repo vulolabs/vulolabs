@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Collects every registered extension and calls its register().
  *
- * @class       ExtensionManager class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class ExtensionManager {
 

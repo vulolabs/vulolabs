@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * Settings → Email controls whether each email is sent (`send_order_confirmation_email`, `send_status_update_email`).
  * They are read on every send, not cached. Mailer sends them.
  *
- * @class       OrderEmails class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderEmails {
 

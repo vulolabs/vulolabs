@@ -38,9 +38,7 @@ defined( 'ABSPATH' ) || exit;
  *   the payment is this cart's, unused and large enough, and
  *   `finalize_intent_for_order()` then gives it to the new order.
  *
- * @class       PaymentService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaymentService {
 

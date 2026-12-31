@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * by step through `POST /address/validate`, and the order REST controller checks it again on the server before an order
  * is saved.
  *
- * @class       AddressStep class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AddressStep {
 

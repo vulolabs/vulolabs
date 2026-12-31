@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Block class
  *
- * @class       Block class
- * @version     3.0.0
- * @author      VuloLabs
+ * @since 3.0.0
  */
 class Block {
     /**

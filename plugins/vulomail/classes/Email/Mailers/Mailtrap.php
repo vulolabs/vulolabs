@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mailtrap Email Sending API.
+ *
+ * @since 1.0.0
  */
 class Mailtrap extends AbstractApiMailer {
 

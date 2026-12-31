@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Imports forms from Gravity Forms, through its own `GFAPI`. Notifications ("send to" can route
  * to a field or a condition) and conditional logic are reported, not migrated. Safe to re-run,
  * like the other migrators.
+ *
+ * @since 1.0.0
  */
 class GravityFormsMigrator extends AbstractMigrator {
 

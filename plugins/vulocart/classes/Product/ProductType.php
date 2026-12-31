@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * (see Install.php). Differences in behaviour between types (for example a booking needing calendar availability) are
  * not encoded here.
  *
- * @class       ProductType class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ProductType {
 

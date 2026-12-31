@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot ScanPersistenceListener class.
  *
- * @class       ScanPersistenceListener class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ScanPersistenceListener {
 

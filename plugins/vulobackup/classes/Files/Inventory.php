@@ -20,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * Left out, and counted so the backup can say so: anything matching an exclusion, symbolic links
  * (never followed, so a link cannot lead outside the site or into a loop), files the web server
  * cannot read, files over the size limit, and folders VuloBackup itself owns.
+ *
+ * @since 1.0.0
  */
 class Inventory {
 

@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The formula is parsed, never executed as code. public/js/form.js has the same evaluator for the
  * live total; the value stored with a submission always comes from here.
+ *
+ * @since 1.0.0
  */
 class Calculator {
 

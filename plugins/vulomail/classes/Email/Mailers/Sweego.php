@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Sweego Email API.
+ *
+ * @since 1.0.0
  */
 class Sweego extends AbstractApiMailer {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Whether a module's tables must be created or upgraded. Free's and Pro's modules ask it before they call dbDelta().
  *
- * @class       Schema class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Schema {
 

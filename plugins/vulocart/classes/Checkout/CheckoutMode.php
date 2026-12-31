@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * in a different mount context, ONE_CLICK skips straight to order placement using a returning customer's saved
  * defaults).
  *
- * @class       CheckoutMode class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CheckoutMode {
 

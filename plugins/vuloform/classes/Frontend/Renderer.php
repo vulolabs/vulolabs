@@ -23,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
  * The markup works on its own: without JavaScript every page of a multi-step form is shown and the
  * form posts to admin-post.php. public/js/form.js then layers on live validation, conditional
  * fields, steps and submitting without a reload.
+ *
+ * @since 1.0.0
  */
 class Renderer {
 

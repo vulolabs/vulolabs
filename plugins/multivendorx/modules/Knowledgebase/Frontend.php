@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Class Frontend for knowledgebase.
+ *
+ * @since 5.0.0
  */
 class Frontend {
     /**

@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags database bloat relevant to the "Performance" page specifically.
  *
- * @class       DatabaseCleanupScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class DatabaseCleanupScanner extends ScannerUtil {
 

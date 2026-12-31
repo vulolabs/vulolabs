@@ -15,7 +15,7 @@ use VuloLabs\Engagement\VuloCloudTracker;
 /**
  * Registers Notifima as the first consumer of the shared MultivendorX Engagement Framework.
  *
- * @package Notifima
+ * @since 3.0.0
  */
 class EngagementProvider {
 

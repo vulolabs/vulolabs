@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a high total active-plugin count - a simple, defensible.
  *
- * @class       HeavyPluginsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class HeavyPluginsScanner extends ScannerUtil {
 

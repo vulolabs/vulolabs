@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Sends a form's email and SMS notifications after a submission is accepted. Email goes through
  * VuloMail when active, otherwise wp_mail(); SMS only through VuloMail. Records handoff, not delivery.
+ *
+ * @since 1.0.0
  */
 class Notifier {
 

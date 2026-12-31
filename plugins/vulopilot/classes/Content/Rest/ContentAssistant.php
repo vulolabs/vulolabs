@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller for the AI Content Assistant sidebar's chat turn.
  *
- * @class       ContentAssistant controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ContentAssistant extends \WP_REST_Controller {
 

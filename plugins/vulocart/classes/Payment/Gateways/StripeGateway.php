@@ -32,9 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * Saving a card for later off-session charges (subscription renewals) is VuloCart Pro's: its Stripe module extends
  * this class and adds the customer and saved card in `intent_body()`.
  *
- * @class       StripeGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class StripeGateway implements PaymentGatewayInterface {
 

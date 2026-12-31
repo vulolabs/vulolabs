@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registry of every supported "import forms from another plugin" migrator: list detected sources
  * with a found-forms count, then run one on demand.
+ *
+ * @since 1.0.0
  */
 class MigrationManager {
 

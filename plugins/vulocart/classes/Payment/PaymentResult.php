@@ -25,9 +25,7 @@ defined( 'ABSPATH' ) || exit;
  * something that's really "how does a payment-level state read as an
  * order-level one," not order business logic.
  *
- * @class       PaymentResult class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PaymentResult {
 

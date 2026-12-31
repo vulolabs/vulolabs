@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags image attachments with no alt text set.
  *
- * @class       ImagesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ImagesScanner extends ScannerUtil {
 

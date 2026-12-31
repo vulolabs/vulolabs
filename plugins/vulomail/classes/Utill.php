@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloMail Utill class - shared constants.
  *
- * @class       Utill class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Utill {
 

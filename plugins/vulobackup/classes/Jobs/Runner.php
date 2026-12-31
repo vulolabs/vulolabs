@@ -29,6 +29,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Only one job exists at a time; there is no queue to grow. A restore is only ever moved forward
  * by an administrator's own request, never by cron.
+ *
+ * @since 1.0.0
  */
 class Runner {
 

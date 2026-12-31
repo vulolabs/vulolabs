@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags un-minified same-host JavaScript on the homepage when no known minification- capable plugin is active.
  *
- * @class       JavaScriptOptimizationScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class JavaScriptOptimizationScanner extends AbstractAssetOptimizationScanner {
 

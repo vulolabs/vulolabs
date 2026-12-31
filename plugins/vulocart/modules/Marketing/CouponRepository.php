@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Reads and writes `vulocart_coupons`, and holds the rules of a code: whether it can be used on a cart, and how much it
  * takes off. Codes are stored and matched upper-case, so "save10" and "SAVE10" are the same code.
  *
- * @class       CouponRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CouponRepository {
 

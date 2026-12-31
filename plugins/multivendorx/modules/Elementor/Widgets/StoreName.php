@@ -16,6 +16,8 @@ use MultiVendorX\Elementor\StoreHelper;
  * Store Name widget class
  *
  * Displays the store name in Elementor
+ *
+ * @since 5.0.0
  */
 class StoreName extends Widget_Heading {
     use StoreHelper;

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX REST API Settings controller.
  *
- * @class       Settings class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Settings extends \WP_REST_Controller {
 

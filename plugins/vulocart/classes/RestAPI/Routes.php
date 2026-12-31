@@ -12,8 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers REST routes from a short list, and answers requests to delete. Free's and Pro's controllers use it.
  *
- * @version 1.0.0
- * @author  VuloLabs
+ * @since 1.0.0
  */
 trait Routes {
 

@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Routes wp_mail() through VuloMail. With no usable connection, or routing off, `pre_wp_mail` is left untouched and WordPress sends as normal; those sends are only observed, for the log.
+ *
+ * @since 1.0.0
  */
 class WpMailInterceptor {
 

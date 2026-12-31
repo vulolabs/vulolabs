@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers VuloPilot's WordPress Abilities API category and abilities, which the MCP Adapter exposes as MCP tools.
  *
- * @class       Abilities class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Abilities {
 

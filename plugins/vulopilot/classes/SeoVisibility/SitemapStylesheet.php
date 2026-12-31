@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Restyles WordPress core's own native `/wp-sitemap.xml` browser view.
  *
- * @class       SitemapStylesheet class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class SitemapStylesheet {
 

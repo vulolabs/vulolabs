@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * never shown to the buyer, though it stays public); any other URL is redirected to, so the buyer's link still
  * counts downloads and expires, but the file itself is only as private as that URL.
  *
- * @class       PrivateFiles class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PrivateFiles {
 

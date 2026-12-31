@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for vulopilot_not_found_logs.
  *
- * @class       NotFoundLogRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class NotFoundLogRepository extends RepositoryUtil {
 

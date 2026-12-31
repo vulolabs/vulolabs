@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SMTP2GO Email API v3.
+ *
+ * @since 1.0.0
  */
 class Smtp2Go extends AbstractApiMailer {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags input/textarea/select elements in published content with no associated label.
  *
- * @class       FormLabelsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FormLabelsScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The one path every AI call in this plugin goes through.
  *
- * @class       AiRequestSender class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiRequestSender {
 

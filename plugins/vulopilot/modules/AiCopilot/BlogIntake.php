@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Collects a blog post's fields inside a chat with fixed questions.
  *
- * @class       BlogIntake class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BlogIntake {
 

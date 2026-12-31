@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Phone number normalisation.
+ *
+ * @since 1.0.0
  */
 class PhoneNumber {
 

@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Read-only health checks for the Tools → Diagnostics screen. Every non-"good" result says what to do (`fix`) and, where a screen can solve it, links there (`action`).
+ *
+ * @since 1.0.0
  */
 class Diagnostics {
 

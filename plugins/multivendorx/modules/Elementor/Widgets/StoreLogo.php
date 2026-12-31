@@ -14,6 +14,8 @@ use MultiVendorX\Elementor\StoreHelper;
 
 /**
  * Class Store_Logo
+ *
+ * @since 5.0.0
  */
 class StoreLogo extends Widget_Image {
 

@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Strips credentials and personal data out of text before it is logged or shown.
+ *
+ * @since 1.0.0
  */
 class Redactor {
 

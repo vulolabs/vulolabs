@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * These only ever nudge layout - the design still comes from the theme itself.
  *
- * @class ThemeCompat
+ * @since 1.0.0
  */
 class ThemeCompat {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Optional base class an extension can use to organize its own internal service wiring.
  *
- * @class       AbstractServiceProvider class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 abstract class AbstractServiceProvider {
 

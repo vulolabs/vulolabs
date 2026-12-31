@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Review REST controller. Public like the other checkout routes. `POST /review/summary` backs the checkout's Review
  * step.
  *
- * @class       ReviewRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReviewRest extends \WP_REST_Controller {
 

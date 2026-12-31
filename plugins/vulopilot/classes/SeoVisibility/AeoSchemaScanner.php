@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags posts shaped like an FAQ or HowTo that lack the matching `FAQPage`/`HowTo` schema.
  *
- * @class       AeoSchemaScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AeoSchemaScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fixes HeadingStructureScanner's finding.
  *
- * @class       AddSubheadingsAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AddSubheadingsAction extends AbstractCloudAction {
 

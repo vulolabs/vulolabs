@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * CatalogX REST API Tour controller.
  *
- * @class       Tour
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Tour extends \WP_REST_Controller {
 

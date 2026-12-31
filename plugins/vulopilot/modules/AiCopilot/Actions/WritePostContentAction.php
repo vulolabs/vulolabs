@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Create Content's "AI Writer" tool.
  *
- * @class       WritePostContentAction class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class WritePostContentAction extends AbstractCloudAction {
 

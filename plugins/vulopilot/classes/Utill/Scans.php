@@ -6,9 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/scans` to list past scan runs.
  *
- * @class       Scans controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Scans extends \WP_REST_Controller {
 

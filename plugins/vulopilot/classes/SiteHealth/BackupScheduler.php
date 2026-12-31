@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads `backup_frequency` (`'daily'|'weekly'|'disabled'`).
  *
- * @class       BackupScheduler class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BackupScheduler {
 

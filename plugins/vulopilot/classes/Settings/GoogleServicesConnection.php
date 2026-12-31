@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * Scopes requested (must match the VuloCloud broker's own `SCOPES` exactly):
  * webmasters.readonly, analytics.readonly, adsense.readonly, tagmanager.readonly.
  *
- * @class       GoogleServicesConnection class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleServicesConnection {
 

@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags long-form published posts/pages with no question-phrased heading anywhere in the content.
  *
- * @class       GeoFaqOpportunityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoFaqOpportunityScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

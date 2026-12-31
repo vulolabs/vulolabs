@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real per-page speed checks for "Performance" › Slow Pages.
  *
- * @class       PageSpeedScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PageSpeedScanner {
 

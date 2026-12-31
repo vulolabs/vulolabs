@@ -8,9 +8,9 @@ use VuloPilot\Utill\ScanResult;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       SchemaCoverageAnalyzer class
- * @version     1.0.0
- * @author      VuloLabs
+ * Measures how much of the site has schema markup.
+ *
+ * @since 1.0.0
  */
 class SchemaCoverageAnalyzer {
 

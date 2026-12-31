@@ -20,6 +20,8 @@ if ( ! class_exists( 'WC_Session' ) ) {
  * Implements the WC_Session abstract class.
  *
  * WC_Session.
+ *
+ * @since 6.0.0
  */
 class Session extends \WC_Session {
 

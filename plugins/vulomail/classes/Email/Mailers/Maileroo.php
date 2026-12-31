@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Maileroo Email API.
+ *
+ * @since 1.0.0
  */
 class Maileroo extends AbstractApiMailer {
 

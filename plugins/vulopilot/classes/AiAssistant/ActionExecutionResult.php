@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The outcome of an AIActionInterface::execute() call.
  *
- * @class       ActionExecutionResult class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class ActionExecutionResult {
 

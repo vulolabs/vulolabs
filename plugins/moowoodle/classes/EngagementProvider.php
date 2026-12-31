@@ -18,7 +18,7 @@ use VuloLabs\Engagement\VuloCloudTracker;
  * (classes/Discovery/Communications.php) and its opt-in usage telemetry (VuloCloudTracker) are
  * served through this one shared package rather than bespoke code.
  *
- * @package MooWoodle
+ * @since 3.3.0
  */
 class EngagementProvider {
 

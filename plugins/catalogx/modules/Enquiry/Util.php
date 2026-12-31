@@ -13,9 +13,7 @@ use MultiVendorX\Store\Store;
 /**
  * CatalogX Enquiry Module Util class
  *
- * @class       Util class
- * @version     6.0.0
- * @author      VuloLabs
+ * @since 6.0.0
  */
 class Util {
 

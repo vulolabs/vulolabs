@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * The key is derived from WordPress's auth salt (wp-config.php) plus a random value stored in the
  * database, so neither a database dump nor the config file alone is enough to read a credential.
  * Define VULOBACKUP_ENCRYPTION_KEY in wp-config.php to supply the secret half yourself.
+ *
+ * @since 1.0.0
  */
 class Secrets {
 

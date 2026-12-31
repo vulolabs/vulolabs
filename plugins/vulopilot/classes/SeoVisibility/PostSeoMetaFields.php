@@ -7,9 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * Registers the post-editor metabox's own postmeta fields via `register_post_meta( ...,
  * 'show_in_rest' => true )`.
  *
- * @class       PostSeoMetaFields class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PostSeoMetaFields {
 

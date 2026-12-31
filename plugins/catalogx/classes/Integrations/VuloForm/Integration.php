@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Wires VuloForm in as the enquiry form builder, when VuloForm happens to be active. CatalogX
  * never installs/activates VuloForm itself -- the plain name/email fields work without it, and
  * the admin opts in via the "Install VuloForm" prompt on the Enquiry form settings tab.
+ *
+ * @since 6.0.0
  */
 class Integration extends VuloFormIntegration {
 

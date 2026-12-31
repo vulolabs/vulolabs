@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real remote-upload orchestration for Backups' own storage destination.
  *
- * @class       BackupStorageManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BackupStorageManager {
 

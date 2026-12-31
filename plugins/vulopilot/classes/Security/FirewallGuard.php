@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Real, always-on request-time pattern blocking - Protect My Site's "Firewall" tile.
  *
- * @class       FirewallGuard class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FirewallGuard {
 

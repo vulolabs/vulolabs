@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /broken-links/stats`.
  *
- * @class       BrokenLinksStats controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class BrokenLinksStats extends \WP_REST_Controller {
 

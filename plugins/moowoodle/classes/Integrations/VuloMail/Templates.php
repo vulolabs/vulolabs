@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers the MooWoodle enrollment email as an editable VuloMail template.
+ *
+ * @since 3.3.0
  */
 class Templates {
 

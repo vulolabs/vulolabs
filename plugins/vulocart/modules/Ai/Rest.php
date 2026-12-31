@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart Ai module Rest class - the VuloCloud connection (status, connect
  * URL, disconnect) and the usage log, all `manage_options`-gated.
  *
- * @class       Rest class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class Rest extends \WP_REST_Controller {
 

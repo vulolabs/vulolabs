@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * adds the Customer step to the checkout, refreshes the totals when an order's payment or fulfillment status changes or
  * the order is deleted, and fills in the totals of customers that were created before they were tracked.
  *
- * @class       CustomerManager class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CustomerManager {
 

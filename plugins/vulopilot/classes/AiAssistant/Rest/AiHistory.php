@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Fetches `/ai-history`, backing src/pages/AIAssistant/AIAssistant.tsx's table.
  *
- * @class       AiHistory controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AiHistory extends \WP_REST_Controller {
 

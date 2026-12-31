@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * SendGrid v3 Mail Send API.
+ *
+ * @since 1.0.0
  */
 class SendGrid extends AbstractApiMailer {
 

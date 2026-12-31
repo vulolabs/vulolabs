@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * ServiceContainer), same seam VuloCart\Product\ProductRepositoryInterface
  * already establishes for the storage-engine-is-replaceable principle.
  *
- * @class       CartRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface CartRepositoryInterface {
 

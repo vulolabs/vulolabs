@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * JavaScript widget, and `handle_webhook()` reports the final result later. A gateway with nothing to confirm (the
  * offline ones) returns a final status at once.
  *
- * @class       PaymentGatewayInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface PaymentGatewayInterface {
 

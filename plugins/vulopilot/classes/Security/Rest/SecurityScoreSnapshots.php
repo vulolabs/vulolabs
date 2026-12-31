@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /security-score-snapshots?days=N` - backs SecurityTrendCard.tsx's trend chart.
  *
- * @class       SecurityScoreSnapshots controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SecurityScoreSnapshots extends \WP_REST_Controller {
 

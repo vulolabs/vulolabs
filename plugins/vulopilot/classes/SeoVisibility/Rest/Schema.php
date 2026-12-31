@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `POST /schema/inspect` backs the Inspector section's real single-page checker.
  *
- * @class       Schema controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Schema extends \WP_REST_Controller {
 

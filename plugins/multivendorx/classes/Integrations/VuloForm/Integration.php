@@ -11,7 +11,11 @@ use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Wires VuloForm in as the store registration form builder, when it's active; never installs it. */
+/**
+ * Wires VuloForm in as the store registration form builder, when it's active; never installs it.
+ *
+ * @since 5.0.0
+ */
 class Integration extends VuloFormIntegration {
 
     /**

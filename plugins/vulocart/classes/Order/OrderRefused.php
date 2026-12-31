@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * An order refused after its payment was started. The message, safe to show the shopper, also says what happened to the
  * money.
  *
- * @class       OrderRefused class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderRefused extends VuloCartException {
 

@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Fastmail over SMTP, host and encryption fixed to Fastmail's own.
+ *
+ * @since 1.0.0
  */
 class FastmailSmtp extends Smtp {
 

@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * are authenticated by a cart token or an order access token, never by a nonce, so cross-origin calls add no new
  * trust boundary.
  *
- * @class       Cors class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Cors {
 

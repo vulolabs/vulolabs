@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Queries the repositories have in common. Classes that own one plain table use the `Table` trait instead.
  *
- * @class       Rows class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rows {
 

@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for `vulopilot_security_events` (type `login_attempt`).
  *
- * @class       LoginAttemptRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class LoginAttemptRepository extends RepositoryUtil {
 

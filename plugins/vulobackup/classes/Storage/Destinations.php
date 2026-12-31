@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Secret fields (passwords, secret keys, private keys) are encrypted before they are saved and are
  * never sent back to the browser: the admin screen only learns whether one is set.
+ *
+ * @since 1.0.0
  */
 class Destinations {
 

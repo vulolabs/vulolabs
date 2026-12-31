@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Sends a text message through the primary SMS connection, then the backup if the primary fails.
+ *
+ * @since 1.0.0
  */
 class Dispatcher {
 

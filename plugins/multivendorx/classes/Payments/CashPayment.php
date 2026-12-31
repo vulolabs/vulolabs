@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Class CashPayment.
+ *
+ * @since 5.0.0
  */
 class CashPayment {
 

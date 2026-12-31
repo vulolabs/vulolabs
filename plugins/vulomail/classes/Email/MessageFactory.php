@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Turns wp_mail() arguments into a Message, resolving headers and defaults the way core does so the message looks the same whichever connection delivers it.
+ *
+ * @since 1.0.0
  */
 class MessageFactory {
 

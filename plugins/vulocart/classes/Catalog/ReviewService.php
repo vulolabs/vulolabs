@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * Where Review business logic lives - backs
  * `classes/RestAPI/Controllers/Reviews.php`.
  *
- * @class       ReviewService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReviewService {
 

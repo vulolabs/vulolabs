@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot ScanRunner class.
  *
- * @class       ScanRunner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ScanRunner {
 

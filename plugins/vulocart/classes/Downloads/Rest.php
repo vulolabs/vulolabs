@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * - `POST /orders/{id}/downloads/resend` (admin): emails the buyer their links again.
  * - `GET /customer/me/downloads` (signed in): the customer's own downloads, with links.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

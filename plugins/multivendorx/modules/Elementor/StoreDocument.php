@@ -17,6 +17,8 @@ use Elementor\Core\Base\Document;
 
 /**
  * StoreDocument class.
+ *
+ * @since 5.0.0
  */
 class StoreDocument extends Document {
 

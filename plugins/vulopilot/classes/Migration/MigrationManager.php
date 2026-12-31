@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registry of every supported "import from another SEO plugin" migrator.
  *
- * @class       MigrationManager
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class MigrationManager {
 

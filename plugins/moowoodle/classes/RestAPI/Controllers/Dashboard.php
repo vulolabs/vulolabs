@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * REST API controller for the admin dashboard: connection state, course, enrollment and course-revenue figures for the
  * chosen period (7, 30 or 90 days, against the period before it), and the counts the dashboard turns into "needs your
  * attention" items.
+ *
+ * @since 3.3.0
  */
 class Dashboard extends \WP_REST_Controller {
 

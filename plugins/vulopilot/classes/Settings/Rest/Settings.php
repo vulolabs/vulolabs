@@ -13,9 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * REST controller backing src/pages/Settings/Settings.tsx (zyra's InputRenderer/NavigatorComponent framework). Reads/writes a single wp_options row (Utill::VULOPILOT_SETTINGS_KEY);
  *
- * @class       Settings controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Settings extends \WP_REST_Controller {
 

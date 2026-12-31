@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Lists the modules extensions offer and switches them on or off: vuloform/v1/modules.
+ *
+ * @since 1.0.0
  */
 class Modules extends Controller {
 

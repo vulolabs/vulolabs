@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot's own SEO score engine.
  *
- * @class       SeoScoreEngine class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SeoScoreEngine {
 

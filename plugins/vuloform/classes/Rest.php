@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * VuloForm Rest class - registers every controller.
+ *
+ * @since 1.0.0
  */
 class Rest {
 

@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Notifima Subscriber class
  *
- * @class       Subscriber class
- * @version     3.0.0
- * @author      VuloLabs
+ * @since 3.0.0
  */
 class Subscriber {
 

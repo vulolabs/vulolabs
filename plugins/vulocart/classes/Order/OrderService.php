@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Order\Order builds this class on `vulocart_loaded`, after the cart service and every module exist.
  *
- * @class       OrderService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderService {
 

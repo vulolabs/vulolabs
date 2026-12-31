@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A sitewide check: does this site have a published page whose slug identifies it as an About or Contact page.
  *
- * @class       GeoTrustSignalsScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoTrustSignalsScanner extends ScannerUtil {
 

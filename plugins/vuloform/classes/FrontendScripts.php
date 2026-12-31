@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers the admin app's assets and the data it boots with.
+ *
+ * @since 1.0.0
  */
 class FrontendScripts {
 

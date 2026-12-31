@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Persistence for `vulopilot_page_speed`.
  *
- * @class       PageSpeedRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PageSpeedRepository extends RepositoryUtil {
 

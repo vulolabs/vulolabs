@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * ServiceContainer), same seam every other *RepositoryInterface in this
  * codebase already establishes.
  *
- * @class       OrderRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface OrderRepositoryInterface {
 

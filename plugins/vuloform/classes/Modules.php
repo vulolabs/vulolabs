@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * A module is a folder holding a `Module.php` whose class is `{Namespace}\{Folder}\Module`. Its id
  * is the folder name in kebab case (`CrmSync` is `crm-sync`).
+ *
+ * @since 1.0.0
  */
 class Modules {
 

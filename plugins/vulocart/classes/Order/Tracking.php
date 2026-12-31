@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * `tracking`. The admin enters them when marking the order shipped (OrderEdit.tsx); the customer sees them in the
  * status emails, the account and order tracking, through `vulocart_order_sections`.
  *
- * @class       Tracking class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Tracking {
 

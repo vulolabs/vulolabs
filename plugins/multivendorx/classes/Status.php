@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Status.
  *
- * @class       Module class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Status {
 

@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags a homepage with no JSON-LD structured data at all.
  *
- * @class       SchemaScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SchemaScanner extends ScannerUtil {
 

@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * that, prompts are sent to VuloCloud and run on the connected Organization's AI key and credits. No AI provider or
  * key is stored on this site.
  *
- * @class       VuloCloudConnection class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloCloudConnection {
 

@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Fills a field's starting value from where the form is shown and who is looking at it. A default
  * may contain tags such as `{query:utm_source}`, `{user:email}` or `{page:title}`, replaced when
  * the form is drawn - a convenience, not proof of anything, since the visitor can still change it.
+ *
+ * @since 1.0.0
  */
 class DynamicValues {
 

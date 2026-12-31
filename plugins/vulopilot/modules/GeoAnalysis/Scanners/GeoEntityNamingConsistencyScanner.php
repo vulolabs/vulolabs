@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags published posts/pages that mention the site's own name in more than one distinct casing/spacing variant.
  *
- * @class       GeoEntityNamingConsistencyScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GeoEntityNamingConsistencyScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

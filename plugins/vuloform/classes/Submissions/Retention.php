@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Deletes submissions older than the retention period, with their files.
+ *
+ * @since 1.0.0
  */
 class Retention {
 

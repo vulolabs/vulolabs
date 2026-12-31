@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * The stored shape of a form, and the only code allowed to produce it. Whatever the builder sends
  * is rebuilt here field by field: unknown keys dropped, values typed and sanitized, ids/keys made
  * unique.
+ *
+ * @since 1.0.0
  */
 class Schema {
 

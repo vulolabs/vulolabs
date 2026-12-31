@@ -29,9 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * A guest has no account; the account block shows them one order from the link in their order email (order number
  * and access token, through `GET /orders/track`).
  *
- * @class       AccountRest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AccountRest extends \WP_REST_Controller {
 

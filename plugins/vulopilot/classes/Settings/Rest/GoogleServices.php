@@ -11,9 +11,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Backs Settings → Connections → Google Services' real "Connect Google Services" flow and the Keywords tab's own real connection-status read.
  *
- * @class       GoogleServices controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class GoogleServices extends \WP_REST_Controller {
 

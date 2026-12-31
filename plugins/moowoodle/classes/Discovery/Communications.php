@@ -15,8 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * All of MooWoodle's admin notices, served through the shared Engagement Framework.
  *
- * @version     1.0.0
- * @package     MooWoodle
+ * @since 1.0.0
  */
 class Communications {
 

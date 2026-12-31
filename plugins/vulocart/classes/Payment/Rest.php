@@ -21,9 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * check in `handle_webhook()` is the real access control. Capturing, cancelling and refunding an order's payment
  * require `manage_options`.
  *
- * @class       Rest class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Rest extends \WP_REST_Controller {
 

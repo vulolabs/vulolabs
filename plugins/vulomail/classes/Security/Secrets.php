@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * since AUTH_SALT feeds the key. Define VULOMAIL_ENCRYPTION_KEY in wp-config.php to pin the key independently of the salts;
  * sites that rotate salts regularly should set it. ConnectionRepository::undecryptable_fields() flags affected connections
  * so the admin UI can tell the admin to re-enter them, rather than reporting them as merely incomplete.
+ *
+ * @since 1.0.0
  */
 class Secrets {
 

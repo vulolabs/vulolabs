@@ -8,9 +8,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * `GET /performance-realtime` - backs the Overview's RealTimeMonitoringCard.tsx.
  *
- * @class       PerformanceRealtime controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PerformanceRealtime extends \WP_REST_Controller {
 

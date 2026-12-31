@@ -15,7 +15,7 @@ use VuloLabs\Engagement\VuloCloudTracker;
 /**
  * Registers CatalogX as a consumer of the shared MultivendorX Engagement Framework.
  *
- * @package CatalogX
+ * @since 6.0.0
  */
 class EngagementProvider {
 

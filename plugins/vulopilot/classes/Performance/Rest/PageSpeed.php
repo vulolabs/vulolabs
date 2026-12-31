@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
  * `GET /page-speed` lists per-page speed results, a summary and top issues;
  * `POST /page-speed` starts a background scan.
  *
- * @class       PageSpeed controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class PageSpeed extends \WP_REST_Controller {
 

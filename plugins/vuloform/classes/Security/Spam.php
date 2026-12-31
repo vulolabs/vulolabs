@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Spam and abuse checks. A honeypot, a minimum fill time and a per-visitor rate limit need no
  * external service; Google reCAPTCHA is an optional extra a form can switch on (see Recaptcha).
+ *
+ * @since 1.0.0
  */
 class Spam {
 

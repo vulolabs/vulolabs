@@ -9,9 +9,9 @@ use VuloPilot\Utill\ScannerUtil;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       BasicVulnerabilitiesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * Scanner for basic security vulnerabilities.
+ *
+ * @since 1.0.0
  */
 class BasicVulnerabilitiesScanner extends ScannerUtil {
 

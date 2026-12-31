@@ -12,9 +12,9 @@ use VuloPilot\Utill\RepositoryUtil;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       AiConversationRepository class
- * @version     1.0.0
- * @author      VuloLabs
+ * Stores and reads AI Copilot conversations.
+ *
+ * @since 1.0.0
  */
 class AiConversationRepository extends RepositoryUtil {
 

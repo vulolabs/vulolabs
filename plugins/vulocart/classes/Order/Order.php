@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * The `vulocart_orders` table still has a `status` column, kept in sync with `$fulfillment_status` on write for
  * external code that reads it; nothing in this plugin reads it.
  *
- * @class       Order class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Order {
 

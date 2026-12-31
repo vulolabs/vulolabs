@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * - VuloForm's own builder UI hides its delete button and blocks dragging/reordering it, via
  *   VuloForm's existing locking mechanism (zyra's `FormBuilder`, not a VuloForm core change);
  * - it's re-added server-side on save as a last-resort guard against a raw REST call.
+ *
+ * @since 5.0.0
  */
 class LoginField {
 

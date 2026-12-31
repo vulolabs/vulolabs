@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags any pending WordPress core, plugin, or theme update, using core's own update-check APIs rather than re-implementing version comparison.
  *
- * @class       UpdatesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class UpdatesScanner extends ScannerUtil {
 

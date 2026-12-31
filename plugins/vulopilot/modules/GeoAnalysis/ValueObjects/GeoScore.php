@@ -10,9 +10,7 @@ namespace VuloPilot\GeoAnalysis\ValueObjects;
 /**
  * A single post's GEO (Generative Engine Optimization) score.
  *
- * @class       GeoScore class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 final class GeoScore {
 

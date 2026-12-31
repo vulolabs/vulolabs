@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * A fully resolved email, independent of how it will be delivered.
  *
  * Addresses are `array{email: string, name: string}`.
+ *
+ * @since 1.0.0
  */
 class Message {
 

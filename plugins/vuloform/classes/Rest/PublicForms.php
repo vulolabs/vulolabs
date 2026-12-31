@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * vuloform/v1/public - the three routes a visitor's browser may call: get a token, submit a form,
  * load a form for embedding. Answer any origin (safe: no login use); the signed token, honeypot
  * and rate limit protect a submission instead.
+ *
+ * @since 1.0.0
  */
 class PublicForms extends Controller {
 

@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * 2. registers the connection routes and the connect callback;
  * 3. creates the `vulocart_ai_usage_log` table (see Install.php).
  *
- * @class       Module class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class Module {
 

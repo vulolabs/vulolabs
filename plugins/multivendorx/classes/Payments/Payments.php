@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Main Payment class
  *
- * @version     5.0.0
- * @package     MultiVendorX
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Payments {
     /**

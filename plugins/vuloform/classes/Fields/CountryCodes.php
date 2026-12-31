@@ -12,6 +12,11 @@ namespace VuloForm\Fields;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * CountryCodes class.
+ *
+ * @since 1.0.0
+ */
 class CountryCodes {
 
 	public static function all() {

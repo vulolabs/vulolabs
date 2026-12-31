@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloPilot Install class.
  *
- * @class       Install class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Install {
 

@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * `DRAFT` is an order an admin created manually (OrderService::create_manual_order()) that has not been placed with
  * the customer yet; the Orders menu filters on it.
  *
- * @class       FulfillmentStatus class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class FulfillmentStatus {
 

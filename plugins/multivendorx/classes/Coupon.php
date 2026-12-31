@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * Coupon class.
  *
  * Restricts coupons so they are only valid for products from the same store.
+ *
+ * @since 5.0.0
  */
 class Coupon {
 

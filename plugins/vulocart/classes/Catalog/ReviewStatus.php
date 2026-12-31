@@ -16,9 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * hand-maintained constant list convention Order\PaymentStatus/
  * FulfillmentStatus already establish.
  *
- * @class       ReviewStatus class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReviewStatus {
 

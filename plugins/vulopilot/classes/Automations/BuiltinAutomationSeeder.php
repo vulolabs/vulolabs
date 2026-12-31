@@ -12,9 +12,9 @@ use VuloPilot\Automations\AutomationsRepository;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * @class       BuiltinAutomationSeeder class
- * @version     1.0.0
- * @author      VuloLabs
+ * Seeds the built-in automations: the full site scan and the visibility report.
+ *
+ * @since 1.0.0
  */
 class BuiltinAutomationSeeder {
 

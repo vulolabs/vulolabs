@@ -30,9 +30,7 @@ defined( 'ABSPATH' ) || exit;
  * fulfillment/payment-status change on the order (Order\Rest's existing
  * routes) reflect that.
  *
- * @class       ManualGateway class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ManualGateway extends OfflineGateway {
 

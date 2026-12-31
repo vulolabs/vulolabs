@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * The domain classes (`Catalog\Review`, `Catalog\ReviewService`, the repository) and the table stay in core -
  * the module owns the wiring, so an inactive store loads none of it.
  *
- * @class       Module class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Module {
 

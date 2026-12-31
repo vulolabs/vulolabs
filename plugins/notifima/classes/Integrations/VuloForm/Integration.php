@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
  * VuloForm itself -- the default email field works without it, and the admin opts in via the
  * "Install VuloForm" prompt on the Subscription Form Designer tab. Resolves/auto-creates the form
  * id and localizes the install state for that tab's `FormPreview`.
+ *
+ * @since 3.0.0
  */
 class Integration extends VuloFormIntegration {
 

@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Database access for submissions. `data` is field key => value; `meta` holds what VuloForm itself
  * recorded (page, IP when enabled, notification and webhook results).
+ *
+ * @since 1.0.0
  */
 class SubmissionRepository {
 

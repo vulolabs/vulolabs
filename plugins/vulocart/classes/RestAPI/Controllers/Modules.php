@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * `deactivate`. The list of available modules (names, descriptions, categories) is static frontend config in
  * src/components/Modules/index.ts, so this controller only reports and changes which ids are active.
  *
- * @class       Modules class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Modules extends \WP_REST_Controller {
 

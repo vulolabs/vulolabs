@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Content Intelligence's own deterministic readability check.
  *
- * @class       ReadabilityScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class ReadabilityScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

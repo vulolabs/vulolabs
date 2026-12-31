@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Turns stored submission values into plain text, for emails, exports, webhooks and the admin list.
+ *
+ * @since 1.0.0
  */
 class Formatter {
 

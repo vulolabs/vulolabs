@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * checkout wizard's Review step shows the real final total before the
  * buyer commits.
  *
- * @class       OrderReviewService class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderReviewService {
 

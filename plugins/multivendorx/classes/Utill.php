@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Utill class
  *
- * @class       Utill class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Utill {
 

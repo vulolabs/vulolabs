@@ -22,9 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * Terms.php/Products.php's own public GET); every mutation is
  * `manage_options`-gated.
  *
- * @class       Attributes class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Attributes extends \WP_REST_Controller {
 

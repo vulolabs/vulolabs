@@ -18,6 +18,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * vuloform/v1/submissions - list, view, mark, delete, export and download files. Every route here
  * is administrator-only: submissions are never exposed publicly.
+ *
+ * @since 1.0.0
  */
 class Submissions extends Controller {
 

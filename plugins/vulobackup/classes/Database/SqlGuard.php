@@ -28,6 +28,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * The scanner works on bytes. That is only sound for character sets in which a backslash or quote
  * byte never appears inside a multi-byte character, which is why Importer refuses any other.
+ *
+ * @since 1.0.0
  */
 class SqlGuard {
 

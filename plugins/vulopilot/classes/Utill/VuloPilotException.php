@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Single exception class for VuloPilot failures, distinguished by a `type` constant, with an optional `$context` array.
  *
- * @class       VuloPilotException class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class VuloPilotException extends \Exception {
 

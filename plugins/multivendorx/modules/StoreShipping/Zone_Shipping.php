@@ -15,9 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MultiVendorX Shipping Zone.
  *
- * @class       Module class
- * @version     5.0.0
- * @author      VuloLabs
+ * @since 5.0.0
  */
 class Zone_Shipping extends \WC_Shipping_Method {
 

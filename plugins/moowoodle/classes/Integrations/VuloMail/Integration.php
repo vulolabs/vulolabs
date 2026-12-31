@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Supplies MooWoodle's email defaults and sender identifier to the shared VuloMail integration.
+ *
+ * @since 3.3.0
  */
 class Integration extends VuloMailIntegration {
 

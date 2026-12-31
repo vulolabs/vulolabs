@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags interactive-looking elements.
  *
- * @class       AriaAttributesScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class AriaAttributesScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

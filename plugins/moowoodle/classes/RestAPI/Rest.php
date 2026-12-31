@@ -20,9 +20,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * MooWoodle Main Rest class
  *
- * @version     3.4.0
- * @package     MooWoodle
- * @author      DualCube
+ * @since 3.4.0
  */
 class Rest {
 

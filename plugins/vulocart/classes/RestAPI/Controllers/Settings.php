@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * settingName }` subset into the stored option instead of replacing it, because the settings screens save one field
  * at a time.
  *
- * @class       Settings class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Settings extends \WP_REST_Controller {
 

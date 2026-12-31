@@ -18,9 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Flags pages whose rendered HTML has no `link` tag.
  *
- * @class       CanonicalUrlScanner class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CanonicalUrlScanner extends ScannerUtil implements TracksScannedObjectsInterface {
 

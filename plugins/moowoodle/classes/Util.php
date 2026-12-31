@@ -12,9 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Plugin Helper functions
  *
- * @version     3.3.0
- * @package     MooWoodle
- * @author      DualCube
+ * @since 3.3.0
  */
 class Util {
 

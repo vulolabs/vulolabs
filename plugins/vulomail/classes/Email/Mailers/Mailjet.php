@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mailjet Send API v3.1.
+ *
+ * @since 1.0.0
  */
 class Mailjet extends AbstractApiMailer {
 

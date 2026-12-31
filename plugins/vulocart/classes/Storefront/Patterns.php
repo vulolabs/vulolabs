@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * theme inserts into a page, and the block template a block theme renders the shop through. Split out of
  * Storefront so that class stays the block registrar rather than also being a markup library.
  *
- * @class Patterns
+ * @since 1.0.0
  */
 class Patterns {
 

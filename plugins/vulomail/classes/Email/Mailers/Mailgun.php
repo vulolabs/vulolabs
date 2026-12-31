@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mailgun Messages API (US and EU regions).
+ *
+ * @since 1.0.0
  */
 class Mailgun extends AbstractApiMailer {
 

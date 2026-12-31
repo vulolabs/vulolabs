@@ -23,9 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * - Quantity changes and checkout re-check stock, counting every line of the same variant.
  * - A paid order takes the sold units off variant stock, once (`Util::record_sale()`).
  *
- * @class       Checkout class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class Checkout {
 

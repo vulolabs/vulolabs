@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The contract ReviewService depends on.
  *
- * @class       ReviewRepositoryInterface interface
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 interface ReviewRepositoryInterface {
 

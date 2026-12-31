@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Transaction Abilities controller.
  *
- * @class       Transactions class
- * @version     5.0.22
- * @author      VuloLabs
+ * @since 5.0.22
  */
 class Transactions {
 

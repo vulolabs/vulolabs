@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * rates needs `manage_options`. The amount charged always comes from the server-side calculation on the order, never
  * from this controller.
  *
- * @class       Rest class
- * @version     2.0.0
- * @author      VuloLabs
+ * @since 2.0.0
  */
 class Rest extends \WP_REST_Controller {
 

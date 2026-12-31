@@ -17,9 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * The wizard itself is `src/pages/SetupWizard/SetupWizard.tsx` (`vulocart#&tab=setup`). Its settings are saved through
  * the Settings route, its pages through RestAPI\Controllers\Setup.
  *
- * @class       SetupWizard class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class SetupWizard {
 

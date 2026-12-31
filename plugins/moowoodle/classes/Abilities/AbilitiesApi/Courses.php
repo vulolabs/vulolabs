@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Exposes Moodle course listing through the Abilities API.
+ *
+ * @since 3.3.0
  */
 class Courses {
 

@@ -9,9 +9,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Backs src/pages/CrawlerTraffic/CrawlerTraffic.tsx.
  *
- * @class       CrawlerTraffic controller
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class CrawlerTraffic extends \WP_REST_Controller {
 

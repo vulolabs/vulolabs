@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * REST route vulobackup/v1/destinations - the remote places backups are copied to. A destination is
  * only saved after a real write, read and delete at the far end has succeeded. Secret values go in
  * but never come back out.
+ *
+ * @since 1.0.0
  */
 class Destinations extends Controller {
 

@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * the Product is later deleted, the order still needs to show what the
  * buyer actually bought.
  *
- * @class       OrderItem class
- * @version     1.0.0
- * @author      VuloLabs
+ * @since 1.0.0
  */
 class OrderItem {
 
