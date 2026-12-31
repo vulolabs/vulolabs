@@ -31,6 +31,36 @@ class Admin {
         add_action( 'load_script_textdomain_relative_path', array( $this, 'textdomain_relative_path' ), 10, 2 );
         // Style the "Upgrade to Pro" submenu label (rendered in every admin page's sidebar).
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_upgrade_menu_style' ) );
+        add_filter( 'catalogx_localize_scripts', array( $this, 'catalogx_localize_webhook_topics' ) );
+    }
+
+    /**
+     * Add webhook topics to the CatalogX admin localization data.
+     *
+     * @param array $scripts Localization scripts.
+     * @return array
+     */
+    public function catalogx_localize_webhook_topics( $scripts ) {
+        if ( ! isset( $scripts['catalogx-admin-script']['data'] ) ) {
+            return $scripts;
+        }
+
+        $topics = apply_filters( 'catalogx_webhooks_topics', array() );
+
+        $scripts['catalogx-admin-script']['data']['webhooks'] = array(
+            'topics' => array_map(
+                static function ( $key, $topic ) {
+                    return array(
+                        'value' => $key,
+                        'label' => $topic['label'],
+                    );
+                },
+                array_keys( $topics ),
+                $topics
+            ),
+        );
+
+        return $scripts;
     }
 
     /**

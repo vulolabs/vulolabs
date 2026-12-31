@@ -36,10 +36,25 @@ class Module {
 
         // Init helper classes.
         $this->register_services();
+        add_filter( 'catalogx_webhooks_topics', array( $this, 'catalogx_register_quote_webhook_topics' ) );
 
         if ( CatalogX()->modules->is_active( 'quote' ) ) {
             $this->create_page_for_quote();
         }
+    }
+
+    /**
+     * Register quote webhook topics.
+     *
+     * @param array $topics Existing webhook topics.
+     * @return array
+     */
+    public function catalogx_register_quote_webhook_topics( $topics ) {
+        $topics['quote.submitted'] = array(
+            'label' => __( 'Quote Submitted', 'woocommerce-catalog-enquiry' ),
+        );
+
+        return $topics;
     }
 
 
