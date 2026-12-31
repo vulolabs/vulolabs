@@ -459,7 +459,7 @@ class Test_Edd_Migration extends TestCase {
 	 * @return \VuloCart\Order\Order
 	 */
 	private function order_of( string $name ) {
-		return VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class )->find( $this->target( 'orders', $name ) );
+		return VuloCart()->service_container->make( \VuloCart\Order\WPDBOrderRepository::class )->find( $this->target( 'orders', $name ) );
 	}
 
 	/**

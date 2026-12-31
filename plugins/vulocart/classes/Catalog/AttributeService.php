@@ -24,7 +24,7 @@ class AttributeService {
     /**
      * The bound repository implementation.
      *
-     * @var AttributeRepositoryInterface Resolved via ServiceContainer, not `new`d directly.
+     * @var WPDBAttributeRepository Resolved via ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -38,10 +38,10 @@ class AttributeService {
     /**
      * AttributeService constructor.
      *
-     * @param AttributeRepositoryInterface $repository Resolved via ServiceContainer, not `new`d directly.
-     * @param EventDispatcher              $events     Broadcasts what happened; never decides what should happen.
+     * @param WPDBAttributeRepository $repository Resolved via ServiceContainer, not `new`d directly.
+     * @param EventDispatcher         $events     Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( AttributeRepositoryInterface $repository, EventDispatcher $events ) {
+    public function __construct( WPDBAttributeRepository $repository, EventDispatcher $events ) {
         $this->repository = $repository;
         $this->events     = $events;
     }

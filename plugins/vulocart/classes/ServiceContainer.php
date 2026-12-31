@@ -14,10 +14,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * It is separate from the plugin's own `VuloCart::$container` array, which only holds config values and eagerly built
  * services (a service locator). This class is the seam that makes the storage engine replaceable:
- * VuloCart::init_classes() binds each `...RepositoryInterface` (for example `Product\ProductRepositoryInterface`) to a closure that builds the
- * `WPDB...Repository` beside it, and the application services only ask this container for the
- * interface, never `new` the concrete repository. Switching to another storage engine is a one-line change to that
- * binding.
+ * VuloCart::init_classes() binds each `WPDB...Repository` (for example `Product\WPDBProductRepository`) to a closure
+ * that builds it, and the application services only ask this container for that class, never `new` it themselves.
+ * Switching to another storage engine is a one-line change to that binding.
  *
  * It is kept small on purpose: no autowiring, no reflection, no tagging.
  *
@@ -26,16 +25,14 @@ defined( 'ABSPATH' ) || exit;
 class ServiceContainer {
 
     /**
-     * Registered factories, keyed by the service id (usually an interface
-     * name) they resolve.
+     * Registered factories, keyed by the service id (a class name) they resolve.
      *
      * @var array<string, callable>
      */
     private array $bindings = array();
 
     /**
-     * Abstracts that resolve to one shared instance instead of a fresh one
-     * per make() call, once resolved.
+     * Service ids that resolve to one shared instance instead of a fresh one per make() call.
      *
      * @var array<string, bool>
      */
@@ -51,8 +48,8 @@ class ServiceContainer {
     /**
      * Registers a factory that runs fresh on every make() call.
      *
-     * @param string   $service_id Interface or class name being bound.
-     * @param callable $factory  Builds and returns a concrete instance.
+     * @param string   $service_id Class name being bound.
+     * @param callable $factory    Builds and returns a concrete instance.
      * @return void
      */
     public function bind( string $service_id, callable $factory ): void {
@@ -61,13 +58,11 @@ class ServiceContainer {
     }
 
     /**
-     * Registers a factory whose result is built once and reused for every
-     * subsequent make() call - what VuloCart::init_classes() uses for
-     * ProductRepositoryInterface, since a repository is safe (and cheap) to
-     * share for the lifetime of one request.
+     * Registers a factory whose result is built once and reused for every later make() call. Every repository is bound
+     * this way: it is safe (and cheap) to share for the lifetime of one request.
      *
-     * @param string   $service_id Interface or class name being bound.
-     * @param callable $factory  Builds and returns a concrete instance.
+     * @param string   $service_id Class name being bound.
+     * @param callable $factory    Builds and returns a concrete instance.
      * @return void
      */
     public function singleton( string $service_id, callable $factory ): void {
@@ -78,7 +73,7 @@ class ServiceContainer {
     /**
      * Resolves a bound service id to its concrete instance.
      *
-     * @param string $service_id Interface or class name to resolve.
+     * @param string $service_id Class name to resolve.
      * @return mixed
      * @throws \Exception If nothing has been bound for $service_id.
      */

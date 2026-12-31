@@ -85,14 +85,14 @@ REST controller          classes/RestAPI/Controllers/*, modules/*/Rest.php   (va
       ↓
 Application service      classes/{Feature}/*Service.php, modules/*/Application/*   (business rules, events)
       ↓
-Domain                   classes/{Feature}/{Entity}.php, *RepositoryInterface.php (plain entities, repository interfaces)
+Domain                   classes/{Feature}/{Entity}.php                       (plain entities)
       ↓
 Infrastructure           classes/{Feature}/WPDB*Repository.php                (the $wpdb repositories)
       ↓
 Tables
 ```
 
-Each feature folder in `classes/` holds all of its layers side by side, named by role: `CartService`, `Cart`, `CartRepositoryInterface`, `WPDBCartRepository`, `Rest`, and the `CartManager` that wires them up. Tables are the one exception: they all live in `classes/Install.php`.
+Each feature folder in `classes/` holds all of its layers side by side, named by role: `CartService`, `Cart`, `CartItem`, `WPDBCartRepository`, `Rest`, and the `CartManager` that wires them up. Tables are the one exception: they all live in `classes/Install.php`.
 
 Rules the code follows:
 

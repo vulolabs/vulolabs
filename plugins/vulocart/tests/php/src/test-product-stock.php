@@ -345,7 +345,7 @@ class Test_Product_Stock extends TestCase {
 		$second  = $this->cart( array( array( $deleted, 1 ) ) );
 
 		$hidden->status = 'draft';
-		VuloCart()->service_container->make( \VuloCart\Product\ProductRepositoryInterface::class )->update( $hidden );
+		VuloCart()->service_container->make( \VuloCart\Product\WPDBProductRepository::class )->update( $hidden );
 		VuloCart()->product_service->bulk_delete( array( $deleted->id ) );
 
 		$this->assertSame( 409, $this->order( $first )[0] );

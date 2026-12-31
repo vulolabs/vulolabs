@@ -8,17 +8,13 @@
 namespace VuloCart;
 
 use VuloCart\Cart\CartManager;
-use VuloCart\Catalog\AttributeRepositoryInterface;
 use VuloCart\Catalog\AttributeService;
-use VuloCart\Catalog\ReviewRepositoryInterface;
-use VuloCart\Catalog\TermRepositoryInterface;
 use VuloCart\Catalog\TermService;
 use VuloCart\Catalog\WPDBAttributeRepository;
 use VuloCart\Catalog\WPDBReviewRepository;
 use VuloCart\Catalog\WPDBTermRepository;
 use VuloCart\Checkout\AddressStep;
 use VuloCart\Checkout\CheckoutService;
-use VuloCart\Checkout\CheckoutSessionRepositoryInterface;
 use VuloCart\Checkout\ConfirmationStep;
 use VuloCart\Checkout\ReviewStep;
 use VuloCart\Checkout\WPDBCheckoutSessionRepository;
@@ -26,7 +22,6 @@ use VuloCart\Customer\CustomerManager;
 use VuloCart\Downloads\DownloadsManager;
 use VuloCart\Order\OrderManager;
 use VuloCart\Payment\PaymentManager;
-use VuloCart\Product\ProductRepositoryInterface;
 use VuloCart\Product\ProductService;
 use VuloCart\Product\ProductStock;
 use VuloCart\Product\WPDBProductRepository;
@@ -51,13 +46,6 @@ final class VuloCart {
     private static $instance = null;
 
     /**
-     * The main plugin file path.
-     *
-     * @var string
-     */
-    private $file = '';
-
-    /**
      * Container for shared class instances and config values.
      *
      * @var array
@@ -70,9 +58,8 @@ final class VuloCart {
      * @param string $file Main plugin file path.
      */
     public function __construct( $file ) {
-        require_once trailingslashit( dirname( $file ) ) . '/config.php';
+        require_once dirname( $file ) . '/config.php';
 
-        $this->file                        = $file;
         $this->container['plugin_url']     = trailingslashit( plugins_url( '', $file ) );
         $this->container['plugin_path']    = trailingslashit( dirname( $file ) );
         $this->container['plugin_base']    = plugin_basename( $file );
@@ -164,35 +151,35 @@ final class VuloCart {
     public function init_classes() {
         $this->container['util'] = new Utill();
 
-        // Each repository interface is bound to its concrete class here, and only here. Every other class asks the
-        // container for the interface, so switching storage engines is a change to this binding.
+        // Every repository is bound here, and only here. Other classes ask the container for it, so switching storage
+        // engines is a change to this binding.
         $this->container['service_container'] = new ServiceContainer();
         $this->container['service_container']->singleton(
-            ProductRepositoryInterface::class,
+            WPDBProductRepository::class,
             function () {
                 return new WPDBProductRepository();
             }
         );
         $this->container['service_container']->singleton(
-            TermRepositoryInterface::class,
+            WPDBTermRepository::class,
             function () {
                 return new WPDBTermRepository();
             }
         );
         $this->container['service_container']->singleton(
-            AttributeRepositoryInterface::class,
+            WPDBAttributeRepository::class,
             function () {
                 return new WPDBAttributeRepository();
             }
         );
         $this->container['service_container']->singleton(
-            ReviewRepositoryInterface::class,
+            WPDBReviewRepository::class,
             function () {
                 return new WPDBReviewRepository();
             }
         );
         $this->container['service_container']->singleton(
-            CheckoutSessionRepositoryInterface::class,
+            WPDBCheckoutSessionRepository::class,
             function () {
                 return new WPDBCheckoutSessionRepository();
             }
@@ -201,31 +188,25 @@ final class VuloCart {
         $this->container['event_dispatcher'] = new EventDispatcher();
 
         $this->container['product_service'] = new ProductService(
-            $this->container['service_container']->make( ProductRepositoryInterface::class ),
+            $this->container['service_container']->make( WPDBProductRepository::class ),
             $this->container['event_dispatcher']
         );
 
-        // Categories/Brands/Collections/Attributes/Reviews (Products menu)
-        // - core, always-loaded infrastructure the same way Product is, not
-        // a toggleable module (Install.php's own docblock).
+        // Categories, Brands, Collections and Attributes (Products menu) are core, like Product, not a module.
         $this->container['term_service']      = new TermService(
-            $this->container['service_container']->make( TermRepositoryInterface::class ),
+            $this->container['service_container']->make( WPDBTermRepository::class ),
             $this->container['event_dispatcher']
         );
         $this->container['attribute_service'] = new AttributeService(
-            $this->container['service_container']->make( AttributeRepositoryInterface::class ),
+            $this->container['service_container']->make( WPDBAttributeRepository::class ),
             $this->container['event_dispatcher']
         );
         // Reviews are the ProductReviews module (modules/ProductReviews): it builds `review_service` when it is on.
 
-        // The Checkout Engine's own orchestration core (Application\
-        // CheckoutService's own docblock) - core infrastructure like
-        // Product/Term/Attribute/Review above, not a toggleable module:
-        // every checkout delivery mode (the free block, vulocart-pro's
-        // Popup/Embedded/Hosted modes) needs session tracking to exist
-        // regardless of which step modules happen to be active.
+        // Checkout sessions are core too: every delivery mode (the checkout block, and vulocart-pro's popup, drawer,
+        // embedded and hosted checkout) tracks one, whichever modules are on.
         $this->container['checkout_service'] = new CheckoutService(
-            $this->container['service_container']->make( CheckoutSessionRepositoryInterface::class ),
+            $this->container['service_container']->make( WPDBCheckoutSessionRepository::class ),
             $this->container['event_dispatcher']
         );
 
@@ -246,20 +227,14 @@ final class VuloCart {
         $this->container['downloads']    = new DownloadsManager();
 
         // Shipping, Taxes, Marketing, Product Variants and Product Reviews are activated once on a new install. The flag
-        // is stored, so switching a module off later is respected and it is never turned back on.
-        // `$modules_activated_now` stops load_active_modules() from running a second time in the same request, because
-        // activate_modules() already calls it.
-        $modules_activated_now = false;
-
+        // is stored, so switching a module off later is respected and it is never turned back on. activate_modules()
+        // loads the active modules itself.
         if ( ! get_option( 'vulocart_modules_seeded' ) ) {
             $this->container['modules']->activate_modules(
                 array( 'shipping', 'taxes', 'marketing', 'product-variants', 'product-reviews' )
             );
             update_option( 'vulocart_modules_seeded', true );
-            $modules_activated_now = true;
-        }
-
-        if ( ! $modules_activated_now ) {
+        } else {
             $this->container['modules']->load_active_modules();
         }
 

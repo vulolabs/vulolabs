@@ -25,7 +25,7 @@ class ReviewService {
     /**
      * The bound repository implementation.
      *
-     * @var ReviewRepositoryInterface Resolved via ServiceContainer, not `new`d directly.
+     * @var WPDBReviewRepository Resolved via ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -46,11 +46,11 @@ class ReviewService {
     /**
      * ReviewService constructor.
      *
-     * @param ReviewRepositoryInterface $repository    Resolved via ServiceContainer, not `new`d directly.
-     * @param ProductService           $product_service  Used to check that a review's product_id references a real product.
-     * @param EventDispatcher           $events         Broadcasts what happened; never decides what should happen.
+     * @param WPDBReviewRepository $repository    Resolved via ServiceContainer, not `new`d directly.
+     * @param ProductService       $product_service  Used to check that a review's product_id references a real product.
+     * @param EventDispatcher      $events         Broadcasts what happened; never decides what should happen.
      */
-    public function __construct( ReviewRepositoryInterface $repository, ProductService $product_service, EventDispatcher $events ) {
+    public function __construct( WPDBReviewRepository $repository, ProductService $product_service, EventDispatcher $events ) {
         $this->repository       = $repository;
         $this->product_service = $product_service;
         $this->events           = $events;

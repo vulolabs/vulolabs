@@ -29,7 +29,7 @@ class OrderService {
     /**
      * The bound repository implementation.
      *
-     * @var OrderRepositoryInterface Resolved via VuloCart's ServiceContainer, not `new`d directly.
+     * @var WPDBOrderRepository Resolved via VuloCart's ServiceContainer, not `new`d directly.
      */
     private $repository;
 
@@ -57,13 +57,13 @@ class OrderService {
     /**
      * OrderService constructor.
      *
-     * @param OrderRepositoryInterface $repository    Resolved via VuloCart's ServiceContainer, not `new`d directly.
-     * @param CartService              $cart_service   Used to read a cart's current items and clear it once converted.
-     * @param ProductService           $product_service  Used to snapshot each line item's title at order-creation time.
-     * @param EventDispatcher          $events         Broadcasts what happened; never decides what should happen.
+     * @param WPDBOrderRepository $repository    Resolved via VuloCart's ServiceContainer, not `new`d directly.
+     * @param CartService         $cart_service   Used to read a cart's current items and clear it once converted.
+     * @param ProductService      $product_service  Used to snapshot each line item's title at order-creation time.
+     * @param EventDispatcher     $events         Broadcasts what happened; never decides what should happen.
      */
     public function __construct(
-        OrderRepositoryInterface $repository,
+        WPDBOrderRepository $repository,
         CartService $cart_service,
         ProductService $product_service,
         EventDispatcher $events
@@ -99,7 +99,7 @@ class OrderService {
 
     /**
      * Finds the most recent order placed with a given customer email -
-     * see OrderRepositoryInterface::find_latest_by_customer_email()'s own
+     * see WPDBOrderRepository::find_latest_by_customer_email()'s own
      * docblock for what this backs.
      *
      * @param string $customer_email Customer email to match.

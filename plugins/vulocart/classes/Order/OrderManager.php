@@ -37,14 +37,14 @@ class OrderManager {
      */
     public function wire_services() {
         VuloCart()->service_container->singleton(
-            OrderRepositoryInterface::class,
+            WPDBOrderRepository::class,
             function () {
                 return new WPDBOrderRepository();
             }
         );
 
         $service = new OrderService(
-            VuloCart()->service_container->make( OrderRepositoryInterface::class ),
+            VuloCart()->service_container->make( WPDBOrderRepository::class ),
             VuloCart()->cart_service,
             VuloCart()->product_service,
             VuloCart()->event_dispatcher

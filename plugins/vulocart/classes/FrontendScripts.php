@@ -291,7 +291,7 @@ class FrontendScripts {
             'shop_url'               => defined( 'VULOCART_PRO_SHOP_URL' ) ? VULOCART_PRO_SHOP_URL : '',
             'site_url'               => esc_url_raw( site_url() ),
             'user_display_name'      => wp_get_current_user()->display_name,
-            // Settings → Inventory: at or under this many units a tracked product reads "Low" in the lists.
+            // Settings → General → Inventory: at or under this many units a tracked product reads "Low" in the lists.
             'low_stock_threshold'    => (int) ( $settings['low_stock_threshold'] ?? 5 ),
             // Settings → General date/time format (PHP `date()` syntax) and timezone as a minute offset from UTC;
             // services/formatWpDate.ts formats every date the admin shows with them.

@@ -16,8 +16,9 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart WPDBProductRepository.
  *
  * The only class in this codebase that runs SQL against
- * `vulocart_products` - implements Product\ProductRepositoryInterface,
- * bound in VuloCart::init_classes(). Every query goes through
+ * `vulocart_products`, bound in VuloCart::init_classes() (via
+ * ServiceContainer, so the storage engine can be swapped without touching
+ * ProductService). Every query goes through
  * `$wpdb->prepare()` (database.md); a static in-request cache-by-id
  * follows the same pattern `database.md` already documents (Store.php's
  * cache), so repeated find() calls for the same id within one request
@@ -25,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 1.0.0
  */
-class WPDBProductRepository implements ProductRepositoryInterface {
+class WPDBProductRepository {
 
     /**
      * In-request cache of resolved products, keyed by id.
@@ -304,7 +305,10 @@ class WPDBProductRepository implements ProductRepositoryInterface {
     }
 
     /**
-     * Counts products in each ProductType bucket, in one query.
+     * Counts products in each ProductType bucket, in one query - backs the
+     * Products menu's "Product Types" reference page
+     * (`src/pages/ProductTypes/`), same pattern Order's own
+     * `count_by_fulfillment_status()` establishes.
      *
      * @return array<string, int> Type value => count.
      */

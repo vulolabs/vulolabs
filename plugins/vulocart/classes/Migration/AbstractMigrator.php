@@ -395,7 +395,7 @@ abstract class AbstractMigrator implements MigratorInterface {
 		$rate                 = (float) $data['exchange_rate'] > 0 ? (float) $data['exchange_rate'] : Currency::rate( $data['currency'] );
 		$order->exchange_rate = $rate > 0 ? $rate : 1.0;
 
-		$repository = VuloCart()->service_container->make( \VuloCart\Order\OrderRepositoryInterface::class );
+		$repository = VuloCart()->service_container->make( \VuloCart\Order\WPDBOrderRepository::class );
 		$order      = $repository->insert( $order );
 
 		$refunded = array();
